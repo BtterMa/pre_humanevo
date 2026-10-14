@@ -1,0 +1,1 @@
+python3 print_pulls.py opencv/opencv ./evo_aware/opencv__opencv/PRs.jsonl --token "${GITHUB_TOKEN:?Set GITHUB_TOKEN before running}"
