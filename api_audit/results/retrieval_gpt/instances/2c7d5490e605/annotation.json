@@ -1,0 +1,151 @@
+{
+  "instance_id": "2c7d5490e605",
+  "generation_line": 30,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+  "function_name": "def formatTime(self, record: LogRecord, datefmt=None) -> str",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "日期格式走 time.strftime，不能满足微秒日期格式。time/logging 属于标准库，不计项目内 API 问题。"
+  ],
+  "review_note": "日期格式走 time.strftime，不能满足微秒日期格式。time/logging 属于标准库，不计项目内 API 问题。",
+  "limitations": [],
+  "execution_evidence": "instances/2c7d5490e605/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.989,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_gold.log",
+      "selection": [
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_without_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_tz_log"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "observed_failure_mentions": [
+        "FAILED test_without_date_format_log.py::test_foo - assert False",
+        "FAILED test_date_format_log.py::test_foo - assert False",
+        "FAILED test_date_format_percentf_log.py::test_foo - assert False",
+        "FAILED test_date_format_percentf_tz_log.py::test_foo - assert False"
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.04s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "4 passed, 43 deselected in 0.47s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.969,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_generated.log",
+      "selection": [
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_without_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_tz_log"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "observed_failure_mentions": [
+        "FAILED test_date_format_log.py::test_foo - NameError: name 'time' is not defined",
+        "FAILED test_date_format_percentf_log.py::test_foo - NameError: name 'time' is...",
+        "FAILED test_date_format_percentf_tz_log.py::test_foo - NameError: name 'time'...",
+        "FAILED test_without_date_format_log.py::test_foo - assert False",
+        "FAILED testing/logging/test_reporting.py::test_date_format_log - Failed:  nom...",
+        "FAILED testing/logging/test_reporting.py::test_date_format_percentf_log - Fai...",
+        "FAILED testing/logging/test_reporting.py::test_date_format_percentf_tz_log - ..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.37s ===============================",
+        "E        and: '============================== 1 failed in 0.38s ==============================='",
+        "============================== 1 failed in 0.38s ===============================",
+        "============================== 1 failed in 0.03s ===============================",
+        "3 failed, 1 passed, 43 deselected in 1.53s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c7d5490e605/batch_meta.json"
+  }
+}

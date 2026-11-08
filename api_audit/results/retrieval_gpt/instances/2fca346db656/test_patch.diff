@@ -1,0 +1,195 @@
+diff --git a/tests/backends/base/test_operations.py b/tests/backends/base/test_operations.py
+--- a/tests/backends/base/test_operations.py
++++ b/tests/backends/base/test_operations.py
+@@ -4,6 +4,7 @@
+ from django.db import NotSupportedError, connection, transaction
+ from django.db.backends.base.operations import BaseDatabaseOperations
+ from django.db.models import DurationField, Value
++from django.db.models.expressions import Col
+ from django.test import (
+     SimpleTestCase,
+     TestCase,
+@@ -159,6 +160,20 @@ def test_datetime_extract_sql(self):
+         ):
+             self.ops.datetime_extract_sql(None, None, None, None)
+ 
++    def test_prepare_join_on_clause(self):
++        author_table = Author._meta.db_table
++        author_id_field = Author._meta.get_field("id")
++        book_table = Book._meta.db_table
++        book_fk_field = Book._meta.get_field("author")
++        lhs_expr, rhs_expr = self.ops.prepare_join_on_clause(
++            author_table,
++            author_id_field,
++            book_table,
++            book_fk_field,
++        )
++        self.assertEqual(lhs_expr, Col(author_table, author_id_field))
++        self.assertEqual(rhs_expr, Col(book_table, book_fk_field))
++
+ 
+ class DatabaseOperationTests(TestCase):
+     def setUp(self):
+diff --git a/tests/backends/postgresql/test_operations.py b/tests/backends/postgresql/test_operations.py
+--- a/tests/backends/postgresql/test_operations.py
++++ b/tests/backends/postgresql/test_operations.py
+@@ -2,9 +2,11 @@
+ 
+ from django.core.management.color import no_style
+ from django.db import connection
++from django.db.models.expressions import Col
++from django.db.models.functions import Cast
+ from django.test import SimpleTestCase
+ 
+-from ..models import Person, Tag
++from ..models import Author, Book, Person, Tag
+ 
+ 
+ @unittest.skipUnless(connection.vendor == "postgresql", "PostgreSQL tests.")
+@@ -48,3 +50,31 @@ def test_sql_flush_sequences_allow_cascade(self):
+             ),
+             ['TRUNCATE "backends_person", "backends_tag" RESTART IDENTITY CASCADE;'],
+         )
++
++    def test_prepare_join_on_clause_same_type(self):
++        author_table = Author._meta.db_table
++        author_id_field = Author._meta.get_field("id")
++        lhs_expr, rhs_expr = connection.ops.prepare_join_on_clause(
++            author_table,
++            author_id_field,
++            author_table,
++            author_id_field,
++        )
++        self.assertEqual(lhs_expr, Col(author_table, author_id_field))
++        self.assertEqual(rhs_expr, Col(author_table, author_id_field))
++
++    def test_prepare_join_on_clause_different_types(self):
++        author_table = Author._meta.db_table
++        author_id_field = Author._meta.get_field("id")
++        book_table = Book._meta.db_table
++        book_fk_field = Book._meta.get_field("author")
++        lhs_expr, rhs_expr = connection.ops.prepare_join_on_clause(
++            author_table,
++            author_id_field,
++            book_table,
++            book_fk_field,
++        )
++        self.assertEqual(lhs_expr, Col(author_table, author_id_field))
++        self.assertEqual(
++            rhs_expr, Cast(Col(book_table, book_fk_field), author_id_field)
++        )
+diff --git a/tests/foreign_object/models/empty_join.py b/tests/foreign_object/models/empty_join.py
+--- a/tests/foreign_object/models/empty_join.py
++++ b/tests/foreign_object/models/empty_join.py
+@@ -50,7 +50,7 @@ def get_extra_restriction(self, alias, related_alias):
+         from_field = self.model._meta.get_field(self.from_fields[0])
+         return StartsWith(to_field.get_col(alias), from_field.get_col(related_alias))
+ 
+-    def get_joining_columns(self, reverse_join=False):
++    def get_joining_fields(self, reverse_join=False):
+         return ()
+ 
+     def get_path_info(self, filtered_relation=None):
+diff --git a/tests/foreign_object/tests.py b/tests/foreign_object/tests.py
+--- a/tests/foreign_object/tests.py
++++ b/tests/foreign_object/tests.py
+@@ -8,6 +8,7 @@
+ from django.test import SimpleTestCase, TestCase, skipUnlessDBFeature
+ from django.test.utils import isolate_apps
+ from django.utils import translation
++from django.utils.deprecation import RemovedInDjango60Warning
+ 
+ from .models import (
+     Article,
+@@ -687,3 +688,49 @@ def test_pickling_foreignobject(self):
+         foreign_object_restored = pickle.loads(pickle.dumps(foreign_object))
+         self.assertIn("path_infos", foreign_object_restored.__dict__)
+         self.assertIn("reverse_path_infos", foreign_object_restored.__dict__)
++
++
++class GetJoiningDeprecationTests(TestCase):
++    def test_foreign_object_get_joining_columns_warning(self):
++        msg = (
++            "ForeignObject.get_joining_columns() is deprecated. Use "
++            "get_joining_fields() instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango60Warning, msg):
++            Membership.person.field.get_joining_columns()
++
++    def test_foreign_object_get_reverse_joining_columns_warning(self):
++        msg = (
++            "ForeignObject.get_reverse_joining_columns() is deprecated. Use "
++            "get_reverse_joining_fields() instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango60Warning, msg):
++            Membership.person.field.get_reverse_joining_columns()
++
++    def test_foreign_object_rel_get_joining_columns_warning(self):
++        msg = (
++            "ForeignObjectRel.get_joining_columns() is deprecated. Use "
++            "get_joining_fields() instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango60Warning, msg):
++            Membership.person.field.remote_field.get_joining_columns()
++
++    def test_join_get_joining_columns_warning(self):
++        class CustomForeignKey(models.ForeignKey):
++            def __getattribute__(self, attr):
++                if attr == "get_joining_fields":
++                    raise AttributeError
++                return super().__getattribute__(attr)
++
++        class CustomParent(models.Model):
++            value = models.CharField(max_length=255)
++
++        class CustomChild(models.Model):
++            links = CustomForeignKey(CustomParent, models.CASCADE)
++
++        msg = (
++            "The usage of get_joining_columns() in Join is deprecated. Implement "
++            "get_joining_fields() instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango60Warning, msg):
++            CustomChild.objects.filter(links__value="value")
+diff --git a/tests/generic_relations_regress/models.py b/tests/generic_relations_regress/models.py
+--- a/tests/generic_relations_regress/models.py
++++ b/tests/generic_relations_regress/models.py
+@@ -64,12 +64,14 @@ class CharLink(models.Model):
+     content_type = models.ForeignKey(ContentType, models.CASCADE)
+     object_id = models.CharField(max_length=100)
+     content_object = GenericForeignKey()
++    value = models.CharField(max_length=250)
+ 
+ 
+ class TextLink(models.Model):
+     content_type = models.ForeignKey(ContentType, models.CASCADE)
+     object_id = models.TextField()
+     content_object = GenericForeignKey()
++    value = models.CharField(max_length=250)
+ 
+ 
+ class OddRelation1(models.Model):
+diff --git a/tests/generic_relations_regress/tests.py b/tests/generic_relations_regress/tests.py
+--- a/tests/generic_relations_regress/tests.py
++++ b/tests/generic_relations_regress/tests.py
+@@ -72,6 +72,20 @@ def test_textlink_delete(self):
+         TextLink.objects.create(content_object=oddrel)
+         oddrel.delete()
+ 
++    def test_charlink_filter(self):
++        oddrel = OddRelation1.objects.create(name="clink")
++        CharLink.objects.create(content_object=oddrel, value="value")
++        self.assertSequenceEqual(
++            OddRelation1.objects.filter(clinks__value="value"), [oddrel]
++        )
++
++    def test_textlink_filter(self):
++        oddrel = OddRelation2.objects.create(name="clink")
++        TextLink.objects.create(content_object=oddrel, value="value")
++        self.assertSequenceEqual(
++            OddRelation2.objects.filter(tlinks__value="value"), [oddrel]
++        )
++
+     def test_coerce_object_id_remote_field_cache_persistence(self):
+         restaurant = Restaurant.objects.create()
+         CharLink.objects.create(content_object=restaurant)

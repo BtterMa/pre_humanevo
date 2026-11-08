@@ -1,0 +1,12 @@
+--- reference
++++ generated
+@@ -1,7 +1,7 @@
+ def as_postgresql(self, compiler, connection, **extra_context):
+-    return self.as_sql(
++    return super().as_sql(
+         compiler,
+         connection,
+         function='JSONB_BUILD_OBJECT',
+-        **extra_context,
++        **extra_context
+     )

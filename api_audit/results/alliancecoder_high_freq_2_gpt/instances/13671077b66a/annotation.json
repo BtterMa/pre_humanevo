@@ -1,0 +1,150 @@
+{
+  "instance_id": "13671077b66a",
+  "generation_line": 117,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "cfd6e78235e9eff55308f138d4dfe79317b72299",
+  "function_name": "def orgill_hollands(ghi, zenith, datetime_or_doy, dni_extra=None,min_cos_zenith=0.065, max_zenith=87)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把 ghi 转 ndarray 后再判断它是否 Series，永远不返回所需 DataFrame。orgill_output_frame 仅修输出索引类型即通过；clearness_index 的替代不是当前失败必要条件，不计克隆。"
+  ],
+  "limitations": [],
+  "review_note": "把 ghi 转 ndarray 后再判断它是否 Series，永远不返回所需 DataFrame。orgill_output_frame 仅修输出索引类型即通过；clearness_index 的替代不是当前失败必要条件，不计克隆。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.444,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820178440856482_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_source/pvlib-python-cfd6e78235e9eff55308f138d4dfe79317b72299",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820178440856482_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_orgill_hollands"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820178440856482_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "1 passed, 115 deselected, 7 warnings in 0.11s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.752,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820179901091138_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_source/pvlib-python-cfd6e78235e9eff55308f138d4dfe79317b72299",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820179901091138_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_orgill_hollands"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792820179901091138_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_orgill_hollands - TypeError: ufun..."
+      ],
+      "test_summary_lines": [
+        "1 failed, 115 deselected, 7 warnings in 0.39s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "orgill_output_frame": {
+      "returncode": 0,
+      "seconds": 1.378,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821198315577991_orgill_output_frame/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_source/pvlib-python-cfd6e78235e9eff55308f138d4dfe79317b72299",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821198315577991_orgill_output_frame/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_orgill_hollands"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821198315577991_orgill_output_frame/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "1 passed, 115 deselected, 7 warnings in 0.10s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/orgill_output_frame.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "orgill_clearness_api": {
+      "returncode": 0,
+      "seconds": 1.34,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821199722622871_orgill_clearness_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_source/pvlib-python-cfd6e78235e9eff55308f138d4dfe79317b72299",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821199722622871_orgill_clearness_api/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_orgill_hollands"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/runs/1792821199722622871_orgill_clearness_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "1 passed, 115 deselected, 7 warnings in 0.09s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/orgill_clearness_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/13671077b66a/batch_meta.json"
+  }
+}

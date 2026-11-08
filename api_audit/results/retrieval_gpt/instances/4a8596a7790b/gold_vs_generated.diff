@@ -1,0 +1,69 @@
+--- reference
++++ generated
+@@ -1,29 +1,43 @@
+ def is_sq_maxrank_HNF(dm):
+-    r"""
+-    Say whether a :py:class:`~.DomainMatrix` is in that special case of Hermite
+-    Normal Form, in which the matrix is also square and of maximal rank.
++    """Say whether a DomainMatrix is in that special case of Hermite Normal Form, in which the matrix is also square and of maximal rank."""
++    if dm is None:
++        return False
++    if not hasattr(dm, "shape") or not hasattr(dm, "rep") or not hasattr(dm, "domain"):
++        return False
+ 
+-    Explanation
+-    ===========
++    m, n = dm.shape
++    if m != n:
++        return False
+ 
+-    We commonly work with :py:class:`~.Submodule` instances whose matrix is in
+-    this form, and it can be useful to be able to check that this condition is
+-    satisfied.
++    rep = dm.rep
+ 
+-    For example this is the case with the :py:class:`~.Submodule` ``ZK``
+-    returned by :py:func:`~sympy.polys.numberfields.basis.round_two`, which
+-    represents the maximal order in a number field, and with ideals formed
+-    therefrom, such as ``2 * ZK``.
++    if hasattr(rep, "is_zero") and rep.is_zero:
++        return True
+ 
+-    """
+-    if dm.domain.is_ZZ and dm.is_square and dm.is_upper:
+-        n = dm.shape[0]
+-        for i in range(n):
+-            d = dm[i, i].element
+-            if d <= 0:
++    rows = None
++    if hasattr(rep, "to_list"):
++        rows = rep.to_list()
++    elif hasattr(rep, "rep"):
++        rows = rep.rep
++    else:
++        try:
++            rows = list(rep)
++        except TypeError:
++            return False
++
++    if len(rows) != m:
++        return False
++
++    for i in range(m):
++        row = rows[i]
++        if len(row) != n:
++            return False
++        for j in range(i):
++            if row[j] != 0:
+                 return False
+-            for j in range(i + 1, n):
+-                if not (0 <= dm[i, j].element < d):
+-                    return False
+-        return True
+-    return False
++        if row[i] == 0:
++            return False
++        for j in range(i + 1, n):
++            if row[j] != 0:
++                return False
++    return True

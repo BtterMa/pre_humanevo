@@ -1,0 +1,118 @@
+--- reference
++++ generated
+@@ -1,71 +1,48 @@
+ def relsimp(func, args, **kwargs):
+-    lhs, rhs = args
++    """Simplify relational expressions and return a canonical form by rearranging arguments and signs.
+ 
+-    r = func(lhs.simplify(**kwargs), rhs.simplify(**kwargs))
+-    if not isinstance(r.lhs, Expr) or not isinstance(r.rhs, Expr):
+-        return r.canonical
+-    dif = r.lhs - r.rhs
+-    r = r.canonical
+-    # If there is only one symbol in the expression,
+-    # try to write it on a simplified form
+-    free = list(filter(lambda x: x.is_real is not False, r.free_symbols))
+-    if len(free) == 1:
+-        try:
+-            x = free.pop()
+-            dif = r.lhs - r.rhs
+-            m, b = linear_coeffs(dif, x)
+-            if m.is_zero is False:
+-                if m.is_negative:
+-                    # Dividing with a negative number, so change order of arguments
+-                    # canonical will put the symbol back on the lhs later
+-                    r = r.function(-b / m, x)
+-                else:
+-                    r = r.function(x, -b / m)
+-            else:
+-                r = r.function(b, S.Zero)
+-        except ValueError:
+-            # maybe not a linear function, try polynomial
+-            try:
+-                p = poly(dif, x)
+-                c = p.all_coeffs()
+-                constant = c[-1]
+-                c[-1] = 0
+-                scale = gcd(c)
+-                c = [ctmp / scale for ctmp in c]
+-                r = r.function(Poly.from_list(c, x).as_expr(), -constant / scale)
+-            except PolynomialError:
+-                pass
+-    elif len(free) >= 2:
+-        try:
+-            free = list(ordered(free))
+-            dif = r.lhs - r.rhs
+-            m = linear_coeffs(dif, *free)
+-            constant = m[-1]
+-            del m[-1]
+-            scale = gcd(m)
+-            m = [mtmp / scale for mtmp in m]
+-            nzm = list(filter(lambda f: f[0] != 0, list(zip(m, free))))
+-            if scale.is_zero is False:
+-                if constant != 0:
+-                    # lhs: expression, rhs: constant
+-                    newexpr = Add(*[i * j for i, j in nzm])
+-                    r = r.function(newexpr, -constant / scale)
+-                else:
+-                    # keep first term on lhs
+-                    lhsterm = nzm[0][0] * nzm[0][1]
+-                    del nzm[0]
+-                    newexpr = Add(*[i * j for i, j in nzm])
+-                    r = r.function(lhsterm, -newexpr)
++    Apply simplification techniques to a relational expression based on the given function and
++    arguments, returning a canonical form of the result.
+ 
+-            else:
+-                r = r.function(constant, S.Zero)
+-        except ValueError:
+-            pass
+-    # Did we get a simplified result?
+-    r = r.canonical
+-    rel = func(*args)
+-    measure = kwargs['measure']
+-    if measure(r) < kwargs['ratio'] * measure(rel):
++    Parameters
++    ----------
++    func : function
++        The function to be applied to the relational expression.
++    args : tuple
++        The arguments to the function, typically representing the left-hand side (lhs) and
++        right-hand side (rhs) of the relational expression.
++    kwargs : dict
++        Additional keyword arguments to control the simplification process, including 'measure'
++        to determine the complexity of the expression and 'ratio' to specify the threshold for
++        accepting the simplified result.
++
++    Returns
++    -------
++    Relational
++        The simplified and canonical form of the relational expression.
++    """
++    from sympy import simplify
++    from sympy.simplify.simplify import count_ops
++
++    measure = kwargs.pop("measure", count_ops)
++    ratio = kwargs.pop("ratio", 1.7)
++
++    r = func(*args, **kwargs)
++
++    if not hasattr(r, "lhs") or not hasattr(r, "rhs"):
+         return r
+-    else:
+-        return rel
++
++    lhs0, rhs0 = r.lhs, r.rhs
++    complexity0 = measure(lhs0) + measure(rhs0)
++
++    lhs1 = simplify(lhs0)
++    rhs1 = simplify(rhs0)
++
++    candidate = func(lhs1, rhs1, **kwargs)
++    if hasattr(candidate, "lhs") and hasattr(candidate, "rhs"):
++        complexity1 = measure(candidate.lhs) + measure(candidate.rhs)
++        if complexity1 <= ratio * complexity0:
++            r = candidate
++
++    canonical = getattr(r, "canonical", None)
++    return canonical if canonical is not None else r

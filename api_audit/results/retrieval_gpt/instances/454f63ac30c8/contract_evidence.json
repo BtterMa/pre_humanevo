@@ -1,0 +1,210 @@
+{
+  "base_commit": "61d5e57353bb811df7b5457a1856baee31299429",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "output_field",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 930,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                output_field=DateTimeField(),\n                tzinfo=tzinfo,\n                is_dst=is_dst,\n            ),\n            plain_field=F(field_name)\n        ).values_list(\n            'datetimefield', flat=True\n        ).distinct().filter(plain_field__isnull=False).order_by(('-' if order == 'DESC' else '') + 'datetimefield')\n\n    def none(self):\n        \"\"\"Return an empty QuerySet.\"\"\"\n        clone = self._chain()\n        clone.query.set_empty()\n        return clone\n\n    ##################################################################\n    # PUBLIC METHODS THAT ALTER ATTRIBUTES AND RETURN A NEW QUERYSET #\n    ##################################################################\n\n    def all(self):\n        \"\"\"\n        Return a new QuerySet that is a copy of the current one. This allows a\n        QuerySet to proxy for a model manager in some cases.\n        \"\"\"\n        return self._chain()\n\n    def filter(self, *args, **kwargs):\n        \"\"\"\n        Return a new QuerySet instance with the args ANDed to the existing\n        set.\n        \"\"\"\n        self._not_support_combined_queries('filter')\n        return self._filter_or_exclude(False, args, kwargs)\n\n    def exclude(self, *args, **kwargs):\n        \"\"\"\n        Return a new QuerySet instance with NOT (args) ANDed to the existing\n        set.\n        \"\"\"\n        self._not_support_combined_queries('exclude')\n        return self._filter_or_exclude(True, args, kwargs)\n\n    def _filter_or_exclude(self, negate, args, kwargs):\n        if (args or kwargs) and self.query.is_sliced:\n            raise TypeError('Cannot filter a query once a slice has been taken.')"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 544,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        output_field = self.lhs.lhs.output_field\n        if isinstance(output_field, DateTimeField):\n            bounds = connection.ops.year_lookup_bounds_for_datetime_field(\n                year, iso_year=iso_year,\n            )\n        else:\n            bounds = connection.ops.year_lookup_bounds_for_date_field(\n                year, iso_year=iso_year,\n            )\n        return bounds\n\n    def as_sql(self, compiler, connection):\n        # Avoid the extract operation if the rhs is a direct value to allow\n        # indexes to be used.\n        if self.rhs_is_direct_value():\n            # Skip the extract part by directly using the originating field,\n            # that is self.lhs.lhs.\n            lhs_sql, params = self.process_lhs(compiler, connection, self.lhs.lhs)\n            rhs_sql, _ = self.process_rhs(compiler, connection)\n            rhs_sql = self.get_direct_rhs_sql(connection, rhs_sql)\n            start, finish = self.year_lookup_bounds(connection, self.rhs)\n            params.extend(self.get_bound_params(start, finish))\n            return '%s %s' % (lhs_sql, rhs_sql), params\n        return super().as_sql(compiler, connection)\n\n    def get_direct_rhs_sql(self, connection, rhs):\n        return connection.operators[self.lookup_name] % rhs\n\n    def get_bound_params(self, start, finish):\n        raise NotImplementedError(\n            'subclasses of YearLookup must provide a get_bound_params() method'\n        )\n\n\nclass YearExact(YearLookup, Exact):\n    def get_direct_rhs_sql(self, connection, rhs):\n        return 'BETWEEN %s AND %s'\n\n    def get_bound_params(self, start, finish):\n        return (start, finish)\n\n\nclass YearGt(YearLookup, GreaterThan):\n    def get_bound_params(self, start, finish):\n        return (finish,)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 237,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def output_field(self):\n        if len(self.select) == 1:\n            select = self.select[0]\n            return getattr(select, 'target', None) or select.field\n        elif len(self.annotation_select) == 1:\n            return next(iter(self.annotation_select.values())).output_field\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 1220,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            output_field = lhs.output_field.__class__\n            suggested_lookups = difflib.get_close_matches(name, output_field.get_lookups())\n            if suggested_lookups:\n                suggestion = ', perhaps you meant %s?' % ' or '.join(suggested_lookups)\n            else:\n                suggestion = '.'\n            raise FieldError(\n                \"Unsupported lookup '%s' for %s or join on the field not \"\n                \"permitted%s\" % (name, output_field.__name__, suggestion)\n            )\n\n    def build_filter(self, filter_expr, branch_negated=False, current_negated=False,\n                     can_reuse=None, allow_joins=True, split_subq=True,\n                     reuse_with_filtered_relation=False, check_filterable=True):\n        \"\"\"\n        Build a WhereNode for a single filter clause but don't add it\n        to this Query. Query.add_q() will then add this filter to the where\n        Node.\n\n        The 'branch_negated' tells us if the current branch contains any\n        negations. This will be used to determine if subqueries are needed.\n\n        The 'current_negated' is used to determine if the current filter is\n        negated or not and this will be used to determine if IS NULL filtering\n        is needed.\n\n        The difference between current_negated and branch_negated is that\n        branch_negated is set on first negation, but current_negated is\n        flipped for each negation.\n\n        Note that add_filter will not do any negating itself, that is done\n        upper in the code by add_q().\n\n        The 'can_reuse' is a set of reusable joins for multijoins.\n\n        If 'reuse_with_filtered_relation' is True, then only joins in can_reuse\n        will be reused.\n\n        The method will create a filter clause that can be added to the current\n        query. However, if the filter isn't added to the query then the caller\n        is responsible for unreffing the joins used.\n        \"\"\"\n        if isinstance(filter_expr, dict):\n            raise FieldError(\"Cannot parse keyword query as dict\")\n        if isinstance(filter_expr, Q):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/aggregates.py",
+          "relative_path": "django/db/models/aggregates.py",
+          "line": 108,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    output_field = IntegerField()\n    allow_distinct = True\n\n    def __init__(self, expression, filter=None, **extra):\n        if expression == '*':\n            expression = Star()\n        if isinstance(expression, Star) and filter is not None:\n            raise ValueError('Star cannot be used with filter. Please specify a field.')\n        super().__init__(expression, filter=filter, **extra)\n\n    def convert_value(self, value, expression, connection):\n        return 0 if value is None else value\n\n\nclass Max(Aggregate):\n    function = 'MAX'\n    name = 'Max'\n\n\nclass Min(Aggregate):\n    function = 'MIN'\n    name = 'Min'\n\n\nclass StdDev(NumericOutputFieldMixin, Aggregate):\n    name = 'StdDev'\n\n    def __init__(self, expression, sample=False, **extra):\n        self.function = 'STDDEV_SAMP' if sample else 'STDDEV_POP'\n        super().__init__(expression, **extra)\n\n    def _get_repr_options(self):\n        return {**super()._get_repr_options(), 'sample': self.function == 'STDDEV_SAMP'}\n\n\nclass Sum(FixDurationInputMixin, Aggregate):\n    function = 'SUM'\n    name = 'Sum'\n    allow_distinct = True\n\n\nclass Variance(NumericOutputFieldMixin, Aggregate):\n    name = 'Variance'\n\n    def __init__(self, expression, sample=False, **extra):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 264,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def output_field(self):\n        \"\"\"Return the output type of this expressions.\"\"\"\n        output_field = self._resolve_output_field()\n        if output_field is None:\n            self._output_field_resolved_to_none = True\n            raise FieldError('Cannot resolve expression type, unknown output_field')\n        return output_field\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 266,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        output_field = self._resolve_output_field()\n        if output_field is None:\n            self._output_field_resolved_to_none = True\n            raise FieldError('Cannot resolve expression type, unknown output_field')\n        return output_field\n\n    @cached_property\n    def _output_field_or_none(self):\n        \"\"\"\n        Return the output field of this expression, or None if\n        _resolve_output_field() didn't return an output type.\n        \"\"\"\n        try:\n            return self.output_field\n        except FieldError:\n            if not self._output_field_resolved_to_none:\n                raise\n\n    def _resolve_output_field(self):\n        \"\"\"\n        Attempt to infer the output type of the expression. If the output\n        fields of all source fields match then, simply infer the same type\n        here. This isn't always correct, but it makes sense most of the time.\n\n        Consider the difference between `2 + 2` and `2 / 3`. Inferring\n        the type here is a convenience for the common case. The user should\n        supply their own output_field with more complex computations.\n\n        If a source's output field resolves to None, exclude it from this check.\n        If all sources are None, then an error is raised higher up the stack in\n        the output_field property.\n        \"\"\"\n        sources_iter = (source for source in self.get_source_fields() if source is not None)\n        for output_field in sources_iter:\n            for source in sources_iter:\n                if not isinstance(output_field, source.__class__):\n                    raise FieldError(\n                        'Expression contains mixed types: %s, %s. You must '\n                        'set output_field.' % (\n                            output_field.__class__.__name__,\n                            source.__class__.__name__,\n                        )\n                    )\n            return output_field\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 551,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    output_field = fields.DurationField()\n\n    def __init__(self, lhs, rhs):\n        super().__init__(lhs, self.SUB, rhs)\n\n    def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        lhs = compiler.compile(self.lhs)\n        rhs = compiler.compile(self.rhs)\n        return connection.ops.subtract_temporals(self.lhs.output_field.get_internal_type(), lhs, rhs)\n\n\n@deconstructible\nclass F(Combinable):\n    \"\"\"An object capable of resolving references to existing query objects.\"\"\"\n\n    def __init__(self, name):\n        \"\"\"\n        Arguments:\n         * name: the name of the field this expression references\n        \"\"\"\n        self.name = name\n\n    def __repr__(self):\n        return \"{}({})\".format(self.__class__.__name__, self.name)\n\n    def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False):\n        return query.resolve_ref(self.name, allow_joins, reuse, summarize)\n\n    def asc(self, **kwargs):\n        return OrderBy(self, **kwargs)\n\n    def desc(self, **kwargs):\n        return OrderBy(self, descending=True, **kwargs)\n\n    def __eq__(self, other):\n        return self.__class__ == other.__class__ and self.name == other.name\n\n    def __hash__(self):\n        return hash(self.name)\n\n\nclass ResolvedOuterRef(F):\n    \"\"\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 734,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]\n\n    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = super().resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        c.for_save = for_save\n        return c\n\n    def get_group_by_cols(self, alias=None):\n        return []\n\n    def _resolve_output_field(self):\n        if isinstance(self.value, str):\n            return fields.CharField()\n        if isinstance(self.value, bool):\n            return fields.BooleanField()\n        if isinstance(self.value, int):\n            return fields.IntegerField()\n        if isinstance(self.value, float):\n            return fields.FloatField()\n        if isinstance(self.value, datetime.datetime):\n            return fields.DateTimeField()\n        if isinstance(self.value, datetime.date):\n            return fields.DateField()\n        if isinstance(self.value, datetime.time):\n            return fields.TimeField()\n        if isinstance(self.value, datetime.timedelta):\n            return fields.DurationField()\n        if isinstance(self.value, Decimal):\n            return fields.DecimalField()\n        if isinstance(self.value, bytes):\n            return fields.BinaryField()\n        if isinstance(self.value, UUID):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 785,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)\n\n    def __repr__(self):\n        return \"{}({}, {})\".format(self.__class__.__name__, self.sql, self.params)\n\n    def as_sql(self, compiler, connection):\n        return '(%s)' % self.sql, self.params\n\n    def get_group_by_cols(self, alias=None):\n        return [self]\n\n    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # Resolve parents fields used in raw SQL.\n        for parent in query.model._meta.get_parent_list():\n            for parent_field in parent._meta.local_fields:\n                _, column_name = parent_field.get_attname_column()\n                if column_name.lower() in self.sql.lower():\n                    query.resolve_ref(parent_field.name, allow_joins, reuse, summarize)\n                    break\n        return super().resolve_expression(query, allow_joins, reuse, summarize, for_save)\n\n\nclass Star(Expression):\n    def __repr__(self):\n        return \"'*'\"\n\n    def as_sql(self, compiler, connection):\n        return '*', []\n\n\nclass Col(Expression):\n\n    contains_column_references = True\n    possibly_multivalued = False\n\n    def __init__(self, alias, target, output_field=None):\n        if output_field is None:\n            output_field = target\n        super().__init__(output_field=output_field)\n        self.alias, self.target = alias, target\n\n    def __repr__(self):\n        alias, target = self.alias, self.target"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 824,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            output_field = target\n        super().__init__(output_field=output_field)\n        self.alias, self.target = alias, target\n\n    def __repr__(self):\n        alias, target = self.alias, self.target\n        identifiers = (alias, str(target)) if alias else (str(target),)\n        return '{}({})'.format(self.__class__.__name__, ', '.join(identifiers))\n\n    def as_sql(self, compiler, connection):\n        alias, column = self.alias, self.target.column\n        identifiers = (alias, column) if alias else (column,)\n        sql = '.'.join(map(compiler.quote_name_unless_alias, identifiers))\n        return sql, []\n\n    def relabeled_clone(self, relabels):\n        if self.alias is None:\n            return self\n        return self.__class__(relabels.get(self.alias, self.alias), self.target, self.output_field)\n\n    def get_group_by_cols(self, alias=None):\n        return [self]\n\n    def get_db_converters(self, connection):\n        if self.target == self.output_field:\n            return self.output_field.get_db_converters(connection)\n        return (self.output_field.get_db_converters(connection) +\n                self.target.get_db_converters(connection))\n\n\nclass Ref(Expression):\n    \"\"\"\n    Reference to column alias of the query. For example, Ref('sum_cost') in\n    qs.annotate(sum_cost=Sum('cost')) query.\n    \"\"\"\n    def __init__(self, refs, source):\n        super().__init__()\n        self.refs, self.source = refs, source\n\n    def __repr__(self):\n        return \"{}({}, {})\".format(self.__class__.__name__, self.refs, self.source)\n\n    def get_source_expressions(self):\n        return [self.source]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 1155,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    output_field = fields.BooleanField()\n\n    def __init__(self, queryset, negated=False, **kwargs):\n        self.negated = negated\n        super().__init__(queryset, **kwargs)\n\n    def __invert__(self):\n        clone = self.copy()\n        clone.negated = not self.negated\n        return clone\n\n    def as_sql(self, compiler, connection, template=None, **extra_context):\n        query = self.query.exists(using=connection.alias)\n        sql, params = super().as_sql(\n            compiler,\n            connection,\n            template=template,\n            query=query,\n            **extra_context,\n        )\n        if self.negated:\n            sql = 'NOT {}'.format(sql)\n        return sql, params\n\n    def select_format(self, compiler, sql, params):\n        # Wrap EXISTS() with a CASE WHEN expression if a database backend\n        # (e.g. Oracle) doesn't support boolean expression in SELECT or GROUP\n        # BY list.\n        if not compiler.connection.features.supports_boolean_expr_in_select_clause:\n            sql = 'CASE WHEN {} THEN 1 ELSE 0 END'.format(sql)\n        return sql, params\n\n\nclass OrderBy(BaseExpression):\n    template = '%(expression)s %(ordering)s'\n    conditional = False\n\n    def __init__(self, expression, descending=False, nulls_first=False, nulls_last=False):\n        if nulls_first and nulls_last:\n            raise ValueError('nulls_first and nulls_last are mutually exclusive')\n        self.nulls_first = nulls_first\n        self.nulls_last = nulls_last\n        self.descending = descending\n        if not hasattr(expression, 'resolve_expression'):\n            raise ValueError('expression must be an expression type')"
+        }
+      ]
+    },
+    {
+      "symbol": "get_source_expressions",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 60,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        if self.rhs_is_direct_value():\n            return [self.lhs]\n        return [self.lhs, self.rhs]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/sql/where.py",
+          "relative_path": "django/db/models/sql/where.py",
+          "line": 123,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return self.children[:]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/aggregates.py",
+          "relative_path": "django/db/models/aggregates.py",
+          "line": 35,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        source_expressions = super().get_source_expressions()\n        if self.filter:\n            return source_expressions + [self.filter]\n        return source_expressions\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 178,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return []\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 459,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.lhs, self.rhs]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 669,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return self.source_expressions\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 866,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.source]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 921,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.expression]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 968,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.condition, self.result]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 1036,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return self.cases + [self.default]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 1112,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.query]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 1209,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_source_expressions(self):\n        return [self.expression]\n"
+        }
+      ]
+    }
+  ]
+}

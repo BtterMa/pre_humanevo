@@ -1,0 +1,122 @@
+{
+  "instance_id": "872261620421",
+  "code": "def supported_explain_formats(self):\n    formats = {\"JSON\", \"TEXT\", \"TRADITIONAL\"}\n    if not self.connection.mysql_is_mariadb and self.connection.mysql_version >= (8, 0, 16):\n        formats.add(\"TREE\")\n    return formats",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "872261620421_6126",
+      "score": 0.3132215142250061,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return either a list of operations the actual operation should be\nreplaced with or a boolean that indicates whether or not the specified\noperation can be optimized across.",
+      "signature": "Operation.reduce(self, operation, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/migrations/operations/base.py",
+      "frequency": 9,
+      "source_code": "def reduce(self, operation, app_label=None):\n        \"\"\"\n        Return either a list of operations the actual operation should be\n        replaced with or a boolean that indicates whether or not the specified\n        operation can be optimized across.\n        \"\"\"\n        if self.elidable:\n            return [operation]\n        elif operation.elidable:\n            return [self]\n        return False"
+    },
+    {
+      "api_id": "872261620421_10284",
+      "score": 0.2967337369918823,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Create a GDAL OSR Spatial Reference object from the given input.\nThe input may be string of OGC Well Known Text (WKT), an integer\nEPSG code, a PROJ.4 string, and/or a projection \"well known\" shorthand\nstring (one of 'WGS84', 'WGS72', 'NAD27', 'NAD83').",
+      "signature": "SpatialReference.__init__(self, srs_input = '', srs_type = 'user')",
+      "package": "django.contrib.gis.gdal.srs",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/contrib/gis/gdal/srs.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, srs_input='', srs_type='user'):\n        \"\"\"\n        Create a GDAL OSR Spatial Reference object from the given input.\n        The input may be string of OGC Well Known Text (WKT), an integer\n        EPSG code, a PROJ.4 string, and/or a projection \"well known\" shorthand\n        string (one of 'WGS84', 'WGS72', 'NAD27', 'NAD83').\n        \"\"\"\n\n        if srs_type == 'wkt':\n            self.ptr = capi.new_srs(c_char_p(b''))\n            self.import_wkt(srs_input)\n            return\n        elif isinstance(srs_input, str):\n            try:\n                # If SRID is a string, e.g., '4326', then make acceptable\n                # as user input.\n                srid = int(srs_input)\n                srs_input = 'EPSG:%d' % srid\n            except ValueError:\n                pass\n        elif isinstance(srs_input, int):\n            # EPSG integer code was input.\n            srs_type = 'epsg'\n        elif isinstance(srs_input, self.ptr_type):\n            srs = srs_input\n            srs_type = 'ogr'\n        else:\n            raise TypeError('Invalid SRS type \"%s\"' % srs_type)\n\n        if srs_type == 'ogr':\n            # Input is already an SRS pointer.\n            srs = srs_input\n        else:\n            # Creating a new SRS pointer, using the string buffer.\n            buf = c_char_p(b'')\n            srs = capi.new_srs(buf)\n\n        # If the pointer is NULL, throw an exception.\n        if not srs:\n            raise SRSException('Could not create spatial reference from: %s' % srs_input)\n        else:\n            self.ptr = srs\n\n        # Importing from either the user input string or an integer SRID.\n        if srs_type == 'user':\n            self.import_user_input(srs_input)\n        elif srs_type == 'epsg':\n            self.import_epsg(srs_input)"
+    },
+    {
+      "api_id": "872261620421_6192",
+      "score": 0.28511813282966614,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CursorDebugWrapper.execute(sql, params=None)` runs a SQL statement through the wrapped parent cursor while enabling debug instrumentation: it enters `debug_sql(sql, params, use_last_executed_query=True)` to record/log query execution context, then delegates actual execution to `super().execute(sql, params)` and returns that result. Inputs are the SQL string and optional parameters; output is whatever the underlying cursor’s `execute` returns, with the side effect of SQL debugging/trace capture tied to the last executed query format.",
+      "signature": "CursorDebugWrapper.execute(self, sql, params = None)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/backends/utils.py",
+      "frequency": 2,
+      "source_code": "def execute(self, sql, params=None):\n        with self.debug_sql(sql, params, use_last_executed_query=True):\n            return super().execute(sql, params)"
+    },
+    {
+      "api_id": "872261620421_10636",
+      "score": 0.2816111445426941,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The base constructor for GEOS geometry objects. It may take the\nfollowing inputs:\n\n * strings:\n    - WKT\n    - HEXEWKB (a PostGIS-specific canonical form)\n    - GeoJSON (requires GDAL)\n * buffer:\n    - WKB\n\nThe `srid` keyword specifies the Source Reference Identifier (SRID)\nnumber for this Geometry. If not provided, it defaults to None.",
+      "signature": "GEOSGeometry.__init__(self, geo_input, srid = None)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/contrib/gis/geos/geometry.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, geo_input, srid=None):\n        \"\"\"\n        The base constructor for GEOS geometry objects. It may take the\n        following inputs:\n\n         * strings:\n            - WKT\n            - HEXEWKB (a PostGIS-specific canonical form)\n            - GeoJSON (requires GDAL)\n         * buffer:\n            - WKB\n\n        The `srid` keyword specifies the Source Reference Identifier (SRID)\n        number for this Geometry. If not provided, it defaults to None.\n        \"\"\"\n        input_srid = None\n        if isinstance(geo_input, bytes):\n            geo_input = force_str(geo_input)\n        if isinstance(geo_input, str):\n            wkt_m = wkt_regex.match(geo_input)\n            if wkt_m:\n                # Handle WKT input.\n                if wkt_m.group('srid'):\n                    input_srid = int(wkt_m.group('srid'))\n                g = self._from_wkt(force_bytes(wkt_m.group('wkt')))\n            elif hex_regex.match(geo_input):\n                # Handle HEXEWKB input.\n                g = wkb_r().read(force_bytes(geo_input))\n            elif json_regex.match(geo_input):\n                # Handle GeoJSON input.\n                ogr = gdal.OGRGeometry.from_json(geo_input)\n                g = ogr._geos_ptr()\n                input_srid = ogr.srid\n            else:\n                raise ValueError('String input unrecognized as WKT EWKT, and HEXEWKB.')\n        elif isinstance(geo_input, GEOM_PTR):\n            # When the input is a pointer to a geometry (GEOM_PTR).\n            g = geo_input\n        elif isinstance(geo_input, memoryview):\n            # When the input is a buffer (WKB).\n            g = wkb_r().read(geo_input)\n        elif isinstance(geo_input, GEOSGeometry):\n            g = capi.geom_clone(geo_input.ptr)\n        else:\n            raise TypeError('Improper geometry input type: %s' % type(geo_input))\n\n        if not g:\n            raise GEOSException('Could not initialize GEOS Geometry with given input.')\n\n        input_srid = input_srid or capi.geos_get_srid(g) or None\n        if input_srid and srid and input_srid != srid:\n            raise ValueError('Input geometry already has SRID: %d.' % input_srid)\n\n        super().__init__(g, None)\n        # Set the SRID, if given.\n        srid = input_srid or srid\n        if srid and isinstance(srid, int):\n            self.srid = srid"
+    },
+    {
+      "api_id": "872261620421_3586",
+      "score": 0.2659887373447418,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.__init__` constructs a database index definition by accepting keyword-only `fields`, `name`, `db_tablespace`, `opclasses`, and `condition`, validating that `fields`/`opclasses` are lists or tuples, that at least one field is provided, that `condition` is either `None` or a `Q` object, and that `opclasses` or `condition` can only be used when an explicit `name` is given; it also enforces equal lengths for `fields` and `opclasses` when opclasses are supplied, otherwise raising `ValueError` with specific messages. On success it stores `fields` as a list, derives `fields_orders` by interpreting field names prefixed with `-` as descending (`('field', 'DESC')`) and others as ascending (`('field', '')`), and sets `name` (defaulting to empty string), `db_tablespace`, `opclasses`, and `condition` on the instance.",
+      "signature": "Index.__init__(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/indexes.py",
+      "frequency": 7,
+      "source_code": "def __init__(self, *, fields=(), name=None, db_tablespace=None, opclasses=(), condition=None):\n        if opclasses and not name:\n            raise ValueError('An index must be named to use opclasses.')\n        if not isinstance(condition, (type(None), Q)):\n            raise ValueError('Index.condition must be a Q instance.')\n        if condition and not name:\n            raise ValueError('An index must be named to use condition.')\n        if not isinstance(fields, (list, tuple)):\n            raise ValueError('Index.fields must be a list or tuple.')\n        if not isinstance(opclasses, (list, tuple)):\n            raise ValueError('Index.opclasses must be a list or tuple.')\n        if opclasses and len(fields) != len(opclasses):\n            raise ValueError('Index.fields and Index.opclasses must have the same number of elements.')\n        if not fields:\n            raise ValueError('At least one field is required to define an index.')\n        self.fields = list(fields)\n        # A list of 2-tuple with the field name and ordering ('' or 'DESC').\n        self.fields_orders = [\n            (field_name[1:], 'DESC') if field_name.startswith('-') else (field_name, '')\n            for field_name in self.fields\n        ]\n        self.name = name or ''\n        self.db_tablespace = db_tablespace\n        self.opclasses = opclasses\n        self.condition = condition"
+    },
+    {
+      "api_id": "872261620421_4258",
+      "score": 0.24900348484516144,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.as_sql()` generates the SQL fragment for an `ORDER BY` expression, compiling the wrapped expression via `compiler.compile(self.expression)` and injecting it into a formatting template along with sort direction (`ASC`/`DESC` based on `self.descending`) and any `extra_context` placeholders. If no explicit `template` is passed, it augments the default template with `NULLS LAST` or `NULLS FIRST` when `self.nulls_last`/`self.nulls_first` is set, then validates backend support with `connection.ops.check_expression_support(self)`. It returns a tuple of `(sql_string, params)`, where `sql_string` is right-stripped and rendered from the chosen template, and `params` are duplicated by the number of `%(expression)s` occurrences in the template to keep parameter counts aligned when the compiled expression is interpolated multiple times.",
+      "signature": "OrderBy.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        if not template:\n            if self.nulls_last:\n                template = '%s NULLS LAST' % self.template\n            elif self.nulls_first:\n                template = '%s NULLS FIRST' % self.template\n        connection.ops.check_expression_support(self)\n        expression_sql, params = compiler.compile(self.expression)\n        placeholders = {\n            'expression': expression_sql,\n            'ordering': 'DESC' if self.descending else 'ASC',\n            **extra_context,\n        }\n        template = template or self.template\n        params *= template.count('%(expression)s')\n        return (template % placeholders).rstrip(), params"
+    },
+    {
+      "api_id": "872261620421_6492",
+      "score": 0.24893149733543396,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Combine a list of subexpressions into a single expression, using\nthe provided connecting operator. This is required because operators\ncan vary between backends (e.g., Oracle with %% and &) and between\nsubexpression types (e.g., date expressions).",
+      "signature": "BaseDatabaseOperations.combine_expression(self, connector, sub_expressions)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def combine_expression(self, connector, sub_expressions):\n        \"\"\"\n        Combine a list of subexpressions into a single expression, using\n        the provided connecting operator. This is required because operators\n        can vary between backends (e.g., Oracle with %% and &) and between\n        subexpression types (e.g., date expressions).\n        \"\"\"\n        conn = ' %s ' % connector\n        return conn.join(sub_expressions)"
+    },
+    {
+      "api_id": "872261620421_4213",
+      "score": 0.24747982621192932,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.as_sql()` renders a SQL fragment for a conditional `WHEN` expression by first validating backend support via `connection.ops.check_expression_support(self)`, then compiling its `condition` and `result` subexpressions with the provided `compiler`. It accepts `compiler`, `connection`, an optional `template`, and arbitrary `extra_context`; `extra_context` is used as the template parameter map and is populated with `'condition'` and `'result'` SQL strings. The method concatenates bind parameters from both compiled parts in order (condition params first, then result params), chooses the passed `template` or falls back to `self.template`, and returns a tuple of `(formatted_sql_string, sql_params_list)`. Important constraints: the final template must contain placeholders compatible with keys in the context (notably `condition` and `result`), and backend expression support is enforced before compilation.",
+      "signature": "When.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        connection.ops.check_expression_support(self)\n        template_params = extra_context\n        sql_params = []\n        condition_sql, condition_params = compiler.compile(self.condition)\n        template_params['condition'] = condition_sql\n        sql_params.extend(condition_params)\n        result_sql, result_params = compiler.compile(self.result)\n        template_params['result'] = result_sql\n        sql_params.extend(result_params)\n        template = template or self.template\n        return template % template_params, sql_params"
+    },
+    {
+      "api_id": "872261620421_11053",
+      "score": 0.2358264923095703,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the Django internal type name for this custom field as the string `\"ExtentField\"`, with no inputs beyond `self`, no side effects, and no variation in output.",
+      "signature": "ExtentField.get_internal_type(self)",
+      "package": "django.contrib.gis.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/contrib/gis/db/models/fields.py",
+      "frequency": 2,
+      "source_code": "def get_internal_type(self):\n        return \"ExtentField\""
+    },
+    {
+      "api_id": "872261620421_4161",
+      "score": 0.23330911993980408,
+      "matched_api_need": "def supported_explain_formats(self)\n\\\"\\\"\\\"Return the set of supported explain formats, including 'JSON', 'TEXT', and 'TRADITIONAL'. If the MySQL version is at least 8.0.16 and it's not MariaDB, 'TREE' format is also included.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the supported explain formats.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n        A set containing the supported explain formats. This includes 'JSON', 'TEXT', 'TRADITIONAL', and 'TREE' (if the MySQL version is 8.0.16 or higher).\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.__init__(sql, params, output_field=None)` initializes a raw SQL expression object by storing the SQL template/string and its parameter values on the instance (`self.sql`, `self.params`), then delegating to the parent expression initializer with an output field type. Its main purpose is to wrap custom SQL plus bind parameters for later query compilation/execution; if no `output_field` is provided, it defaults to a generic `fields.Field()` so the expression always has a defined output type. The method has no other side effects or validation in this snippet, so callers are responsible for supplying appropriate SQL text and matching parameters.",
+      "signature": "RawSQL.__init__(self, sql, params, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, sql, params, output_field=None):\n        if output_field is None:\n            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)"
+    }
+  ]
+}

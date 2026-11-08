@@ -1,0 +1,38 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822430694105048_lie_internal_backend_api/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        93814244
+hash randomization: off
+
+sympy/solvers/ode/tests/test_lie_group.py[1] 
+test_user_infinitesimals E                                                [FAIL]
+
+
+________________________________________________________________________________
+______ sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/tests/test_lie_group.py", line 141, in test_user_infinitesimals
+    assert dsolve(eq, hint='lie_group', **infinitesimals) == sol
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py", line 638, in dsolve
+    return _helper_simplify(eq, hint, hints, simplify, ics=ics)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py", line 667, in _helper_simplify
+    sols = solvefunc.get_general_solution()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/single.py", line 296, in get_general_solution
+    return self._get_general_solution(simplify_flag=simplify)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/single.py", line 2932, in _get_general_solution
+    desols = [odesimp(s, func, order, hint='lie_group') for s in desols]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/single.py", line 2932, in <listcomp>
+    desols = [odesimp(s, func, order, hint='lie_group') for s in desols]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/core/multidimensional.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py", line 1636, in odesimp
+    x = func.args[0]
+AttributeError: 'int' object has no attribute 'args'
+
+=========== tests finished: 0 passed, 1 exceptions, in 3.60 seconds ============
+DO *NOT* COMMIT!

@@ -1,0 +1,122 @@
+{
+  "instance_id": "d29d53701d3c",
+  "code": "def _orient_frames(self):\n    \"\"\"Orient frames based on rotation type, amounts, and rotation order.\"\"\"\n    rot_type = self._rot_type\n    parent = self._parent.frame\n    child = self._child.frame\n    amounts = self._amounts\n    rot_order = self._rot_order\n\n    if rot_type in ('Body', 'Space'):\n        child.orient(parent, rot_type, amounts, rot_order)\n    elif rot_type == 'Axis':\n        child.orient_axis(parent, amounts[1], amounts[0])\n    elif rot_type == 'DCM':\n        child.orient_dcm(parent, amounts)\n    elif rot_type == 'Quaternion':\n        child.orient_quaternion(parent, *amounts)\n    else:\n        raise NotImplementedError(\n            \"Rotation type '{}' is not implemented.\".format(rot_type)\n        )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d29d53701d3c_31358",
+      "score": 0.3715866804122925,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.frame(self, F)` sets the rigid body’s associated reference frame, serving as a strict mutator for its internal `_frame` field. It takes one input `F`, which must be an instance of `ReferenceFrame`; if `F` is any other type, it raises a `TypeError` with a message indicating the frame must be a `ReferenceFrame` object. On success it has no return value and only the side effect of updating `self._frame`.",
+      "signature": "RigidBody.frame(self, F)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 8,
+      "source_code": "def frame(self, F):\n        if not isinstance(F, ReferenceFrame):\n            raise TypeError(\"RigdBody frame must be a ReferenceFrame object.\")\n        self._frame = F"
+    },
+    {
+      "api_id": "d29d53701d3c_31351",
+      "score": 0.356342077255249,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.frame` is a simple attribute assignment that stores a provided `frame` object on a `RigidBody` instance (`self.frame = frame`), giving the body its associated reference frame/state container. Its effective input is a single `frame` value supplied by surrounding constructor/setter logic; output is no return value, with the side effect of mutating instance state. No validation, transformation, or constraints are enforced at this line, so type/consistency requirements depend on external code.",
+      "signature": "RigidBody.frame",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 8,
+      "source_code": "self.frame = frame"
+    },
+    {
+      "api_id": "d29d53701d3c_31558",
+      "score": 0.34139880537986755,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ReferenceFrame.name` stores the frame’s identifier by directly assigning the provided `name` value to the instance attribute `self.name`; its purpose is simply to label or reference a frame, with `name` as the key input, no transformation or validation shown, and the effect is in-place object state mutation (no explicit return value).",
+      "signature": "ReferenceFrame.name",
+      "package": "sympy.physics.vector.frame",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/vector/frame.py",
+      "frequency": 3,
+      "source_code": "self.name = name"
+    },
+    {
+      "api_id": "d29d53701d3c_31603",
+      "score": 0.3255337178707123,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`_check_frame(other)` is a small internal validator used to ensure an argument is a `ReferenceFrame` instance before frame-based vector operations proceed. It takes one input (`other`), performs a runtime type check, and has no return value on success (it simply allows execution to continue); if `other` is not a `ReferenceFrame`, it raises `VectorTypeError`, passing the invalid object and a sample `ReferenceFrame('A')` to describe the expected type. This function’s only side effect is possible exception raising, and its key constraint is strict instance checking against `ReferenceFrame`.",
+      "signature": "def _check_frame(other)",
+      "package": "sympy.physics.vector.frame",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/vector/frame.py",
+      "frequency": 6,
+      "source_code": "def _check_frame(other):\n    from .vector import VectorTypeError\n    if not isinstance(other, ReferenceFrame):\n        raise VectorTypeError(other, ReferenceFrame('A'))"
+    },
+    {
+      "api_id": "d29d53701d3c_8277",
+      "score": 0.3064134120941162,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a pair `(numerator, denominator)` for a multiplication expression by recursively asking each factor for its own numerator and denominator, then multiplying all numerators together and all denominators together separately. It takes no arguments besides `self`, produces two `Mul` expressions as output, and does not rebuild from `_from_args` because factor ordering may not be preserved after separation.",
+      "signature": "Mul.as_numer_denom(self)",
+      "package": "sympy.core.mul",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/mul.py",
+      "frequency": 11,
+      "source_code": "def as_numer_denom(self):\n        # don't use _from_args to rebuild the numerators and denominators\n        # as the order is not guaranteed to be the same once they have\n        # been separated from each other\n        numers, denoms = list(zip(*[f.as_numer_denom() for f in self.args]))\n        return self.func(*numers), self.func(*denoms)"
+    },
+    {
+      "api_id": "d29d53701d3c_31347",
+      "score": 0.3029676377773285,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parses the provided forcelist composed of items\nof the form (obj, force).\nReturns a tuple containing:\n    vel_list: The velocity (ang_vel for Frames, vel for Points) in\n            the provided reference frame.\n    f_list: The forces.\n\nUsed internally in the KanesMethod and LagrangesMethod classes.",
+      "signature": "def _f_list_parser(fl, ref_frame)",
+      "package": "sympy.physics.mechanics.functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/mechanics/functions.py",
+      "frequency": 2,
+      "source_code": "def _f_list_parser(fl, ref_frame):\n    \"\"\"Parses the provided forcelist composed of items\n    of the form (obj, force).\n    Returns a tuple containing:\n        vel_list: The velocity (ang_vel for Frames, vel for Points) in\n                the provided reference frame.\n        f_list: The forces.\n\n    Used internally in the KanesMethod and LagrangesMethod classes.\n    \"\"\"\n    def flist_iter():\n        for pair in fl:\n            obj, force = pair\n            if isinstance(obj, ReferenceFrame):\n                yield obj.ang_vel_in(ref_frame), force\n            elif isinstance(obj, Point):\n                yield obj.vel(ref_frame), force\n            else:\n                raise TypeError('First entry in each forcelist pair must '\n                                'be a point or frame.')\n\n    if not fl:\n        vel_list, f_list = (), ()\n    else:\n        unzip = lambda l: list(zip(*l)) if l[0] else [(), ()]\n        vel_list, f_list = unzip(list(flist_iter()))\n    return vel_list, f_list"
+    },
+    {
+      "api_id": "d29d53701d3c_14356",
+      "score": 0.30021950602531433,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Transpose.shape(self)` reports the shape of a transposed tensor-like object by taking the wrapped operand’s shape (`self.arg.shape`) and returning it in reverse order (`[::-1]`). Its purpose is to expose the dimension layout after a transpose operation without modifying data; it has no side effects and simply returns a shape sequence/tuple with axes reversed, assuming `self.arg` provides an indexable `shape` attribute.",
+      "signature": "Transpose.shape(self)",
+      "package": "sympy.matrices.expressions.transpose",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/matrices/expressions/transpose.py",
+      "frequency": 4,
+      "source_code": "def shape(self):\n        return self.arg.shape[::-1]"
+    },
+    {
+      "api_id": "d29d53701d3c_31975",
+      "score": 0.29846858978271484,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MIMOSeries.__add__(self, other)` defines addition as parallel composition: it creates and returns a new `MIMOParallel` containing `self` and `other`, and if `other` is already a `MIMOParallel`, it flattens one level by reusing `other.args` so the result is `MIMOParallel(self, *other.args)` rather than nesting a parallel object inside another. The method’s purpose is to build combined MIMO structures declaratively, its key input is any `other` operand (with special handling for `MIMOParallel`), and its only effect is allocating a new composite object without mutating `self` or `other`; behavior depends on `MIMOParallel` accepting these arguments and exposing an `args` iterable.",
+      "signature": "MIMOSeries.__add__(self, other)",
+      "package": "sympy.physics.control.lti",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/control/lti.py",
+      "frequency": 2,
+      "source_code": "def __add__(self, other):\n\n        if isinstance(other, MIMOParallel):\n            arg_list = list(other.args)\n            return MIMOParallel(self, *arg_list)\n\n        return MIMOParallel(self, other)"
+    },
+    {
+      "api_id": "d29d53701d3c_32029",
+      "score": 0.2932833135128021,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TransferFunctionMatrix.__new__(cls, arg)` constructs a new transfer-function matrix from a strictly nested 2D sequence of SISO LTI transfer-function objects, primarily to validate structure/type consistency and cache an expression-form matrix: it first reads `arg[0][0].var` as the reference Laplace variable (raising a `ValueError` if `arg` is not properly nested/indexable), then iterates every element to enforce `SISOLinearTimeInvariant` type (else `TypeError`) and identical `.var` across all entries (else `ValueError`), converts each element via `to_expr()` to build an internal expression matrix, normalizes list/tuple inputs into a nested SymPy `Tuple` before delegating to `super().__new__`, and finally stores `obj._expr_mat` as an `ImmutableMatrix` of those expressions as the main side effect.",
+      "signature": "TransferFunctionMatrix.__new__(cls, arg)",
+      "package": "sympy.physics.control.lti",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/physics/control/lti.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, arg):\n\n        expr_mat_arg = []\n        try:\n            var = arg[0][0].var\n        except TypeError:\n            raise ValueError(\"`arg` param in TransferFunctionMatrix should \"\n            \"strictly be a nested list containing TransferFunction objects.\")\n        for row_index, row in enumerate(arg):\n            temp = []\n            for col_index, element in enumerate(row):\n                if not isinstance(element, SISOLinearTimeInvariant):\n                    raise TypeError(\"Each element is expected to be of type `SISOLinearTimeInvariant`.\")\n\n                if var != element.var:\n                    raise ValueError(\"Conflicting value(s) found for `var`. All TransferFunction instances in \"\n                            \"TransferFunctionMatrix should use the same complex variable in Laplace domain.\")\n\n                temp.append(element.to_expr())\n            expr_mat_arg.append(temp)\n\n        if isinstance(arg, (tuple, list, Tuple)):\n            # Making nested Tuple (sympy.core.containers.Tuple) from nested list or nested Python tuple\n            arg = Tuple(*(Tuple(*r, sympify=False) for r in arg), sympify=False)\n\n        obj = super(TransferFunctionMatrix, cls).__new__(cls, arg)\n        obj._expr_mat = ImmutableMatrix(expr_mat_arg)\n        return obj"
+    },
+    {
+      "api_id": "d29d53701d3c_8496",
+      "score": 0.2842857241630554,
+      "matched_api_need": "def _orient_frames(self)\n\\\"\\\"\\\"Orient frames based on rotation type, amounts, and rotation order.\\\"\\\"\\\"\n\\\"\\\"\\\"Orient the frames of the interframe object.\\nChecks if the rotation type is supported and orients the child interframe relative to the parent interframe.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNotImplementedError\\nIf the rotation type is not implemented.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return list of ordered factors (if Mul) else [self].",
+      "signature": "Expr.as_ordered_factors(self, order = None)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/expr.py",
+      "frequency": 3,
+      "source_code": "def as_ordered_factors(self, order=None):\n        \"\"\"Return list of ordered factors (if Mul) else [self].\"\"\"\n        return [self]"
+    }
+  ]
+}

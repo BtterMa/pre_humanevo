@@ -1,0 +1,122 @@
+{
+  "instance_id": "d80eae6e96d1",
+  "code": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]:\n    target = name.target\n    if isinstance(target, ast.Name):\n        target_id = target.id\n        if target_id in self.local_names or self._should_repr_global_name(target_id):\n            name.value, explanation = self.visit(name.value)\n            return name, explanation\n    return name, \"\"",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d80eae6e96d1_2220",
+      "score": 0.3767452836036682,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a size-limited safe repr-string for the given object.\n\nFailing __repr__ functions of user instances will be represented\nwith a short exception info and 'saferepr' generally takes\ncare to never raise exceptions itself.\n\nThis function is a wrapper around the Repr/reprlib functionality of the\nstdlib.",
+      "signature": "def saferepr(obj, maxsize = DEFAULT_REPR_MAX_SIZE, use_ascii = False) -> str",
+      "package": "src._pytest._io.saferepr",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/_io/saferepr.py",
+      "frequency": 15,
+      "source_code": "def saferepr(\n    obj: object, maxsize: Optional[int] = DEFAULT_REPR_MAX_SIZE, use_ascii: bool = False\n) -> str:\n    \"\"\"Return a size-limited safe repr-string for the given object.\n\n    Failing __repr__ functions of user instances will be represented\n    with a short exception info and 'saferepr' generally takes\n    care to never raise exceptions itself.\n\n    This function is a wrapper around the Repr/reprlib functionality of the\n    stdlib.\n    \"\"\"\n\n    return SafeRepr(maxsize, use_ascii).repr(obj)"
+    },
+    {
+      "api_id": "d80eae6e96d1_1852",
+      "score": 0.36054491996765137,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ExceptionRepr.reprtraceback` is an attribute (typed as `ReprTraceback`) on `ExceptionRepr` that holds the structured, display-ready traceback representation for an exception. Its purpose is to carry the formatted traceback data used by reporters/UI layers rather than raw traceback objects, so consumers can render or serialize exception context consistently. It has no callable inputs itself (it is data, not a method), produces no direct side effects, and is constrained by its expected type: callers should treat it as a `ReprTraceback` instance and rely on that object for frame/stack details.",
+      "signature": "ExceptionRepr.reprtraceback",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/_code/code.py",
+      "frequency": 2,
+      "source_code": "reprtraceback: \"ReprTraceback\""
+    },
+    {
+      "api_id": "d80eae6e96d1_1112",
+      "score": 0.35027945041656494,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Given a scope name from the user, return the equivalent Scope enum. Should be used\nwhenever we want to convert a user provided scope name to its enum object.\n\nIf the scope name is invalid, construct a user friendly message and call pytest.fail.",
+      "signature": "Scope.from_user(cls, scope_name, descr, where = None) -> 'Scope'",
+      "package": "src._pytest.scope",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/scope.py",
+      "frequency": 2,
+      "source_code": "def from_user(\n        cls, scope_name: \"_ScopeName\", descr: str, where: Optional[str] = None\n    ) -> \"Scope\":\n        \"\"\"\n        Given a scope name from the user, return the equivalent Scope enum. Should be used\n        whenever we want to convert a user provided scope name to its enum object.\n\n        If the scope name is invalid, construct a user friendly message and call pytest.fail.\n        \"\"\"\n        from _pytest.outcomes import fail\n\n        try:\n            # Holding this reference is necessary for mypy at the moment.\n            scope = Scope(scope_name)\n        except ValueError:\n            fail(\n                \"{} {}got an unexpected scope value '{}'\".format(\n                    descr, f\"from {where} \" if where else \"\", scope_name\n                ),\n                pytrace=False,\n            )\n        return scope"
+    },
+    {
+      "api_id": "d80eae6e96d1_887",
+      "score": 0.34407517313957214,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PytestAssertRewriteWarning.__module__` is a class metadata attribute explicitly set to the string `\"pytest\"`, indicating that this warning type should be reported and introspected as belonging to the `pytest` module namespace rather than its physical definition location. It takes no inputs and performs no computation; accessing it returns that fixed module name, with no side effects. The key constraint is that this value is hard-coded and static, so tooling that relies on module identity (e.g., warning formatting, import-path display, or serialization/introspection) will always see `\"pytest\"`.",
+      "signature": "PytestAssertRewriteWarning.__module__",
+      "package": "src._pytest.warning_types",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/warning_types.py",
+      "frequency": 2,
+      "source_code": "__module__ = \"pytest\""
+    },
+    {
+      "api_id": "d80eae6e96d1_2005",
+      "score": 0.33957183361053467,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Evaluate the match expression.\n\n:param matcher:\n    Given an identifier, should return whether it matches or not.\n    Should be prepared to handle arbitrary strings as input.\n\n:returns: Whether the expression matches or not.",
+      "signature": "Expression.evaluate(self, matcher) -> bool",
+      "package": "src._pytest.mark.expression",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/mark/expression.py",
+      "frequency": 2,
+      "source_code": "def evaluate(self, matcher: Callable[[str], bool]) -> bool:\n        \"\"\"Evaluate the match expression.\n\n        :param matcher:\n            Given an identifier, should return whether it matches or not.\n            Should be prepared to handle arbitrary strings as input.\n\n        :returns: Whether the expression matches or not.\n        \"\"\"\n        ret: bool = eval(self.code, {\"__builtins__\": {}}, MatcherAdapter(matcher))\n        return ret"
+    },
+    {
+      "api_id": "d80eae6e96d1_149",
+      "score": 0.3320043683052063,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FixtureRequest.__init__(pyfuncitem, *, _ispytest=False)` initializes a fixture request context for a specific collected test function item, primarily wiring the request to pytest internals: it validates that construction is internal-only via `check_ispytest(_ispytest)`, stores the target `pyfuncitem`, sets default request metadata (`fixturename=None`, function scope), creates empty per-request fixture-definition/index maps, copies the test item’s fixture name→definitions mapping (`pyfuncitem._fixtureinfo.name2fixturedefs`) for local resolution state, and captures the session’s `FixtureManager` (`pyfuncitem.session._fixturemanager`); it returns no value and mainly mutates instance state, with the notable constraint that `param` is only conditionally meaningful (used for parametrized fixtures, may be absent/raise `AttributeError` in non-parametrized cases, and is typed loosely as `Any`).",
+      "signature": "FixtureRequest.__init__(self, pyfuncitem) -> None",
+      "package": "src._pytest.fixtures",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/fixtures.py",
+      "frequency": 25,
+      "source_code": "def __init__(self, pyfuncitem, *, _ispytest: bool = False) -> None:\n        check_ispytest(_ispytest)\n        self._pyfuncitem = pyfuncitem\n        #: Fixture for which this request is being performed.\n        self.fixturename: Optional[str] = None\n        self._scope = Scope.Function\n        self._fixture_defs: Dict[str, FixtureDef[Any]] = {}\n        fixtureinfo: FuncFixtureInfo = pyfuncitem._fixtureinfo\n        self._arg2fixturedefs = fixtureinfo.name2fixturedefs.copy()\n        self._arg2index: Dict[str, int] = {}\n        self._fixturemanager: FixtureManager = pyfuncitem.session._fixturemanager\n        # Notes on the type of `param`:\n        # -`request.param` is only defined in parametrized fixtures, and will raise\n        #   AttributeError otherwise. Python typing has no notion of \"undefined\", so\n        #   this cannot be reflected in the type.\n        # - Technically `param` is only (possibly) defined on SubRequest, not\n        #   FixtureRequest, but the typing of that is still in flux so this cheats.\n        # - In the future we might consider using a generic for the param type, but\n        #   for now just using Any.\n        self.param: Any"
+    },
+    {
+      "api_id": "d80eae6e96d1_893",
+      "score": 0.3281869888305664,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PytestReturnNotNoneWarning.__module__` is a class metadata attribute set to the constant string `\"pytest\"`, indicating that this warning class should be treated as belonging to the `pytest` module for introspection, display, and serialization/import resolution. It takes no inputs and has no runtime behavior beyond exposing that module name when accessed; reading it returns `\"pytest\"` and setting it differently would alter how tools report or locate the class.",
+      "signature": "PytestReturnNotNoneWarning.__module__",
+      "package": "src._pytest.warning_types",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/warning_types.py",
+      "frequency": 2,
+      "source_code": "__module__ = \"pytest\""
+    },
+    {
+      "api_id": "d80eae6e96d1_939",
+      "score": 0.3267895579338074,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`_PytestWrapper.obj` is a simple data attribute that stores the wrapped underlying object of any type; it has no behavior of its own beyond exposing that object for later use, with no visible side effects or constraints beyond accepting any `Any` value.",
+      "signature": "_PytestWrapper.obj",
+      "package": "src._pytest.compat",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/compat.py",
+      "frequency": 2,
+      "source_code": "obj: Any"
+    },
+    {
+      "api_id": "d80eae6e96d1_1297",
+      "score": 0.3239603042602539,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TestReport.longrepr` stores the detailed failure/traceback representation for a test report: it is simply assigned from the `longrepr` input at initialization/assignment time (`self.longrepr = longrepr`) with no transformation or validation. Its purpose is to preserve rich diagnostic information (often for failed/error outcomes) for later reporting or display; it has no direct return value and its only side effect is setting the instance attribute, so accepted type/structure is unconstrained by this line and depends on what callers provide.",
+      "signature": "TestReport.longrepr",
+      "package": "src._pytest.reports",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/reports.py",
+      "frequency": 9,
+      "source_code": "self.longrepr = longrepr"
+    },
+    {
+      "api_id": "d80eae6e96d1_138",
+      "score": 0.3221967816352844,
+      "matched_api_need": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]\n\\\"\\\"\\\"Handle the 'walrus operator' repr of the target name if it's a local variable or _should_repr_global_name() thinks it's acceptable.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Handles the 'walrus operator' representation of the target name if it's a local variable or deemed acceptable for global names.\\n\\n\\nParameters:\\nname : namedExpr\\n    The named expression to handle.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[namedExpr, str]\\n    A tuple containing the modified named expression and its explanation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FuncFixtureInfo.names_closure` is a data attribute (typed `List[str]`) that holds the computed closure of fixture names for a test/function context—i.e., the full set of fixture identifiers considered needed after dependency expansion. Its key input is whatever fixture-resolution logic populates it elsewhere (not shown here), and its output is simply this ordered list of string names for downstream lookup/planning; by itself it has no side effects and no visible behavior beyond storing fixture names, with the main constraint being that entries are strings and list semantics (including order/duplicates, if any) are determined by the producer.",
+      "signature": "FuncFixtureInfo.names_closure",
+      "package": "src._pytest.fixtures",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.2/src/_pytest/fixtures.py",
+      "frequency": 2,
+      "source_code": "names_closure: List[str]"
+    }
+  ]
+}

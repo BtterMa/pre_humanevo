@@ -1,0 +1,45 @@
+{
+  "instance_id": "38b2d03f3256",
+  "code": "def bit_scan1(x, n=0):\n    \"\"\"Finds the position of the least significant set bit (1-bit).\"\"\"\n    if x == 0:\n        return None\n    if n > 0:\n        x >>= n\n        if x == 0:\n            return None\n    return n + ((x & -x).bit_length() - 1)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def bit_scan1(x, n=0)\n\\\"\\\"\\\"Finds the position of the least significant set bit (1-bit).\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Find the position of the least significant set bit (1) in a non-negative integer.\\n\\n\\nParameters:\\nx : int\\n    The integer to scan for the least significant set bit.\\nn : int, optional\\n    The starting bit position to scan from (default is 0).\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nint or None\\n    The position of the least significant set bit (1), counting from the least significant bit position, or None if 'x' is 0.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "38b2d03f3256_14965",
+      "score": 0.21622130274772644,
+      "matched_api_need": "def bit_scan1(x, n=0)\n\\\"\\\"\\\"Finds the position of the least significant set bit (1-bit).\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Find the position of the least significant set bit (1) in a non-negative integer.\\n\\n\\nParameters:\\nx : int\\n    The integer to scan for the least significant set bit.\\nn : int, optional\\n    The starting bit position to scan from (default is 0).\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nint or None\\n    The position of the least significant set bit (1), counting from the least significant bit position, or None if 'x' is 0.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatrixSymbol.name(self)` is a simple accessor that returns the textual name of a `MatrixSymbol` by delegating to its first stored argument (`self.args[0].name`). It takes no parameters besides `self`, produces a scalar/string-like name value, and has no side effects. The method assumes the internal argument tuple is populated and that `self.args[0]` exposes a `.name` attribute, so its correctness depends on that object structure being valid.",
+      "signature": "MatrixSymbol.name(self)",
+      "package": "sympy.matrices.expressions.matexpr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/matrices/expressions/matexpr.py",
+      "frequency": 2,
+      "source_code": "def name(self):\n        return self.args[0].name"
+    },
+    {
+      "api_id": "38b2d03f3256_9041",
+      "score": 0.14497895538806915,
+      "matched_api_need": "def bit_scan1(x, n=0)\n\\\"\\\"\\\"Finds the position of the least significant set bit (1-bit).\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Find the position of the least significant set bit (1) in a non-negative integer.\\n\\n\\nParameters:\\nx : int\\n    The integer to scan for the least significant set bit.\\nn : int, optional\\n    The starting bit position to scan from (default is 0).\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nint or None\\n    The position of the least significant set bit (1), counting from the least significant bit position, or None if 'x' is 0.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Symbol.name` is a string field that stores the textual identifier of a `Symbol`, serving as the primary human-readable name used to reference or match that symbol in lookups, indexing, or code-generation workflows. Its effective input is the assigned value (must be `str`), its output is the current string value when accessed, and it has no intrinsic side effects beyond holding state; the visible constraint is type: this member is intended to contain a string, not structured or numeric data.",
+      "signature": "Symbol.name",
+      "package": "sympy.core.symbol",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/core/symbol.py",
+      "frequency": 2,
+      "source_code": "name: str"
+    },
+    {
+      "api_id": "38b2d03f3256_9048",
+      "score": 0.14274045825004578,
+      "matched_api_need": "def bit_scan1(x, n=0)\n\\\"\\\"\\\"Finds the position of the least significant set bit (1-bit).\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Find the position of the least significant set bit (1) in a non-negative integer.\\n\\n\\nParameters:\\nx : int\\n    The integer to scan for the least significant set bit.\\nn : int, optional\\n    The starting bit position to scan from (default is 0).\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nint or None\\n    The position of the least significant set bit (1), counting from the least significant bit position, or None if 'x' is 0.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Symbols are identified by name and assumptions::\n\n>>> from sympy import Symbol\n>>> Symbol(\"x\") == Symbol(\"x\")\nTrue\n>>> Symbol(\"x\", real=True) == Symbol(\"x\", real=False)\nFalse",
+      "signature": "Symbol.__new__(cls, name, **assumptions)",
+      "package": "sympy.core.symbol",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/core/symbol.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, name, **assumptions):\n        \"\"\"Symbols are identified by name and assumptions::\n\n        >>> from sympy import Symbol\n        >>> Symbol(\"x\") == Symbol(\"x\")\n        True\n        >>> Symbol(\"x\", real=True) == Symbol(\"x\", real=False)\n        False\n\n        \"\"\"\n        cls._sanitize(assumptions, cls)\n        return Symbol.__xnew_cached_(cls, name, **assumptions)"
+    }
+  ]
+}

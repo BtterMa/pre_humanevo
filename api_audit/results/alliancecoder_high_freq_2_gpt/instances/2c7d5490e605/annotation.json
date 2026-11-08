@@ -1,0 +1,146 @@
+{
+  "instance_id": "2c7d5490e605",
+  "generation_line": 122,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+  "function_name": "def formatTime(self, record: LogRecord, datefmt=None) -> str",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "标准库 time.strftime 不支持 %f，未实现微秒日期格式兼容。标准库 API 排除在本次项目 API 计数外。"
+  ],
+  "limitations": [],
+  "review_note": "标准库 time.strftime 不支持 %f，未实现微秒日期格式兼容。标准库 API 排除在本次项目 API 计数外。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.877,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820185517890494_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820185517890494_gold/test.log",
+      "selection": [
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_without_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_tz_log"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820185517890494_gold/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_without_date_format_log.py::test_foo - assert False",
+        "FAILED test_date_format_log.py::test_foo - assert False",
+        "FAILED test_date_format_percentf_log.py::test_foo - assert False",
+        "FAILED test_date_format_percentf_tz_log.py::test_foo - assert False"
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.04s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "4 passed, 43 deselected in 0.43s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.031,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820186402648148_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820186402648148_generated/test.log",
+      "selection": [
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_without_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_log"
+          ]
+        ],
+        [
+          "testing/logging/test_reporting.py",
+          [
+            "test_date_format_percentf_tz_log"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820186402648148_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_date_format_log.py::test_foo - NameError: name 'time' is not defined",
+        "FAILED test_date_format_percentf_log.py::test_foo - NameError: name 'time' is...",
+        "FAILED test_date_format_percentf_tz_log.py::test_foo - NameError: name 'time'...",
+        "FAILED test_without_date_format_log.py::test_foo - assert False",
+        "FAILED testing/logging/test_reporting.py::test_date_format_log - Failed:  nom...",
+        "FAILED testing/logging/test_reporting.py::test_date_format_percentf_log - Fai...",
+        "FAILED testing/logging/test_reporting.py::test_date_format_percentf_tz_log - ..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.37s ===============================",
+        "E        and: '============================== 1 failed in 0.39s ==============================='",
+        "============================== 1 failed in 0.39s ===============================",
+        "============================== 1 failed in 0.05s ===============================",
+        "3 failed, 1 passed, 43 deselected in 1.58s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_meta.json"
+  }
+}

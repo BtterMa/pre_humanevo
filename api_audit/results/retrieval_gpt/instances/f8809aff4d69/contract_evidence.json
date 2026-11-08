@@ -1,0 +1,122 @@
+{
+  "base_commit": "4063fa8437fc4319bdbdf1735075a2f9853f4498",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "add",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/core/add.py",
+          "relative_path": "sympy/core/add.py",
+          "line": 1129,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "add = AssocOpDispatcher('add')\n\nfrom .mul import Mul, _keep_coeff, prod\nfrom sympy.core.numbers import Rational"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/ntheory/ecm.py",
+          "relative_path": "sympy/ntheory/ecm.py",
+          "line": 59,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(self, Q, diff):\n        \"\"\"\n        Add two points self and Q where diff = self - Q. Moreover the assumption\n        is self.x_cord*Q.x_cord*(self.x_cord - Q.x_cord) != 0. This algorithm\n        requires 6 multiplications. Here the difference between the points\n        is already known and using this algorihtm speeds up the addition\n        by reducing the number of multiplication required. Also in the\n        mont_ladder algorithm is constructed in a way so that the difference\n        between intermediate points is always equal to the initial point.\n        So, we always know what the difference between the point is.\n\n\n        Parameters:\n        ===========\n\n        Q : point on the curve in Montgomery form\n        diff : self - Q\n\n        Examples\n        ========\n\n        >>> from sympy.ntheory.ecm import Point\n        >>> p1 = Point(11, 16, 7, 29)\n        >>> p2 = Point(13, 10, 7, 29)\n        >>> p3 = p2.add(p1, p1)\n        >>> p3.x_cord\n        23\n        >>> p3.z_cord\n        17\n        \"\"\"\n        u = (self.x_cord - self.z_cord)*(Q.x_cord + Q.z_cord)\n        v = (self.x_cord + self.z_cord)*(Q.x_cord - Q.z_cord)\n        add, subt = u + v, u - v\n        x_cord = diff.z_cord * add * add % self.mod\n        z_cord = diff.x_cord * subt * subt % self.mod\n        return Point(x_cord, z_cord, self.a_24, self.mod)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 469,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(self, *objs):\n        \"\"\"\n        Add a sequence of polynomials or containers of polynomials.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.rings import ring\n        >>> from sympy.polys.domains import ZZ\n\n        >>> R, x = ring(\"x\", ZZ)\n        >>> R.add([ x**2 + 2*i + 3 for i in range(4) ])\n        4*x**2 + 24\n        >>> _.factor_list()\n        (4, [(x**2 + 6, 1)])\n\n        \"\"\"\n        p = self.zero\n\n        for obj in objs:\n            if is_sequence(obj, include=GeneratorType):\n                p += self.add(*obj)\n            else:\n                p += obj\n\n        return p\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/printing/glsl.py",
+          "relative_path": "sympy/printing/glsl.py",
+          "line": 295,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def add(a,b):\n            return self._print_Function_with_args('add', (a, b))\n            # return self.known_functions['add']+'(%s, %s)' % (a,b)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/assumptions/cnf.py",
+          "relative_path": "sympy/assumptions/cnf.py",
+          "line": 220,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(self, prop):\n        clauses = CNF.to_CNF(prop).clauses\n        self.add_clauses(clauses)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/core/containers.py",
+          "relative_path": "sympy/core/containers.py",
+          "line": 309,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(self, key):\n        self.map[key] = None\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/core/decorators.py",
+          "relative_path": "sympy/core/decorators.py",
+          "line": 47,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "       def add(self, other):\n           ...\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 1392,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(f, g):\n        \"\"\"\n        Add two polynomials ``f`` and ``g``.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> Poly(x**2 + 1, x).add(Poly(x - 2, x))\n        Poly(x**2 + x - 1, x, domain='ZZ')\n\n        >>> Poly(x**2 + 1, x) + Poly(x - 2, x)\n        Poly(x**2 + x - 1, x, domain='ZZ')\n\n        \"\"\"\n        g = sympify(g)\n\n        if not g.is_Poly:\n            return f.add_ground(g)\n\n        _, per, F, G = f._unify(g)\n\n        if hasattr(f.rep, 'add'):\n            result = F.add(G)\n        else:  # pragma: no cover\n            raise OperationNotSupported(f, 'add')\n\n        return per(result)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/simplify/powsimp.py",
+          "relative_path": "sympy/simplify/powsimp.py",
+          "line": 688,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    add = []\n    other = []\n    for a in glogb.args:\n        if a.is_Add:\n            add.append(a)\n        else:\n            other.append(a)\n    return Pow(exp(logcombine(Mul(*add))), e*Mul(*other))"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/matrices/matrices.py",
+          "relative_path": "sympy/matrices/matrices.py",
+          "line": 1175,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(self, b):\n        \"\"\"Return self + b \"\"\"\n        return self + b\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/polys/polyclasses.py",
+          "relative_path": "sympy/polys/polyclasses.py",
+          "line": 442,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(f, g):\n        \"\"\"Add two multivariate polynomials ``f`` and ``g``. \"\"\"\n        lev, dom, per, F, G = f.unify(g)\n        return per(dmp_add(F, G, lev, dom))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/polys/polyclasses.py",
+          "relative_path": "sympy/polys/polyclasses.py",
+          "line": 1270,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add(f, g):\n        \"\"\"Add two multivariate fractions ``f`` and ``g``. \"\"\"\n        if isinstance(g, DMP):\n            lev, dom, per, (F_num, F_den), G = f.poly_unify(g)\n            num, den = dmp_add_mul(F_num, F_den, G, lev, dom), F_den\n        else:\n            lev, dom, per, F, G = f.frac_unify(g)\n            (F_num, F_den), (G_num, G_den) = F, G\n\n            num = dmp_add(dmp_mul(F_num, G_den, lev, dom),\n                          dmp_mul(F_den, G_num, lev, dom), lev, dom)\n            den = dmp_mul(F_den, G_den, lev, dom)\n\n        return per(num, den)\n"
+        }
+      ]
+    },
+    {
+      "symbol": "AssocOpDispatcher",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498/sympy/core/operations.py",
+          "relative_path": "sympy/core/operations.py",
+          "line": 527,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class AssocOpDispatcher:\n    \"\"\"\n    Handler dispatcher for associative operators\n\n    .. notes::\n       This approach is experimental, and can be replaced or deleted in the future.\n       See https://github.com/sympy/sympy/pull/19463.\n\n    Explanation\n    ===========\n\n    If arguments of different types are passed, the classes which handle the operation for each type\n    are collected. Then, a class which performs the operation is selected by recursive binary dispatching.\n    Dispatching relation can be registered by ``register_handlerclass`` method.\n\n    Priority registration is unordered. You cannot make ``A*B`` and ``B*A`` refer to\n    different handler classes. All logic dealing with the order of arguments must be implemented\n    in the handler class.\n\n    Examples\n    ========\n\n    >>> from sympy import Add, Expr, Symbol\n    >>> from sympy.core.add import add\n\n    >>> class NewExpr(Expr):\n    ...     @property\n    ...     def _add_handler(self):\n    ...         return NewAdd\n    >>> class NewAdd(NewExpr, Add):\n    ...     pass\n    >>> add.register_handlerclass((Add, NewAdd), NewAdd)\n\n    >>> a, b = Symbol('a'), NewExpr()\n    >>> add(a, b) == NewAdd(a, b)\n    True\n\n    \"\"\"\n    def __init__(self, name, doc=None):\n        self.name = name\n        self.doc = doc\n        self.handlerattr = \"_%s_handler\" % name\n        self._handlergetter = attrgetter(self.handlerattr)\n        self._dispatcher = Dispatcher(name)\n"
+        }
+      ]
+    }
+  ]
+}

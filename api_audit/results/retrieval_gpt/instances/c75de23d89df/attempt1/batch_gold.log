@@ -1,0 +1,42 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/solvers/diophantine.py:3188: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        55234594
+hash randomization: off
+
+sympy/plotting/tests/test_plot.py[3] 
+test_matplotlib E
+test_experimental_lambify ok
+test_append_issue_7140 E                                                  [FAIL]
+
+
+________________________________________________________________________________
+______________ sympy/plotting/tests/test_plot.py:test_matplotlib _______________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/plotting/tests/test_plot.py", line 298, in test_matplotlib
+    matplotlib = import_module('matplotlib', min_module_version='1.1.0', catch=(RuntimeError,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/external/importtools.py", line 160, in import_module
+    if StrictVersion(modversion) < StrictVersion(min_module_version):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/setuptools/_distutils/version.py", line 55, in __init__
+    warnings.warn(
+DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+________________________________________________________________________________
+___________ sympy/plotting/tests/test_plot.py:test_append_issue_7140 ___________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/plotting/tests/test_plot.py", line 324, in test_append_issue_7140
+    matplotlib = import_module('matplotlib', min_module_version='1.1.0', catch=(RuntimeError,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/external/importtools.py", line 160, in import_module
+    if StrictVersion(modversion) < StrictVersion(min_module_version):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/setuptools/_distutils/version.py", line 55, in __init__
+    warnings.warn(
+DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+
+=========== tests finished: 1 passed, 2 exceptions, in 0.22 seconds ============
+DO *NOT* COMMIT!

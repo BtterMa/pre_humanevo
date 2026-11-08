@@ -1,0 +1,17 @@
+import sys, json, atexit, os, threading
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7b69759630f8/batch_source/sympy-25216a2153156b0744f1f0169264a0eab59d8d6e/src')
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7b69759630f8/batch_source/sympy-25216a2153156b0744f1f0169264a0eab59d8d6e')
+sys.path.insert(1, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7b69759630f8/batch_source/sympy-25216a2153156b0744f1f0169264a0eab59d8d6e/tests')
+counts={"target_calls":0}
+def profile(frame,event,arg):
+    if event=="call" and frame.f_code.co_name=='matrix_derive' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7b69759630f8/batch_source/sympy-25216a2153156b0744f1f0169264a0eab59d8d6e/sympy/tensor/array/expressions/arrayexpr_derivatives.py' and 96<=frame.f_code.co_firstlineno<=100: counts["target_calls"]+=1
+def save():
+    sys.setprofile(None)
+    from pathlib import Path
+    Path('/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7b69759630f8/batch_gold_coverage.json').write_text(json.dumps(counts))
+atexit.register(save)
+sys.setprofile(profile)
+threading.setprofile(profile)
+import sympy
+result=sympy.test(*['sympy/codegen/tests/test_array_utils.py', 'sympy/core/tests/test_args.py', 'sympy/tensor/array/expressions/tests/test_array_expressions.py', 'sympy/tensor/array/expressions/tests/test_arrayexpr_derivatives.py'], subprocess=False, verbose=True, kw=[])
+sys.exit((0 if result else 1) if isinstance(result,bool) else int(result))

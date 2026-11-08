@@ -1,0 +1,510 @@
+{
+  "instance_id": "a512db2741cd",
+  "generation_line": 139,
+  "repo": "sympy/sympy",
+  "base_commit": "c80194d7a9bdace718a40147af6e2b5e45630d59",
+  "function_name": "def __truediv__(A, lamda)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 7,
+  "generated_target_calls": 988,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DomainMatrix.__truediv__ / mul",
+      "root_cause": "错误重入当前运算符 API。",
+      "evidence": "division_nonrecursive_api：RecursionError 消失，变为 int/DomainScalar 的 TypeError。",
+      "api_symbols": [
+        "__truediv__",
+        "mul"
+      ],
+      "code_needles": [
+        "return A / lamda"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/generated.py",
+          "line": 5,
+          "text": "    return A / lamda"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/contract_evidence.json",
+      "failed_tests": [
+        "sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820217838092900_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/controls.json",
+      "experiments": [
+        {
+          "stage": "division_nonrecursive_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/division_nonrecursive_api.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792821811896723006_division_nonrecursive_api/test.log",
+          "failures": [
+            "sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "标量域统一、类型转换与除零处理尚未完整验证。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "在 DomainMatrix.__truediv__ 内再次执行 A/lamda，重入同一项目运算符。仅换成非递归乘法 API 后递归消失，继续暴露 DomainScalar 处理错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.992,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820215840361964_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820215840361964_gold/test.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_scalarmul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_truediv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar___new__"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_new"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_repr"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_from_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_to_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_unify"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_add"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_sub"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_floordiv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_divmod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pow"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pos"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_eq"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isZero"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isOne"
+          ]
+        ]
+      ],
+      "target_calls": 7,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820215840361964_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 20 passed, in 0.21 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.911,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820217838092900_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820217838092900_generated/test.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_scalarmul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_truediv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar___new__"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_new"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_repr"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_from_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_to_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_unify"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_add"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_sub"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_floordiv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_divmod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pow"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pos"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_eq"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isZero"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isOne"
+          ]
+        ]
+      ],
+      "target_calls": 988,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792820217838092900_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 19 passed, 1 exceptions, in 0.23 seconds ==========="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "division_nonrecursive_api": {
+      "returncode": 1,
+      "seconds": 1.723,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792821811896723006_division_nonrecursive_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792821811896723006_division_nonrecursive_api/test.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_scalarmul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_truediv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar___new__"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_new"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_repr"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_from_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_to_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_unify"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_add"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_sub"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_floordiv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_mod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_divmod"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pow"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_pos"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_eq"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isZero"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_isOne"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792821811896723006_division_nonrecursive_api/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 19 passed, 1 exceptions, in 0.20 seconds ==========="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/division_nonrecursive_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_meta.json"
+  }
+}

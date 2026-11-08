@@ -1,0 +1,54 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821210093543496_kde_fit_covariance/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889
+............F....................                                        [100%]
+=================================== FAILURES ===================================
+_________________________ TestKDE.test_gridsize[None] __________________________
+tests/_stats/test_density.py:51: in test_gridsize
+    res = KDE(gridsize=gridsize)(df, gb, ori, {})
+seaborn/_stats/density.py:202: in __call__
+    res = self._transform(data, orient, grouping_vars)
+seaborn/_stats/density.py:181: in _transform
+    support = self._get_support(data, orient)
+seaborn/_stats/density.py:147: in _get_support
+    return np.linspace(gridmin, gridmax, self.gridsize)
+<__array_function__ internals>:180: in linspace
+    ???
+../../../../../../.venv/lib/python3.9/site-packages/numpy/core/function_base.py:120: in linspace
+    num = operator.index(num)
+E   TypeError: 'NoneType' object cannot be interpreted as an integer
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/_stats/test_counting.py::TestHist::test_cumulative_count
+PASSED tests/_stats/test_counting.py::TestHist::test_cumulative_proportion
+PASSED tests/_stats/test_counting.py::TestHist::test_cumulative_density
+PASSED tests/_stats/test_counting.py::TestHist::test_common_norm_default
+PASSED tests/_stats/test_counting.py::TestHist::test_common_norm_false
+PASSED tests/_stats/test_counting.py::TestHist::test_common_norm_subset
+PASSED tests/_stats/test_counting.py::TestHist::test_common_norm_warning
+PASSED tests/_stats/test_counting.py::TestHist::test_common_bins_warning
+PASSED tests/_stats/test_density.py::TestKDE::test_columns[x]
+PASSED tests/_stats/test_density.py::TestKDE::test_columns[y]
+PASSED tests/_stats/test_density.py::TestKDE::test_gridsize[20]
+PASSED tests/_stats/test_density.py::TestKDE::test_gridsize[30]
+PASSED tests/_stats/test_density.py::TestKDE::test_cut[1]
+PASSED tests/_stats/test_density.py::TestKDE::test_cut[2]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_grid[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_grid[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm_variables
+PASSED tests/_stats/test_density.py::TestKDE::test_common_input_checks[norm]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_input_checks[grid]
+PASSED tests/_stats/test_density.py::TestKDE::test_bw_adjust
+PASSED tests/_stats/test_density.py::TestKDE::test_bw_method_scalar
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative_requires_scipy
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals0]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals1]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals2]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals3]
+PASSED tests/_stats/test_density.py::TestKDE::test_missing[y]
+PASSED tests/_stats/test_density.py::TestKDE::test_missing[weight]
+FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...
+1 failed, 32 passed, 21 deselected in 2.27s

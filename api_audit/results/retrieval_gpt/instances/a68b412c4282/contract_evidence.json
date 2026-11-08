@@ -1,0 +1,42 @@
+{
+  "base_commit": "27aa7035f57f0db30b6632e4274e18b430906799",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "BaseIterable",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 42,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class BaseIterable:\n    def __init__(\n        self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE\n    ):\n        self.queryset = queryset\n        self.chunked_fetch = chunked_fetch\n        self.chunk_size = chunk_size\n\n    async def _async_generator(self):\n        # Generators don't actually start running until the first time you call\n        # next() on them, so make the generator object in the async thread and\n        # then repeatedly dispatch to it in a sync thread.\n        sync_generator = self.__iter__()\n\n        def next_slice(gen):\n            return list(islice(gen, self.chunk_size))\n\n        while True:\n            chunk = await sync_to_async(next_slice)(sync_generator)\n            for item in chunk:\n                yield item\n            if len(chunk) < self.chunk_size:\n                break\n\n    # __aiter__() is a *synchronous* method that has to then return an\n    # *asynchronous* iterator/generator. Thus, nest an async generator inside\n    # it.\n    # This is a generic iterable converter for now, and is going to suffer a\n    # performance penalty on large sets of items due to the cost of crossing\n    # over the sync barrier for each chunk. Custom __aiter__() methods should\n    # be added to each Iterable subclass, but that needs some work in the\n    # Compiler first.\n    def __aiter__(self):\n        return self._async_generator()\n\n\nclass ModelIterable(BaseIterable):\n    \"\"\"Iterable that yields a model instance for each row.\"\"\"\n\n    def __iter__(self):\n        queryset = self.queryset\n        db = queryset.db\n        compiler = queryset.query.get_compiler(using=db)\n        # Execute the query. This will also fill compiler.select, klass_info,\n        # and annotations."
+        }
+      ]
+    },
+    {
+      "symbol": "__aiter__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 74,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __aiter__(self):\n        return self._async_generator()\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 353,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __aiter__(self):\n        # Remember, __aiter__ itself is synchronous, it's the thing it returns\n        # that is async!\n        async def generator():\n            await self._async_fetch_all()\n            for item in self._result_cache:\n                yield item\n\n        return generator()\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+--- reference
++++ generated
+@@ -1,11 +1,21 @@
+ def set_many(self, data, timeout):
+-    client = self.get_client(None, write=True)
+-    pipeline = client.pipeline()
+-    pipeline.mset({k: self._serializer.dumps(v) for k, v in data.items()})
++    """Execute a bulk set operation for multiple key-value pairs in Redis.
+ 
+-    if timeout is not None:
+-        # Setting timeout for each key as redis does not support timeout
+-        # with mset().
+-        for key in data:
+-            pipeline.expire(key, timeout)
+-    pipeline.execute()
++    Parameters:
++        data : dict
++            A dictionary containing the key-value pairs to be set.
++        timeout : int or None
++            The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.
++
++    Raises:
++        None
++
++    Returns:
++        None
++    """
++    for key, value in data.items():
++        key = self.make_and_validate_key(key)
++        if timeout is None:
++            self._base_set('set', key, value, timeout)
++        else:
++            self._base_set('set', key, value, timeout)

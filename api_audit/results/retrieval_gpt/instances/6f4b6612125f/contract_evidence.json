@@ -1,0 +1,42 @@
+{
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "cosmology_equal",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/funcs/comparison.py",
+          "relative_path": "astropy/cosmology/funcs/comparison.py",
+          "line": 210,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def cosmology_equal(cosmo1: Any, cosmo2: Any, /, *, allow_equivalent: bool=False) -> bool:\n    r\"\"\"Return element-wise equality check on the cosmologies.\n\n    .. note::\n\n        Cosmologies are currently scalar in their parameters.\n\n    Parameters\n    ----------\n    cosmo1, cosmo2 : |Cosmology|-like\n        The objects to compare. Must be convertible to |Cosmology|, as specified\n        by ``format``.\n\n    format : bool or None or str or tuple thereof, optional keyword-only\n        Whether to allow the arguments to be converted to a |Cosmology|. This\n        allows, e.g. a |Table| to be given instead a |Cosmology|. `False`\n        (default) will not allow conversion. `True` or `None` will, and will use\n        the auto-identification to try to infer the correct format. A `str` is\n        assumed to be the correct format to use when converting. Note ``format``\n        is broadcast as an object array to match the shape of ``cosmos`` so\n        ``format`` cannot determine the output shape.\n\n    allow_equivalent : bool, optional keyword-only\n        Whether to allow cosmologies to be equal even if not of the same class.\n        For example, an instance of |LambdaCDM| might have :math:`\\Omega_0=1`\n        and :math:`\\Omega_k=0` and therefore be flat, like |FlatLambdaCDM|.\n\n    Examples\n    --------\n    Assuming the following imports\n\n        >>> import astropy.units as u\n        >>> from astropy.cosmology import FlatLambdaCDM\n\n    Two identical cosmologies are equal.\n\n        >>> cosmo1 = FlatLambdaCDM(70 * (u.km/u.s/u.Mpc), 0.3)\n        >>> cosmo2 = FlatLambdaCDM(70 * (u.km/u.s/u.Mpc), 0.3)\n        >>> cosmology_equal(cosmo1, cosmo2)\n        True\n\n    And cosmologies with different parameters are not.\n\n        >>> cosmo3 = FlatLambdaCDM(70 * (u.km/u.s/u.Mpc), 0.4)\n        >>> cosmology_equal(cosmo1, cosmo3)"
+        }
+      ]
+    },
+    {
+      "symbol": "__equiv__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 305,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __equiv__(self, other: Any, /) -> bool:\n        \"\"\"Cosmology equivalence. Use ``.is_equivalent()`` for actual check!\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.Cosmology` subclass instance, positional-only\n            The object in which to compare.\n\n        Returns\n        -------\n        bool or `NotImplemented`\n            `NotImplemented` if 'other' is from a different class.\n            `True` if 'other' is of the same class and has matching parameters\n            and parameter values. `False` otherwise.\n        \"\"\"\n        if other.__class__ is not self.__class__:\n            return NotImplemented  # allows other.__equiv__\n\n        # check all parameters in 'other' match those in 'self' and 'other' has\n        # no extra parameters (latter part should never happen b/c same class)\n        params_eq = (set(self.__all_parameters__) == set(other.__all_parameters__)\n                     and all(np.all(getattr(self, k) == getattr(other, k))\n                             for k in self.__all_parameters__))\n        return params_eq\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/flrw/base.py",
+          "relative_path": "astropy/cosmology/flrw/base.py",
+          "line": 1529,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __equiv__(self, other):\n        \"\"\"flat-FLRW equivalence. Use ``.is_equivalent()`` for actual check!\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.FLRW` subclass instance\n            The object in which to compare.\n\n        Returns\n        -------\n        bool or `NotImplemented`\n            `True` if 'other' is of the same class / non-flat class (e.g.\n            ``FlatLambdaCDM`` and ``LambdaCDM``) has matching parameters\n            and parameter values. `False` if 'other' is of the same class but\n            has different parameters. `NotImplemented` otherwise.\n        \"\"\"\n        # check if case (1): same class & parameters\n        if isinstance(other, FlatFLRWMixin):\n            return super().__equiv__(other)\n\n        # check cases (3, 4), if other is the non-flat version of this class\n        # this makes the assumption that any further subclass of a flat cosmo\n        # keeps the same physics.\n        comparable_classes = [c for c in self.__class__.mro()[1:]\n                              if (issubclass(c, FLRW) and c is not FLRW)]\n        if other.__class__ not in comparable_classes:\n            return NotImplemented\n\n        # check if have equivalent parameters\n        # check all parameters in other match those in 'self' and 'other' has\n        # no extra parameters (case (2)) except for 'Ode0' and that other\n        params_eq = (\n            set(self.__all_parameters__) == set(other.__all_parameters__)  # no extra\n            and all(np.all(getattr(self, k) == getattr(other, k))  # equal\n                    for k in self.__parameters__)\n            and other.is_flat\n        )\n\n        return params_eq"
+        }
+      ]
+    }
+  ]
+}

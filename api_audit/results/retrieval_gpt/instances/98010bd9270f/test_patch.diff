@@ -1,0 +1,562 @@
+diff --git a/tests/invalid_models_tests/test_ordinary_fields.py b/tests/invalid_models_tests/test_ordinary_fields.py
+--- a/tests/invalid_models_tests/test_ordinary_fields.py
++++ b/tests/invalid_models_tests/test_ordinary_fields.py
+@@ -1226,3 +1226,115 @@ class Model(models.Model):
+         msg = f"{expression} cannot be used in db_default."
+         expected_error = Error(msg=msg, obj=field, id="fields.E012")
+         self.assertEqual(errors, [expected_error])
++
++
++@isolate_apps("invalid_models_tests")
++class GeneratedFieldTests(TestCase):
++    def test_not_supported(self):
++        db_persist = connection.features.supports_stored_generated_columns
++
++        class Model(models.Model):
++            name = models.IntegerField()
++            field = models.GeneratedField(
++                expression=models.F("name"), db_persist=db_persist
++            )
++
++        expected_errors = []
++        if (
++            not connection.features.supports_stored_generated_columns
++            and not connection.features.supports_virtual_generated_columns
++        ):
++            expected_errors.append(
++                Error(
++                    f"{connection.display_name} does not support GeneratedFields.",
++                    obj=Model._meta.get_field("field"),
++                    id="fields.E220",
++                )
++            )
++        if (
++            not db_persist
++            and not connection.features.supports_virtual_generated_columns
++        ):
++            expected_errors.append(
++                Error(
++                    f"{connection.display_name} does not support non-persisted "
++                    "GeneratedFields.",
++                    obj=Model._meta.get_field("field"),
++                    id="fields.E221",
++                    hint="Set db_persist=True on the field.",
++                ),
++            )
++        self.assertEqual(
++            Model._meta.get_field("field").check(databases={"default"}),
++            expected_errors,
++        )
++
++    def test_not_supported_stored_required_db_features(self):
++        class Model(models.Model):
++            name = models.IntegerField()
++            field = models.GeneratedField(expression=models.F("name"), db_persist=True)
++
++            class Meta:
++                required_db_features = {"supports_stored_generated_columns"}
++
++        self.assertEqual(Model.check(databases=self.databases), [])
++
++    def test_not_supported_virtual_required_db_features(self):
++        class Model(models.Model):
++            name = models.IntegerField()
++            field = models.GeneratedField(expression=models.F("name"), db_persist=False)
++
++            class Meta:
++                required_db_features = {"supports_virtual_generated_columns"}
++
++        self.assertEqual(Model.check(databases=self.databases), [])
++
++    @skipUnlessDBFeature("supports_stored_generated_columns")
++    def test_not_supported_virtual(self):
++        class Model(models.Model):
++            name = models.IntegerField()
++            field = models.GeneratedField(expression=models.F("name"), db_persist=False)
++            a = models.TextField()
++
++        excepted_errors = (
++            []
++            if connection.features.supports_virtual_generated_columns
++            else [
++                Error(
++                    f"{connection.display_name} does not support non-persisted "
++                    "GeneratedFields.",
++                    obj=Model._meta.get_field("field"),
++                    id="fields.E221",
++                    hint="Set db_persist=True on the field.",
++                ),
++            ]
++        )
++        self.assertEqual(
++            Model._meta.get_field("field").check(databases={"default"}),
++            excepted_errors,
++        )
++
++    @skipUnlessDBFeature("supports_virtual_generated_columns")
++    def test_not_supported_stored(self):
++        class Model(models.Model):
++            name = models.IntegerField()
++            field = models.GeneratedField(expression=models.F("name"), db_persist=True)
++            a = models.TextField()
++
++        expected_errors = (
++            []
++            if connection.features.supports_stored_generated_columns
++            else [
++                Error(
++                    f"{connection.display_name} does not support persisted "
++                    "GeneratedFields.",
++                    obj=Model._meta.get_field("field"),
++                    id="fields.E222",
++                    hint="Set db_persist=False on the field.",
++                ),
++            ]
++        )
++        self.assertEqual(
++            Model._meta.get_field("field").check(databases={"default"}),
++            expected_errors,
++        )
+diff --git a/tests/migrations/test_operations.py b/tests/migrations/test_operations.py
+--- a/tests/migrations/test_operations.py
++++ b/tests/migrations/test_operations.py
+@@ -5,6 +5,7 @@
+ from django.db.migrations.migration import Migration
+ from django.db.migrations.operations.fields import FieldOperation
+ from django.db.migrations.state import ModelState, ProjectState
++from django.db.models import F
+ from django.db.models.expressions import Value
+ from django.db.models.functions import Abs, Pi
+ from django.db.transaction import atomic
+@@ -5741,6 +5742,130 @@ def assertModelsAndTables(after_db):
+             operation.database_backwards(app_label, editor, new_state, project_state)
+         assertModelsAndTables(after_db=False)
+ 
++    def _test_invalid_generated_field_changes(self, db_persist):
++        regular = models.IntegerField(default=1)
++        generated_1 = models.GeneratedField(
++            expression=F("pink") + F("pink"), db_persist=db_persist
++        )
++        generated_2 = models.GeneratedField(
++            expression=F("pink") + F("pink") + F("pink"), db_persist=db_persist
++        )
++        tests = [
++            ("test_igfc_1", regular, generated_1),
++            ("test_igfc_2", generated_1, regular),
++            ("test_igfc_3", generated_1, generated_2),
++        ]
++        for app_label, add_field, alter_field in tests:
++            project_state = self.set_up_test_model(app_label)
++            operations = [
++                migrations.AddField("Pony", "modified_pink", add_field),
++                migrations.AlterField("Pony", "modified_pink", alter_field),
++            ]
++            msg = (
++                "Modifying GeneratedFields is not supported - the field "
++                f"{app_label}.Pony.modified_pink must be removed and re-added with the "
++                "new definition."
++            )
++            with self.assertRaisesMessage(ValueError, msg):
++                self.apply_operations(app_label, project_state, operations)
++
++    @skipUnlessDBFeature("supports_stored_generated_columns")
++    def test_invalid_generated_field_changes_stored(self):
++        self._test_invalid_generated_field_changes(db_persist=True)
++
++    @skipUnlessDBFeature("supports_virtual_generated_columns")
++    def test_invalid_generated_field_changes_virtual(self):
++        self._test_invalid_generated_field_changes(db_persist=False)
++
++    @skipUnlessDBFeature(
++        "supports_stored_generated_columns",
++        "supports_virtual_generated_columns",
++    )
++    def test_invalid_generated_field_persistency_change(self):
++        app_label = "test_igfpc"
++        project_state = self.set_up_test_model(app_label)
++        operations = [
++            migrations.AddField(
++                "Pony",
++                "modified_pink",
++                models.GeneratedField(expression=F("pink"), db_persist=True),
++            ),
++            migrations.AlterField(
++                "Pony",
++                "modified_pink",
++                models.GeneratedField(expression=F("pink"), db_persist=False),
++            ),
++        ]
++        msg = (
++            "Modifying GeneratedFields is not supported - the field "
++            f"{app_label}.Pony.modified_pink must be removed and re-added with the "
++            "new definition."
++        )
++        with self.assertRaisesMessage(ValueError, msg):
++            self.apply_operations(app_label, project_state, operations)
++
++    def _test_add_generated_field(self, db_persist):
++        app_label = "test_agf"
++        operation = migrations.AddField(
++            "Pony",
++            "modified_pink",
++            models.GeneratedField(
++                expression=F("pink") + F("pink"), db_persist=db_persist
++            ),
++        )
++        project_state, new_state = self.make_test_state(app_label, operation)
++        self.assertEqual(len(new_state.models[app_label, "pony"].fields), 6)
++        # Add generated column.
++        with connection.schema_editor() as editor:
++            operation.database_forwards(app_label, editor, project_state, new_state)
++        self.assertColumnExists(f"{app_label}_pony", "modified_pink")
++        Pony = new_state.apps.get_model(app_label, "Pony")
++        obj = Pony.objects.create(pink=5, weight=3.23)
++        self.assertEqual(obj.modified_pink, 10)
++        # Reversal.
++        with connection.schema_editor() as editor:
++            operation.database_backwards(app_label, editor, new_state, project_state)
++        self.assertColumnNotExists(f"{app_label}_pony", "modified_pink")
++
++    @skipUnlessDBFeature("supports_stored_generated_columns")
++    def test_add_generated_field_stored(self):
++        self._test_add_generated_field(db_persist=True)
++
++    @skipUnlessDBFeature("supports_virtual_generated_columns")
++    def test_add_generated_field_virtual(self):
++        self._test_add_generated_field(db_persist=False)
++
++    def _test_remove_generated_field(self, db_persist):
++        app_label = "test_rgf"
++        operation = migrations.AddField(
++            "Pony",
++            "modified_pink",
++            models.GeneratedField(
++                expression=F("pink") + F("pink"), db_persist=db_persist
++            ),
++        )
++        project_state, new_state = self.make_test_state(app_label, operation)
++        self.assertEqual(len(new_state.models[app_label, "pony"].fields), 6)
++        # Add generated column.
++        with connection.schema_editor() as editor:
++            operation.database_forwards(app_label, editor, project_state, new_state)
++        project_state = new_state
++        new_state = project_state.clone()
++        operation = migrations.RemoveField("Pony", "modified_pink")
++        operation.state_forwards(app_label, new_state)
++        # Remove generated column.
++        with connection.schema_editor() as editor:
++            operation.database_forwards(app_label, editor, project_state, new_state)
++        self.assertColumnNotExists(f"{app_label}_pony", "modified_pink")
++
++    @skipUnlessDBFeature("supports_stored_generated_columns")
++    def test_remove_generated_field_stored(self):
++        self._test_remove_generated_field(db_persist=True)
++
++    @skipUnlessDBFeature("supports_virtual_generated_columns")
++    def test_remove_generated_field_virtual(self):
++        self._test_remove_generated_field(db_persist=False)
++
+ 
+ class SwappableOperationTests(OperationTestBase):
+     """
+diff --git a/tests/model_fields/models.py b/tests/model_fields/models.py
+--- a/tests/model_fields/models.py
++++ b/tests/model_fields/models.py
+@@ -6,8 +6,11 @@
+ from django.contrib.contenttypes.models import ContentType
+ from django.core.files.storage import FileSystemStorage
+ from django.core.serializers.json import DjangoJSONEncoder
+-from django.db import models
++from django.db import connection, models
++from django.db.models import F, Value
+ from django.db.models.fields.files import ImageFieldFile
++from django.db.models.functions import Lower
++from django.utils.functional import SimpleLazyObject
+ from django.utils.translation import gettext_lazy as _
+ 
+ try:
+@@ -16,6 +19,11 @@
+     Image = None
+ 
+ 
++test_collation = SimpleLazyObject(
++    lambda: connection.features.test_collations.get("non_default")
++)
++
++
+ class Foo(models.Model):
+     a = models.CharField(max_length=10)
+     d = models.DecimalField(max_digits=5, decimal_places=3)
+@@ -468,3 +476,91 @@ class UUIDChild(PrimaryKeyUUIDModel):
+ 
+ class UUIDGrandchild(UUIDChild):
+     pass
++
++
++class GeneratedModel(models.Model):
++    a = models.IntegerField()
++    b = models.IntegerField()
++    field = models.GeneratedField(expression=F("a") + F("b"), db_persist=True)
++
++    class Meta:
++        required_db_features = {"supports_stored_generated_columns"}
++
++
++class GeneratedModelVirtual(models.Model):
++    a = models.IntegerField()
++    b = models.IntegerField()
++    field = models.GeneratedField(expression=F("a") + F("b"), db_persist=False)
++
++    class Meta:
++        required_db_features = {"supports_virtual_generated_columns"}
++
++
++class GeneratedModelParams(models.Model):
++    field = models.GeneratedField(
++        expression=Value("Constant", output_field=models.CharField(max_length=10)),
++        db_persist=True,
++    )
++
++    class Meta:
++        required_db_features = {"supports_stored_generated_columns"}
++
++
++class GeneratedModelParamsVirtual(models.Model):
++    field = models.GeneratedField(
++        expression=Value("Constant", output_field=models.CharField(max_length=10)),
++        db_persist=False,
++    )
++
++    class Meta:
++        required_db_features = {"supports_virtual_generated_columns"}
++
++
++class GeneratedModelOutputField(models.Model):
++    name = models.CharField(max_length=10)
++    lower_name = models.GeneratedField(
++        expression=Lower("name"),
++        output_field=models.CharField(db_collation=test_collation, max_length=11),
++        db_persist=True,
++    )
++
++    class Meta:
++        required_db_features = {
++            "supports_stored_generated_columns",
++            "supports_collation_on_charfield",
++        }
++
++
++class GeneratedModelOutputFieldVirtual(models.Model):
++    name = models.CharField(max_length=10)
++    lower_name = models.GeneratedField(
++        expression=Lower("name"),
++        db_persist=False,
++        output_field=models.CharField(db_collation=test_collation, max_length=11),
++    )
++
++    class Meta:
++        required_db_features = {
++            "supports_virtual_generated_columns",
++            "supports_collation_on_charfield",
++        }
++
++
++class GeneratedModelNull(models.Model):
++    name = models.CharField(max_length=10, null=True)
++    lower_name = models.GeneratedField(
++        expression=Lower("name"), db_persist=True, null=True
++    )
++
++    class Meta:
++        required_db_features = {"supports_stored_generated_columns"}
++
++
++class GeneratedModelNullVirtual(models.Model):
++    name = models.CharField(max_length=10, null=True)
++    lower_name = models.GeneratedField(
++        expression=Lower("name"), db_persist=False, null=True
++    )
++
++    class Meta:
++        required_db_features = {"supports_virtual_generated_columns"}
+diff --git a/tests/model_fields/test_generatedfield.py b/tests/model_fields/test_generatedfield.py
+new file mode 100644
+--- /dev/null
++++ b/tests/model_fields/test_generatedfield.py
+@@ -0,0 +1,176 @@
++from django.core.exceptions import FieldError
++from django.db import IntegrityError, connection
++from django.db.models import F, GeneratedField, IntegerField
++from django.db.models.functions import Lower
++from django.test import SimpleTestCase, TestCase, skipUnlessDBFeature
++
++from .models import (
++    GeneratedModel,
++    GeneratedModelNull,
++    GeneratedModelNullVirtual,
++    GeneratedModelOutputField,
++    GeneratedModelOutputFieldVirtual,
++    GeneratedModelParams,
++    GeneratedModelParamsVirtual,
++    GeneratedModelVirtual,
++)
++
++
++class BaseGeneratedFieldTests(SimpleTestCase):
++    def test_editable_unsupported(self):
++        with self.assertRaisesMessage(ValueError, "GeneratedField cannot be editable."):
++            GeneratedField(expression=Lower("name"), editable=True, db_persist=False)
++
++    def test_blank_unsupported(self):
++        with self.assertRaisesMessage(ValueError, "GeneratedField must be blank."):
++            GeneratedField(expression=Lower("name"), blank=False, db_persist=False)
++
++    def test_default_unsupported(self):
++        msg = "GeneratedField cannot have a default."
++        with self.assertRaisesMessage(ValueError, msg):
++            GeneratedField(expression=Lower("name"), default="", db_persist=False)
++
++    def test_database_default_unsupported(self):
++        msg = "GeneratedField cannot have a database default."
++        with self.assertRaisesMessage(ValueError, msg):
++            GeneratedField(expression=Lower("name"), db_default="", db_persist=False)
++
++    def test_db_persist_required(self):
++        msg = "GeneratedField.db_persist must be True or False."
++        with self.assertRaisesMessage(ValueError, msg):
++            GeneratedField(expression=Lower("name"))
++        with self.assertRaisesMessage(ValueError, msg):
++            GeneratedField(expression=Lower("name"), db_persist=None)
++
++    def test_deconstruct(self):
++        field = GeneratedField(expression=F("a") + F("b"), db_persist=True)
++        _, path, args, kwargs = field.deconstruct()
++        self.assertEqual(path, "django.db.models.GeneratedField")
++        self.assertEqual(args, [])
++        self.assertEqual(kwargs, {"db_persist": True, "expression": F("a") + F("b")})
++
++
++class GeneratedFieldTestMixin:
++    def _refresh_if_needed(self, m):
++        if not connection.features.can_return_columns_from_insert:
++            m.refresh_from_db()
++        return m
++
++    def test_unsaved_error(self):
++        m = self.base_model(a=1, b=2)
++        msg = "Cannot read a generated field from an unsaved model."
++        with self.assertRaisesMessage(FieldError, msg):
++            m.field
++
++    def test_create(self):
++        m = self.base_model.objects.create(a=1, b=2)
++        m = self._refresh_if_needed(m)
++        self.assertEqual(m.field, 3)
++
++    def test_non_nullable_create(self):
++        with self.assertRaises(IntegrityError):
++            self.base_model.objects.create()
++
++    def test_save(self):
++        # Insert.
++        m = self.base_model(a=2, b=4)
++        m.save()
++        m = self._refresh_if_needed(m)
++        self.assertEqual(m.field, 6)
++        # Update.
++        m.a = 4
++        m.save()
++        m.refresh_from_db()
++        self.assertEqual(m.field, 8)
++
++    def test_update(self):
++        m = self.base_model.objects.create(a=1, b=2)
++        self.base_model.objects.update(b=3)
++        m = self.base_model.objects.get(pk=m.pk)
++        self.assertEqual(m.field, 4)
++
++    def test_bulk_create(self):
++        m = self.base_model(a=3, b=4)
++        (m,) = self.base_model.objects.bulk_create([m])
++        if not connection.features.can_return_rows_from_bulk_insert:
++            m = self.base_model.objects.get()
++        self.assertEqual(m.field, 7)
++
++    def test_bulk_update(self):
++        m = self.base_model.objects.create(a=1, b=2)
++        m.a = 3
++        self.base_model.objects.bulk_update([m], fields=["a"])
++        m = self.base_model.objects.get(pk=m.pk)
++        self.assertEqual(m.field, 5)
++
++    def test_output_field_lookups(self):
++        """Lookups from the output_field are available on GeneratedFields."""
++        internal_type = IntegerField().get_internal_type()
++        min_value, max_value = connection.ops.integer_field_range(internal_type)
++        if min_value is None:
++            self.skipTest("Backend doesn't define an integer min value.")
++        if max_value is None:
++            self.skipTest("Backend doesn't define an integer max value.")
++
++        does_not_exist = self.base_model.DoesNotExist
++        underflow_value = min_value - 1
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field=underflow_value)
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field__lt=underflow_value)
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field__lte=underflow_value)
++
++        overflow_value = max_value + 1
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field=overflow_value)
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field__gt=overflow_value)
++        with self.assertNumQueries(0), self.assertRaises(does_not_exist):
++            self.base_model.objects.get(field__gte=overflow_value)
++
++    @skipUnlessDBFeature("supports_collation_on_charfield")
++    def test_output_field(self):
++        collation = connection.features.test_collations.get("non_default")
++        if not collation:
++            self.skipTest("Language collations are not supported.")
++
++        m = self.output_field_model.objects.create(name="NAME")
++        field = m._meta.get_field("lower_name")
++        db_parameters = field.db_parameters(connection)
++        self.assertEqual(db_parameters["collation"], collation)
++        self.assertEqual(db_parameters["type"], field.output_field.db_type(connection))
++        self.assertNotEqual(
++            db_parameters["type"],
++            field._resolved_expression.output_field.db_type(connection),
++        )
++
++    def test_model_with_params(self):
++        m = self.params_model.objects.create()
++        m = self._refresh_if_needed(m)
++        self.assertEqual(m.field, "Constant")
++
++    def test_nullable(self):
++        m1 = self.nullable_model.objects.create()
++        m1 = self._refresh_if_needed(m1)
++        none_val = "" if connection.features.interprets_empty_strings_as_nulls else None
++        self.assertEqual(m1.lower_name, none_val)
++        m2 = self.nullable_model.objects.create(name="NaMe")
++        m2 = self._refresh_if_needed(m2)
++        self.assertEqual(m2.lower_name, "name")
++
++
++@skipUnlessDBFeature("supports_stored_generated_columns")
++class StoredGeneratedFieldTests(GeneratedFieldTestMixin, TestCase):
++    base_model = GeneratedModel
++    nullable_model = GeneratedModelNull
++    output_field_model = GeneratedModelOutputField
++    params_model = GeneratedModelParams
++
++
++@skipUnlessDBFeature("supports_virtual_generated_columns")
++class VirtualGeneratedFieldTests(GeneratedFieldTestMixin, TestCase):
++    base_model = GeneratedModelVirtual
++    nullable_model = GeneratedModelNullVirtual
++    output_field_model = GeneratedModelOutputFieldVirtual
++    params_model = GeneratedModelParamsVirtual

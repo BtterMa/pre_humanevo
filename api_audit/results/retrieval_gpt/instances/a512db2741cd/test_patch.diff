@@ -1,0 +1,186 @@
+diff --git a/sympy/polys/matrices/tests/test_domainmatrix.py b/sympy/polys/matrices/tests/test_domainmatrix.py
+--- a/sympy/polys/matrices/tests/test_domainmatrix.py
++++ b/sympy/polys/matrices/tests/test_domainmatrix.py
+@@ -13,6 +13,7 @@
+         DDMShapeError, DDMFormatError)
+ from sympy.polys.matrices.ddm import DDM
+ from sympy.polys.matrices.sdm import SDM
++from sympy.polys.matrices.domainscalar import DomainScalar
+ 
+ 
+ def test_DomainMatrix_init():
+@@ -538,3 +539,29 @@ def test_DomainMatrix_hstack():
+     B = DomainMatrix([[QQ(3), QQ(4)], [QQ(5), QQ(6)]], (2, 2), QQ)
+     AB = DomainMatrix([[QQ(1), QQ(3), QQ(4)], [QQ(2), QQ(5), QQ(6)]], (2, 3), QQ)
+     assert A.hstack(B) == AB
++
++
++def test_DomainMatrix_scalarmul():
++    A = DomainMatrix([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], (2, 2), ZZ)
++    lamda = DomainScalar(QQ(3)/QQ(2), QQ)
++    assert A * lamda == DomainMatrix([[QQ(3, 2), QQ(3)], [QQ(9, 2), QQ(6)]], (2, 2), QQ)
++    assert A * 2 == DomainMatrix([[ZZ(2), ZZ(4)], [ZZ(6), ZZ(8)]], (2, 2), ZZ)
++    assert A * DomainScalar(ZZ(0), ZZ) == DomainMatrix([[ZZ(0)]*2]*2, (2, 2), ZZ)
++    assert A * DomainScalar(ZZ(1), ZZ) == A
++
++    raises(TypeError, lambda: A * 1.5)
++
++
++def test_DomainMatrix_truediv():
++    A = DomainMatrix.from_Matrix(Matrix([[1, 2], [3, 4]]))
++    lamda = DomainScalar(QQ(3)/QQ(2), QQ)
++    assert A / lamda == DomainMatrix([[QQ(2, 3), QQ(4, 3)], [QQ(2), QQ(8, 3)]], (2, 2), QQ)
++    b = DomainScalar(ZZ(1), ZZ)
++    assert A / b == DomainMatrix([[QQ(1), QQ(2)], [QQ(3), QQ(4)]], (2, 2), QQ)
++
++    assert A / 1 == DomainMatrix([[QQ(1), QQ(2)], [QQ(3), QQ(4)]], (2, 2), QQ)
++    assert A / 2 == DomainMatrix([[QQ(1, 2), QQ(1)], [QQ(3, 2), QQ(2)]], (2, 2), QQ)
++
++    raises(ZeroDivisionError, lambda: A / 0)
++    raises(TypeError, lambda: A / 1.5)
++    raises(ZeroDivisionError, lambda: A / DomainScalar(ZZ(0), ZZ))
+diff --git a/sympy/polys/matrices/tests/test_domainscalar.py b/sympy/polys/matrices/tests/test_domainscalar.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/polys/matrices/tests/test_domainscalar.py
+@@ -0,0 +1,140 @@
++from sympy.testing.pytest import raises
++
++from sympy.core.symbol import S
++from sympy.polys import ZZ, QQ
++from sympy.polys.matrices.domainscalar import DomainScalar
++from sympy.polys.matrices.domainmatrix import DomainMatrix
++
++def test_DomainScalar___new__():
++    raises(TypeError, lambda: DomainScalar(ZZ(1), QQ))
++    raises(TypeError, lambda: DomainScalar(ZZ(1), 1))
++
++
++def test_DomainScalar_new():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = A.new(ZZ(4), ZZ)
++    assert B == DomainScalar(ZZ(4), ZZ)
++
++
++def test_DomainScalar_repr():
++    A = DomainScalar(ZZ(1), ZZ)
++    assert repr(A) in {'1', 'mpz(1)'}
++
++
++def test_DomainScalar_from_sympy():
++    expr = S(1)
++    B = DomainScalar.from_sympy(expr)
++    assert B == DomainScalar(ZZ(1), ZZ)
++
++
++def test_DomainScalar_to_domain():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = A.to_domain(QQ)
++    assert B == DomainScalar(QQ(1), QQ)
++
++
++def test_DomainScalar_convert_to():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = A.convert_to(QQ)
++    assert B == DomainScalar(QQ(1), QQ)
++
++
++def test_DomainScalar_unify():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    A, B = A.unify(B)
++    assert A.domain == B.domain == QQ
++
++
++def test_DomainScalar_add():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    assert A + B == DomainScalar(QQ(3), QQ)
++
++    raises(TypeError, lambda: A + 1.5)
++
++def test_DomainScalar_sub():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    assert A - B == DomainScalar(QQ(-1), QQ)
++
++    raises(TypeError, lambda: A - 1.5)
++
++def test_DomainScalar_mul():
++    A = DomainScalar(ZZ(1), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    dm = DomainMatrix([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], (2, 2), ZZ)
++    assert A * B == DomainScalar(QQ(2), QQ)
++    assert A * dm == dm
++    assert B * 2 == DomainScalar(QQ(4), QQ)
++
++    raises(TypeError, lambda: A * 1.5)
++
++
++def test_DomainScalar_floordiv():
++    A = DomainScalar(ZZ(-5), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    assert A // B == DomainScalar(QQ(-5, 2), QQ)
++    C = DomainScalar(ZZ(2), ZZ)
++    assert A // C == DomainScalar(ZZ(-3), ZZ)
++
++    raises(TypeError, lambda: A // 1.5)
++
++
++def test_DomainScalar_mod():
++    A = DomainScalar(ZZ(5), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    assert A % B == DomainScalar(QQ(0), QQ)
++    C = DomainScalar(ZZ(2), ZZ)
++    assert A % C == DomainScalar(ZZ(1), ZZ)
++
++    raises(TypeError, lambda: A % 1.5)
++
++
++def test_DomainScalar_divmod():
++    A = DomainScalar(ZZ(5), ZZ)
++    B = DomainScalar(QQ(2), QQ)
++    assert divmod(A, B) == (DomainScalar(QQ(5, 2), QQ), DomainScalar(QQ(0), QQ))
++    C = DomainScalar(ZZ(2), ZZ)
++    assert divmod(A, C) == (DomainScalar(ZZ(2), ZZ), DomainScalar(ZZ(1), ZZ))
++
++    raises(TypeError, lambda: divmod(A, 1.5))
++
++
++def test_DomainScalar_pow():
++    A = DomainScalar(ZZ(-5), ZZ)
++    B = A**(2)
++    assert B == DomainScalar(ZZ(25), ZZ)
++
++    raises(TypeError, lambda: A**(1.5))
++
++
++def test_DomainScalar_pos():
++    A = DomainScalar(QQ(2), QQ)
++    B = DomainScalar(QQ(2), QQ)
++    assert  +A == B
++
++
++def test_DomainScalar_eq():
++    A = DomainScalar(QQ(2), QQ)
++    assert A == A
++    B = DomainScalar(ZZ(-5), ZZ)
++    assert A != B
++    C = DomainScalar(ZZ(2), ZZ)
++    assert A != C
++    D = [1]
++    assert A != D
++
++
++def test_DomainScalar_isZero():
++    A = DomainScalar(ZZ(0), ZZ)
++    assert A.is_zero() == True
++    B = DomainScalar(ZZ(1), ZZ)
++    assert B.is_zero() == False
++
++
++def test_DomainScalar_isOne():
++    A = DomainScalar(ZZ(1), ZZ)
++    assert A.is_one() == True
++    B = DomainScalar(ZZ(0), ZZ)
++    assert B.is_one() == False

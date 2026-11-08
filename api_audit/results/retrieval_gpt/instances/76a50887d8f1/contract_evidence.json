@@ -1,0 +1,20 @@
+{
+  "base_commit": "9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_ensure_not_in_transaction",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py",
+          "relative_path": "django/contrib/postgres/operations.py",
+          "line": 83,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _ensure_not_in_transaction(self, schema_editor):\n        if schema_editor.connection.in_atomic_block:\n            raise NotSupportedError(\n                'The %s operation cannot be executed inside a transaction '\n                '(set atomic = False on the migration).'\n                % self.__class__.__name__\n            )\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- reference
++++ generated
+@@ -1,7 +1,3 @@
+ def _print_And(self, expr):
+-    "Logical And printer"
+-    return "{}({}.asarray([{}]), axis=0)".format(
+-        self._module_format(self._module + ".all"),
+-        self._module_format(self._module),
+-        ",".join(self._print(i) for i in expr.args),
+-    )
++    """Logical And printer."""
++    return r" \wedge ".join(self.parenthesize(arg, precedence(expr)) for arg in expr.args)

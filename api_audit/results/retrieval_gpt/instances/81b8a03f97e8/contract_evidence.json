@@ -1,0 +1,20 @@
+{
+  "base_commit": "9a07999aef7958c9b5441e368cd90646d0edc5c9",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_live_receivers",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/81b8a03f97e8/batch_source/django-9a07999aef7958c9b5441e368cd90646d0edc5c9/django/dispatch/dispatcher.py",
+          "relative_path": "django/dispatch/dispatcher.py",
+          "line": 412,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _live_receivers(self, sender):\n        \"\"\"\n        Filter sequence of receivers to get resolved, live receivers.\n\n        This checks for weak references and resolves them, then returning only\n        live receivers.\n        \"\"\"\n        receivers = None\n        if self.use_caching and not self._dead_receivers:\n            receivers = self.sender_receivers_cache.get(sender)\n            # We could end up here with NO_RECEIVERS even if we do check this case in\n            # .send() prior to calling _live_receivers() due to concurrent .send() call.\n            if receivers is NO_RECEIVERS:\n                return [], []\n        if receivers is None:\n            with self.lock:\n                self._clear_dead_receivers()\n                senderkey = _make_id(sender)\n                receivers = []\n                for (_receiverkey, r_senderkey), receiver, is_async in self.receivers:\n                    if r_senderkey == NONE_ID or r_senderkey == senderkey:\n                        receivers.append((receiver, is_async))\n                if self.use_caching:\n                    if not receivers:\n                        self.sender_receivers_cache[sender] = NO_RECEIVERS\n                    else:\n                        # Note, we must cache the weakref versions.\n                        self.sender_receivers_cache[sender] = receivers\n        non_weak_sync_receivers = []\n        non_weak_async_receivers = []\n        for receiver, is_async in receivers:\n            if isinstance(receiver, weakref.ReferenceType):\n                # Dereference the weak reference.\n                receiver = receiver()\n                if receiver is not None:\n                    if is_async:\n                        non_weak_async_receivers.append(receiver)\n                    else:\n                        non_weak_sync_receivers.append(receiver)\n            else:\n                if is_async:\n                    non_weak_async_receivers.append(receiver)\n                else:\n                    non_weak_sync_receivers.append(receiver)\n        return non_weak_sync_receivers, non_weak_async_receivers"
+        }
+      ]
+    }
+  ]
+}

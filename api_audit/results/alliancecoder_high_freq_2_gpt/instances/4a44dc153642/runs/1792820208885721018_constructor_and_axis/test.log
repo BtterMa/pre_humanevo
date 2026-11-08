@@ -1,0 +1,74 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a44dc153642/runs/1792820208885721018_constructor_and_axis/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a44dc153642/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 88 from C header, got 96 from PyObject
+Internet access disabled
+..F..............................................                        [100%]
+=================================== FAILURES ===================================
+_____________ TestAngles.test_earthlocation_geodetic_distribution ______________
+astropy/uncertainty/tests/test_containers.py:92: in test_earthlocation_geodetic_distribution
+    deloc = EarthLocation.from_geodetic(lon=self.dq, lat=self.dq, height=hq)
+astropy/coordinates/earth.py:326: in from_geodetic
+    xyz = geodetic.to_cartesian().get_xyz(xyz_axis=-1) << height.unit
+astropy/coordinates/representation/geodetic.py:84: in to_cartesian
+    xyz = erfa.gd2gce(
+../../../../../../.venv311/lib/python3.11/site-packages/erfa/core.py:16116: in gd2gce
+    xyz, c_retval = ufunc.gd2gce(a, f, elong, phi, height)
+E   TypeError: operand type(s) all returned NotImplemented from __array_ufunc__(<ufunc 'gd2gce'>, '__call__', <Quantity 6378137. m>, <Quantity 0.00335281>, <LongitudeDistribution [[ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.],
+E               [ 9., 10., 11., 12., 13., 14., 15., 16., 17.],
+E               [18., 19., 20., 21., 22., 23., 24., 25., 26.]] deg with n_samples=9>, <LatitudeDistribution [[ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.],
+E              [ 9., 10., 11., 12., 13., 14., 15., 16., 17.],
+E              [18., 19., 20., 21., 22., 23., 24., 25., 26.]] deg with n_samples=9>, <QuantityDistribution [[ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.],
+E              [ 9., 10., 11., 12., 13., 14., 15., 16., 17.],
+E              [18., 19., 20., 21., 22., 23., 24., 25., 26.]] km with n_samples=9>): 'Quantity', 'Quantity', 'LongitudeDistribution', 'LatitudeDistribution', 'QuantityDistribution'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/coordinates/tests/test_earth.py::TestInput::test_invalid_input
+PASSED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geocentric_distribution
+PASSED astropy/uncertainty/tests/test_distribution.py::test_init_scalar
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_angle_view_as_quantity
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype1
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype2
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_cannot_view_new_dtype
+PASSED astropy/uncertainty/tests/test_distribution.py::TestSetItemWithSelection::test_setitem
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistributionInit::test_init_via_structured_samples
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistributionInit::test_init_via_structured_distribution
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_init
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[-2]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[a]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[b]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_index_slice[1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_index_slice[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_field[a]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_field[b]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[-2]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[a]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[b]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_index_slice[1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_index_slice[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_field[a]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_field[b]
+FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geodetic_distribution
+1 failed, 48 passed, 86 deselected in 1.95s

@@ -1,0 +1,35 @@
+--- reference
++++ generated
+@@ -1,9 +1,25 @@
+ def _print_Derivative(self, expr):
+-    _f, (_var, _order) = expr.args
++    """Return a string representation of a derivative expression.
+ 
+-    if _order != 1:
+-        _second_arg = '{var}${order}'.format(var=self._print(_var),
+-                                             order=self._print(_order))
+-    else:
+-        _second_arg = '{var}'.format(var=self._print(_var))
+-    return 'diff({func_expr}, {sec_arg})'.format(func_expr=self._print(_f), sec_arg=_second_arg)
++    Parameters:
++        expr : Derivative
++            The derivative expression to be converted to a string.
++
++    Raises:
++        None
++
++    Returns:
++        str
++            A string representation of the derivative expression in the form of a 'diff' function call.
++    """
++    if not getattr(expr, "variable_count", None):
++        return "diff(%s)" % self._print(expr.expr)
++
++    args = [self._print(expr.expr)]
++    for var, count in expr.variable_count:
++        v = self._print(var)
++        if count == 1:
++            args.append(v)
++        else:
++            args.append("(%s, %s)" % (v, self._print(count)))
++    return "diff(%s)" % ", ".join(args)

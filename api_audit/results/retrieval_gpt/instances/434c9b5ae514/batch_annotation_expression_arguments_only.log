@@ -1,0 +1,96 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/434c9b5ae514/runs/1792809187304810839_annotation_expression_arguments_only/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93
+Creating test database for alias 'default' ('test_he_434c9b5ae514')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django'
+Importing application invalid_models_tests
+Importing application postgres_tests
+Importing application validation
+Importing application constraints
+Found 21 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, invalid_models_tests, messages, sessions, staticfiles, validation
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table validation_modeltovalidate
+    Creating table validation_uniquefieldsmodel
+    Creating table validation_custompkmodel
+    Creating table validation_uniquetogethermodel
+    Creating table validation_uniquefordatemodel
+    Creating table validation_custommessagesmodel
+    Creating table validation_author
+    Creating table validation_article
+    Creating table validation_post
+    Creating table validation_flexibledatepost
+    Creating table validation_uniqueerrorsmodel
+    Creating table validation_genericipaddresstestmodel
+    Creating table validation_genericipaddrunpackuniquetest
+    Creating table validation_uniquefuncconstraintmodel
+    Creating table validation_product
+    Creating table validation_childproduct
+    Creating table validation_uniqueconstraintproduct
+    Creating table validation_childuniqueconstraintproduct
+    Creating table validation_uniqueconstraintconditionproduct
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_childuniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_uniqueconstraintdeferrable
+    Creating table constraints_uniqueconstraintinclude
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_validate (constraints.tests.CheckConstraintTests) ... ok
+test_validate_boolean_expressions (constraints.tests.CheckConstraintTests) ... ok
+test_validate_rawsql_expressions_noop (constraints.tests.CheckConstraintTests) ... ok
+test_model_validation (constraints.tests.UniqueConstraintTests) ... ok
+test_model_validation_with_condition (constraints.tests.UniqueConstraintTests)
+Partial unique constraints are not ignored by ... ok
+test_validate (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_expression_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_check_constraint_raw_sql_check (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests) ... FAIL
+test_full_clean_with_check_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_check_constraints_on_child_model (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_check_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_unique_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_unique_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_partial_unique_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_partial_unique_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_validate (constraints.tests.BaseConstraintTests) ... ok
+test_default_violation_error_message (constraints.tests.BaseConstraintTests) ... ok
+test_custom_violation_error_message (constraints.tests.BaseConstraintTests) ... ok
+
+======================================================================
+FAIL: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/tests/postgres_tests/test_constraints.py", line 778, in test_validate_range_adjacent
+    constraint.validate(RangesModel, RangesModel(ints=(10, 20)))
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 126, in __exit__
+    next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/test/testcases.py", line 878, in _assert_raises_or_warns_cm
+    yield cm
+AssertionError: ValidationError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.161s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('test_he_434c9b5ae514')...

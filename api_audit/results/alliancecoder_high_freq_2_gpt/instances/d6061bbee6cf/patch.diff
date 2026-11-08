@@ -1,0 +1,182 @@
+diff --git a/sympy/codegen/pynodes.py b/sympy/codegen/pynodes.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/codegen/pynodes.py
+@@ -0,0 +1,10 @@
++from sympy.core import Tuple
++
++
++class List(Tuple):
++    """Represents a (frozen) (python) list (for code printing purposes)."""
++    def __eq__(self, other):
++        if isinstance(other, list):
++            return self == List(*other)
++        else:
++            return self.args == other
+diff --git a/sympy/printing/c.py b/sympy/printing/c.py
+--- a/sympy/printing/c.py
++++ b/sympy/printing/c.py
+@@ -480,6 +480,11 @@ def _get_math_macro_suffix(self, type_):
+         dflt = self.type_math_macro_suffixes.get(alias, '')
+         return self.type_math_macro_suffixes.get(type_, dflt)
+ 
++    def _print_Tuple(self, expr):
++        return '{'+', '.join(self._print(e) for e in expr)+'}'
++
++    _print_List = _print_Tuple
++
+     def _print_Type(self, type_):
+         self.headers.update(self.type_headers.get(type_, set()))
+         self.macros.update(self.type_macros.get(type_, set()))
+diff --git a/sympy/printing/codeprinter.py b/sympy/printing/codeprinter.py
+--- a/sympy/printing/codeprinter.py
++++ b/sympy/printing/codeprinter.py
+@@ -5,9 +5,11 @@
+ from sympy.core import Add, Expr, Mul, Pow, S, sympify, Float
+ from sympy.core.basic import Basic
+ from sympy.core.compatibility import default_sort_key
++from sympy.core.expr import UnevaluatedExpr
+ from sympy.core.function import Lambda
+ from sympy.core.mul import _keep_coeff
+ from sympy.core.symbol import Symbol
++from sympy.functions.elementary.complexes import re
+ from sympy.printing.str import StrPrinter
+ from sympy.printing.precedence import precedence, PRECEDENCE
+ 
+@@ -32,6 +34,14 @@ class AssignmentError(Exception):
+     pass
+ 
+ 
++def _convert_python_lists(arg):
++    if isinstance(arg, list):
++        from sympy.codegen.pynodes import List
++        return List(*(_convert_python_lists(e) for e in arg))
++    else:
++        return arg
++
++
+ class CodePrinter(StrPrinter):
+     """
+     The base class for code-printing subclasses.
+@@ -67,6 +77,10 @@ def __init__(self, settings=None):
+         if not hasattr(self, 'reserved_words'):
+             self.reserved_words = set()
+ 
++    def _handle_UnevaluatedExpr(self, expr):
++        return expr.replace(re, lambda arg: arg if isinstance(
++            arg, UnevaluatedExpr) and arg.args[0].is_real else re(arg))
++
+     def doprint(self, expr, assign_to=None):
+         """
+         Print the expression as code.
+@@ -101,6 +115,9 @@ def _handle_assign_to(expr, assign_to):
+             return Assignment(assign_to, expr)
+ 
+         expr = _handle_assign_to(expr, assign_to)
++        expr = _convert_python_lists(expr)
++        # Remove re(...) nodes due to UnevaluatedExpr.is_real always is None:
++        expr = self._handle_UnevaluatedExpr(expr)
+ 
+         # keep a set of expressions that are not strictly translatable to Code
+         # and number constants that must be declared and initialized
+diff --git a/sympy/printing/octave.py b/sympy/printing/octave.py
+--- a/sympy/printing/octave.py
++++ b/sympy/printing/octave.py
+@@ -307,6 +307,7 @@ def _print_list(self, expr):
+         return '{' + ', '.join(self._print(a) for a in expr) + '}'
+     _print_tuple = _print_list
+     _print_Tuple = _print_list
++    _print_List = _print_list
+ 
+ 
+     def _print_BooleanTrue(self, expr):
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -223,6 +223,9 @@ def _print_Limit(self, expr):
+     def _print_list(self, expr):
+         return "[%s]" % self.stringify(expr, ", ")
+ 
++    def _print_List(self, expr):
++        return self._print_list(expr)
++
+     def _print_MatrixBase(self, expr):
+         return expr._format_str(self)
+ 
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -11,6 +11,7 @@
+ import textwrap
+ import linecache
+ 
++from sympy.core.basic import Basic
+ from sympy.utilities.exceptions import SymPyDeprecationWarning
+ from sympy.core.compatibility import (is_sequence, iterable,
+     NotIterable)
+@@ -936,6 +937,29 @@ def _get_namespace(m):
+     else:
+         raise TypeError("Argument must be either a string, dict or module but it is: %s" % m)
+ 
++
++def _recursive_to_string(doprint, arg):
++    """Functions in lambdify accept both sympy types and non-sympy types such as python
++    lists and tuples. This method ensures that we only call the doprint method of the
++    printer with SymPy types (so that the printer safely can use SymPy-methods)."""
++    from sympy.matrices.common import MatrixOperations
++
++    if isinstance(arg, (Basic, MatrixOperations)):
++        return doprint(arg)
++    elif iterable(arg):
++        if isinstance(arg, list):
++            left, right = "[]"
++        elif isinstance(arg, tuple):
++            left, right = "()"
++        else:
++            raise NotImplementedError("unhandled type: %s, %s" % (type(arg), arg))
++        return left +', '.join(_recursive_to_string(doprint, e) for e in arg) + right
++    elif isinstance(arg, str):
++        return arg
++    else:
++        return doprint(arg)
++
++
+ def lambdastr(args, expr, printer=None, dummify=None):
+     """
+     Returns a string that can be evaluated to a lambda function.
+@@ -959,7 +983,7 @@ def lambdastr(args, expr, printer=None, dummify=None):
+     """
+     # Transforming everything to strings.
+     from sympy.matrices import DeferredVector
+-    from sympy import Dummy, sympify, Symbol, Function, flatten, Derivative, Basic
++    from sympy import Dummy, sympify, Symbol, Function, flatten, Derivative
+ 
+     if printer is not None:
+         if inspect.isfunction(printer):
+@@ -1047,7 +1071,7 @@ def flat_indexes(iterable):
+             pass
+         else:
+             expr = sub_expr(expr, dummies_dict)
+-    expr = lambdarepr(expr)
++    expr = _recursive_to_string(lambdarepr, expr)
+     return "lambda %s: (%s)" % (args, expr)
+ 
+ class _EvaluatorPrinter:
+@@ -1108,9 +1132,15 @@ def doprint(self, funcname, args, expr, *, cses=()):
+ 
+         funcbody.extend(unpackings)
+ 
+-        funcbody.extend(['{} = {}'.format(s, self._exprrepr(e)) for s, e in cses])
++        for s, e in cses:
++            if e is None:
++                funcbody.append('del {}'.format(s))
++            else:
++                funcbody.append('{} = {}'.format(s, self._exprrepr(e)))
++
++        str_expr = _recursive_to_string(self._exprrepr, expr)
++
+ 
+-        str_expr = self._exprrepr(expr)
+         if '\n' in str_expr:
+             str_expr = '({})'.format(str_expr)
+         funcbody.append('return {}'.format(str_expr))

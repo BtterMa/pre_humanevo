@@ -1,0 +1,45 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        7912100
+hash randomization: off
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/external/importtools.py:158: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if LooseVersion(modversion) < LooseVersion(min_module_version):
+sympy/plotting/tests/test_plot.py[9] 
+test_issue_17405 <string>:1: RuntimeWarning: invalid value encountered in double_scalars
+ok
+test_logplot_PR_16796 ok
+test_issue_16572 ok
+test_issue_11865 ok
+test_issue_11461 ok
+test_issue_11764 ok
+test_issue_13516 ok
+test_issue_20113 ok
+test_custom_coloring E                                                    [FAIL]
+
+
+________________________________________________________________________________
+____________ sympy/plotting/tests/test_plot.py:test_custom_coloring ____________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/plotting/tests/test_plot.py", line 706, in test_custom_coloring
+    plot(cos(x), line_color=lambda a: a)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/plotting/plot.py", line 1844, in plot
+    plots.show()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/plotting/plot.py", line 236, in show
+    self._backend = self.backend(self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/plotting/plot.py", line 1564, in __new__
+    matplotlib = import_module('matplotlib', min_module_version='1.1.0', catch=(RuntimeError,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8e612bd1f5d1/batch_source/sympy-284db64e44124856accce4abff75d2d8990c301d/sympy/external/importtools.py", line 158, in import_module
+    if LooseVersion(modversion) < LooseVersion(min_module_version):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/setuptools/_distutils/version.py", line 55, in __init__
+    warnings.warn(
+DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+
+=========== tests finished: 8 passed, 1 exceptions, in 5.95 seconds ============
+DO *NOT* COMMIT!

@@ -1,0 +1,30 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/runs/1792820379993966952_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        85499905
+hash randomization: off
+
+sympy/polys/domains/tests/test_domains.py[1] 
+test_gaussian_domains E                                                   [FAIL]
+
+
+________________________________________________________________________________
+_______ sympy/polys/domains/tests/test_domains.py:test_gaussian_domains ________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/tests/test_domains.py", line 791, in test_gaussian_domains
+    ZZ_I.gcd(a, b) == b
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py", line 300, in gcd
+    a, b = b, a % b
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py", line 167, in __mod__
+    qr = self.__divmod__(other)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py", line 136, in __divmod__
+    if other.real == 0 and other.imag == 0:
+AttributeError: 'GaussianInteger' object has no attribute 'real'
+
+=========== tests finished: 0 passed, 1 exceptions, in 0.37 seconds ============
+DO *NOT* COMMIT!

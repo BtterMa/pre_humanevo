@@ -1,0 +1,39 @@
+--- reference
++++ generated
+@@ -1,21 +1,19 @@
+ def Migration(cls):
+-    """
+-    Lazy load to avoid AppRegistryNotReady if installed apps import
+-    MigrationRecorder.
+-    """
+-    if cls._migration_class is None:
+-        class Migration(models.Model):
+-            app = models.CharField(max_length=255)
+-            name = models.CharField(max_length=255)
+-            applied = models.DateTimeField(default=now)
++    """Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder."""
++    from django.db import migrations
+ 
+-            class Meta:
+-                apps = Apps()
+-                app_label = 'migrations'
+-                db_table = 'django_migrations'
++    class Migration(migrations.Migration):
++        initial = True
+ 
+-            def __str__(self):
+-                return 'Migration %s for %s' % (self.name, self.app)
++        def __new__(cls_, *args, **kwargs):
++            return cls
+ 
+-        cls._migration_class = Migration
+-    return cls._migration_class
++        app = 'migrations'
++        name = 'Migration'
++        applied = None
++
++        class Meta:
++            app_label = 'migrations'
++            db_table = 'django_migrations'
++
++    return Migration

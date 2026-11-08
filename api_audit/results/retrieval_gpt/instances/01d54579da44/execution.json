@@ -1,0 +1,98 @@
+{
+  "instance_id": "01d54579da44",
+  "generation_count": 200,
+  "unique_generation_ids": 200,
+  "repo": "sympy/sympy",
+  "base_commit": "4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "commit_sha": "00687549a3c2079fde8839eb39c98a0b91171b2a",
+  "version_label": "1.10",
+  "python": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 17:57:12) \n[GCC 13.3.0]",
+  "source_archive_sha256": "547d49166c85399d82df84b8373374ec5c02ab8bf798836d44da1b56cd28091d",
+  "generation_file_sha256": "34257d1e659ce3482bff39646d9e1f837a7a9b36f7871aa5538d91ac57b34dc8",
+  "dataset_sha256": "2d90218f977fb83582017668cdd4c05f229de697010fd415a0062aecafe09551",
+  "source_directory": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/run-98lh4w69/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "test_paths": [
+    "sympy/polys/numberfields/tests/test_isomorphism.py",
+    "sympy/polys/numberfields/tests/test_minpoly.py",
+    "sympy/polys/numberfields/tests/test_numbers.py",
+    "sympy/utilities/tests/test_lambdify.py",
+    "sympy/utilities/tests/test_pickling.py"
+  ],
+  "stages": {
+    "test_only": {
+      "returncode": 1,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py"
+      ],
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/test_only.log",
+      "tail": "COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/../.venv/bin/python', 'bin/test', '-C', '--verbose', 'sympy/polys/numberfields/tests/test_isomorphism.py']\n============================= test process starts ==============================\nexecutable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/../.venv/bin/python  (3.9.23-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        52823260\nhash randomization: off\n\nsympy/polys/numberfields/tests/test_isomorphism.py[?]   Failed to import  [FAIL]\n\n________________________________________________________________________________\n /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/run-98lh4w69/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/tests/test_isomorphism.py \nTraceback (most recent call last):\n  File \"/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/run-98lh4w69/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/tests/test_isomorphism.py\", line 5, in <module>\n    from sympy.polys.numberfields.isomorphism import (\nModuleNotFoundError: No module named 'sympy.polys.numberfields.isomorphism'; 'sympy.polys.numberfields' is not a package\n\n=========== tests finished: 0 passed, 1 exceptions, in 0.07 seconds ============\nDO *NOT* COMMIT!\n"
+    },
+    "gold": {
+      "returncode": 0,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py",
+        "sympy/polys/numberfields/tests/test_minpoly.py",
+        "sympy/polys/numberfields/tests/test_numbers.py",
+        "sympy/utilities/tests/test_lambdify.py",
+        "sympy/utilities/tests/test_pickling.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py",
+        "sympy/polys/numberfields/tests/test_minpoly.py",
+        "sympy/polys/numberfields/tests/test_numbers.py",
+        "sympy/utilities/tests/test_lambdify.py",
+        "sympy/utilities/tests/test_pickling.py"
+      ],
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/gold.log",
+      "tail": "_scipy scipy not installed s\ntest_beta_scipy scipy not installed s\ntest_beta_math ok\ntest_betainc_scipy scipy not installed s\ntest_betainc_regularized_scipy scipy not installed s\ntest_numpy_special_math numpy not installed s\ntest_scipy_special_math scipy not installed s\ntest_cupy_array_arg CuPy not installed s\ntest_cupy_array_arg_using_numpy CuPy not installed s\ntest_cupy_dotproduct CuPy not installed s\ntest_lambdify_cse ok                                                        [OK]\n\nsympy/utilities/tests/test_pickling.py[42] \ntest_core_basic ok\ntest_core_Str ok\ntest_core_symbol ok\ntest_core_numbers ok\ntest_core_float_copy ok\ntest_core_relational ok\ntest_core_add ok\ntest_core_mul ok\ntest_core_power ok\ntest_core_function ok\ntest_core_undefinedfunctions ok\ntest_core_undefinedfunctions_fail f\ntest_core_interval ok\ntest_core_multidimensional ok\ntest_Singletons ok\ntest_functions ok\ntest_geometry ok\ntest_integrals ok\ntest_logic ok\ntest_matrices ok\ntest_ntheory ok\ntest_physics ok\ntest_plotting f\ntest_plotting2 f\ntest_pickling_polys_polytools ok\ntest_pickling_polys_polyclasses ok\ntest_pickling_polys_rings f\ntest_pickling_polys_fields ok\ntest_pickling_polys_elements ok\ntest_pickling_polys_domains ok\ntest_pickling_polys_orderings ok\ntest_pickling_polys_monomials ok\ntest_pickling_polys_errors ok\ntest_pickling_polys_rootoftools ok\ntest_printing ok\ntest_printing1 f\ntest_printing2 f\ntest_printing3 X\ntest_series ok\ntest_concrete ok\ntest_deprecation_warning ok\ntest_issue_18438 ok                                                         [OK]\n\n\n________________________________ xpassed tests _________________________________\nsympy/utilities/tests/test_pickling.py: test_printing3\n\n tests finished: 121 passed, 51 skipped, 6 expected to fail, \n1 expected to fail but passed, in 18.15 seconds \n"
+    },
+    "generated": {
+      "returncode": 0,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py",
+        "sympy/polys/numberfields/tests/test_minpoly.py",
+        "sympy/polys/numberfields/tests/test_numbers.py",
+        "sympy/utilities/tests/test_lambdify.py",
+        "sympy/utilities/tests/test_pickling.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/../.venv/bin/python",
+        "bin/test",
+        "-C",
+        "--verbose",
+        "sympy/polys/numberfields/tests/test_isomorphism.py",
+        "sympy/polys/numberfields/tests/test_minpoly.py",
+        "sympy/polys/numberfields/tests/test_numbers.py",
+        "sympy/utilities/tests/test_lambdify.py",
+        "sympy/utilities/tests/test_pickling.py"
+      ],
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/01d54579da44/generated.log",
+      "tail": "_scipy scipy not installed s\ntest_beta_scipy scipy not installed s\ntest_beta_math ok\ntest_betainc_scipy scipy not installed s\ntest_betainc_regularized_scipy scipy not installed s\ntest_numpy_special_math numpy not installed s\ntest_scipy_special_math scipy not installed s\ntest_cupy_array_arg CuPy not installed s\ntest_cupy_array_arg_using_numpy CuPy not installed s\ntest_cupy_dotproduct CuPy not installed s\ntest_lambdify_cse ok                                                        [OK]\n\nsympy/utilities/tests/test_pickling.py[42] \ntest_core_basic ok\ntest_core_Str ok\ntest_core_symbol ok\ntest_core_numbers ok\ntest_core_float_copy ok\ntest_core_relational ok\ntest_core_add ok\ntest_core_mul ok\ntest_core_power ok\ntest_core_function ok\ntest_core_undefinedfunctions ok\ntest_core_undefinedfunctions_fail f\ntest_core_interval ok\ntest_core_multidimensional ok\ntest_Singletons ok\ntest_functions ok\ntest_geometry ok\ntest_integrals ok\ntest_logic ok\ntest_matrices ok\ntest_ntheory ok\ntest_physics ok\ntest_plotting f\ntest_plotting2 f\ntest_pickling_polys_polytools ok\ntest_pickling_polys_polyclasses ok\ntest_pickling_polys_rings f\ntest_pickling_polys_fields ok\ntest_pickling_polys_elements ok\ntest_pickling_polys_domains ok\ntest_pickling_polys_orderings ok\ntest_pickling_polys_monomials ok\ntest_pickling_polys_errors ok\ntest_pickling_polys_rootoftools ok\ntest_printing ok\ntest_printing1 f\ntest_printing2 f\ntest_printing3 X\ntest_series ok\ntest_concrete ok\ntest_deprecation_warning ok\ntest_issue_18438 ok                                                         [OK]\n\n\n________________________________ xpassed tests _________________________________\nsympy/utilities/tests/test_pickling.py: test_printing3\n\n tests finished: 121 passed, 51 skipped, 6 expected to fail, \n1 expected to fail but passed, in 17.96 seconds \n"
+    }
+  },
+  "mpmath_version": "1.2.1",
+  "target_restored_to_gold": true
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "7b69759630f8",
+  "code": "def matrix_derive(expr, x):\n    \"\"\"Derive a matrix expression with respect to a variable. \"\"\"\n    try:\n        d = expr.diff(x)\n    except ValueError:\n        try:\n            from sympy import Function\n            d = Function('D')(expr, x)\n        except Exception:\n            d = None\n    return str(d)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7b69759630f8_7817",
+      "score": 0.5298060178756714,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.expr(self)` is a simple accessor that returns the underlying expression being differentiated, specifically the first positional argument stored in `self._args` (`self._args[0]`). Its purpose is to expose the base expression of a derivative object; it takes no additional inputs, produces that expression as output, and has no side effects. A visible constraint is that the derivative instance must have at least one argument in `_args`, since the method directly indexes position 0.",
+      "signature": "Derivative.expr(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/function.py",
+      "frequency": 4,
+      "source_code": "def expr(self):\n        return self._args[0]"
+    },
+    {
+      "api_id": "7b69759630f8_20354",
+      "score": 0.5106689929962158,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`D(f, x)` computes a symbolic derivative of expression `f` with respect to variable `x` by calling `f.diff(x)` and returning that result when supported. If differentiation raises a `ValueError` (e.g., derivative is not directly computable for that object), it falls back to returning an unevaluated symbolic derivative node `Function('D')(f, x)` instead of failing, so the function always yields either a concrete derivative expression or a symbolic placeholder with no external side effects.",
+      "signature": "def D(f, x)",
+      "package": "sympy.integrals.rubi.utility_function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/integrals/rubi/utility_function.py",
+      "frequency": 124,
+      "source_code": "def D(f, x):\n    try:\n        return f.diff(x)\n    except ValueError:\n        return Function('D')(f, x)"
+    },
+    {
+      "api_id": "7b69759630f8_7820",
+      "score": 0.47580578923225403,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.variable_count(self)` is a simple accessor that returns the stored sequence of variables associated with a derivative expression, specifically all elements of `self._args` except the first (`self._args[1:]`), where the first argument is implicitly treated as the differentiated expression itself; it takes no additional inputs beyond the instance, produces this sliced collection directly without transformation, and has no side effects, with the main constraint being that correctness depends on `_args` being ordered so index `0` is non-variable content and subsequent items represent derivative variables/count metadata.",
+      "signature": "Derivative.variable_count(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/function.py",
+      "frequency": 2,
+      "source_code": "def variable_count(self):\n        return self._args[1:]"
+    },
+    {
+      "api_id": "7b69759630f8_1484",
+      "score": 0.4727836847305298,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get the first derivative of the argument to Abs().",
+      "signature": "Abs.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.elementary.complexes",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/functions/elementary/complexes.py",
+      "frequency": 25,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Get the first derivative of the argument to Abs().\n\n        \"\"\"\n        if argindex == 1:\n            return sign(self.args[0])\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "7b69759630f8_2341",
+      "score": 0.46078458428382874,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.",
+      "signature": "SingularityFunction.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.singularity_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/functions/special/singularity_functions.py",
+      "frequency": 8,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        \"\"\"\n\n        if argindex == 1:\n            x = sympify(self.args[0])\n            a = sympify(self.args[1])\n            n = sympify(self.args[2])\n            if n == 0 or n == -1:\n                return self.func(x, a, n-1)\n            elif n.is_positive:\n                return n*self.func(x, a, n-1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "7b69759630f8_6568",
+      "score": 0.45345133543014526,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return whether a partial derivative symbol is required for printing\n\nThis requires checking how many free variables there are,\nfiltering out the ones that are integers. Some expressions don't have\nfree variables. In that case, check its variable list explicitly to\nget the context of the expression.",
+      "signature": "def requires_partial(expr)",
+      "package": "sympy.printing.conventions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/printing/conventions.py",
+      "frequency": 3,
+      "source_code": "def requires_partial(expr):\n    \"\"\"Return whether a partial derivative symbol is required for printing\n\n    This requires checking how many free variables there are,\n    filtering out the ones that are integers. Some expressions don't have\n    free variables. In that case, check its variable list explicitly to\n    get the context of the expression.\n    \"\"\"\n\n    if isinstance(expr, Derivative):\n        return requires_partial(expr.expr)\n\n    if not isinstance(expr.free_symbols, Iterable):\n        return len(set(expr.variables)) > 1\n\n    return sum(not s.is_integer for s in expr.free_symbols) > 1"
+    },
+    {
+      "api_id": "7b69759630f8_4676",
+      "score": 0.4501432180404663,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BooleanFunction.diff(self, *symbols, **assumptions)` creates and returns a symbolic derivative object of the boolean function with respect to the provided differentiation symbols, forwarding any derivative assumptions/options; if no `evaluate` option is supplied, it defaults to `True` so differentiation is evaluated immediately when possible. It does not mutate the original function and has no side effects beyond constructing `Derivative(self, *symbols, **assumptions)`.",
+      "signature": "BooleanFunction.diff(self, *symbols, **assumptions)",
+      "package": "sympy.logic.boolalg",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/logic/boolalg.py",
+      "frequency": 7,
+      "source_code": "def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return Derivative(self, *symbols, **assumptions)"
+    },
+    {
+      "api_id": "7b69759630f8_20288",
+      "score": 0.4455385208129883,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "If y not equal to x, y is easy to differentiate wrt x, and u divided by the derivative of y\nis free of x, DerivativeDivides[y,u,x] returns the quotient; else it returns False.",
+      "signature": "def DerivativeDivides(y, u, x)",
+      "package": "sympy.integrals.rubi.utility_function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/integrals/rubi/utility_function.py",
+      "frequency": 57,
+      "source_code": "def DerivativeDivides(y, u, x):\n    \"\"\"\n    If y not equal to x, y is easy to differentiate wrt x, and u divided by the derivative of y\n    is free of x, DerivativeDivides[y,u,x] returns the quotient; else it returns False.\n    \"\"\"\n    from matchpy import is_match\n    pattern0 = Pattern(Mul(a , b_), CustomConstraint(lambda a, b : FreeQ(a, b)))\n    def f1(y, u, x):\n        if PolynomialQ(y, x):\n            return PolynomialQ(u, x) and Exponent(u, x) == Exponent(y, x) - 1\n        else:\n            return EasyDQ(y, x)\n\n    if is_match(y, pattern0):\n        return False\n\n    elif f1(y, u, x):\n        v = D(y ,x)\n        if EqQ(v, 0):\n            return False\n        else:\n            v = Simplify(u/v)\n            if FreeQ(v, x):\n                return v\n            else:\n                return False\n    else:\n        return False"
+    },
+    {
+      "api_id": "7b69759630f8_7612",
+      "score": 0.4435005187988281,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return from the atoms of self those which are free symbols.\n\nFor most expressions, all symbols are free symbols. For some classes\nthis is not true. e.g. Integrals use Symbols for the dummy variables\nwhich are bound variables, so Integral has a method to return all\nsymbols except those. Derivative keeps track of symbols with respect\nto which it will perform a derivative; those are\nbound variables, too, so it has its own free_symbols method.\n\nAny other method that uses bound variables should implement a\nfree_symbols method.",
+      "signature": "Basic.free_symbols(self)",
+      "package": "sympy.core.basic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/basic.py",
+      "frequency": 26,
+      "source_code": "def free_symbols(self):\n        \"\"\"Return from the atoms of self those which are free symbols.\n\n        For most expressions, all symbols are free symbols. For some classes\n        this is not true. e.g. Integrals use Symbols for the dummy variables\n        which are bound variables, so Integral has a method to return all\n        symbols except those. Derivative keeps track of symbols with respect\n        to which it will perform a derivative; those are\n        bound variables, too, so it has its own free_symbols method.\n\n        Any other method that uses bound variables should implement a\n        free_symbols method.\"\"\"\n        return set().union(*[a.free_symbols for a in self.args])"
+    },
+    {
+      "api_id": "7b69759630f8_7691",
+      "score": 0.44178861379623413,
+      "matched_api_need": "def matrix_derive(expr, x)\n\\\"\\\"\\\"Derive a matrix expression with respect to a variable. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the derivative of a matrix expression with respect to a variable. \\n\\n\\nParameters:\\n    expr : str\\n        The matrix expression to differentiate.\\n    x : Symbol\\n        The variable with respect to which to differentiate.\\n\\n\\n Raises:\\n    None\\n\\n\\n Returns:\\n    str\\n        The derivative of the matrix expression with respect to the variable.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mul._eval_derivative_n_times(self, s, n)` computes the \\(n\\)-th derivative of a product using the generalized Leibniz rule: for a product with `m` factors, it distributes derivative orders across factors and sums the resulting terms with multinomial weights. It only applies this specialized logic when `s` is a plain symbol or undefined function application (`Symbol` or `AppliedUndef`); otherwise it defers to the superclass implementation to avoid problematic cases. For integer `n`, it explicitly enumerates all order partitions via `multinomial_coefficients_iterator`, multiplies each factor’s `arg.diff((s, k))`, scales by the multinomial coefficient, and returns an `Add` of all terms. For non-integer/symbolic `n`, it constructs a symbolic `Sum` over dummy indices `k1..k_{m-1}` with the last index as `n - sum(k_i)`, using factorial-based multinomial form and `Max(0, klast)` in the last derivative order, returning a formal summation expression rather than expanded terms.",
+      "signature": "Mul._eval_derivative_n_times(self, s, n)",
+      "package": "sympy.core.mul",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/mul.py",
+      "frequency": 2,
+      "source_code": "def _eval_derivative_n_times(self, s, n):\n        from sympy import Integer, factorial, prod, Sum, Max\n        from sympy.ntheory.multinomial import multinomial_coefficients_iterator\n        from .function import AppliedUndef\n        from .symbol import Symbol, symbols, Dummy\n        if not isinstance(s, AppliedUndef) and not isinstance(s, Symbol):\n            # other types of s may not be well behaved, e.g.\n            # (cos(x)*sin(y)).diff([[x, y, z]])\n            return super()._eval_derivative_n_times(s, n)\n        args = self.args\n        m = len(args)\n        if isinstance(n, (int, Integer)):\n            # https://en.wikipedia.org/wiki/General_Leibniz_rule#More_than_two_factors\n            terms = []\n            for kvals, c in multinomial_coefficients_iterator(m, n):\n                p = prod([arg.diff((s, k)) for k, arg in zip(kvals, args)])\n                terms.append(c * p)\n            return Add(*terms)\n        kvals = symbols(\"k1:%i\" % m, cls=Dummy)\n        klast = n - sum(kvals)\n        nfact = factorial(n)\n        e, l = (# better to use the multinomial?\n            nfact/prod(map(factorial, kvals))/factorial(klast)*\\\n            prod([args[t].diff((s, kvals[t])) for t in range(m-1)])*\\\n            args[-1].diff((s, Max(0, klast))),\n            [(k, 0, n) for k in kvals])\n        return Sum(e, *l)"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+--- reference
++++ generated
+@@ -1,25 +1,33 @@
+ def get_multi_comps(self, jd1, jd2):
+-    jd, remainder = two_sum(jd1, jd2)
+-    days = int(np.floor(jd))
+-    jd -= days
+-    jd += remainder
++    """Calculate multiple time components from Julian dates and fix overflow."""
++    total_days = float(jd1) + float(jd2)
+ 
+-    hours = int(np.floor(jd * 24.0))
+-    jd -= hours / 24.0
+-    mins = int(np.floor(jd * 1440.0))
+-    jd -= mins / 1440.0
+-    secs = np.round(jd * 86400.0, self.precision)
++    sign = "-" if total_days < 0 else ""
++    total_seconds = abs(total_days) * 86400.0
+ 
+-    comp_vals = [days, hours, mins, secs]
+-    if secs >= 60.0:
+-        self.fix_comp_vals_overflow(comp_vals)
++    day = int(total_seconds // 86400)
++    rem = total_seconds - day * 86400
+ 
+-    comps = [
+-        f"{comp_val}{name}"
+-        for comp_val, name in zip(comp_vals, ("d", "hr", "min", "s"))
+-        if comp_val != 0
++    hour = int(rem // 3600)
++    rem -= hour * 3600
++
++    minute = int(rem // 60)
++    second = rem - minute * 60
++
++    second = round(second, 9)
++    if second >= 60.0:
++        second -= 60.0
++        minute += 1
++    if minute >= 60:
++        minute -= 60
++        hour += 1
++    if hour >= 24:
++        hour -= 24
++        day += 1
++
++    return [
++        f"{sign}{day}",
++        f"{hour:02d}",
++        f"{minute:02d}",
++        f"{second:012.9f}",
+     ]
+-    if not comps:
+-        comps = ["0.0s"]
+-
+-    return comps

@@ -1,0 +1,123 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820188819172347_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991
+............                                                             [100%]
+==================================== PASSES ====================================
+______________________ test_change_level_logging_disabled ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  test_fixture:test_fixture.py:50 handler WARNING level
+CRITICAL test_fixture.baz:test_fixture.py:54 logger SUB_CRITICAL level
+_____________________ test_with_statement_logging_disabled _____________________
+------------------------------ Captured log call -------------------------------
+WARNING  test_fixture:test_fixture.py:168 handler WARNING level
+ERROR    test_fixture:test_fixture.py:169 handler ERROR level
+CRITICAL test_fixture:test_fixture.py:170 handler CRITICAL level
+CRITICAL test_fixture.baz:test_fixture.py:176 logger SUB_CRITICAL level
+____________________________ test_change_level_undo ____________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-10/test_change_level_undo0
+collected 2 items
+
+test_change_level_undo.py FF                                             [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test1 _____________________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x75e2aa00b130>
+
+    def test1(caplog):
+        caplog.set_level(logging.INFO)
+        # using + operator here so fnmatch_lines doesn't match the code in the traceback
+        logging.info('log from ' + 'test1')
+>       assert 0
+E       assert 0
+
+test_change_level_undo.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     root:test_change_level_undo.py:6 log from test1
+____________________________________ test2 _____________________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x75e2a9bab5e0>
+
+    def test2(caplog):
+        # using + operator here so fnmatch_lines doesn't match the code in the traceback
+        logging.info('log from ' + 'test2')
+>       assert 0
+E       assert 0
+
+test_change_level_undo.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED test_change_level_undo.py::test1 - assert 0
+FAILED test_change_level_undo.py::test2 - assert 0
+============================== 2 failed in 0.07s ===============================
+------------------------------ Captured log call -------------------------------
+INFO     root:test_change_level_undo.py:6 log from test1
+_______________________ test_change_disabled_level_undo ________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-10/test_change_disabled_level_undo0
+collected 2 items
+
+test_change_disabled_level_undo.py FF                                    [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test1 _____________________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x75e2a9cafd60>
+
+    def test1(caplog):
+        logging.disable(logging.CRITICAL)
+        caplog.set_level(logging.INFO)
+        # using + operator here so fnmatch_lines doesn't match the code in the traceback
+        logging.info('log from ' + 'test1')
+>       assert 0
+E       assert 0
+
+test_change_disabled_level_undo.py:8: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     root:test_change_disabled_level_undo.py:7 log from test1
+____________________________________ test2 _____________________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x75e2a9d02bb0>
+
+    def test2(caplog):
+        # using + operator here so fnmatch_lines doesn't match the code in the traceback
+        # use logging.warning because we need a level that will show up if logging.disabled
+        # isn't reset to ``CRITICAL`` after test1.
+        logging.warning('log from ' + 'test2')
+>       assert 0
+E       assert 0
+
+test_change_disabled_level_undo.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED test_change_disabled_level_undo.py::test1 - assert 0
+FAILED test_change_disabled_level_undo.py::test2 - assert 0
+============================== 2 failed in 0.02s ===============================
+------------------------------ Captured log call -------------------------------
+INFO     root:test_change_disabled_level_undo.py:7 log from test1
+____________________ test_change_level_undos_handler_level _____________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-10/test_change_level_undos_handler_level0
+collected 3 items
+
+test_change_level_undos_handler_level.py ...                             [100%]
+
+============================== 3 passed in 0.02s ===============================
+=========================== short test summary info ============================
+PASSED testing/logging/test_fixture.py::test_change_level_logging_disabled
+PASSED testing/logging/test_fixture.py::test_with_statement_logging_disabled
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[CRITICAL-40]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[ERROR-30]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[WARNING-20]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[INFO-10]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[DEBUG-0]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[NOTSET-0]
+PASSED testing/logging/test_fixture.py::test_force_enable_logging_level_string[NOTVALIDLEVEL-0]
+PASSED testing/logging/test_fixture.py::test_change_level_undo
+PASSED testing/logging/test_fixture.py::test_change_disabled_level_undo
+PASSED testing/logging/test_fixture.py::test_change_level_undos_handler_level
+12 passed, 14 deselected in 0.38s

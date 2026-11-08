@@ -1,0 +1,120 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/314f04b30f62/runs/1792808571304290112_domain_self_conversion/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4.4, pluggy-1.6.0 -- /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python
+cachedir: .pytest_cache
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+sympy/matrices/tests/test_domains.py::test_Matrix_rep_domain PASSED      [ 10%]
+sympy/matrices/tests/test_domains.py::test_Matrix_to_DM FAILED           [ 20%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain FAILED [ 30%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_flat_nz PASSED [ 40%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_Matrix PASSED [ 50%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_flat PASSED [ 60%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_from_list_flat PASSED [ 70%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_dok PASSED [ 80%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_from_dok PASSED [ 90%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_clear_denoms PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_Matrix_to_DM _______________________________
+
+    def test_Matrix_to_DM():
+    
+        M = Matrix([[1, 2], [3, 4]])
+        assert M.to_DM() == DMs([[1, 2], [3, 4]], ZZ)
+        assert M.to_DM() is not M._rep
+>       assert M.to_DM(field=True) == DMs([[1, 2], [3, 4]], QQ)
+
+sympy/matrices/tests/test_domains.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sympy/matrices/repmatrix.py:130: in to_DM
+    rep_dom = rep.choose_domain(**kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DomainMatrix({0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}, (2, 2), ZZ)
+opts = {'field': True}
+construct_domain = <function construct_domain at 0x7fcc6c90e670>
+rep = DomainMatrix({0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}, (2, 2), EXRAW)
+elements = [1, 2, 3, 4], data = (((0, 0), (0, 1), (1, 0), (1, 1)), (2, 2))
+K = QQ, elements_K = [MPQ(1,1), MPQ(2,1), MPQ(3,1), MPQ(4,1)]
+
+    def choose_domain(self, **opts):
+        """
+        Converts the domain of the object using the construct_domain method.
+        This method first converts the object to a sympy expression and extracts its elements and data.
+        Then, it constructs a new domain using the construct_domain function and applies it to the elements.
+        Finally, it reconstructs the object with the new domain and returns it.
+    
+        Parameters
+        ----------
+        **opts : keyword arguments
+            Additional options to pass to the construct_domain function.
+    
+        Returns
+        -------
+        object
+            The object with the new domain.
+        """
+        from sympy.polys.constructor import construct_domain
+    
+        rep = self.to_sympy()
+        elements, data = rep.to_flat_nz()
+    
+        K, elements_K = construct_domain(elements, **opts)
+>       rep_K = rep.from_flat_nz(elements_K, data)
+E       TypeError: from_flat_nz() missing 1 required positional argument: 'domain'
+
+sympy/polys/matrices/domainmatrix.py:460: TypeError
+_______________________ test_DomainMatrix_choose_domain ________________________
+
+    def test_DomainMatrix_choose_domain():
+        A = [[1, 2], [3, 0]]
+>       assert DM(A, QQ).choose_domain() == DM(A, ZZ)
+
+sympy/polys/matrices/tests/test_domainmatrix.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DomainMatrix([[1, 2], [3, 0]], (2, 2), QQ), opts = {}
+construct_domain = <function construct_domain at 0x7fcc6c90e670>
+rep = DomainMatrix([[1, 2], [3, 0]], (2, 2), EXRAW), elements = [1, 2, 3, 0]
+data = (2, 2), K = ZZ, elements_K = [1, 2, 3, 0]
+
+    def choose_domain(self, **opts):
+        """
+        Converts the domain of the object using the construct_domain method.
+        This method first converts the object to a sympy expression and extracts its elements and data.
+        Then, it constructs a new domain using the construct_domain function and applies it to the elements.
+        Finally, it reconstructs the object with the new domain and returns it.
+    
+        Parameters
+        ----------
+        **opts : keyword arguments
+            Additional options to pass to the construct_domain function.
+    
+        Returns
+        -------
+        object
+            The object with the new domain.
+        """
+        from sympy.polys.constructor import construct_domain
+    
+        rep = self.to_sympy()
+        elements, data = rep.to_flat_nz()
+    
+        K, elements_K = construct_domain(elements, **opts)
+>       rep_K = rep.from_flat_nz(elements_K, data)
+E       TypeError: from_flat_nz() missing 1 required positional argument: 'domain'
+
+sympy/polys/matrices/domainmatrix.py:460: TypeError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - TypeError: f...
+FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain
+========================= 2 failed, 8 passed in 1.11s ==========================

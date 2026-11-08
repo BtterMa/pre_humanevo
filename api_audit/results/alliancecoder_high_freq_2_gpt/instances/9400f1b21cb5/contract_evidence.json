@@ -1,0 +1,44 @@
+{
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "commit_sha": "abfbe7bbd5507d4b83fffaa6ad8bf161768fc7a1",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "from_format",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 77,
+          "qualified_name": "from_format",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    from_format = UnifiedReadWriteMethod(CosmologyFromFormat)\n    to_format = UnifiedReadWriteMethod(CosmologyToFormat)\n\n    # Unified I/O read and write methods\n    read = UnifiedReadWriteMethod(CosmologyRead)\n    write = UnifiedReadWriteMethod(CosmologyWrite)\n\n    # Parameters\n    __parameters__ = ()\n    __all_parameters__ = ()\n\n    # ---------------------------------------------------------------\n\n    def __init_subclass__(cls):\n        super().__init_subclass__()\n\n        # -------------------\n        # Parameters\n\n        # Get parameters that are still Parameters, either in this class or above.\n        parameters = []\n        derived_parameters = []\n        for n in cls.__parameters__:\n            p = getattr(cls, n)\n            if isinstance(p, Parameter):\n                derived_parameters.append(n) if p.derived else parameters.append(n)\n\n        # Add new parameter definitions\n        for n, v in cls.__dict__.items():\n            if n in parameters or n.startswith(\"_\") or not isinstance(v, Parameter):\n                continue\n            derived_parameters.append(n) if v.derived else parameters.append(n)\n\n        # reorder to match signature\n        ordered = [parameters.pop(parameters.index(n))\n                   for n in cls._init_signature.parameters.keys()\n                   if n in parameters]\n        parameters = ordered + parameters  # place \"unordered\" at the end\n        cls.__parameters__ = tuple(parameters)\n        cls.__all_parameters__ = cls.__parameters__ + tuple(derived_parameters)\n\n        # -------------------\n        # register as a Cosmology subclass\n        _COSMOLOGY_CLASSES[cls.__qualname__] = cls\n"
+        }
+      ]
+    },
+    {
+      "symbol": "_CosmologyWrapper",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/funcs/comparison.py",
+          "relative_path": "astropy/cosmology/funcs/comparison.py",
+          "line": 40,
+          "qualified_name": "_CosmologyWrapper",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class _CosmologyWrapper:\n    \"\"\"\n    A private wrapper class to hide things from :mod:`numpy`.\n    This should never be exposed to the user.\n    \"\"\"\n\n    __slots__ = (\"wrapped\", )\n    # Use less memory and speed up initilization.\n\n    _cantbroadcast: Tuple[type, ...] = (table.Row, table.Table)\n    \"\"\"\n    Have to deal with things that do not broadcast well. e.g.\n    `~astropy.table.Row` cannot be used in an array, even if ``dtype=object``\n    and will raise a segfault when used in a `numpy.ufunc`.\n    \"\"\"\n\n    wrapped: Any\n\n    def __init__(self, wrapped: Any) -> None:\n        self.wrapped = wrapped\n\n\n# TODO! when py3.9+ use @functools.partial(np.frompyfunc, nin=2, nout=1)\n# TODO! https://github.com/numpy/numpy/issues/9477 segfaults on astropy.row\n# and np.vectorize can't coerce table to dtypes\ndef _wrap_to_ufunc(nin: int, nout: int) -> Callable[[_CompFnT], np.ufunc]:\n    def wrapper(pyfunc: _CompFnT) -> np.ufunc:\n        ufunc = np.frompyfunc(pyfunc, 2, 1)\n        return ufunc\n    return wrapper\n\n\n@_wrap_to_ufunc(2, 1)\ndef _parse_format(cosmo: Any, format: _FormatType, /,) -> Cosmology:\n    \"\"\"Parse Cosmology-like input into Cosmologies, given a format hint.\n\n    Parameters\n    ----------\n    cosmo : |Cosmology|-like, positional-only\n        |Cosmology| to parse.\n    format : bool or None or str, positional-only\n        Whether to allow, before equivalence is checked, the object to be\n        converted to a |Cosmology|. This allows, e.g. a |Table| to be equivalent\n        to a |Cosmology|. `False` (default) will not allow conversion. `True` or\n        `None` will, and will use the auto-identification to try to infer the",
+          "constructors": [
+            {
+              "line": 58,
+              "signature": "def __init__(self, wrapped: Any)",
+              "excerpt": "    def __init__(self, wrapped: Any) -> None:\n        self.wrapped = wrapped"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

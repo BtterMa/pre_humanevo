@@ -1,0 +1,75 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/runs/1792820096401550160_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django'
+Importing application invalid_models_tests
+Importing application basic
+Importing application migrations
+Importing application field_defaults
+Importing application schema
+Found 38 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, basic, contenttypes, field_defaults, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table basic_article
+    Creating table basic_featuredarticle
+    Creating table basic_selfref
+    Creating table basic_primarykeywithdefault
+    Creating table basic_primarykeywithdbdefault
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/runs/1792820096401550160_generated/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/runtests.py", line 770, in <module>
+    failures = django_tests(
+               ^^^^^^^^^^^^^
+  File "tests/runtests.py", line 429, in django_tests
+    failures = test_runner.run_tests(test_labels)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/test/runner.py", line 1037, in run_tests
+    old_config = self.setup_databases(
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/test/runner.py", line 939, in setup_databases
+    return _setup_databases(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/test/utils.py", line 203, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/creation.py", line 78, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/base.py", line 458, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/base.py", line 106, in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/commands/migrate.py", line 321, in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/commands/migrate.py", line 483, in sync_apps
+    editor.create_model(model)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py", line 460, in create_model
+    sql, params = self.table_sql(model)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py", line 218, in table_sql
+    definition, extra_params = self.column_sql(model, field)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py", line 365, in column_sql
+    " ".join(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py", line 301, in _iter_column_sql
+    default_sql, default_params = self.db_default_sql(field)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py", line 411, in db_default_sql
+    compiler = self.query.get_compiler(connection=self.connection)
+               ^^^^^^^^^^
+AttributeError: 'DatabaseSchemaEditor' object has no attribute 'query'

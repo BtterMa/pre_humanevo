@@ -1,0 +1,52 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/runs/1792820061125885656_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django'
+Importing application migrations
+Found 2 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/runs/1792820061125885656_generated/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 766, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 425, in django_tests
+    failures = test_runner.run_tests(test_labels)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/test/runner.py", line 1052, in run_tests
+    old_config = self.setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/test/runner.py", line 948, in setup_databases
+    return _setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/test/utils.py", line 220, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/base/creation.py", line 78, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/core/management/__init__.py", line 198, in call_command
+    return command.execute(*args, **defaults)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/core/management/base.py", line 448, in execute
+    output = self.handle(*args, **options)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/core/management/base.py", line 96, in wrapper
+    res = handle_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/core/management/commands/migrate.py", line 314, in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/core/management/commands/migrate.py", line 476, in sync_apps
+    editor.create_model(model)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/base/schema.py", line 441, in create_model
+    sql, params = self.table_sql(model)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/base/schema.py", line 209, in table_sql
+    self.deferred_sql.append(self._create_unique_sql(model, fields))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/base/schema.py", line 1583, in _create_unique_sql
+    name = self._unique_constraint_name(table, columns, quote=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/base/schema.py", line 1608, in _unique_constraint_name
+    return IndexName(table, columns, "_uniq", self._create_index_name, name)
+TypeError: __init__() takes 5 positional arguments but 6 were given

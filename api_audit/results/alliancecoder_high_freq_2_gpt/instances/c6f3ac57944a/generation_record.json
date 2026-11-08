@@ -1,0 +1,122 @@
+{
+  "instance_id": "c6f3ac57944a",
+  "code": "def allows_group_by_selected_pks_on_model(self, model):\n    if not self.allows_group_by_selected_pks:\n        return False\n    return model._meta.managed and not model._meta.proxy",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "c6f3ac57944a_4088",
+      "score": 0.3393724262714386,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Provide the chance to do any preprocessing or validation before being\nadded to the query.\n\nArguments:\n * query: the backend query implementation\n * allow_joins: boolean allowing or denying use of joins\n   in this query\n * reuse: a set of reusable joins for multijoins\n * summarize: a terminal aggregate clause\n * for_save: whether this expression about to be used in a save or update\n\nReturn: an Expression to be added to the query.",
+      "signature": "BaseExpression.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        \"\"\"\n        Provide the chance to do any preprocessing or validation before being\n        added to the query.\n\n        Arguments:\n         * query: the backend query implementation\n         * allow_joins: boolean allowing or denying use of joins\n           in this query\n         * reuse: a set of reusable joins for multijoins\n         * summarize: a terminal aggregate clause\n         * for_save: whether this expression about to be used in a save or update\n\n        Return: an Expression to be added to the query.\n        \"\"\"\n        c = self.copy()\n        c.is_summary = summarize\n        c.set_source_expressions([\n            expr.resolve_expression(query, allow_joins, reuse, summarize)\n            if expr else None\n            for expr in c.get_source_expressions()\n        ])\n        return c"
+    },
+    {
+      "api_id": "c6f3ac57944a_5200",
+      "score": 0.2934649884700775,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ManyToManyRel.__init__` initializes metadata for a many-to-many relationship by delegating common relation setup (`field`, target model `to`, `related_name`, `related_query_name`, and `limit_choices_to`) to its superclass, then storing many-to-many-specific options: `through`, `through_fields`, `symmetrical`, and `db_constraint`. It enforces two constraints via `ValueError`: you cannot provide a custom `through` model while also setting `db_constraint=False`, and you cannot set `through_fields` unless a `through` model is supplied. The method returns no value and primarily mutates instance state by assigning these validated attributes.",
+      "signature": "ManyToManyRel.__init__(self, field, to, related_name = None, related_query_name = None, limit_choices_to = None, symmetrical = True, through = None, through_fields = None, db_constraint = True)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/fields/reverse_related.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, field, to, related_name=None, related_query_name=None,\n                 limit_choices_to=None, symmetrical=True, through=None,\n                 through_fields=None, db_constraint=True):\n        super().__init__(\n            field, to,\n            related_name=related_name,\n            related_query_name=related_query_name,\n            limit_choices_to=limit_choices_to,\n        )\n\n        if through and not db_constraint:\n            raise ValueError(\"Can't supply a through model and db_constraint=False\")\n        self.through = through\n\n        if through_fields and not through:\n            raise ValueError(\"Cannot specify through_fields without a through model\")\n        self.through_fields = through_fields\n\n        self.symmetrical = symmetrical\n        self.db_constraint = db_constraint"
+    },
+    {
+      "api_id": "c6f3ac57944a_3623",
+      "score": 0.29153114557266235,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Model.pk` is a property alias for a model instance’s primary key value, exposing getter/setter behavior through `_get_pk_val` and `_set_pk_val`. Its purpose is to provide a uniform way to read or assign the object’s primary key regardless of the concrete primary key field name. The key input is the assigned value when setting (`model.pk = value`), and the output when reading is the current primary key value (`model.pk`). Side effects of setting include updating the underlying primary key field on the instance via the setter logic; constraints and validation behavior depend on the internal `_set_pk_val`/`_get_pk_val` implementations.",
+      "signature": "Model.pk",
+      "package": "django.db.models.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/base.py",
+      "frequency": 6,
+      "source_code": "pk = property(_get_pk_val, _set_pk_val)"
+    },
+    {
+      "api_id": "c6f3ac57944a_4211",
+      "score": 0.28592929244041443,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.as_sql()` renders a SQL fragment for a conditional `WHEN` expression by first validating backend support via `connection.ops.check_expression_support(self)`, then compiling its `condition` and `result` subexpressions with the provided `compiler`. It accepts `compiler`, `connection`, an optional `template`, and arbitrary `extra_context`; `extra_context` is used as the template parameter map and is populated with `'condition'` and `'result'` SQL strings. The method concatenates bind parameters from both compiled parts in order (condition params first, then result params), chooses the passed `template` or falls back to `self.template`, and returns a tuple of `(formatted_sql_string, sql_params_list)`. Important constraints: the final template must contain placeholders compatible with keys in the context (notably `condition` and `result`), and backend expression support is enforced before compilation.",
+      "signature": "When.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        connection.ops.check_expression_support(self)\n        template_params = extra_context\n        sql_params = []\n        condition_sql, condition_params = compiler.compile(self.condition)\n        template_params['condition'] = condition_sql\n        sql_params.extend(condition_params)\n        result_sql, result_params = compiler.compile(self.result)\n        template_params['result'] = result_sql\n        sql_params.extend(result_params)\n        template = template or self.template\n        return template % template_params, sql_params"
+    },
+    {
+      "api_id": "c6f3ac57944a_3835",
+      "score": 0.28513625264167786,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Indicate that the next filter call and the one following that should\nbe treated as a single filter. This is only important when it comes to\ndetermining when to reuse tables for many-to-many filters. Required so\nthat we can filter naturally on the results of related managers.\n\nThis doesn't return a clone of the current QuerySet (it returns\n\"self\"). The method is only used internally and should be immediately\nfollowed by a filter() that does create a clone.",
+      "signature": "QuerySet._next_is_sticky(self)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 3,
+      "source_code": "def _next_is_sticky(self):\n        \"\"\"\n        Indicate that the next filter call and the one following that should\n        be treated as a single filter. This is only important when it comes to\n        determining when to reuse tables for many-to-many filters. Required so\n        that we can filter naturally on the results of related managers.\n\n        This doesn't return a clone of the current QuerySet (it returns\n        \"self\"). The method is only used internally and should be immediately\n        followed by a filter() that does create a clone.\n        \"\"\"\n        self._sticky_filter = True\n        return self"
+    },
+    {
+      "api_id": "c6f3ac57944a_1714",
+      "score": 0.2826294004917145,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return an iterable of models.\n\nBy default, the following models aren't included:\n\n- auto-created models for many-to-many relations without\n  an explicit intermediate table,\n- models that have been swapped out.\n\nSet the corresponding keyword argument to True to include such models.\nKeyword arguments aren't documented; they're a private API.",
+      "signature": "AppConfig.get_models(self, include_auto_created = False, include_swapped = False)",
+      "package": "django.apps.config",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/apps/config.py",
+      "frequency": 2,
+      "source_code": "def get_models(self, include_auto_created=False, include_swapped=False):\n        \"\"\"\n        Return an iterable of models.\n\n        By default, the following models aren't included:\n\n        - auto-created models for many-to-many relations without\n          an explicit intermediate table,\n        - models that have been swapped out.\n\n        Set the corresponding keyword argument to True to include such models.\n        Keyword arguments aren't documented; they're a private API.\n        \"\"\"\n        self.apps.check_models_ready()\n        for model in self.models.values():\n            if model._meta.auto_created and not include_auto_created:\n                continue\n            if model._meta.swapped and not include_swapped:\n                continue\n            yield model"
+    },
+    {
+      "api_id": "c6f3ac57944a_6475",
+      "score": 0.28213798999786377,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Combine a list of subexpressions into a single expression, using\nthe provided connecting operator. This is required because operators\ncan vary between backends (e.g., Oracle with %% and &) and between\nsubexpression types (e.g., date expressions).",
+      "signature": "BaseDatabaseOperations.combine_expression(self, connector, sub_expressions)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def combine_expression(self, connector, sub_expressions):\n        \"\"\"\n        Combine a list of subexpressions into a single expression, using\n        the provided connecting operator. This is required because operators\n        can vary between backends (e.g., Oracle with %% and &) and between\n        subexpression types (e.g., date expressions).\n        \"\"\"\n        conn = ' %s ' % connector\n        return conn.join(sub_expressions)"
+    },
+    {
+      "api_id": "c6f3ac57944a_3627",
+      "score": 0.2780308723449707,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Save the current instance. Override this in a subclass if you want to\ncontrol the saving process.\n\nThe 'force_insert' and 'force_update' parameters can be used to insist\nthat the \"save\" must be an SQL insert or update (or equivalent for\nnon-SQL backends), respectively. Normally, they should not be set.",
+      "signature": "Model.save(self, force_insert = False, force_update = False, using = None, update_fields = None)",
+      "package": "django.db.models.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/base.py",
+      "frequency": 3,
+      "source_code": "def save(self, force_insert=False, force_update=False, using=None,\n             update_fields=None):\n        \"\"\"\n        Save the current instance. Override this in a subclass if you want to\n        control the saving process.\n\n        The 'force_insert' and 'force_update' parameters can be used to insist\n        that the \"save\" must be an SQL insert or update (or equivalent for\n        non-SQL backends), respectively. Normally, they should not be set.\n        \"\"\"\n        # Ensure that a model instance without a PK hasn't been assigned to\n        # a ForeignKey or OneToOneField on this model. If the field is\n        # nullable, allowing the save() would result in silent data loss.\n        for field in self._meta.concrete_fields:\n            # If the related field isn't cached, then an instance hasn't\n            # been assigned and there's no need to worry about this check.\n            if field.is_relation and field.is_cached(self):\n                obj = getattr(self, field.name, None)\n                if not obj:\n                    continue\n                # A pk may have been assigned manually to a model instance not\n                # saved to the database (or auto-generated in a case like\n                # UUIDField), but we allow the save to proceed and rely on the\n                # database to raise an IntegrityError if applicable. If\n                # constraints aren't supported by the database, there's the\n                # unavoidable risk of data corruption.\n                if obj.pk is None:\n                    # Remove the object from a related instance cache.\n                    if not field.remote_field.multiple:\n                        field.remote_field.delete_cached_value(obj)\n                    raise ValueError(\n                        \"save() prohibited to prevent data loss due to \"\n                        \"unsaved related object '%s'.\" % field.name\n                    )\n                elif getattr(self, field.attname) is None:\n                    # Use pk from related object if it has been saved after\n                    # an assignment.\n                    setattr(self, field.attname, obj.pk)\n                # If the relationship's pk/to_field was changed, clear the\n                # cached relationship.\n                if getattr(obj, field.target_field.attname) != getattr(self, field.attname):\n                    field.delete_cached_value(self)\n\n        using = using or router.db_for_write(self.__class__, instance=self)\n        if force_insert and (force_update or update_fields):\n            raise ValueError(\"Cannot force both insert and updating in model saving.\")\n\n        deferred_fields = self.get_deferred_fields()\n        if update_fields is not None:\n            # If update_fields is empty, skip the save. We do also check for\n            # no-op saves later on for inheritance cases. This bailout is\n            # still needed for skipping signal sending.\n            if not update_fields:\n                return\n\n            update_fields = frozenset(update_fields)\n            field_names = set()\n\n            for field in self._meta.fields:\n                if not field.primary_key:\n                    field_names.add(field.name)\n\n                    if field.name != field.attname:\n                        field_names.add(field.attname)\n\n            non_model_fields = update_fields.difference(field_names)\n\n            if non_model_fields:\n                raise ValueError(\"The following fields do not exist in this \"\n                                 \"model or are m2m fields: %s\"\n                                 % ', '.join(non_model_fields))\n\n        # If saving to the same database, and this model is deferred, then\n        # automatically do an \"update_fields\" save on the loaded fields.\n        elif not force_insert and deferred_fields and using == self._state.db:\n            field_names = set()\n            for field in self._meta.concrete_fields:\n                if not field.primary_key and not hasattr(field, 'through'):\n                    field_names.add(field.attname)\n            loaded_fields = field_names.difference(deferred_fields)\n            if loaded_fields:\n                update_fields = frozenset(loaded_fields)\n\n        self.save_base(using=using, force_insert=force_insert,\n                       force_update=force_update, update_fields=update_fields)"
+    },
+    {
+      "api_id": "c6f3ac57944a_4318",
+      "score": 0.2717493176460266,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Manager` is a Django model manager class that directly inherits all manager/query capabilities from `BaseManager.from_queryset(QuerySet)` without adding custom methods or behavior. Its purpose is to expose a manager backed by the project’s custom `QuerySet` type, so key inputs are whatever standard manager/queryset operations accept (e.g., filter criteria, annotations, ordering), and outputs are standard Django `QuerySet` objects or model instances depending on the called method. It has no explicit side effects beyond normal ORM database interactions and no additional constraints visible in this definition.",
+      "signature": "Manager pass",
+      "package": "django.db.models.manager",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/manager.py",
+      "frequency": 2,
+      "source_code": "class Manager(BaseManager.from_queryset(QuerySet)):\n    pass"
+    },
+    {
+      "api_id": "c6f3ac57944a_3809",
+      "score": 0.26746922731399536,
+      "matched_api_need": "def allows_group_by_selected_pks_on_model(self, model)\n\\\"\\\"\\\"Check if the database backend allows GROUP BY on selected primary keys for a given model.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if the database backend allows grouping by selected primary keys on a given model.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model to check.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nbool\\n    True if the backend allows grouping by selected primary keys on the model, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a new QuerySet instance with the args ANDed to the existing\nset.",
+      "signature": "QuerySet.filter(self, *args, **kwargs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 5,
+      "source_code": "def filter(self, *args, **kwargs):\n        \"\"\"\n        Return a new QuerySet instance with the args ANDed to the existing\n        set.\n        \"\"\"\n        self._not_support_combined_queries('filter')\n        return self._filter_or_exclude(False, *args, **kwargs)"
+    }
+  ]
+}

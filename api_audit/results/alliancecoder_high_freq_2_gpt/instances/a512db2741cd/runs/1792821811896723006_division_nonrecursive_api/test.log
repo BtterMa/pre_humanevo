@@ -1,0 +1,47 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/runs/1792821811896723006_division_nonrecursive_api/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        46178722
+hash randomization: off
+
+sympy/polys/matrices/tests/test_domainmatrix.py[2] 
+test_DomainMatrix_scalarmul ok
+test_DomainMatrix_truediv E                                               [FAIL]
+
+sympy/polys/matrices/tests/test_domainscalar.py[18] 
+test_DomainScalar___new__ ok
+test_DomainScalar_new ok
+test_DomainScalar_repr ok
+test_DomainScalar_from_sympy ok
+test_DomainScalar_to_domain ok
+test_DomainScalar_convert_to ok
+test_DomainScalar_unify ok
+test_DomainScalar_add ok
+test_DomainScalar_sub ok
+test_DomainScalar_mul ok
+test_DomainScalar_floordiv ok
+test_DomainScalar_mod ok
+test_DomainScalar_divmod ok
+test_DomainScalar_pow ok
+test_DomainScalar_pos ok
+test_DomainScalar_eq ok
+test_DomainScalar_isZero ok
+test_DomainScalar_isOne ok                                                  [OK]
+
+
+________________________________________________________________________________
+__ sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv ___
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/tests/test_domainmatrix.py", line 558, in test_DomainMatrix_truediv
+    assert A / lamda == DomainMatrix([[QQ(2, 3), QQ(4, 3)], [QQ(2), QQ(8, 3)]], (2, 2), QQ)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py", line 796, in __truediv__
+    return A.mul(1 / lamda)
+TypeError: unsupported operand type(s) for /: 'int' and 'DomainScalar'
+
+=========== tests finished: 19 passed, 1 exceptions, in 0.20 seconds ===========
+DO *NOT* COMMIT!

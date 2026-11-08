@@ -1,0 +1,235 @@
+{
+  "base_commit": "c80194d7a9bdace718a40147af6e2b5e45630d59",
+  "commit_sha": "9bbe4e9c42dd5f03a591cfc06ec3783c4649e28a",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "__truediv__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 792,
+          "qualified_name": "DomainMatrix.__truediv__",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __truediv__(A, lamda):\n        \"\"\" Method for Scalar Divison\"\"\"\n        if isinstance(lamda, int):\n            lamda = DomainScalar(ZZ(lamda), ZZ)\n\n        if not isinstance(lamda, DomainScalar):\n            return NotImplemented\n\n        A, lamda = A.to_field().unify(lamda)\n        if lamda.element == lamda.domain.zero:\n            raise ZeroDivisionError\n        if lamda.element == lamda.domain.one:\n            return A.to_field()\n\n        return A.mul(1 / lamda.element)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/expr.py",
+          "relative_path": "sympy/core/expr.py",
+          "line": 261,
+          "qualified_name": "Expr.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        denom = Pow(other, S.NegativeOne)\n        if self is S.One:\n            return denom\n        else:\n            return Mul(self, denom)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 1326,
+          "qualified_name": "PolyElement.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(p1, p2):\n        ring = p1.ring\n\n        if not p2:\n            raise ZeroDivisionError(\"polynomial division\")\n        elif isinstance(p2, ring.dtype):\n            if p2.is_monomial:\n                return p1*(p2**(-1))\n            else:\n                return p1.quo(p2)\n        elif isinstance(p2, PolyElement):\n            if isinstance(ring.domain, PolynomialRing) and ring.domain.ring == p2.ring:\n                pass\n            elif isinstance(p2.ring.domain, PolynomialRing) and p2.ring.domain.ring == ring:\n                return p2.__rtruediv__(p1)\n            else:\n                return NotImplemented\n\n        try:\n            p2 = ring.domain_new(p2)\n        except CoercionFailed:\n            return NotImplemented\n        else:\n            return p1.quo_ground(p2)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 761,
+          "qualified_name": "Number.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.NaN:\n                return S.NaN\n            elif other is S.Infinity or other is S.NegativeInfinity:\n                return S.Zero\n        return AtomicExpr.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 1313,
+          "qualified_name": "Float.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and other != 0 and global_parameters.evaluate:\n            rhs, prec = other._as_mpf_op(self._prec)\n            return Float._new(mlib.mpf_div(self._mpf_, rhs, prec, rnd), prec)\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 1751,
+          "qualified_name": "Rational.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if global_parameters.evaluate:\n            if isinstance(other, Integer):\n                if self.p and other.p == S.Zero:\n                    return S.ComplexInfinity\n                else:\n                    return Rational(self.p, self.q*other.p, igcd(self.p, other.p))\n            elif isinstance(other, Rational):\n                return Rational(self.p*other.q, self.q*other.p, igcd(self.p, other.p)*igcd(self.q, other.q))\n            elif isinstance(other, Float):\n                return self*(1/other)\n            else:\n                return Number.__truediv__(self, other)\n        return Number.__truediv__(self, other)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2897,
+          "qualified_name": "Infinity.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.Infinity or \\\n                other is S.NegativeInfinity or \\\n                    other is S.NaN:\n                return S.NaN\n            if other.is_extended_nonnegative:\n                return self\n            return S.NegativeInfinity\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3063,
+          "qualified_name": "NegativeInfinity.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.Infinity or \\\n                other is S.NegativeInfinity or \\\n                    other is S.NaN:\n                return S.NaN\n            if other.is_extended_nonnegative:\n                return self\n            return S.Infinity\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3242,
+          "qualified_name": "NaN.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        return self\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/fields.py",
+          "relative_path": "sympy/polys/fields.py",
+          "line": 527,
+          "qualified_name": "FracElement.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(f, g):\n        \"\"\"Computes quotient of fractions ``f`` and ``g``. \"\"\"\n        field = f.field\n\n        if not g:\n            raise ZeroDivisionError\n        elif isinstance(g, field.dtype):\n            return f.new(f.numer*g.denom, f.denom*g.numer)\n        elif isinstance(g, field.ring.dtype):\n            return f.new(f.numer, f.denom*g)\n        else:\n            if isinstance(g, FracElement):\n                if isinstance(field.domain, FractionField) and field.domain.field == g.field:\n                    pass\n                elif isinstance(g.field.domain, FractionField) and g.field.domain.field == field:\n                    return g.__rtruediv__(f)\n                else:\n                    return NotImplemented\n            elif isinstance(g, PolyElement):\n                if isinstance(field.domain, PolynomialRing) and field.domain.ring == g.ring:\n                    pass\n                else:\n                    return g.__rtruediv__(f)\n\n        op, g_numer, g_denom = f._extract_ground(g)\n\n        if op == 1:\n            return f.new(f.numer, f.denom*g_numer)\n        elif not op:\n            return NotImplemented\n        else:\n            return f.new(f.numer*g_denom, f.denom*g_numer)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/sets/setexpr.py",
+          "relative_path": "sympy/sets/setexpr.py",
+          "line": 74,
+          "qualified_name": "SetExpr.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        return _setexpr_apply_operation(set_div, self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/calculus/util.py",
+          "relative_path": "sympy/calculus/util.py",
+          "line": 1205,
+          "qualified_name": "AccumulationBounds.__truediv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Expr):\n            if isinstance(other, AccumBounds):\n                if other.min.is_positive or other.max.is_negative:\n                    return self * AccumBounds(1/other.max, 1/other.min)\n\n                if (self.min.is_extended_nonpositive and self.max.is_extended_nonnegative and\n                    other.min.is_extended_nonpositive and other.max.is_extended_nonnegative):\n                    if self.min.is_zero and other.min.is_zero:\n                        return AccumBounds(0, oo)\n                    if self.max.is_zero and other.min.is_zero:\n                        return AccumBounds(-oo, 0)\n                    return AccumBounds(-oo, oo)\n\n                if self.max.is_extended_negative:\n                    if other.min.is_extended_negative:\n                        if other.max.is_zero:\n                            return AccumBounds(self.max / other.min, oo)\n                        if other.max.is_extended_positive:\n                            # the actual answer is a Union of AccumBounds,\n                            # Union(AccumBounds(-oo, self.max/other.max),\n                            #       AccumBounds(self.max/other.min, oo))\n                            return AccumBounds(-oo, oo)\n\n                    if other.min.is_zero and other.max.is_extended_positive:\n                        return AccumBounds(-oo, self.max / other.max)\n\n                if self.min.is_extended_positive:\n                    if other.min.is_extended_negative:\n                        if other.max.is_zero:\n                            return AccumBounds(-oo, self.min / other.min)\n                        if other.max.is_extended_positive:\n                            # the actual answer is a Union of AccumBounds,\n                            # Union(AccumBounds(-oo, self.min/other.min),\n                            #       AccumBounds(self.min/other.max, oo))\n                            return AccumBounds(-oo, oo)\n\n                    if other.min.is_zero and other.max.is_extended_positive:\n                        return AccumBounds(self.min / other.max, oo)\n\n            elif other.is_extended_real:\n                if other is S.Infinity or other is S.NegativeInfinity:\n                    if self == AccumBounds(-oo, oo):\n                        return AccumBounds(-oo, oo)\n                    if self.max is S.Infinity:"
+        }
+      ]
+    },
+    {
+      "symbol": "mul",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 698,
+          "qualified_name": "DomainMatrix.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def mul(A, b):\n        r\"\"\"\n        Performs term by term multiplication for the second DomainMatrix\n        w.r.t first DomainMatrix. Returns a DomainMatrix whose rows are\n        list of DomainMatrix matrices created after term by term multiplication.\n\n        Parameters\n        ==========\n\n        A, B: DomainMatrix\n            matrices to multiply term-wise\n\n        Returns\n        =======\n\n        DomainMatrix\n            DomainMatrix after term by term multiplication\n\n        Examples\n        ========\n\n        >>> from sympy import ZZ\n        >>> from sympy.polys.matrices import DomainMatrix\n        >>> A = DomainMatrix([\n        ...    [ZZ(1), ZZ(2)],\n        ...    [ZZ(3), ZZ(4)]], (2, 2), ZZ)\n        >>> B = DomainMatrix([\n        ...    [ZZ(1), ZZ(1)],\n        ...    [ZZ(0), ZZ(1)]], (2, 2), ZZ)\n\n        >>> A.mul(B)\n        DomainMatrix([[DomainMatrix([[1, 1], [0, 1]], (2, 2), ZZ),\n        DomainMatrix([[2, 2], [0, 2]], (2, 2), ZZ)],\n        [DomainMatrix([[3, 3], [0, 3]], (2, 2), ZZ),\n        DomainMatrix([[4, 4], [0, 4]], (2, 2), ZZ)]], (2, 2), ZZ)\n\n        See Also\n        ========\n\n        matmul\n\n        \"\"\"\n        return A.from_rep(A.rep.mul(b))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/mul.py",
+          "relative_path": "sympy/core/mul.py",
+          "line": 1181,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        mul = Mul(*terms) if len(terms) > 1 else terms[0]\n        return wildcard.matches(mul)\n\n    @staticmethod\n    def _matches_get_other_nodes(dictionary, nodes, node_ind):\n        \"\"\"Find other wildcards that may have already been matched.\"\"\"\n        other_node_inds = []\n        for ind in dictionary:\n            if nodes[ind] == nodes[node_ind]:\n                other_node_inds.append(ind)\n        return other_node_inds\n\n    @staticmethod\n    def _combine_inverse(lhs, rhs):\n        \"\"\"\n        Returns lhs/rhs, but treats arguments like symbols, so things\n        like oo/oo return 1 (instead of a nan) and ``I`` behaves like\n        a symbol instead of sqrt(-1).\n        \"\"\"\n        from sympy.simplify.simplify import signsimp\n        from .symbol import Dummy\n        if lhs == rhs:\n            return S.One\n\n        def check(l, r):\n            if l.is_Float and r.is_comparable:\n                # if both objects are added to 0 they will share the same \"normalization\"\n                # and are more likely to compare the same. Since Add(foo, 0) will not allow\n                # the 0 to pass, we use __add__ directly.\n                return l.__add__(0) == r.evalf().__add__(0)\n            return False\n        if check(lhs, rhs) or check(rhs, lhs):\n            return S.One\n        if any(i.is_Pow or i.is_Mul for i in (lhs, rhs)):\n            # gruntz and limit wants a literal I to not combine\n            # with a power of -1\n            d = Dummy('I')\n            _i = {S.ImaginaryUnit: d}\n            i_ = {d: S.ImaginaryUnit}\n            a = lhs.xreplace(_i).as_powers_dict()\n            b = rhs.xreplace(_i).as_powers_dict()\n            blen = len(b)\n            for bi in tuple(b.keys()):\n                if bi in a:\n                    a[bi] -= b.pop(bi)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/mul.py",
+          "relative_path": "sympy/core/mul.py",
+          "line": 1997,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "mul = AssocOpDispatcher('mul')\n\n\ndef prod(a, start=1):\n    \"\"\"Return product of elements of a. Start with int 1 so if only\n       ints are included then an int result is returned.\n\n    Examples\n    ========\n\n    >>> from sympy import prod, S\n    >>> prod(range(3))\n    0\n    >>> type(_) is int\n    True\n    >>> prod([S(2), 3])\n    6\n    >>> _.is_Integer\n    True\n\n    You can start the product at something other than 1:\n\n    >>> prod([1, 2], 3)\n    6\n\n    \"\"\"\n    return reduce(operator.mul, a, start)\n\n\ndef _keep_coeff(coeff, factors, clear=True, sign=False):\n    \"\"\"Return ``coeff*factors`` unevaluated if necessary.\n\n    If ``clear`` is False, do not keep the coefficient as a factor\n    if it can be distributed on a single factor such that one or\n    more terms will still have integer coefficients.\n\n    If ``sign`` is True, allow a coefficient of -1 to remain factored out.\n\n    Examples\n    ========\n\n    >>> from sympy.core.mul import _keep_coeff\n    >>> from sympy.abc import x, y\n    >>> from sympy import S\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/expr.py",
+          "relative_path": "sympy/core/expr.py",
+          "line": 3547,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            mul=True, log=True, multinomial=True, basic=True, **hints):\n        \"\"\"\n        Expand an expression using hints.\n\n        See the docstring of the expand() function in sympy.core.function for\n        more information.\n\n        \"\"\"\n        from sympy.simplify.radsimp import fraction\n\n        hints.update(power_base=power_base, power_exp=power_exp, mul=mul,\n           log=log, multinomial=multinomial, basic=basic)\n\n        expr = self\n        if hints.pop('frac', False):\n            n, d = [a.expand(deep=deep, modulus=modulus, **hints)\n                    for a in fraction(self)]\n            return n/d\n        elif hints.pop('denom', False):\n            n, d = fraction(self)\n            return n/d.expand(deep=deep, modulus=modulus, **hints)\n        elif hints.pop('numer', False):\n            n, d = fraction(self)\n            return n.expand(deep=deep, modulus=modulus, **hints)/d\n\n        # Although the hints are sorted here, an earlier hint may get applied\n        # at a given node in the expression tree before another because of how\n        # the hints are applied.  e.g. expand(log(x*(y + z))) -> log(x*y +\n        # x*z) because while applying log at the top level, log and mul are\n        # applied at the deeper level in the tree so that when the log at the\n        # upper level gets applied, the mul has already been applied at the\n        # lower level.\n\n        # Additionally, because hints are only applied once, the expression\n        # may not be expanded all the way.   For example, if mul is applied\n        # before multinomial, x*(x + 1)**2 won't be expanded all the way.  For\n        # now, we just use a special case to make multinomial run before mul,\n        # so that at least polynomials will be expanded all the way.  In the\n        # future, smarter heuristics should be applied.\n        # TODO: Smarter heuristics\n\n        def _expand_hint_key(hint):\n            \"\"\"Make multinomial come before mul\"\"\"\n            if hint == 'mul':\n                return 'mulz'"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/power.py",
+          "relative_path": "sympy/core/power.py",
+          "line": 1645,
+          "qualified_name": "Pow._eval_nseries.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def mul(d1, d2):\n            res = {}\n            for e1, e2 in product(d1, d2):\n                ex = e1 + e2\n                if ex < maxpow:\n                    res[ex] = res.get(ex, S.Zero) + d1[e1]*d2[e2]\n            return res\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 498,
+          "qualified_name": "PolyRing.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def mul(self, *objs):\n        \"\"\"\n        Multiply a sequence of polynomials or containers of polynomials.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.rings import ring\n        >>> from sympy.polys.domains import ZZ\n\n        >>> R, x = ring(\"x\", ZZ)\n        >>> R.mul([ x**2 + 2*i + 3 for i in range(4) ])\n        x**8 + 24*x**6 + 206*x**4 + 744*x**2 + 945\n        >>> _.factor_list()\n        (1, [(x**2 + 3, 1), (x**2 + 5, 1), (x**2 + 7, 1), (x**2 + 9, 1)])\n\n        \"\"\"\n        p = self.one\n\n        for obj in objs:\n            if is_sequence(obj, include=GeneratorType):\n                p *= self.mul(*obj)\n            else:\n                p *= obj\n\n        return p\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/function.py",
+          "relative_path": "sympy/core/function.py",
+          "line": 2509,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        mul=True, log=True, multinomial=True, basic=True, **hints):\n    r\"\"\"\n    Expand an expression using methods given as hints.\n\n    Explanation\n    ===========\n\n    Hints evaluated unless explicitly set to False are:  ``basic``, ``log``,\n    ``multinomial``, ``mul``, ``power_base``, and ``power_exp`` The following\n    hints are supported but not applied unless set to True:  ``complex``,\n    ``func``, and ``trig``.  In addition, the following meta-hints are\n    supported by some or all of the other hints:  ``frac``, ``numer``,\n    ``denom``, ``modulus``, and ``force``.  ``deep`` is supported by all\n    hints.  Additionally, subclasses of Expr may define their own hints or\n    meta-hints.\n\n    The ``basic`` hint is used for any special rewriting of an object that\n    should be done automatically (along with the other hints like ``mul``)\n    when expand is called. This is a catch-all hint to handle any sort of\n    expansion that may not be described by the existing hint names. To use\n    this hint an object should override the ``_eval_expand_basic`` method.\n    Objects may also define their own expand methods, which are not run by\n    default.  See the API section below.\n\n    If ``deep`` is set to ``True`` (the default), things like arguments of\n    functions are recursively expanded.  Use ``deep=False`` to only expand on\n    the top level.\n\n    If the ``force`` hint is used, assumptions about variables will be ignored\n    in making the expansion.\n\n    Hints\n    =====\n\n    These hints are run by default\n\n    mul\n    ---\n\n    Distributes multiplication over addition:\n\n    >>> from sympy import cos, exp, sin\n    >>> from sympy.abc import x, y, z\n    >>> (y*(x + z)).expand(mul=True)\n    x*y + y*z"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/printing/glsl.py",
+          "relative_path": "sympy/printing/glsl.py",
+          "line": 339,
+          "qualified_name": "GLSLPrinter._print_Mul.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def mul(a,b):\n            # return self.known_functions['mul']+'(%s, %s)' % (a,b)\n            return self._print_Function_with_args('mul', (a,b))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/exprtools.py",
+          "relative_path": "sympy/core/exprtools.py",
+          "line": 462,
+          "qualified_name": "Factors.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def mul(self, other):  # Factors\n        \"\"\"Return Factors of ``self * other``.\n\n        Examples\n        ========\n\n        >>> from sympy.core.exprtools import Factors\n        >>> from sympy.abc import x, y, z\n        >>> a = Factors((x*y**2).as_powers_dict())\n        >>> b = Factors((x*y/z).as_powers_dict())\n        >>> a.mul(b)\n        Factors({x: 2, y: 3, z: -1})\n        >>> a*b\n        Factors({x: 2, y: 3, z: -1})\n        \"\"\"\n        if not isinstance(other, Factors):\n            other = Factors(other)\n        if any(f.is_zero for f in (self, other)):\n            return Factors(S.Zero)\n        factors = dict(self.factors)\n\n        for factor, exp in other.factors.items():\n            if factor in factors:\n                exp = factors[factor] + exp\n\n                if not exp:\n                    del factors[factor]\n                    continue\n\n            factors[factor] = exp\n\n        return Factors(factors)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/exprtools.py",
+          "relative_path": "sympy/core/exprtools.py",
+          "line": 864,
+          "qualified_name": "Term.mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def mul(self, other):  # Term\n        coeff = self.coeff*other.coeff\n        numer = self.numer.mul(other.numer)\n        denom = self.denom.mul(other.denom)\n\n        numer, denom = numer.normal(denom)\n\n        return Term(coeff, numer, denom)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/matrices/common.py",
+          "relative_path": "sympy/matrices/common.py",
+          "line": 2072,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "               mul=True, log=True, multinomial=True, basic=True, **hints):\n        \"\"\"Apply core.function.expand to each entry of the matrix.\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> from sympy.matrices import Matrix\n        >>> Matrix(1, 1, [x*(x+1)])\n        Matrix([[x*(x + 1)]])\n        >>> _.expand()\n        Matrix([[x**2 + x]])\n\n        \"\"\"\n        return self.applyfunc(lambda x: x.expand(\n            deep, modulus, power_base, power_exp, mul, log, multinomial, basic,\n            **hints))\n\n    @property\n    def H(self):\n        \"\"\"Return Hermite conjugate.\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix, I\n        >>> m = Matrix((0, 1 + I, 2, 3))\n        >>> m\n        Matrix([\n        [    0],\n        [1 + I],\n        [    2],\n        [    3]])\n        >>> m.H\n        Matrix([[0, 1 - I, 2, 3]])\n\n        See Also\n        ========\n\n        conjugate: By-element conjugation\n        sympy.matrices.matrices.MatrixBase.D: Dirac conjugation\n        \"\"\"\n        return self.T.C\n\n    def permute(self, perm, orientation='rows', direction='forward'):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/ntheory/factor_.py",
+          "relative_path": "sympy/ntheory/factor_.py",
+          "line": 2623,
+          "qualified_name": "mul",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        mul = 1\n        while n > 1:\n            n, r = divmod(n, b)\n            if r == 0:\n                return 0\n            mul *= r\n        n = mul\n    return n"
+        }
+      ]
+    }
+  ]
+}

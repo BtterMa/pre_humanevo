@@ -1,0 +1,84 @@
+--- reference
++++ generated
+@@ -1,59 +1,28 @@
+ def louche(ghi, solar_zenith, datetime_or_doy, max_zenith=90):
+-    """
+-    Determine DNI and DHI from GHI using the Louche model.
++    """Determine DNI and DHI from GHI using the Louche model."""
++    I0 = get_extra_radiation(datetime_or_doy)
++    kt = clearness_index(ghi, solar_zenith, I0, min_cos_zenith=0.065, max_clearness_index=1)
++    z = np.array(kt)
+ 
+-    Parameters
+-    ----------
+-    ghi : numeric
+-        Global horizontal irradiance. [W/m^2]
++    # Louche polynomial for beam clearness index
++    k_b = (-10.627 * z**5 + 15.307 * z**4 - 5.205 * z**3 +
++           0.994 * z**2 - 0.059 * z + 0.002)
+ 
+-    solar_zenith : numeric
+-        True (not refraction-corrected) zenith angles in decimal
+-        degrees. Angles must be >=0 and <=90.
++    k_b = np.where((z > 0) & (z <= 1), k_b, 0)
++    k_b = np.maximum(k_b, 0)
+ 
+-    datetime_or_doy : numeric, pandas.DatetimeIndex
+-        Day of year or array of days of year e.g.
+-        pd.DatetimeIndex.dayofyear, or pd.DatetimeIndex.
++    dni = k_b * I0
++    dni = np.where(np.asarray(solar_zenith) > max_zenith, 0, dni)
++    dni = np.maximum(dni, 0)
+ 
+-    Returns
+-    -------
+-    data: OrderedDict or DataFrame
+-        Contains the following keys/columns:
++    dhi = np.asarray(ghi) - dni * tools.cosd(solar_zenith)
++    dhi = np.maximum(dhi, 0)
+ 
+-            * ``dni``: the modeled direct normal irradiance in W/m^2.
+-            * ``dhi``: the modeled diffuse horizontal irradiance in
+-              W/m^2.
+-            * ``kt``: Ratio of global to extraterrestrial irradiance
+-              on a horizontal plane.
+-
+-    References
+-    -------
+-    .. [1] Louche A, Notton G, Poggi P, Simonnot G. Correlations for direct
+-       normal and global horizontal irradiation on a French Mediterranean site.
+-       Solar Energy 1991;46:261-6. :doi:`10.1016/0038-092X(91)90072-5`
+-
+-    """
+-
+-    I0 = get_extra_radiation(datetime_or_doy)
+-
+-    Kt = clearness_index(ghi, solar_zenith, I0)
+-
+-    kb = -10.627*Kt**5 + 15.307*Kt**4 - 5.205 * \
+-        Kt**3 + 0.994*Kt**2 - 0.059*Kt + 0.002
+-    dni = kb*I0
+-    dhi = ghi - dni*tools.cosd(solar_zenith)
+-
+-    bad_values = (solar_zenith > max_zenith) | (ghi < 0) | (dni < 0)
+-    dni = np.where(bad_values, 0, dni)
+-    # ensure that closure relationship remains valid
+-    dhi = np.where(bad_values, ghi, dhi)
+-
+-    data = OrderedDict()
+-    data['dni'] = dni
+-    data['dhi'] = dhi
+-    data['kt'] = Kt
+-
+-    if isinstance(datetime_or_doy, pd.DatetimeIndex):
+-        data = pd.DataFrame(data, index=datetime_or_doy)
+-
+-    return data
++    if isinstance(ghi, pd.Series):
++        out = pd.DataFrame(index=ghi.index)
++        out['dni'] = dni
++        out['dhi'] = dhi
++        out['kt'] = kt
++        return out
++    else:
++        return OrderedDict([('dni', dni), ('dhi', dhi), ('kt', kt)])

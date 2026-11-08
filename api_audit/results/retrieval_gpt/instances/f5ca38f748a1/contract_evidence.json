@@ -1,0 +1,20 @@
+{
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_parse_formats",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/f5ca38f748a1/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/funcs/comparison.py",
+          "relative_path": "astropy/cosmology/funcs/comparison.py",
+          "line": 120,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _parse_formats(*cosmos: object, format: _FormatsT) -> ndarray:\n    \"\"\"Parse Cosmology-like to |Cosmology|, using provided formats.\n\n    ``format`` is broadcast to match the shape of the cosmology arguments. Note\n    that the cosmology arguments are not broadcast against ``format``, so it\n    cannot determine the output shape.\n\n    Parameters\n    ----------\n    *cosmos : |Cosmology|-like\n        The objects to compare. Must be convertible to |Cosmology|, as specified\n        by the corresponding ``format``.\n\n    format : bool or None or str or array-like thereof, positional-only\n        Whether to allow, before equivalence is checked, the object to be\n        converted to a |Cosmology|. This allows, e.g. a |Table| to be equivalent\n        to a |Cosmology|. `False` (default) will not allow conversion. `True` or\n        `None` will, and will use the auto-identification to try to infer the\n        correct format. A `str` is assumed to be the correct format to use when\n        converting. Note ``format`` is broadcast as an object array to match the\n        shape of ``cosmos`` so ``format`` cannot determine the output shape.\n\n    Raises\n    ------\n    TypeError\n        If any in ``cosmos`` is not a |Cosmology| and the corresponding\n        ``format`` equals `False`.\n    \"\"\"\n    formats = np.broadcast_to(np.array(format, dtype=object), len(cosmos))\n    # parse each cosmo & format\n\n    # Have to deal with things that do not broadcast well.\n    # astropy.row cannot be used in an array, even if dtype=object\n    # and will raise a segfault when used in a ufunc.\n    towrap = (isinstance(cosmo, _CosmologyWrapper._cantbroadcast) for cosmo in cosmos)\n    wcosmos = [c if not wrap else _CosmologyWrapper(c) for c, wrap in zip(cosmos, towrap)]\n\n    return _parse_format(wcosmos, formats)\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "base_commit": "cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_get_expression_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py",
+          "relative_path": "django/contrib/postgres/constraints.py",
+          "line": 36,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _get_expression_sql(self, compiler, connection, query):\n        expressions = []\n        for expression, operator in self.expressions:\n            if isinstance(expression, str):\n                expression = F(expression)\n            if isinstance(expression, F):\n                expression = expression.resolve_expression(query=query, simple_col=True)\n            else:\n                expression = expression.resolve_expression(query=query)\n            sql, params = expression.as_sql(compiler, connection)\n            expressions.append('%s WITH %s' % (sql % params, operator))\n        return expressions\n"
+        }
+      ]
+    },
+    {
+      "symbol": "_get_condition_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py",
+          "relative_path": "django/contrib/postgres/constraints.py",
+          "line": 49,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _get_condition_sql(self, compiler, schema_editor, query):\n        if self.condition is None:\n            return None\n        where = query.build_where(self.condition)\n        sql, params = where.as_sql(compiler, schema_editor.connection)\n        return sql % tuple(schema_editor.quote_value(p) for p in params)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/indexes.py",
+          "relative_path": "django/db/models/indexes.py",
+          "line": 40,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _get_condition_sql(self, model, schema_editor):\n        if self.condition is None:\n            return None\n        query = Query(model=model)\n        query.add_q(self.condition)\n        compiler = query.get_compiler(connection=schema_editor.connection)\n        # Only the WhereNode is of interest for the partial index.\n        sql, params = query.where.as_sql(compiler=compiler, connection=schema_editor.connection)\n        # BaseDatabaseSchemaEditor does the same map on the params, but since\n        # it's handled outside of that class, the work is done here.\n        return sql % tuple(map(schema_editor.quote_value, params))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/constraints.py",
+          "relative_path": "django/db/models/constraints.py",
+          "line": 79,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _get_condition_sql(self, model, schema_editor):\n        if self.condition is None:\n            return None\n        query = Query(model=model)\n        where = query.build_where(self.condition)\n        compiler = query.get_compiler(connection=schema_editor.connection)\n        sql, params = where.as_sql(compiler, schema_editor.connection)\n        return sql % tuple(schema_editor.quote_value(p) for p in params)\n"
+        }
+      ]
+    }
+  ]
+}

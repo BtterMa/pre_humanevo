@@ -1,0 +1,87 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_launch_copy_api_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django'
+Importing application check_framework
+Importing application migrations
+Importing application model_indexes
+Importing application constraints
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, check_framework, constraints, contenttypes, messages, migrations, model_indexes, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table check_framework_simplemodel
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table model_indexes_book
+    Creating table model_indexes_childmodel1
+    Creating table model_indexes_childmodel2
+    Creating table constraints_product
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/utils.py", line 86, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/sqlite3/base.py", line 394, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: index %(app_label)s_%(class)s_idx already exists
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_launch_copy_api_only.py", line 16, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 558, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 308, in django_tests
+    failures = test_runner.run_tests(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/test/runner.py", line 648, in run_tests
+    old_config = self.setup_databases(aliases=databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/test/runner.py", line 571, in setup_databases
+    return _setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/test/utils.py", line 169, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/base/creation.py", line 67, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/core/management/__init__.py", line 160, in call_command
+    return command.execute(*args, **defaults)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/core/management/base.py", line 369, in execute
+    output = self.handle(*args, **options)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/core/management/base.py", line 83, in wrapped
+    res = handle_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/core/management/commands/migrate.py", line 202, in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/core/management/commands/migrate.py", line 340, in sync_apps
+    self.stdout.write("    Running deferred SQL...\n")
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/sqlite3/schema.py", line 35, in __exit__
+    super().__exit__(exc_type, exc_value, traceback)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/base/schema.py", line 111, in __exit__
+    self.execute(sql)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/base/schema.py", line 138, in execute
+    cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/utils.py", line 68, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/utils.py", line 77, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/utils.py", line 86, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/utils.py", line 86, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969/django/db/backends/sqlite3/base.py", line 394, in execute
+    return Database.Cursor.execute(self, query, params)
+django.db.utils.OperationalError: index %(app_label)s_%(class)s_idx already exists

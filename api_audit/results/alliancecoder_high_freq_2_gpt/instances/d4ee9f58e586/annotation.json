@@ -1,0 +1,401 @@
+{
+  "instance_id": "d4ee9f58e586",
+  "generation_line": 123,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf",
+  "function_name": "def _group_contains(self,exc_group: BaseExceptionGroup[BaseException],expected_exception: Union[Type[BaseException], Tuple[Type[BaseException], ...]],match: Union[str, Pattern[str], None],target_depth: Optional[int] = None,current_depth: int = 1,) -> bool:",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 18,
+  "generated_target_calls": 16,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "ExceptionInfo._stringify_exception",
+      "root_cause": "调用不存在的项目匹配 helper。",
+      "evidence": "exception_stringify_api：退出码0，16次目标调用；递归深度与其他逻辑未改。",
+      "api_symbols": [
+        "_stringify_exception"
+      ],
+      "code_needles": [
+        "self._check_match"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/generated.py",
+          "line": 32,
+          "text": "        if self._check_match(exc, match):"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/contract_evidence.json",
+      "failed_tests": [
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_match",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_unlimited_depth",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_at_depth_1",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_specific_depth"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820188406296665_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/controls.json",
+      "experiments": [
+        {
+          "stage": "exception_stringify_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/exception_stringify_api.py",
+          "returncode": 0,
+          "target_calls": 16,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792821205830391288_exception_stringify_api/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "ExceptionInfo 没有 _check_match；仅替换成该版本的异常字符串 API 与正则检查，原测试通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.879,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820187515797545_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_source/pytest-6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820187515797545_gold/test.log",
+      "selection": [
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_specific_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_specific_depth"
+          ]
+        ]
+      ],
+      "target_calls": 18,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820187515797545_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 166 deselected in 0.42s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.568,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820188406296665_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_source/pytest-6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820188406296665_generated/test.log",
+      "selection": [
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_specific_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_specific_depth"
+          ]
+        ]
+      ],
+      "target_calls": 16,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820188406296665_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_match",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_unlimited_depth",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_at_depth_1",
+        "FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_specific_depth"
+      ],
+      "test_summary_lines": [
+        "5 failed, 7 passed, 166 deselected in 1.13s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "exception_stringify_api": {
+      "returncode": 0,
+      "seconds": 0.84,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792821205830391288_exception_stringify_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_source/pytest-6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792821205830391288_exception_stringify_api/test.log",
+      "selection": [
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_type_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_type_specific_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_unlimited_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_at_depth_1"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_doesnt_contain_exception_match_past_depth"
+          ]
+        ],
+        [
+          "testing/code/test_excinfo.py",
+          [
+            "TestGroupContains",
+            "test_contains_exception_match_specific_depth"
+          ]
+        ]
+      ],
+      "target_calls": 16,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792821205830391288_exception_stringify_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 166 deselected in 0.42s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/exception_stringify_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_meta.json"
+  }
+}

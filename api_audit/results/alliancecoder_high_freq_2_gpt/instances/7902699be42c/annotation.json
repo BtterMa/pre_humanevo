@@ -1,0 +1,425 @@
+{
+  "instance_id": "7902699be42c",
+  "generation_line": 7,
+  "repo": "astropy/astropy",
+  "base_commit": "e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+  "function_name": "def get_n_samples(*arrays)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 15,
+  "generated_target_calls": 6,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Distribution.n_samples / Distribution.distribution",
+      "root_cause": "误解 distribution 属性返回的原始样本数组，在错误对象上读取项目 n_samples。",
+      "evidence": "distribution_receiver_only：退出码0，保留其他分支不变。",
+      "api_symbols": [
+        "n_samples",
+        "distribution"
+      ],
+      "code_needles": [
+        "array.distribution.n_samples"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/generated.py",
+          "line": 9,
+          "text": "            return array.distribution.n_samples"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/contract_evidence.json",
+      "failed_tests": [
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian_roundtrip",
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CylindricalDifferential]",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate_not_all_distribution",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate_not_all_distribution"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819904928523995_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/controls.json",
+      "experiments": [
+        {
+          "stage": "distribution_receiver_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/distribution_receiver_only.py",
+          "returncode": 0,
+          "target_calls": 15,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792820048020563398_distribution_receiver_only/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "从 Distribution.distribution 取得 ndarray 后，又读取其 n_samples。只修正属性接收者为原 Distribution，原测试通过（15次调用）。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.967,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819902959075242_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819902959075242_gold/test.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819902959075242_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "34 passed, 24 deselected in 0.72s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.515,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819904928523995_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819904928523995_generated/test.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819904928523995_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian_roundtrip",
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CylindricalDifferential]",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate_not_all_distribution",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate_not_all_distribution"
+      ],
+      "test_summary_lines": [
+        "6 failed, 28 passed, 24 deselected in 1.30s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "distribution_receiver_only": {
+      "returncode": 0,
+      "seconds": 3.035,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792820048020563398_distribution_receiver_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792820048020563398_distribution_receiver_only/test.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792820048020563398_distribution_receiver_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "34 passed, 24 deselected in 0.84s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/distribution_receiver_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_meta.json"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "base_commit": "391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+  "commit_sha": "d93ab829c7c5d5480b8984b894d187fcd41767ed",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Body",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/body.py",
+          "relative_path": "sympy/physics/mechanics/body.py",
+          "line": 10,
+          "qualified_name": "Body",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Body(RigidBody, Particle):  # type: ignore\n    \"\"\"\n    Body is a common representation of either a RigidBody or a Particle SymPy\n    object depending on what is passed in during initialization. If a mass is\n    passed in and central_inertia is left as None, the Particle object is\n    created. Otherwise a RigidBody object will be created.\n\n    Explanation\n    ===========\n\n    The attributes that Body possesses will be the same as a Particle instance\n    or a Rigid Body instance depending on which was created. Additional\n    attributes are listed below.\n\n    Attributes\n    ==========\n\n    name : string\n        The body's name\n    masscenter : Point\n        The point which represents the center of mass of the rigid body\n    frame : ReferenceFrame\n        The reference frame which the body is fixed in\n    mass : Sympifyable\n        The body's mass\n    inertia : (Dyadic, Point)\n        The body's inertia around its center of mass. This attribute is specific\n        to the rigid body form of Body and is left undefined for the Particle\n        form\n    loads : iterable\n        This list contains information on the different loads acting on the\n        Body. Forces are listed as a (point, vector) tuple and torques are\n        listed as (reference frame, vector) tuples.\n\n    Parameters\n    ==========\n\n    name : String\n        Defines the name of the body. It is used as the base for defining\n        body specific properties.\n    masscenter : Point, optional\n        A point that represents the center of mass of the body or particle.\n        If no point is given, a point is generated.\n    mass : Sympifyable, optional\n        A Sympifyable object which represents the mass of the body. If no",
+          "constructors": [
+            {
+              "line": 99,
+              "signature": "def __init__(self, name, masscenter=None, mass=None, frame=None, central_inertia=None)",
+              "excerpt": "    def __init__(self, name, masscenter=None, mass=None, frame=None,\n                 central_inertia=None):\n\n        self.name = name\n        self._loads = []\n\n        if frame is None:\n            frame = ReferenceFrame(name + '_frame')\n\n        if masscenter is None:\n            masscenter = Point(name + '_masscenter')\n\n        if central_inertia is None and mass is None:\n            ixx = Symbol(name + '_ixx')\n            iyy = Symbol(name + '_iyy')\n            izz = Symbol(name + '_izz')\n            izx = Symbol(name + '_izx')\n            ixy = Symbol(name + '_ixy')\n            iyz = Symbol(name + '_iyz')\n            _inertia = (inertia(frame, ixx, iyy, izz, ixy, iyz, izx),\n                        masscenter)\n        else:\n            _inertia = (central_inertia, masscenter)\n\n        if mass is None:\n            _mass = Symbol(name + '_mass')\n        else:\n            _mass = mass\n\n        masscenter.set_vel(frame, 0)\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "inertia",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py",
+          "relative_path": "sympy/physics/mechanics/functions.py",
+          "line": 48,
+          "qualified_name": "inertia",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def inertia(frame, ixx, iyy, izz, ixy=0, iyz=0, izx=0):\n    \"\"\"Simple way to create inertia Dyadic object.\n\n    Explanation\n    ===========\n\n    If you don't know what a Dyadic is, just treat this like the inertia\n    tensor. Then, do the easy thing and define it in a body-fixed frame.\n\n    Parameters\n    ==========\n\n    frame : ReferenceFrame\n        The frame the inertia is defined in\n    ixx : Sympifyable\n        the xx element in the inertia dyadic\n    iyy : Sympifyable\n        the yy element in the inertia dyadic\n    izz : Sympifyable\n        the zz element in the inertia dyadic\n    ixy : Sympifyable\n        the xy element in the inertia dyadic\n    iyz : Sympifyable\n        the yz element in the inertia dyadic\n    izx : Sympifyable\n        the zx element in the inertia dyadic\n\n    Examples\n    ========\n\n    >>> from sympy.physics.mechanics import ReferenceFrame, inertia\n    >>> N = ReferenceFrame('N')\n    >>> inertia(N, 1, 2, 3)\n    (N.x|N.x) + 2*(N.y|N.y) + 3*(N.z|N.z)\n\n    \"\"\"\n\n    if not isinstance(frame, ReferenceFrame):\n        raise TypeError('Need to define the inertia in a frame')\n    ol = sympify(ixx) * (frame.x | frame.x)\n    ol += sympify(ixy) * (frame.x | frame.y)\n    ol += sympify(izx) * (frame.x | frame.z)\n    ol += sympify(ixy) * (frame.y | frame.x)\n    ol += sympify(iyy) * (frame.y | frame.y)\n    ol += sympify(iyz) * (frame.y | frame.z)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/rigidbody.py",
+          "relative_path": "sympy/physics/mechanics/rigidbody.py",
+          "line": 100,
+          "qualified_name": "RigidBody.inertia",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def inertia(self):\n        return (self._inertia, self._inertia_point)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/rigidbody.py",
+          "relative_path": "sympy/physics/mechanics/rigidbody.py",
+          "line": 104,
+          "qualified_name": "RigidBody.inertia",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def inertia(self, I):\n        if not isinstance(I[0], Dyadic):\n            raise TypeError(\"RigidBody inertia must be a Dyadic object.\")\n        if not isinstance(I[1], Point):\n            raise TypeError(\"RigidBody inertia must be about a Point.\")\n        self._inertia = I[0]\n        self._inertia_point = I[1]\n        # have I S/O, want I S/S*\n        # I S/O = I S/S* + I S*/O; I S/S* = I S/O - I S*/O\n        # I_S/S* = I_S/O - I_S*/O\n        from sympy.physics.mechanics.functions import inertia_of_point_mass\n        I_Ss_O = inertia_of_point_mass(self.mass,\n                                       self.masscenter.pos_from(I[1]),\n                                       self.frame)\n        self._central_inertia = I[0] - I_Ss_O\n"
+        }
+      ]
+    }
+  ]
+}

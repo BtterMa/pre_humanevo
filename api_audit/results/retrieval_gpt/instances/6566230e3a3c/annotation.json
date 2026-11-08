@@ -1,0 +1,216 @@
+{
+  "instance_id": "6566230e3a3c",
+  "generation_line": 83,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+  "function_name": "def _calc_delta(dhi, dni_extra, solar_zenith, airmass=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 6,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "控制实验中，单独把手写大气质量公式换成 get_relative_airmass 后仍然失败；只增加对已传入 airmass 在 >=90 度时的归一化则全部6项测试通过。失败归因为遗漏边界处理，手写公式只记复用候选，不计已确认API克隆。"
+    }
+  ],
+  "review_note": "控制实验中，单独把手写大气质量公式换成 get_relative_airmass 后仍然失败；只增加对已传入 airmass 在 >=90 度时的归一化则全部6项测试通过。失败归因为遗漏边界处理，手写公式只记复用候选，不计已确认API克隆。",
+  "limitations": [],
+  "execution_evidence": "instances/6566230e3a3c/batch_execution.json",
+  "control_evidence": [
+    "instances/6566230e3a3c/controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.398,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_gold.log",
+      "target_calls": 6,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "6 passed in 0.50s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.886,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_generated.log",
+      "target_calls": 6,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse - AssertionError: S...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_components - Assert...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_arrays - AssertionE..."
+      ],
+      "test_summary_lines": [
+        "3 failed, 3 passed in 0.87s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "airmass_api_only": {
+      "returncode": 1,
+      "seconds": 1.629,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_launch_airmass_api_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_launch_airmass_api_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_airmass_api_only.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_airmass"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_scalar"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse - AssertionError: S...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_airmass - Assertion...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_components - Assert...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_arrays - AssertionE..."
+      ],
+      "test_summary_lines": [
+        "4 failed, 2 passed in 0.60s"
+      ],
+      "log_exists": true
+    },
+    "airmass_cap_only": {
+      "returncode": 0,
+      "seconds": 1.249,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_launch_airmass_cap_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_launch_airmass_cap_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_airmass_cap_only.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_airmass"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_scalar"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "6 passed in 0.21s"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [
+    {
+      "api": "get_relative_airmass",
+      "reason": "只替换公式仍失败；边界处理修复保留手写公式即可通过。"
+    }
+  ],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6566230e3a3c/batch_meta.json"
+  }
+}

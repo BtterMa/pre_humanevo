@@ -1,0 +1,219 @@
+{
+  "instance_id": "a88a7902cb4e",
+  "generation_line": 73,
+  "repo": "django/django",
+  "base_commit": "798835112d81b852efaae0e067af389c733cd1b3",
+  "function_name": "def suggest_name(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 0,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "get_migration_name_timestamp",
+      "root_cause": "把模块级时间戳 API 猜成 Migration 的 _timestamp 方法。",
+      "evidence": "migration_syntax_only 出现 _timestamp AttributeError；migration_timestamp_api 修正该调用后剩单操作 fragment=None 的逻辑错误。",
+      "api_symbols": [
+        "get_migration_name_timestamp"
+      ],
+      "code_needles": [
+        "self._timestamp()"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/generated.py",
+          "line": 15,
+          "text": "    return \"initial\" if self.initial else \"auto_%s\" % self._timestamp()}"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/controls.json",
+      "experiments": [
+        {
+          "stage": "migration_syntax_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/migration_syntax_only.py",
+          "returncode": 1,
+          "target_calls": 8,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820751843037349_migration_syntax_only/test.log",
+          "failures": [
+            "ERROR: test_none_name (migrations.test_autodetector.MigrationSuggestNameTests)",
+            "ERROR: test_auto (migrations.test_autodetector.MigrationSuggestNameTests)",
+            "FAIL: test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests)",
+            "FAILED (failures=1, errors=2)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "migration_timestamp_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/migration_timestamp_api.py",
+          "returncode": 1,
+          "target_calls": 8,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820753346476223_migration_timestamp_api/test.log",
+          "failures": [
+            "ERROR: test_none_name (migrations.test_autodetector.MigrationSuggestNameTests)",
+            "FAIL: test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests)",
+            "FAILED (failures=1, errors=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "原始 SyntaxError；migration_name_fragment=None 时没有使用回退名称。"
+  ],
+  "limitations": [],
+  "review_note": "先去掉末尾多余 } 排除 SyntaxError，再观察到不存在的 self._timestamp 调用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.867,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820093685766701_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820093685766701_gold/test.log",
+      "selection": [
+        "migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_auto"
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820093685766701_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 7 tests in 0.005s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.557,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/test.log",
+      "selection": [
+        "migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_auto"
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "migration_syntax_only": {
+      "returncode": 1,
+      "seconds": 1.497,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820751843037349_migration_syntax_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820751843037349_migration_syntax_only/test.log",
+      "selection": [
+        "migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_auto"
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820751843037349_migration_syntax_only/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_none_name (migrations.test_autodetector.MigrationSuggestNameTests)",
+        "ERROR: test_auto (migrations.test_autodetector.MigrationSuggestNameTests)",
+        "FAIL: test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests)",
+        "FAILED (failures=1, errors=2)"
+      ],
+      "test_summary_lines": [
+        "Ran 7 tests in 0.009s",
+        "FAILED (failures=1, errors=2)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/migration_syntax_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "migration_timestamp_api": {
+      "returncode": 1,
+      "seconds": 1.01,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820753346476223_migration_timestamp_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820753346476223_migration_timestamp_api/test.log",
+      "selection": [
+        "migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true",
+        "migrations.test_autodetector.MigrationSuggestNameTests.test_auto"
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820753346476223_migration_timestamp_api/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_none_name (migrations.test_autodetector.MigrationSuggestNameTests)",
+        "FAIL: test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests)",
+        "FAILED (failures=1, errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 7 tests in 0.009s",
+        "FAILED (failures=1, errors=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/migration_timestamp_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_meta.json"
+  }
+}

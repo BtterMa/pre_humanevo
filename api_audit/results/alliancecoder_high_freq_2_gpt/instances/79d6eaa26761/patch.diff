@@ -1,0 +1,924 @@
+diff --git a/setup.py b/setup.py
+--- a/setup.py
++++ b/setup.py
+@@ -81,6 +81,7 @@
+     'sympy.assumptions',
+     'sympy.assumptions.handlers',
+     'sympy.assumptions.predicates',
++    'sympy.assumptions.relation',
+     'sympy.benchmarks',
+     'sympy.calculus',
+     'sympy.categories',
+diff --git a/sympy/assumptions/__init__.py b/sympy/assumptions/__init__.py
+--- a/sympy/assumptions/__init__.py
++++ b/sympy/assumptions/__init__.py
+@@ -8,9 +8,11 @@
+ )
+ from .ask import Q, ask, register_handler, remove_handler
+ from .refine import refine
++from .relation import BinaryRelation
+ 
+ __all__ = [
+     'AppliedPredicate', 'Predicate', 'AssumptionsContext', 'assuming',
+     'global_assumptions', 'Q', 'ask', 'register_handler', 'remove_handler',
+     'refine',
++    'BinaryRelation'
+ ]
+diff --git a/sympy/assumptions/ask.py b/sympy/assumptions/ask.py
+--- a/sympy/assumptions/ask.py
++++ b/sympy/assumptions/ask.py
+@@ -2,6 +2,7 @@
+ 
+ from sympy.assumptions.assume import (global_assumptions, Predicate,
+         AppliedPredicate)
++from sympy.assumptions.cnf import CNF, EncodedCNF, Literal
+ from sympy.core import sympify
+ from sympy.core.cache import cacheit
+ from sympy.core.relational import Relational
+@@ -10,7 +11,6 @@
+ from sympy.logic.inference import satisfiable
+ from sympy.utilities.decorator import memoize_property
+ from sympy.utilities.exceptions import SymPyDeprecationWarning
+-from sympy.assumptions.cnf import CNF, EncodedCNF, Literal
+ 
+ 
+ # Memoization is necessary for the properties of AssumptionKeys to
+@@ -239,6 +239,16 @@ def unit_triangular(self):
+         from .predicates.matrices import UnitTriangularPredicate
+         return UnitTriangularPredicate()
+ 
++    @memoize_property
++    def eq(self):
++        from .relation.equality import EqualityPredicate
++        return EqualityPredicate()
++
++    @memoize_property
++    def ne(self):
++        from .relation.equality import UnequalityPredicate
++        return UnequalityPredicate()
++
+ 
+ Q = AssumptionKeys()
+ 
+@@ -287,7 +297,7 @@ def _extract_all_facts(expr, symbols):
+     for clause in expr.clauses:
+         args = []
+         for literal in clause:
+-            if isinstance(literal.lit, AppliedPredicate):
++            if isinstance(literal.lit, AppliedPredicate) and len(literal.lit.arguments) == 1:
+                 if literal.lit.arg in symbols:
+                     # Add literal if it has 'symbol' in it
+                     args.append(Literal(literal.lit.func, literal.is_Not))
+diff --git a/sympy/assumptions/ask_generated.py b/sympy/assumptions/ask_generated.py
+--- a/sympy/assumptions/ask_generated.py
++++ b/sympy/assumptions/ask_generated.py
+@@ -179,6 +179,7 @@ def get_known_facts_dict():
+         Q.composite: set([Q.composite]),
+         Q.diagonal: set([Q.diagonal, Q.lower_triangular, Q.normal, Q.square,
+         Q.symmetric, Q.triangular, Q.upper_triangular]),
++        Q.eq: set([Q.eq]),
+         Q.even: set([Q.algebraic, Q.complex, Q.even, Q.extended_real,
+         Q.finite, Q.hermitian, Q.integer, Q.rational, Q.real]),
+         Q.extended_real: set([Q.extended_real]),
+@@ -196,6 +197,7 @@ def get_known_facts_dict():
+         Q.irrational, Q.nonzero, Q.real]),
+         Q.is_true: set([Q.is_true]),
+         Q.lower_triangular: set([Q.lower_triangular, Q.triangular]),
++        Q.ne: set([Q.ne]),
+         Q.negative: set([Q.complex, Q.extended_real, Q.hermitian, Q.negative,
+         Q.nonpositive, Q.nonzero, Q.real]),
+         Q.nonnegative: set([Q.complex, Q.extended_real, Q.hermitian,
+diff --git a/sympy/assumptions/assume.py b/sympy/assumptions/assume.py
+--- a/sympy/assumptions/assume.py
++++ b/sympy/assumptions/assume.py
+@@ -5,7 +5,7 @@
+ from sympy.core.assumptions import ManagedProperties
+ from sympy.core.symbol import Str
+ from sympy.core.sympify import _sympify
+-from sympy.logic.boolalg import Boolean
++from sympy.logic.boolalg import Boolean, false, true
+ from sympy.multipledispatch.dispatcher import (
+     Dispatcher, MDNotImplementedError, str_signature
+ )
+@@ -178,6 +178,12 @@ def binary_symbols(self):
+             i = self.arguments[0]
+             if i.is_Boolean or i.is_Symbol or isinstance(i, (Eq, Ne)):
+                 return i.binary_symbols
++        if self.function in (Q.eq, Q.ne):
++            if true in self.arguments or false in self.arguments:
++                if self.arguments[0].is_Symbol:
++                    return {self.arguments[0]}
++                elif self.arguments[1].is_Symbol:
++                    return {self.arguments[1]}
+         return set()
+ 
+ 
+@@ -303,7 +309,8 @@ class Predicate(Boolean, metaclass=PredicateMeta):
+       ...
+     TypeError: <class 'sympy.assumptions.assume.UndefinedPredicate'> cannot be dispatched.
+ 
+-    The tautological predicate ``Q.is_true`` can be used to wrap other objects:
++    The tautological predicate ``Q.is_true`` can be used to wrap other objects.
++
+     >>> Q.is_true(x > 1)
+     Q.is_true(x > 1)
+ 
+diff --git a/sympy/assumptions/handlers/common.py b/sympy/assumptions/handlers/common.py
+--- a/sympy/assumptions/handlers/common.py
++++ b/sympy/assumptions/handlers/common.py
+@@ -27,6 +27,7 @@ def __new__(cls, *args, **kwargs):
+ 
+ 
+ class CommonHandler(AskHandler):
++    # Deprecated
+     """Defines some useful methods common to most Handlers. """
+ 
+     @staticmethod
+@@ -94,7 +95,11 @@ def _(expr, assumptions):
+ 
+ @IsTruePredicate.register(Not)
+ def _(expr, assumptions):
+-    value = ask(expr.args[0], assumptions=assumptions)
++    arg = expr.args[0]
++    if arg.is_Symbol:
++        # symbol used as abstract boolean object
++        return None
++    value = ask(arg, assumptions=assumptions)
+     if value in (True, False):
+         return not value
+     else:
+diff --git a/sympy/assumptions/refine.py b/sympy/assumptions/refine.py
+--- a/sympy/assumptions/refine.py
++++ b/sympy/assumptions/refine.py
+@@ -3,7 +3,8 @@
+ from sympy.core import S, Add, Expr, Basic, Mul
+ from sympy.logic.boolalg import Boolean
+ 
+-from sympy.assumptions import Q, ask  # type: ignore
++from sympy.assumptions import ask, Q  # type: ignore
++
+ 
+ def refine(expr, assumptions=True):
+     """
+@@ -44,6 +45,7 @@ def refine(expr, assumptions=True):
+     """
+     if not isinstance(expr, Basic):
+         return expr
++
+     if not expr.is_Atom:
+         args = [refine(arg, assumptions) for arg in expr.args]
+         # TODO: this will probably not work with Integral or Polynomial
+diff --git a/sympy/assumptions/relation/__init__.py b/sympy/assumptions/relation/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/assumptions/relation/__init__.py
+@@ -0,0 +1,13 @@
++"""
++A module to implement finitary relations [1] as predicate.
++
++References
++==========
++
++.. [1] https://en.wikipedia.org/wiki/Finitary_relation
++
++"""
++
++__all__ = ['BinaryRelation', 'AppliedBinaryRelation']
++
++from .binrel import BinaryRelation, AppliedBinaryRelation
+diff --git a/sympy/assumptions/relation/binrel.py b/sympy/assumptions/relation/binrel.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/assumptions/relation/binrel.py
+@@ -0,0 +1,248 @@
++"""
++General binary relations.
++"""
++
++from sympy import S
++from sympy.assumptions import AppliedPredicate, ask, Predicate
++from sympy.core.compatibility import ordered
++from sympy.core.kind import BooleanKind
++
++__all__ = ["BinaryRelation", "AppliedBinaryRelation"]
++
++
++class BinaryRelation(Predicate):
++    """
++    Base class for all binary relational predicates.
++
++    Explanation
++    ===========
++
++    Binary relation takes two arguments and returns ``AppliedBinaryRelation``
++    instance. To evaluate it to boolean value, use :obj:`~.ask()` or
++    :obj:`~.refine()` function.
++
++    You can add support for new types by registering the handler to dispatcher.
++    See :obj:`~.Predicate()` for more information about predicate dispatching.
++
++    Examples
++    ========
++
++    Applying and evaluating to boolean value:
++
++    >>> from sympy import Q, ask, sin, cos
++    >>> from sympy.abc import x
++    >>> Q.eq(sin(x)**2+cos(x)**2, 1)
++    sin(x)**2 + cos(x)**2 = 1
++    >>> ask(_)
++    True
++
++    You can define a new binary relation by subclassing and dispatching.
++    Here, we define a relation $R$ such that $x R y$ returns true if
++    $x = y + 1$.
++
++    >>> from sympy import ask, Number
++    >>> from sympy.assumptions import BinaryRelation
++    >>> class MyRel(BinaryRelation):
++    ...     name = "R"
++    ...     is_reflexive = False
++    >>> R = MyRel()
++    >>> @R.register(Number, Number)
++    ... def _(n1, n2, assumptions):
++    ...     return ask(Q.zero(n1 - n2 - 1), assumptions)
++    >>> R(2, 1)
++    2 R 1
++
++    Now, we can use ``ask()`` to evaluate it to boolean value.
++
++    >>> ask(R(2, 1))
++    True
++    >>> ask(R(1, 2))
++    False
++
++    ``R`` returns ``False`` with minimum cost if two arguments have same
++    structure because R is antireflexive relation [1] by
++    ``is_reflexive = False``.
++
++    >>> ask(R(x, x))
++    False
++
++    References
++    ==========
++
++    .. [1] https://en.wikipedia.org/wiki/Reflexive_relation
++    """
++
++    is_reflexive = None
++    is_symmetric = None
++
++    def __call__(self, *args):
++        if not len(args) == 2:
++            raise ValueError("Binary relation takes two arguments, but got %s." % len(args))
++        return AppliedBinaryRelation(self, *args)
++
++    @property
++    def reversed(self):
++        if self.is_symmetric:
++            return self
++        return None
++
++    @property
++    def negated(self):
++        return None
++
++    def _compare_reflexive(self, lhs, rhs):
++        # quick exit for structurally same arguments
++        # do not check != here because it cannot catch the
++        # equivalent arguements with different structures.
++
++        # reflexivity does not hold to NaN
++        if lhs is S.NaN or rhs is S.NaN:
++            return None
++
++        reflexive = self.is_reflexive
++        if reflexive is None:
++            pass
++        elif reflexive and (lhs == rhs):
++            return True
++        elif not reflexive and (lhs == rhs):
++            return False
++        return None
++
++    def eval(self, args, assumptions=True):
++        # quick exit for structurally same arguments
++        ret = self._compare_reflexive(*args)
++        if ret is not None:
++            return ret
++
++        # don't perform simplify here. (done by AppliedBinaryRelation._eval_ask)
++        # evaluate by multipledispatch
++        lhs, rhs = args
++        ret = self.handler(lhs, rhs, assumptions=assumptions)
++        if ret is not None:
++            return ret
++
++        # check reversed order if the relation is reflexive
++        if self.is_reflexive:
++            types = (type(lhs), type(rhs))
++            if self.handler.dispatch(*types) is not self.handler.dispatch(*reversed(types)):
++                ret = self.handler(rhs, lhs, assumptions=assumptions)
++
++        return ret
++
++    def _simplify_applied(self, lhs, rhs, **kwargs):
++        lhs, rhs = lhs.simplify(**kwargs), rhs.simplify(**kwargs)
++        return self(lhs, rhs)
++
++    def _eval_binary_symbols(self, lhs, rhs):
++        # override where necessary
++        return set()
++
++
++class AppliedBinaryRelation(AppliedPredicate):
++    """
++    The class of expressions resulting from applying ``BinaryRelation``
++    to the arguments.
++
++    """
++
++    @property
++    def lhs(self):
++        """The left-hand side of the relation."""
++        return self.arguments[0]
++
++    @property
++    def rhs(self):
++        """The right-hand side of the relation."""
++        return self.arguments[1]
++
++    @property
++    def reversed(self):
++        """
++        Try to return the relationship with sides reversed.
++        """
++        revfunc = self.function.reversed
++        if revfunc is None:
++            return self
++        return revfunc(self.rhs, self.lhs)
++
++    @property
++    def reversedsign(self):
++        """
++        Try to return the relationship with signs reversed.
++        """
++        revfunc = self.function.reversed
++        if revfunc is None:
++            return self
++        if not any(side.kind is BooleanKind for side in self.arguments):
++            return revfunc(-self.lhs, -self.rhs)
++        return self
++
++    @property
++    def negated(self):
++        neg_rel = self.function.negated
++        if neg_rel is None:
++            return ~self
++        return neg_rel(*self.arguments)
++
++    @property
++    def canonical(self):
++        """
++        Return a canonical form of the relational by putting a
++        number on the rhs, canonically removing a sign or else
++        ordering the args canonically. No other simplification is
++        attempted.
++        """
++        args = self.arguments
++        r = self
++        if r.rhs.is_number:
++            if any(side is S.NaN for side in (r.lhs, r.rhs)):
++                pass
++            elif r.rhs.is_Number and r.lhs.is_Number and r.lhs > r.rhs:
++                r = r.reversed
++        elif r.lhs.is_number:
++            r = r.reversed
++        elif tuple(ordered(args)) != args:
++            r = r.reversed
++
++        LHS_CEMS = getattr(r.lhs, 'could_extract_minus_sign', None)
++        RHS_CEMS = getattr(r.rhs, 'could_extract_minus_sign', None)
++
++        if any(side.kind is BooleanKind for side in r.arguments):
++            return r
++
++        # Check if first value has negative sign
++        if LHS_CEMS and LHS_CEMS():
++            return r.reversedsign
++        elif not r.rhs.is_number and RHS_CEMS and RHS_CEMS():
++            # Right hand side has a minus, but not lhs.
++            # How does the expression with reversed signs behave?
++            # This is so that expressions of the type
++            # Eq(x, -y) and Eq(-x, y)
++            # have the same canonical representation
++            expr1, _ = ordered([r.lhs, -r.rhs])
++            if expr1 != r.lhs:
++                return r.reversed.reversedsign
++
++        return r
++
++    def _eval_ask(self, assumptions):
++        ret = self.function.eval(self.arguments, assumptions)
++        if ret is not None:
++            return ret
++
++        # simplify and try again
++        rel = self.simplify()
++        return rel.function.eval(rel.arguments, assumptions)
++
++    def _eval_simplify(self, **kwargs):
++        return self.function._simplify_applied(self.lhs, self.rhs, **kwargs)
++
++    def __bool__(self):
++        ret = ask(self)
++        if ret is None:
++            raise TypeError("Cannot determine truth value of %s" % self)
++        return ret
++
++    @property
++    def binary_symbols(self):
++        return self.function._eval_binary_symbols(*self.arguments)
+diff --git a/sympy/assumptions/relation/equality.py b/sympy/assumptions/relation/equality.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/assumptions/relation/equality.py
+@@ -0,0 +1,125 @@
++"""
++Module for mathematical equality [1] and inequation [2].
++
++References
++==========
++
++.. [1] https://en.wikipedia.org/wiki/Equality_(mathematics)
++.. [2] https://en.wikipedia.org/wiki/Inequation
++"""
++from sympy import S
++from sympy.assumptions import Q
++from sympy.core.relational import is_eq, is_neq, _eval_is_eq
++
++from .binrel import BinaryRelation
++
++__all__ = ['EqualityPredicate', 'UnequalityPredicate']
++
++
++class EqualityPredicate(BinaryRelation):
++    """
++    Binary predicate for $=$.
++
++    This uses :func:`sympy.core.relational.is_eq()` for evaluation. Dispatching
++    the handler via ``Q.eq`` is supported.
++
++    Examples
++    ========
++
++    >>> from sympy import ask, Q
++    >>> Q.eq(0, 0)
++    0 = 0
++    >>> ask(_)
++    True
++
++    New types can be supported by registration.
++
++    >>> from sympy import Basic
++    >>> class MyBasic(Basic):
++    ...     def __new__(cls, arg):
++    ...         return super().__new__(cls, arg)
++    >>> @Q.eq.register(MyBasic, MyBasic)
++    ... def _(lhs, rhs):
++    ...     return ask(Q.eq(lhs.args[0], rhs.args[0]))
++
++    >>> ask(Q.eq(MyBasic(1), MyBasic(1)))
++    True
++    >>> ask(Q.eq(MyBasic(2), MyBasic(1)))
++    False
++
++    By dispatching to ``Q.eq``, ``MyBasic`` is supported by ``Q.ne`` as well.
++
++    >>> ask(Q.ne(MyBasic(1), MyBasic(1)))
++    False
++    >>> ask(Q.ne(MyBasic(2), MyBasic(1)))
++    True
++
++    """
++
++    is_reflexive = True
++    is_symmetric = True
++
++    name = 'eq'
++    str_name = latex_name = "="
++    handler = _eval_is_eq   # this allows registering via Q.eq
++
++    @property
++    def negated(self):
++        return Q.ne
++
++    def eval(self, args, assumptions=True):
++        return is_eq(*args)
++
++    def _simplify_applied(self, lhs, rhs, **kwargs):
++        return eqsimp(self(lhs, rhs), **kwargs)
++
++    def _eval_binary_symbols(self, lhs, rhs):
++        args = (lhs, rhs)
++        if S.true in args or S.false in args:
++            if lhs.is_Symbol:
++                return {lhs}
++            elif rhs.is_Symbol:
++                return {rhs}
++        return set()
++
++
++class UnequalityPredicate(BinaryRelation):
++    r"""
++    Binary predicate for $\neq$.
++
++    This predicate delegates evaluation logic to ``Q.eq`` and does not support
++    multipledispatch handler. To support new types, dispatch them to ``Q.eq``.
++    See the docstring of :obj:`sympy.assumptions.relation.equality.EqualityPredicate`.
++
++    """
++    # TODO: Add examples
++
++    is_reflexive = False
++    is_symmetric = True
++
++    name = 'ne'
++    str_name = "!="
++    latex_name = r"\neq"
++    handler = None
++
++    @property
++    def negated(self):
++        return Q.eq
++
++    def eval(self, args, assumptions=True):
++        return is_neq(*args)
++
++    def _simplify_applied(self, lhs, rhs, **kwargs):
++        eq = Q.eq(lhs, rhs).simplify(**kwargs)
++        return self(*eq.arguments)
++
++    def _eval_binary_symbols(self, lhs, rhs):
++        args = (lhs, rhs)
++        if S.true in args or S.false in args:
++            if lhs.is_Symbol:
++                return {lhs}
++            elif rhs.is_Symbol:
++                return {rhs}
++        return set()
++
++from .simplify import eqsimp
+diff --git a/sympy/assumptions/relation/simplify.py b/sympy/assumptions/relation/simplify.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/assumptions/relation/simplify.py
+@@ -0,0 +1,121 @@
++"""
++Module to define simplify logic for equality and inequalities.
++"""
++
++from sympy.core import Add, Expr, S
++from sympy.core.add import _unevaluated_Add
++from sympy.core.compatibility import ordered
++from sympy.polys import Poly, poly, PolynomialError, gcd
++from sympy.solvers.solveset import linear_coeffs
++
++
++def relsimp(func, args, **kwargs):
++    lhs, rhs = args
++
++    r = func(lhs.simplify(**kwargs), rhs.simplify(**kwargs))
++    if not isinstance(r.lhs, Expr) or not isinstance(r.rhs, Expr):
++        return r.canonical
++    dif = r.lhs - r.rhs
++    r = r.canonical
++    # If there is only one symbol in the expression,
++    # try to write it on a simplified form
++    free = list(filter(lambda x: x.is_real is not False, r.free_symbols))
++    if len(free) == 1:
++        try:
++            x = free.pop()
++            dif = r.lhs - r.rhs
++            m, b = linear_coeffs(dif, x)
++            if m.is_zero is False:
++                if m.is_negative:
++                    # Dividing with a negative number, so change order of arguments
++                    # canonical will put the symbol back on the lhs later
++                    r = r.function(-b / m, x)
++                else:
++                    r = r.function(x, -b / m)
++            else:
++                r = r.function(b, S.Zero)
++        except ValueError:
++            # maybe not a linear function, try polynomial
++            try:
++                p = poly(dif, x)
++                c = p.all_coeffs()
++                constant = c[-1]
++                c[-1] = 0
++                scale = gcd(c)
++                c = [ctmp / scale for ctmp in c]
++                r = r.function(Poly.from_list(c, x).as_expr(), -constant / scale)
++            except PolynomialError:
++                pass
++    elif len(free) >= 2:
++        try:
++            free = list(ordered(free))
++            dif = r.lhs - r.rhs
++            m = linear_coeffs(dif, *free)
++            constant = m[-1]
++            del m[-1]
++            scale = gcd(m)
++            m = [mtmp / scale for mtmp in m]
++            nzm = list(filter(lambda f: f[0] != 0, list(zip(m, free))))
++            if scale.is_zero is False:
++                if constant != 0:
++                    # lhs: expression, rhs: constant
++                    newexpr = Add(*[i * j for i, j in nzm])
++                    r = r.function(newexpr, -constant / scale)
++                else:
++                    # keep first term on lhs
++                    lhsterm = nzm[0][0] * nzm[0][1]
++                    del nzm[0]
++                    newexpr = Add(*[i * j for i, j in nzm])
++                    r = r.function(lhsterm, -newexpr)
++
++            else:
++                r = r.function(constant, S.Zero)
++        except ValueError:
++            pass
++    # Did we get a simplified result?
++    r = r.canonical
++    rel = func(*args)
++    measure = kwargs['measure']
++    if measure(r) < kwargs['ratio'] * measure(rel):
++        return r
++    else:
++        return rel
++
++
++def eqsimp(eq, **kwargs):
++    # standard simplify
++    eq = relsimp(eq.function, eq.arguments, **kwargs)
++
++    if not isinstance(eq.lhs, Expr) or not isinstance(eq.rhs, Expr):
++        return eq
++    free = eq.free_symbols
++    if len(free) == 1:
++        try:
++            x = free.pop()
++            m, b = linear_coeffs(
++                _convert_to_Add(eq, evaluate=False), x)
++            if m.is_zero is False:
++                eqnew = eq.function(x, -b / m)
++            else:
++                eqnew = eq.function(m * x, -b)
++            measure = kwargs['measure']
++            if measure(eqnew) <= kwargs['ratio'] * measure(eq):
++                eq = eqnew
++        except ValueError:
++            pass
++    return eq.canonical
++
++
++def _convert_to_Add(eq, evaluate=True):
++    # Mimic Equality._eval_rewrite_as_Add.
++    args = eq.lhs, eq.rhs
++    L, R = args
++    if evaluate:
++        # allow cancellation of args
++        return L - R
++    args = Add.make_args(L) + Add.make_args(-R)
++    if evaluate is None:
++        # no cancellation, but canonical
++        return _unevaluated_Add(*args)
++    # no cancellation, not canonical
++    return Add._from_args(args)
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -3242,7 +3242,7 @@ def count_ops(expr, visual=False):
+                 a = args.pop()
+ 
+                 if a.args:
+-                    o = Symbol(a.func.__name__.upper())
++                    o = Symbol(type(a).__name__.upper())
+                     if a.is_Boolean:
+                         ops.append(o*(len(a.args)-1))
+                     else:
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -3277,6 +3277,7 @@ def __ne__(self, other):
+ def _eval_is_eq(a, b): # noqa:F811
+     return False
+ 
++
+ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
+     r"""Complex infinity.
+ 
+diff --git a/sympy/core/relational.py b/sympy/core/relational.py
+--- a/sympy/core/relational.py
++++ b/sympy/core/relational.py
+@@ -511,10 +511,6 @@ def __new__(cls, lhs, rhs=None, **options):
+ 
+         return Relational.__new__(cls, lhs, rhs)
+ 
+-    @classmethod
+-    def _eval_relation(cls, lhs, rhs):
+-        return _sympify(lhs == rhs)
+-
+     def _eval_rewrite_as_Add(self, *args, **kwargs):
+         """
+         return Eq(L, R) as L - R. To control the evaluation of
+@@ -551,39 +547,14 @@ def _eval_rewrite_as_Add(self, *args, **kwargs):
+ 
+     @property
+     def binary_symbols(self):
+-        if S.true in self.args or S.false in self.args:
+-            if self.lhs.is_Symbol:
+-                return {self.lhs}
+-            elif self.rhs.is_Symbol:
+-                return {self.rhs}
+-        return set()
++        return self.as_Predicate().binary_symbols
+ 
+     def _eval_simplify(self, **kwargs):
+-        from .add import Add
+-        from sympy.core.expr import Expr
+-        from sympy.solvers.solveset import linear_coeffs
+-        # standard simplify
+-        e = super()._eval_simplify(**kwargs)
+-        if not isinstance(e, Equality):
+-            return e
+-        if not isinstance(e.lhs, Expr) or not isinstance(e.rhs, Expr):
+-            return e
+-        free = self.free_symbols
+-        if len(free) == 1:
+-            try:
+-                x = free.pop()
+-                m, b = linear_coeffs(
+-                    e.rewrite(Add, evaluate=False), x)
+-                if m.is_zero is False:
+-                    enew = e.func(x, -b / m)
+-                else:
+-                    enew = e.func(m * x, -b)
+-                measure = kwargs['measure']
+-                if measure(enew) <= kwargs['ratio'] * measure(e):
+-                    e = enew
+-            except ValueError:
+-                pass
+-        return e.canonical
++        rel = self.as_Predicate().simplify(**kwargs)
++        ret = rel.refine()
++        if isinstance(ret, BooleanAtom):
++            return ret
++        return self.func(*rel.arguments)
+ 
+     def integrate(self, *args, **kwargs):
+         """See the integrate function in sympy.integrals"""
+@@ -603,6 +574,10 @@ def as_poly(self, *gens, **kwargs):
+         '''
+         return (self.lhs - self.rhs).as_poly(*gens, **kwargs)
+ 
++    def as_Predicate(self):
++        from sympy.assumptions import Q
++        return Q.eq(*self.args)
++
+ 
+ Eq = Equality
+ 
+@@ -657,26 +632,20 @@ def __new__(cls, lhs, rhs, **options):
+ 
+         return Relational.__new__(cls, lhs, rhs, **options)
+ 
+-    @classmethod
+-    def _eval_relation(cls, lhs, rhs):
+-        return _sympify(lhs != rhs)
+-
+     @property
+     def binary_symbols(self):
+-        if S.true in self.args or S.false in self.args:
+-            if self.lhs.is_Symbol:
+-                return {self.lhs}
+-            elif self.rhs.is_Symbol:
+-                return {self.rhs}
+-        return set()
++        return self.as_Predicate().binary_symbols
+ 
+     def _eval_simplify(self, **kwargs):
+-        # simplify as an equality
+-        eq = Equality(*self.args)._eval_simplify(**kwargs)
+-        if isinstance(eq, Equality):
+-            # send back Ne with the new args
+-            return self.func(*eq.args)
+-        return eq.negated  # result of Ne is the negated Eq
++        rel = self.as_Predicate().simplify(**kwargs)
++        ret = rel.refine()
++        if isinstance(ret, BooleanAtom):
++            return ret
++        return self.func(*rel.arguments)
++
++    def as_Predicate(self):
++        from sympy.assumptions import Q
++        return Q.ne(*self.args)
+ 
+ 
+ Ne = Unequality
+@@ -1306,12 +1275,9 @@ def is_eq(lhs, rhs):
+     >>> is_eq(a, b)
+     True
+ 
+-
+     Examples
+     ========
+ 
+-
+-
+     >>> is_eq(S(0), S(0))
+     True
+     >>> Eq(0, 0)
+@@ -1329,8 +1295,6 @@ def is_eq(lhs, rhs):
+     >>> Eq(S(0), x)
+     Eq(0, x)
+ 
+-
+-
+     """
+     from sympy.core.add import Add
+     from sympy.functions.elementary.complexes import arg
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -2673,6 +2673,19 @@ def _print_mpz(self, expr):
+     def _print_mpq(self, expr):
+         return str(expr)
+ 
++    def _print_AppliedBinaryRelation(self, expr):
++        rel, args = expr.function, expr.arguments
++        lhs, rhs = args
++
++        if hasattr(rel, 'latex_name'):
++            name = rel.latex_name
++        elif hasattr(rel, 'name'):
++            name = rel.name
++        else:
++            name = type(rel).__name__
++
++        return "%s %s %s" % (self._print(lhs), name, self._print(rhs))
++
+     def emptyPrinter(self, expr):
+         # default to just printing as monospace, like would normally be shown
+         s = super().emptyPrinter(expr)
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -2738,6 +2738,23 @@ def _print_AssignmentBase(self, e):
+     def _print_Str(self, s):
+         return self._print(s.name)
+ 
++    def _print_AppliedBinaryRelation(self, expr):
++        rel, args = expr.function, expr.arguments
++        lhs, rhs = args
++
++        if hasattr(rel, 'str_name'):
++            name = rel.str_name
++        elif hasattr(rel, 'name'):
++            name = rel.name
++        else:
++            name = type(rel).__name__
++        op = prettyForm(name)
++        l = self._print(lhs)
++        r = self._print(rhs)
++        pform = prettyForm(*stringPict.next(l, ' ', op, ' ', r))
++        return pform
++
++
+ @print_function(PrettyPrinter)
+ def pretty(expr, **settings):
+     """Returns a string containing the prettified form of expr.
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -881,6 +881,20 @@ def _print_Tr(self, expr):
+     def _print_Str(self, s):
+         return self._print(s.name)
+ 
++    def _print_AppliedBinaryRelation(self, expr):
++        rel, args = expr.function, expr.arguments
++        lhs, rhs = args
++
++        if hasattr(rel, 'str_name'):
++            name = rel.str_name
++        elif hasattr(rel, 'name'):
++            name = rel.name
++        else:
++            name = type(rel).__name__
++
++        return "%s %s %s" % (self._print(lhs), name, self._print(rhs))
++
++
+ @print_function(StrPrinter)
+ def sstr(expr, **settings):
+     """Returns the expression as a string.

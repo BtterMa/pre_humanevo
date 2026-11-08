@@ -1,0 +1,115 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+test_aggregation_subquery_annotation_multivalued (aggregation.tests.AggregateTestCase)
+Subquery annotations must be included in the GROUP BY if they use ... ERROR
+test_mysql_strict_mode (check_framework.test_database.DatabaseCheckTests) ... skipped 'Test only for MySQL'
+
+======================================================================
+ERROR: test_aggregation_subquery_annotation_multivalued (aggregation.tests.AggregateTestCase)
+Subquery annotations must be included in the GROUP BY if they use
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/test/testcases.py", line 1206, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/tests/aggregation/tests.py", line 1212, in test_aggregation_subquery_annotation_multivalued
+    self.assertEqual(author_qs.count(), Author.objects.count())
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/query.py", line 407, in count
+    return self.query.get_count(using=self.db)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/query.py", line 516, in get_count
+    number = obj.get_aggregation(using, ['__count'])['__count']
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/query.py", line 484, in get_aggregation
+    outer_query.add_subquery(inner_query, using)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/subqueries.py", line 162, in add_subquery
+    self.subquery, self.sub_params = query.get_compiler(using).as_sql(with_col_aliases=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 489, in as_sql
+    extra_select, order_by, group_by = self.pre_sql_setup()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 50, in pre_sql_setup
+    self.setup_query()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 41, in setup_query
+    self.select, self.klass_info, self.annotation_col_map = self.get_select()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 256, in get_select
+    sql, params = self.compile(col)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 421, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/expressions.py", line 1064, in as_sql
+    subquery_sql, sql_params = self.query.as_sql(compiler, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/query.py", line 1057, in as_sql
+    sql, params = self.get_compiler(connection=connection).as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 504, in as_sql
+    where, w_params = self.compile(self.where) if self.where is not None else ("", [])
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 421, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/where.py", line 81, in as_sql
+    sql, params = compiler.compile(child)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 421, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/lookups.py", line 289, in as_sql
+    return super().as_sql(compiler, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/lookups.py", line 179, in as_sql
+    rhs_sql, rhs_params = self.process_rhs(compiler, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/lookups.py", line 275, in process_rhs
+    return super().process_rhs(compiler, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/lookups.py", line 96, in process_rhs
+    return compiler.compile(value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/sql/compiler.py", line 421, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django/db/models/expressions.py", line 558, in as_sql
+    raise ValueError(
+ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (errors=1, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f/django'
+Importing application check_framework
+Importing application aggregation
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, auth, check_framework, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table check_framework_simplemodel
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, auth, check_framework, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table check_framework_simplemodel
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).

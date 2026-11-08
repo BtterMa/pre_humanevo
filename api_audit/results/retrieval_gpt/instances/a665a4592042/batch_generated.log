@@ -1,0 +1,43 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a665a4592042/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a665a4592042/batch_source/pvlib-python-e8da6a5bb699d07219aa847eda9e73ef1cc8d856
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+______________________________ test_faiman_rad_ir ______________________________
+pvlib/tests/test_temperature.py:147: in test_faiman_rad_ir
+    assert_allclose(result, expected, atol=0.001)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0.001
+E   
+E   Mismatched elements: 4 / 5 (80%)
+E   Max absolute difference: 1.91984466
+E   Max relative difference: 0.64663006
+E    x: array([-11.111155,  -7.111155,  -3.111155,   1.515141,   4.888845])
+E    y: array([-11.111,  -7.591,  -4.071,  -0.   ,   2.969])
+=============================== warnings summary ===============================
+pvlib/tests/conftest.py:7
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a665a4592042/batch_source/pvlib-python-e8da6a5bb699d07219aa847eda9e73ef1cc8d856/pvlib/tests/conftest.py:7: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import parse_version
+
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_temperature.py::test_faiman_default
+PASSED pvlib/tests/test_temperature.py::test_faiman_kwargs
+PASSED pvlib/tests/test_temperature.py::test_faiman_list
+PASSED pvlib/tests/test_temperature.py::test_faiman_ndarray
+PASSED pvlib/tests/test_temperature.py::test_faiman_rad_no_ir
+FAILED pvlib/tests/test_temperature.py::test_faiman_rad_ir - AssertionError: 
+1 failed, 5 passed, 6 warnings in 0.44s

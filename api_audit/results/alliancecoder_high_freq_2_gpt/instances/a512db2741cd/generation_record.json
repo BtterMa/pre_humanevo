@@ -1,0 +1,122 @@
+{
+  "instance_id": "a512db2741cd",
+  "code": "def __truediv__(A, lamda):\n    \"\"\"Method for Scalar Division.\"\"\"\n    if lamda == 0:\n        raise ZeroDivisionError(\"division by zero\")\n    return A / lamda",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "a512db2741cd_8486",
+      "score": 0.4495317041873932,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Float.is_real` indicates that float values are considered real numbers in the type/property system: it is a constant class attribute set to `True` (not a method), takes no inputs, and always yields this truth value when queried. Its purpose is to let logic that checks numeric domains quickly classify `Float` objects as real, with no side effects or runtime computation beyond reading the attribute.",
+      "signature": "Float.is_real",
+      "package": "sympy.core.numbers",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/numbers.py",
+      "frequency": 4,
+      "source_code": "is_real = True"
+    },
+    {
+      "api_id": "a512db2741cd_7706",
+      "score": 0.4493280053138733,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The top-level function in an expression.\n\nThe following should hold for all objects::\n\n    >> x == x.func(*x.args)\n\nExamples\n========\n\n>>> from sympy.abc import x\n>>> a = 2*x\n>>> a.func\n<class 'sympy.core.mul.Mul'>\n>>> a.args\n(2, x)\n>>> a.func(*a.args)\n2*x\n>>> a == a.func(*a.args)\nTrue",
+      "signature": "Basic.func(self)",
+      "package": "sympy.core.basic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/basic.py",
+      "frequency": 19,
+      "source_code": "def func(self):\n        \"\"\"\n        The top-level function in an expression.\n\n        The following should hold for all objects::\n\n            >> x == x.func(*x.args)\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> a = 2*x\n        >>> a.func\n        <class 'sympy.core.mul.Mul'>\n        >>> a.args\n        (2, x)\n        >>> a.func(*a.args)\n        2*x\n        >>> a == a.func(*a.args)\n        True\n\n        \"\"\"\n        return self.__class__"
+    },
+    {
+      "api_id": "a512db2741cd_8959",
+      "score": 0.4409317970275879,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return self raised to a non-negative integer power.\n\nExamples\n========\n\n>>> from sympy.core.exprtools import Factors\n>>> from sympy.abc import x, y\n>>> a = Factors((x*y**2).as_powers_dict())\n>>> a**2\nFactors({x: 2, y: 4})",
+      "signature": "Factors.pow(self, other)",
+      "package": "sympy.core.exprtools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/exprtools.py",
+      "frequency": 2,
+      "source_code": "def pow(self, other):  # Factors\n        \"\"\"Return self raised to a non-negative integer power.\n\n        Examples\n        ========\n\n        >>> from sympy.core.exprtools import Factors\n        >>> from sympy.abc import x, y\n        >>> a = Factors((x*y**2).as_powers_dict())\n        >>> a**2\n        Factors({x: 2, y: 4})\n\n        \"\"\"\n        if isinstance(other, Factors):\n            other = other.as_expr()\n            if other.is_Integer:\n                other = int(other)\n        if isinstance(other, SYMPY_INTS) and other >= 0:\n            factors = {}\n\n            if other:\n                for factor, exp in self.factors.items():\n                    factors[factor] = exp*other\n\n            return Factors(factors)\n        else:\n            raise ValueError(\"expected non-negative integer, got %s\" % other)"
+    },
+    {
+      "api_id": "a512db2741cd_10887",
+      "score": 0.4408535361289978,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DMF.exquo` is simply an alias of `DMF.quo`, so it provides exact-quotient style division behavior delegated entirely to `quo`: its purpose is to compute a quotient in the domain’s arithmetic model (typically expecting divisibility without remainder), it takes the same inputs as `quo` (the dividend and divisor/domain elements), and returns exactly whatever `quo` returns, with no additional side effects or custom logic; the key constraint is that all semantics, validation, and failure modes are inherited from `quo` because `exquo` itself is only `exquo = quo`.",
+      "signature": "DMF.exquo",
+      "package": "sympy.polys.polyclasses",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/polys/polyclasses.py",
+      "frequency": 2,
+      "source_code": "exquo = quo"
+    },
+    {
+      "api_id": "a512db2741cd_8042",
+      "score": 0.4382389485836029,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the positive Rational that can be extracted non-recursively\nfrom every term of self (i.e., self is treated like an Add). This is\nlike the as_coeff_Mul() method but primitive always extracts a positive\nRational (never a negative or a Float).\n\nExamples\n========\n\n>>> from sympy.abc import x\n>>> (3*(x + 1)**2).primitive()\n(3, (x + 1)**2)\n>>> a = (6*x + 2); a.primitive()\n(2, 3*x + 1)\n>>> b = (x/2 + 3); b.primitive()\n(1/2, x + 6)\n>>> (a*b).primitive() == (1, a*b)\nTrue",
+      "signature": "Expr.primitive(self)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/expr.py",
+      "frequency": 3,
+      "source_code": "def primitive(self):\n        \"\"\"Return the positive Rational that can be extracted non-recursively\n        from every term of self (i.e., self is treated like an Add). This is\n        like the as_coeff_Mul() method but primitive always extracts a positive\n        Rational (never a negative or a Float).\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> (3*(x + 1)**2).primitive()\n        (3, (x + 1)**2)\n        >>> a = (6*x + 2); a.primitive()\n        (2, 3*x + 1)\n        >>> b = (x/2 + 3); b.primitive()\n        (1/2, x + 6)\n        >>> (a*b).primitive() == (1, a*b)\n        True\n        \"\"\"\n        if not self:\n            return S.One, S.Zero\n        c, r = self.as_coeff_Mul(rational=True)\n        if c.is_negative:\n            c, r = -c, -r\n        return c, r"
+    },
+    {
+      "api_id": "a512db2741cd_8957",
+      "score": 0.43604809045791626,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return numerator Factor of ``self / other``.\n\nExamples\n========\n\n>>> from sympy.core.exprtools import Factors\n>>> from sympy.abc import x, y, z\n>>> a = Factors((x*y**2).as_powers_dict())\n>>> b = Factors((x*y/z).as_powers_dict())\n>>> a.quo(b)  # same as a/b\nFactors({y: 1})",
+      "signature": "Factors.quo(self, other)",
+      "package": "sympy.core.exprtools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/exprtools.py",
+      "frequency": 4,
+      "source_code": "def quo(self, other):  # Factors\n        \"\"\"Return numerator Factor of ``self / other``.\n\n        Examples\n        ========\n\n        >>> from sympy.core.exprtools import Factors\n        >>> from sympy.abc import x, y, z\n        >>> a = Factors((x*y**2).as_powers_dict())\n        >>> b = Factors((x*y/z).as_powers_dict())\n        >>> a.quo(b)  # same as a/b\n        Factors({y: 1})\n        \"\"\"\n        return self.div(other)[0]"
+    },
+    {
+      "api_id": "a512db2741cd_8220",
+      "score": 0.4350782632827759,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a tuple containing x = floor(y**(1/n))\nand a boolean indicating whether the result is exact (that is,\nwhether x**n == y).\n\nExamples\n========\n\n>>> from sympy import integer_nthroot\n>>> integer_nthroot(16, 2)\n(4, True)\n>>> integer_nthroot(26, 2)\n(5, False)\n\nTo simply determine if a number is a perfect square, the is_square\nfunction should be used:\n\n>>> from sympy.ntheory.primetest import is_square\n>>> is_square(26)\nFalse\n\nSee Also\n========\nsympy.ntheory.primetest.is_square\ninteger_log",
+      "signature": "def integer_nthroot(y, n)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/power.py",
+      "frequency": 6,
+      "source_code": "def integer_nthroot(y, n):\n    \"\"\"\n    Return a tuple containing x = floor(y**(1/n))\n    and a boolean indicating whether the result is exact (that is,\n    whether x**n == y).\n\n    Examples\n    ========\n\n    >>> from sympy import integer_nthroot\n    >>> integer_nthroot(16, 2)\n    (4, True)\n    >>> integer_nthroot(26, 2)\n    (5, False)\n\n    To simply determine if a number is a perfect square, the is_square\n    function should be used:\n\n    >>> from sympy.ntheory.primetest import is_square\n    >>> is_square(26)\n    False\n\n    See Also\n    ========\n    sympy.ntheory.primetest.is_square\n    integer_log\n    \"\"\"\n    y, n = as_int(y), as_int(n)\n    if y < 0:\n        raise ValueError(\"y must be nonnegative\")\n    if n < 1:\n        raise ValueError(\"n must be positive\")\n    if HAS_GMPY and n < 2**63:\n        # Currently it works only for n < 2**63, else it produces TypeError\n        # sympy issue: https://github.com/sympy/sympy/issues/18374\n        # gmpy2 issue: https://github.com/aleaxit/gmpy/issues/257\n        if HAS_GMPY >= 2:\n            x, t = gmpy.iroot(y, n)\n        else:\n            x, t = gmpy.root(y, n)\n        return as_int(x), bool(t)\n    return _integer_nthroot_python(y, n)"
+    },
+    {
+      "api_id": "a512db2741cd_7824",
+      "score": 0.4328165054321289,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the tuple (R, self/R) where R is the positive Rational\nextracted from self.\n\nExamples\n========\n\n>>> from sympy import sqrt\n>>> (-3*sqrt(2)*(2 - 2*sqrt(2))).as_content_primitive()\n(6, -sqrt(2)*(1 - sqrt(2)))\n\nSee docstring of Expr.as_content_primitive for more examples.",
+      "signature": "Mul.as_content_primitive(self, radical = False, clear = True)",
+      "package": "sympy.core.mul",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/mul.py",
+      "frequency": 3,
+      "source_code": "def as_content_primitive(self, radical=False, clear=True):\n        \"\"\"Return the tuple (R, self/R) where R is the positive Rational\n        extracted from self.\n\n        Examples\n        ========\n\n        >>> from sympy import sqrt\n        >>> (-3*sqrt(2)*(2 - 2*sqrt(2))).as_content_primitive()\n        (6, -sqrt(2)*(1 - sqrt(2)))\n\n        See docstring of Expr.as_content_primitive for more examples.\n        \"\"\"\n\n        coef = S.One\n        args = []\n        for i, a in enumerate(self.args):\n            c, p = a.as_content_primitive(radical=radical, clear=clear)\n            coef *= c\n            if p is not S.One:\n                args.append(p)\n        # don't use self._from_args here to reconstruct args\n        # since there may be identical args now that should be combined\n        # e.g. (2+2*x)*(3+3*x) should be (6, (1 + x)**2) not (6, (1+x)*(1+x))\n        return coef, self.func(*args)"
+    },
+    {
+      "api_id": "a512db2741cd_8068",
+      "score": 0.4300866723060608,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the leading (nonzero) term of the series expansion of self.\n\nThe _eval_as_leading_term routines are used to do this, and they must\nalways return a non-zero value.\n\nExamples\n========\n\n>>> from sympy.abc import x\n>>> (1 + x + x**2).as_leading_term(x)\n1\n>>> (1/x**2 + x + x**2).as_leading_term(x)\nx**(-2)",
+      "signature": "Expr.as_leading_term(self, *symbols)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/core/expr.py",
+      "frequency": 2,
+      "source_code": "def as_leading_term(self, *symbols, cdir=0):\n        \"\"\"\n        Returns the leading (nonzero) term of the series expansion of self.\n\n        The _eval_as_leading_term routines are used to do this, and they must\n        always return a non-zero value.\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> (1 + x + x**2).as_leading_term(x)\n        1\n        >>> (1/x**2 + x + x**2).as_leading_term(x)\n        x**(-2)\n\n        \"\"\"\n        from sympy import powsimp\n        if len(symbols) > 1:\n            c = self\n            for x in symbols:\n                c = c.as_leading_term(x, cdir=cdir)\n            return c\n        elif not symbols:\n            return self\n        x = sympify(symbols[0])\n        if not x.is_symbol:\n            raise ValueError('expecting a Symbol but got %s' % x)\n        if x not in self.free_symbols:\n            return self\n        obj = self._eval_as_leading_term(x, cdir=cdir)\n        if obj is not None:\n            return powsimp(obj, deep=True, combine='exp')\n        raise NotImplementedError('as_leading_term(%s, %s)' % (self, x))"
+    },
+    {
+      "api_id": "a512db2741cd_2294",
+      "score": 0.4297572374343872,
+      "matched_api_need": "def __truediv__(A, lamda)\n\\\"\\\"\\\"Method for Scalar Division.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Method for Scalar Division\\n\\n\\nParameters:\\n    A : object\\n        The numerator.\\n    lamda : object\\n        The denominator.\\n\\n\\nRaises:\\n    ZeroDivisionError\\n        If the denominator is zero.\\n\\n\\nReturns:\\n    object\\n        The result of the scalar division.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.\n\nExamples\n========\n\n>>> from sympy import DiracDelta, diff\n>>> from sympy.abc import x\n\n>>> DiracDelta(x).fdiff()\nDiracDelta(x, 1)\n\n>>> DiracDelta(x, 1).fdiff()\nDiracDelta(x, 2)\n\n>>> DiracDelta(x**2 - 1).fdiff()\nDiracDelta(x**2 - 1, 1)\n\n>>> diff(DiracDelta(x, 1)).fdiff()\nDiracDelta(x, 3)\n\nParameters\n==========\n\nargindex : integer\n    degree of derivative",
+      "signature": "DiracDelta.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.delta_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.8/sympy/functions/special/delta_functions.py",
+      "frequency": 4,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        Examples\n        ========\n\n        >>> from sympy import DiracDelta, diff\n        >>> from sympy.abc import x\n\n        >>> DiracDelta(x).fdiff()\n        DiracDelta(x, 1)\n\n        >>> DiracDelta(x, 1).fdiff()\n        DiracDelta(x, 2)\n\n        >>> DiracDelta(x**2 - 1).fdiff()\n        DiracDelta(x**2 - 1, 1)\n\n        >>> diff(DiracDelta(x, 1)).fdiff()\n        DiracDelta(x, 3)\n\n        Parameters\n        ==========\n\n        argindex : integer\n            degree of derivative\n\n        \"\"\"\n        if argindex == 1:\n            #I didn't know if there is a better way to handle default arguments\n            k = 0\n            if len(self.args) > 1:\n                k = self.args[1]\n            return self.func(self.args[0], k + 1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    }
+  ]
+}

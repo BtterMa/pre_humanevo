@@ -1,0 +1,122 @@
+{
+  "instance_id": "3e1e967e9b79",
+  "code": "def register_instance_lookup(self, lookup, lookup_name=None):\n    if lookup_name is None:\n        lookup_name = lookup.lookup_name\n    self.instance_lookups[lookup_name] = lookup\n    return lookup",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "3e1e967e9b79_5649",
+      "score": 0.43356478214263916,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ForeignObjectRel.get_lookup(self, lookup_name)` is a thin delegation method used to resolve a lookup handler by name for a relation: it takes a single string-like `lookup_name`, forwards it directly to the related `field` object via `self.field.get_lookup(lookup_name)`, and returns whatever that field method returns (typically a lookup class or `None`/error depending on field behavior). It has no additional validation, transformation, or side effects of its own, so constraints and failure modes are entirely determined by `self.field` and its `get_lookup` implementation.",
+      "signature": "ForeignObjectRel.get_lookup(self, lookup_name)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/reverse_related.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup_name):\n        return self.field.get_lookup(lookup_name)"
+    },
+    {
+      "api_id": "3e1e967e9b79_5687",
+      "score": 0.38733065128326416,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MultiColSource.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name against the source’s configured output field: it takes a single `lookup` identifier (typically a lookup string/key), forwards it directly to `self.output_field.get_lookup(lookup)`, and returns whatever that field returns (e.g., a lookup class/object or `None` depending on field behavior). It has no additional validation, transformation, or side effects, so correctness depends on `self.output_field` being present and implementing `get_lookup`.",
+      "signature": "MultiColSource.get_lookup(self, lookup)",
+      "package": "django.db.models.fields.related_lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/related_lookups.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "3e1e967e9b79_4463",
+      "score": 0.3845066726207733,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseExpression.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name for an expression by asking the expression’s `output_field`; it takes a single lookup identifier (typically a string such as a lookup name), forwards it to `self.output_field.get_lookup(lookup)`, and returns whatever lookup class/object that field returns, with no extra processing, validation, or side effects beyond requiring that `output_field` implements `get_lookup`.",
+      "signature": "BaseExpression.get_lookup(self, lookup)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "3e1e967e9b79_6306",
+      "score": 0.37173640727996826,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AmbiguityError` is a custom exception raised when more than one migration matches a given name prefix. It takes no special inputs beyond normal exception construction, produces no return value, and has no side effects beyond signaling an ambiguous migration lookup; callers should treat it as an error condition indicating the prefix is not unique.",
+      "signature": "AmbiguityError pass",
+      "package": "django.db.migrations.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/migrations/exceptions.py",
+      "frequency": 3,
+      "source_code": "class AmbiguityError(Exception):\n    \"\"\"More than one migration matches a name prefix.\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "3e1e967e9b79_4706",
+      "score": 0.3456277847290039,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.lookup_name` is a class or module attribute used to store an optional lookup name identifier, but in the visible source it is simply initialized to `None` and has no implemented behavior, inputs, outputs, or side effects.",
+      "signature": "Lookup.lookup_name",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 5,
+      "source_code": "lookup_name = None"
+    },
+    {
+      "api_id": "3e1e967e9b79_5386",
+      "score": 0.33923396468162537,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Schedule `function` to be called once `model` and all `related_models`\nhave been imported and registered with the app registry. `function` will\nbe called with the newly-loaded model classes as its positional arguments,\nplus any optional keyword arguments.\n\nThe `model` argument must be a model class. Each subsequent positional\nargument is another model, or a reference to another model - see\n`resolve_relation()` for the various forms these may take. Any relative\nreferences will be resolved relative to `model`.\n\nThis is a convenience wrapper for `Apps.lazy_model_operation` - the app\nregistry model used is the one found in `model._meta.apps`.",
+      "signature": "def lazy_related_operation(function, model, *related_models, **kwargs)",
+      "package": "django.db.models.fields.related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/related.py",
+      "frequency": 2,
+      "source_code": "def lazy_related_operation(function, model, *related_models, **kwargs):\n    \"\"\"\n    Schedule `function` to be called once `model` and all `related_models`\n    have been imported and registered with the app registry. `function` will\n    be called with the newly-loaded model classes as its positional arguments,\n    plus any optional keyword arguments.\n\n    The `model` argument must be a model class. Each subsequent positional\n    argument is another model, or a reference to another model - see\n    `resolve_relation()` for the various forms these may take. Any relative\n    references will be resolved relative to `model`.\n\n    This is a convenience wrapper for `Apps.lazy_model_operation` - the app\n    registry model used is the one found in `model._meta.apps`.\n    \"\"\"\n    models = [model] + [resolve_relation(model, rel) for rel in related_models]\n    model_keys = (make_model_tuple(m) for m in models)\n    apps = model._meta.apps\n    return apps.lazy_model_operation(partial(function, **kwargs), *model_keys)"
+    },
+    {
+      "api_id": "3e1e967e9b79_10647",
+      "score": 0.3255857229232788,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TrigramSimilar.lookup_name` is a class-level identifier string used to name the trigram-similarity lookup operation; it has no inputs, returns the constant value `\"trigram_similar\"`, and is typically used as a stable API key or registration name rather than performing any computation.",
+      "signature": "TrigramSimilar.lookup_name",
+      "package": "django.contrib.postgres.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/postgres/lookups.py",
+      "frequency": 2,
+      "source_code": "lookup_name = \"trigram_similar\""
+    },
+    {
+      "api_id": "3e1e967e9b79_5085",
+      "score": 0.3250444531440735,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`WhereNode.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name against the node’s output field type: it takes a single lookup identifier (typically a string like a comparison/operator key) and forwards it directly to `self.output_field.get_lookup(lookup)`, returning whatever lookup class/object or `None` that field-level resolver provides; it has no additional validation, transformation, or side effects, so its behavior and constraints are entirely determined by `output_field` being present and implementing `get_lookup`.",
+      "signature": "WhereNode.get_lookup(self, lookup)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/where.py",
+      "frequency": 4,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "3e1e967e9b79_5641",
+      "score": 0.3237082362174988,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ForeignObjectRel.name(self)` is a simple accessor that returns the query-facing relation name for a reverse foreign-object relationship by delegating directly to `self.field.related_query_name()`. It takes no arguments beyond the instance, produces a single value (typically the string used in ORM lookups for reverse querying), and has no side effects; its behavior is fully determined by the associated `field` object and assumes that object implements `related_query_name()`.",
+      "signature": "ForeignObjectRel.name(self)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/reverse_related.py",
+      "frequency": 28,
+      "source_code": "def name(self):\n        return self.field.related_query_name()"
+    },
+    {
+      "api_id": "3e1e967e9b79_3131",
+      "score": 0.30987247824668884,
+      "matched_api_need": "def register_instance_lookup(self, lookup, lookup_name=None)\n\\\"\\\"\\\"Register an instance lookup with an optional custom lookup name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Register an instance lookup with the queryset.\\n\\n\\nParameters:\\n\\nlookup : Lookup\\n    The instance lookup to register.\\nlookup_name : str, optional\\n    The name to use for the lookup. If not provided, the name from the lookup is used.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nLookup\\n    The registered instance lookup.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a ModelForm containing form fields for the given model. You can\noptionally pass a `form` argument to use as a starting point for\nconstructing the ModelForm.\n\n``fields`` is an optional list of field names. If provided, include only\nthe named fields in the returned fields. If omitted or '__all__', use all\nfields.\n\n``exclude`` is an optional list of field names. If provided, exclude the\nnamed fields from the returned fields, even if they are listed in the\n``fields`` argument.\n\n``widgets`` is a dictionary of model field names mapped to a widget.\n\n``localized_fields`` is a list of names of fields which should be localized.\n\n``formfield_callback`` is a callable that takes a model field and returns\na form field.\n\n``labels`` is a dictionary of model field names mapped to a label.\n\n``help_texts`` is a dictionary of model field names mapped to a help text.\n\n``error_messages`` is a dictionary of model field names mapped to a\ndictionary of error messages.\n\n``field_classes`` is a dictionary of model field names mapped to a form\nfield class.",
+      "signature": "def modelform_factory(model, form = ModelForm, fields = None, exclude = None, formfield_callback = None, widgets = None, localized_fields = None, labels = None, help_texts = None, error_messages = None, field_classes = None)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def modelform_factory(\n    model,\n    form=ModelForm,\n    fields=None,\n    exclude=None,\n    formfield_callback=None,\n    widgets=None,\n    localized_fields=None,\n    labels=None,\n    help_texts=None,\n    error_messages=None,\n    field_classes=None,\n):\n    \"\"\"\n    Return a ModelForm containing form fields for the given model. You can\n    optionally pass a `form` argument to use as a starting point for\n    constructing the ModelForm.\n\n    ``fields`` is an optional list of field names. If provided, include only\n    the named fields in the returned fields. If omitted or '__all__', use all\n    fields.\n\n    ``exclude`` is an optional list of field names. If provided, exclude the\n    named fields from the returned fields, even if they are listed in the\n    ``fields`` argument.\n\n    ``widgets`` is a dictionary of model field names mapped to a widget.\n\n    ``localized_fields`` is a list of names of fields which should be localized.\n\n    ``formfield_callback`` is a callable that takes a model field and returns\n    a form field.\n\n    ``labels`` is a dictionary of model field names mapped to a label.\n\n    ``help_texts`` is a dictionary of model field names mapped to a help text.\n\n    ``error_messages`` is a dictionary of model field names mapped to a\n    dictionary of error messages.\n\n    ``field_classes`` is a dictionary of model field names mapped to a form\n    field class.\n    \"\"\"\n    # Create the inner Meta class. FIXME: ideally, we should be able to\n    # construct a ModelForm without creating and passing in a temporary\n    # inner class.\n\n    # Build up a list of attributes that the Meta object will have.\n    attrs = {\"model\": model}\n    if fields is not None:\n        attrs[\"fields\"] = fields\n    if exclude is not None:\n        attrs[\"exclude\"] = exclude\n    if widgets is not None:\n        attrs[\"widgets\"] = widgets\n    if localized_fields is not None:\n        attrs[\"localized_fields\"] = localized_fields\n    if labels is not None:\n        attrs[\"labels\"] = labels\n    if help_texts is not None:\n        attrs[\"help_texts\"] = help_texts\n    if error_messages is not None:\n        attrs[\"error_messages\"] = error_messages\n    if field_classes is not None:\n        attrs[\"field_classes\"] = field_classes\n\n    # If parent form class already has an inner Meta, the Meta we're\n    # creating needs to inherit from the parent's inner meta.\n    bases = (form.Meta,) if hasattr(form, \"Meta\") else ()\n    Meta = type(\"Meta\", bases, attrs)\n    if formfield_callback:\n        Meta.formfield_callback = staticmethod(formfield_callback)\n    # Give this new form class a reasonable name.\n    class_name = model.__name__ + \"Form\"\n\n    # Class attributes for the new form class.\n    form_class_attrs = {\"Meta\": Meta}\n\n    if getattr(Meta, \"fields\", None) is None and getattr(Meta, \"exclude\", None) is None:\n        raise ImproperlyConfigured(\n            \"Calling modelform_factory without defining 'fields' or \"\n            \"'exclude' explicitly is prohibited.\"\n        )\n\n    # Instantiate type(form) in order to use the same metaclass as form.\n    return type(form)(class_name, (form,), form_class_attrs)"
+    }
+  ]
+}

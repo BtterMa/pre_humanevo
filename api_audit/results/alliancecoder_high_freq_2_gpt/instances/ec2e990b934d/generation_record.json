@@ -1,0 +1,122 @@
+{
+  "instance_id": "ec2e990b934d",
+  "code": "def augment_descriptions_with_types(\n    node: nodes.field_list,\n    annotations: Dict[str, str],\n) -> None:\n    for field in node:\n        if not isinstance(field, nodes.field) or len(field) < 2:\n            continue\n\n        field_name_node = field[0]\n        field_body_node = field[1]\n\n        if not isinstance(field_name_node, nodes.field_name):\n            continue\n        if not isinstance(field_body_node, nodes.field_body):\n            continue\n\n        field_name = field_name_node.astext().strip()\n        if not field_name:\n            continue\n\n        parts = field_name.split(None, 1)\n        kind = parts[0].lower()\n        arg = parts[1].strip() if len(parts) > 1 else \"\"\n\n        if kind in (\"param\", \"parameter\", \"arg\", \"argument\", \"keyword\", \"kwarg\"):\n            if not arg:\n                continue\n            param_name = arg.split(\",\", 1)[0].strip()\n            if not param_name:\n                continue\n            annotation = annotations.get(param_name)\n            if not annotation:\n                continue\n\n            if field_body_node.children and isinstance(field_body_node.children[0], nodes.paragraph):\n                para = field_body_node.children[0]\n            else:\n                para = nodes.paragraph()\n                field_body_node.insert(0, para)\n\n            text = para.astext().strip()\n            if text.startswith(\"(type:\") or text.startswith(\"[type:\"):\n                continue\n            para.insert(0, nodes.Text(f\"(type: {annotation}) \"))\n        elif kind in (\"return\", \"returns\", \"rtype\"):\n            annotation = annotations.get(\"return\")\n            if not annotation:\n                continue\n\n            if field_body_node.children and isinstance(field_body_node.children[0], nodes.paragraph):\n                para = field_body_node.children[0]\n            else:\n                para = nodes.paragraph()\n                field_body_node.insert(0, para)\n\n            text = para.astext().strip()\n            if text.startswith(\"(type:\") or text.startswith(\"[type:\"):\n                continue\n            para.insert(0, nodes.Text(f\"(type: {annotation}) \"))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "ec2e990b934d_3857",
+      "score": 0.399686336517334,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ASTAttribute.describe_signature(self, signode)` is an abstract/placeholder API meant to let concrete `ASTAttribute` subclasses render or attach their signature details onto a Sphinx/docutils `TextElement` node (`signode`) for documentation output; it takes the instance plus the target signature node as input, is annotated to return `None`, and is expected to produce side effects by mutating/populating `signode`, but in this base implementation it performs no rendering and always raises `NotImplementedError(repr(self))`, so callers must only use subclass implementations that override it.",
+      "signature": "ASTAttribute.describe_signature(self, signode) -> None",
+      "package": "sphinx.util.cfamily",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/util/cfamily.py",
+      "frequency": 35,
+      "source_code": "def describe_signature(self, signode: TextElement) -> None:\n        raise NotImplementedError(repr(self))"
+    },
+    {
+      "api_id": "ec2e990b934d_43",
+      "score": 0.31345149874687195,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ENUM.__init__(self, *candidates)` initializes an `ENUM` instance by accepting any number of candidate values (annotated as strings) and storing them exactly as provided on `self.candidates`; it returns no value and performs no validation, transformation, or external side effects, so callers should ensure candidates are already in the desired type/order since they are kept as a tuple from the variadic arguments.",
+      "signature": "ENUM.__init__(self, *candidates) -> None",
+      "package": "sphinx.config",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/config.py",
+      "frequency": 6,
+      "source_code": "def __init__(self, *candidates: str) -> None:\n        self.candidates = candidates"
+    },
+    {
+      "api_id": "ec2e990b934d_4069",
+      "score": 0.30840373039245605,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Evaluate unresolved type annotations in a signature object.",
+      "signature": "def evaluate_signature(sig, globalns = None, localns = None) -> inspect.Signature",
+      "package": "sphinx.util.inspect",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/util/inspect.py",
+      "frequency": 3,
+      "source_code": "def evaluate_signature(sig: inspect.Signature, globalns: Dict = None, localns: Dict = None\n                       ) -> inspect.Signature:\n    \"\"\"Evaluate unresolved type annotations in a signature object.\"\"\"\n    def evaluate_forwardref(ref: ForwardRef, globalns: Dict, localns: Dict) -> Any:\n        \"\"\"Evaluate a forward reference.\"\"\"\n        if sys.version_info > (3, 9):\n            return ref._evaluate(globalns, localns, frozenset())\n        else:\n            return ref._evaluate(globalns, localns)\n\n    def evaluate(annotation: Any, globalns: Dict, localns: Dict) -> Any:\n        \"\"\"Evaluate unresolved type annotation.\"\"\"\n        try:\n            if isinstance(annotation, str):\n                ref = ForwardRef(annotation, True)\n                annotation = evaluate_forwardref(ref, globalns, localns)\n\n                if isinstance(annotation, ForwardRef):\n                    annotation = evaluate_forwardref(ref, globalns, localns)\n                elif isinstance(annotation, str):\n                    # might be a ForwardRef'ed annotation in overloaded functions\n                    ref = ForwardRef(annotation, True)\n                    annotation = evaluate_forwardref(ref, globalns, localns)\n        except (NameError, TypeError):\n            # failed to evaluate type. skipped.\n            pass\n\n        return annotation\n\n    if globalns is None:\n        globalns = {}\n    if localns is None:\n        localns = globalns\n\n    parameters = list(sig.parameters.values())\n    for i, param in enumerate(parameters):\n        if param.annotation:\n            annotation = evaluate(param.annotation, globalns, localns)\n            parameters[i] = param.replace(annotation=annotation)\n\n    return_annotation = sig.return_annotation\n    if return_annotation:\n        return_annotation = evaluate(return_annotation, globalns, localns)\n\n    return sig.replace(parameters=parameters, return_annotation=return_annotation)"
+    },
+    {
+      "api_id": "ec2e990b934d_4546",
+      "score": 0.2585024833679199,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Builds and returns a Sphinx doctree for Texinfo output from an `indexfile`, optionally restricted to only the document’s toctree content and augmented with `appendices`. It loads the index doctree from the environment, marks the active docname, and if `toctree_only` is true replaces the tree with a fresh document containing only extracted `toctree` nodes. It then inlines all toctrees across `self.docnames`, appends each appendix doctree, resolves references, and rewrites `pending_xref` nodes into emphasized section titles, optionally adding the enclosing subdirectory title; external `:ref:` links are not supported. Side effects include updating `self.docnames`, logging progress, and mutating doctree nodes in place.",
+      "signature": "TexinfoBuilder.assemble_doctree(self, indexfile, toctree_only, appendices) -> nodes.document",
+      "package": "sphinx.builders.texinfo",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/builders/texinfo.py",
+      "frequency": 2,
+      "source_code": "def assemble_doctree(self, indexfile: str, toctree_only: bool, appendices: List[str]) -> nodes.document:  # NOQA\n        self.docnames = set([indexfile] + appendices)\n        logger.info(darkgreen(indexfile) + \" \", nonl=True)\n        tree = self.env.get_doctree(indexfile)\n        tree['docname'] = indexfile\n        if toctree_only:\n            # extract toctree nodes from the tree and put them in a\n            # fresh document\n            new_tree = new_document('<texinfo output>')\n            new_sect = nodes.section()\n            new_sect += nodes.title('<Set title in conf.py>',\n                                    '<Set title in conf.py>')\n            new_tree += new_sect\n            for node in tree.traverse(addnodes.toctree):\n                new_sect += node\n            tree = new_tree\n        largetree = inline_all_toctrees(self, self.docnames, indexfile, tree,\n                                        darkgreen, [indexfile])\n        largetree['docname'] = indexfile\n        for docname in appendices:\n            appendix = self.env.get_doctree(docname)\n            appendix['docname'] = docname\n            largetree.append(appendix)\n        logger.info('')\n        logger.info(__(\"resolving references...\"))\n        self.env.resolve_references(largetree, indexfile, self)\n        # TODO: add support for external :ref:s\n        for pendingnode in largetree.traverse(addnodes.pending_xref):\n            docname = pendingnode['refdocname']\n            sectname = pendingnode['refsectname']\n            newnodes: List[Node] = [nodes.emphasis(sectname, sectname)]\n            for subdir, title in self.titles:\n                if docname.startswith(subdir):\n                    newnodes.append(nodes.Text(_(' (in '), _(' (in ')))\n                    newnodes.append(nodes.emphasis(title, title))\n                    newnodes.append(nodes.Text(')', ')'))\n                    break\n            else:\n                pass\n            pendingnode.replace_self(newnodes)\n        return largetree"
+    },
+    {
+      "api_id": "ec2e990b934d_4440",
+      "score": 0.2574368715286255,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ModuleAnalyzer.tags` is an instance attribute used to store a tag index for a module, initially set to `None`. When populated, it holds a dictionary mapping tag names (`str`) to a tuple of `(str, int, int)`, likely representing associated metadata such as a tag value or location information (e.g., line/column positions). It has no direct behavior by itself, but serves as mutable state for later analysis or lookup; callers should treat it as optional until initialized and ensure stored values match the declared tuple shape.",
+      "signature": "ModuleAnalyzer.tags",
+      "package": "sphinx.pycode",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/pycode/__init__.py",
+      "frequency": 2,
+      "source_code": "self.tags = None         # type: Dict[str, Tuple[str, int, int]]"
+    },
+    {
+      "api_id": "ec2e990b934d_3881",
+      "score": 0.2567649483680725,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DefinitionError` is a custom exception type (subclass of Python’s built-in `Exception`) used to signal definition-related failures in the repository, giving callers a specific error class to raise and catch instead of generic exceptions. It takes the same inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects or custom behavior beyond identifying this particular error category.",
+      "signature": "DefinitionError pass",
+      "package": "sphinx.util.cfamily",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/util/cfamily.py",
+      "frequency": 39,
+      "source_code": "class DefinitionError(Exception):\n    pass"
+    },
+    {
+      "api_id": "ec2e990b934d_348",
+      "score": 0.2543015778064728,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RemovedInSphinx50Warning` is a custom warning type used to signal deprecations scheduled for removal in Sphinx 5.0; it subclasses Python’s built-in `DeprecationWarning` and adds no extra fields or behavior. Its purpose is to let code explicitly categorize and filter these deprecation notices by warning class. It takes the standard warning message/arguments when raised (via Python’s warning machinery), and its only effect is emitting a typed deprecation warning with no return value or other side effects beyond normal warning handling.",
+      "signature": "RemovedInSphinx50Warning pass",
+      "package": "sphinx.deprecation",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/deprecation.py",
+      "frequency": 42,
+      "source_code": "class RemovedInSphinx50Warning(DeprecationWarning):\n    pass"
+    },
+    {
+      "api_id": "ec2e990b934d_3984",
+      "score": 0.24946114420890808,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NodeMatcher.__init__` initializes a matcher configuration by capturing criteria for later node matching: it accepts any number of `Node` subclasses as positional arguments (`*node_classes`) and arbitrary attribute filters as keyword arguments (`**attrs`), then simply stores them on the instance as `self.classes` and `self.attrs`. It returns `None` and has no side effects beyond setting these two fields; there is no validation, coercion, or matching logic performed at construction time, so callers must supply meaningful class types and attribute keys/values themselves.",
+      "signature": "NodeMatcher.__init__(self, *node_classes, **attrs) -> None",
+      "package": "sphinx.util.nodes",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/util/nodes.py",
+      "frequency": 14,
+      "source_code": "def __init__(self, *node_classes: \"Type[Node]\", **attrs: Any) -> None:\n        self.classes = node_classes\n        self.attrs = attrs"
+    },
+    {
+      "api_id": "ec2e990b934d_250",
+      "score": 0.24601858854293823,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Emit *event* and pass *arguments* to the callback functions.\n\nReturn the return values of all callbacks as a list.  Do not emit core\nSphinx events in extensions!\n\n:param event: The name of event that will be emitted\n:param args: The arguments for the event\n:param allowed_exceptions: The list of exceptions that are allowed in the callbacks\n\n.. versionchanged:: 3.1\n\n   Added *allowed_exceptions* to specify path-through exceptions",
+      "signature": "Sphinx.emit(self, event, *args) -> List",
+      "package": "sphinx.application",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/application.py",
+      "frequency": 3,
+      "source_code": "def emit(self, event: str, *args: Any,\n             allowed_exceptions: Tuple[\"Type[Exception]\", ...] = ()) -> List:\n        \"\"\"Emit *event* and pass *arguments* to the callback functions.\n\n        Return the return values of all callbacks as a list.  Do not emit core\n        Sphinx events in extensions!\n\n        :param event: The name of event that will be emitted\n        :param args: The arguments for the event\n        :param allowed_exceptions: The list of exceptions that are allowed in the callbacks\n\n        .. versionchanged:: 3.1\n\n           Added *allowed_exceptions* to specify path-through exceptions\n        \"\"\"\n        return self.events.emit(event, *args, allowed_exceptions=allowed_exceptions)"
+    },
+    {
+      "api_id": "ec2e990b934d_4013",
+      "score": 0.2420082539319992,
+      "matched_api_need": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None\n\\\"\\\"\\\"Augment descriptions of parameters and return types in the given reStructuredText node with type annotations.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Augment descriptions of parameters and return type with their respective types.\\n\\n\\nParameters:\\n    node : nodes.field_list\\n        The field list node containing the descriptions.\\n    annotations : Dict[str, str]\\n        A dictionary containing the parameter names and their corresponding types.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a dictionary containing type hints for a function, method, module or class object.\n\nThis is a simple wrapper of `typing.get_type_hints()` that does not raise an error on\nruntime.",
+      "signature": "def get_type_hints(obj, globalns = None, localns = None) -> Dict[str, Any]",
+      "package": "sphinx.util.typing",
+      "file_path": "HumanEvo/evaluation/testbed/sphinx-doc__sphinx__4.0/sphinx/util/typing.py",
+      "frequency": 6,
+      "source_code": "def get_type_hints(obj: Any, globalns: Dict = None, localns: Dict = None) -> Dict[str, Any]:\n    \"\"\"Return a dictionary containing type hints for a function, method, module or class object.\n\n    This is a simple wrapper of `typing.get_type_hints()` that does not raise an error on\n    runtime.\n    \"\"\"\n    from sphinx.util.inspect import safe_getattr  # lazy loading\n\n    try:\n        return typing.get_type_hints(obj, globalns, localns)\n    except NameError:\n        # Failed to evaluate ForwardRef (maybe TYPE_CHECKING)\n        return safe_getattr(obj, '__annotations__', {})\n    except TypeError:\n        # Invalid object is given. But try to get __annotations__ as a fallback for\n        # the code using type union operator (PEP 604) in python 3.9 or below.\n        return safe_getattr(obj, '__annotations__', {})\n    except KeyError:\n        # a broken class found (refs: https://github.com/sphinx-doc/sphinx/issues/8084)\n        return {}"
+    }
+  ]
+}

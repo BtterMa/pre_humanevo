@@ -1,0 +1,93 @@
+{
+  "instance_id": "29db0c6782db",
+  "generation_line": 28,
+  "repo": "django/django",
+  "base_commit": "7132d17de1399345a38858c20221850bdef43d0e",
+  "function_name": "def _is_pytz_zone(tz)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 268,
+  "generated_target_calls": 9,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "直接引用未定义的 _PYTZ_BASE_CLASSES；未调用项目内函数，也没有用其他逻辑实现 _pytz_imported。属于名称解析与初始化遗漏。"
+    }
+  ],
+  "review_note": "直接引用未定义的 _PYTZ_BASE_CLASSES；未调用项目内函数，也没有用其他逻辑实现 _pytz_imported。属于名称解析与初始化遗漏。",
+  "limitations": [],
+  "execution_evidence": "instances/29db0c6782db/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.872,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/29db0c6782db/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_gold.log",
+      "target_calls": 268,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 50 tests in 0.364s",
+        "OK (skipped=2)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.758,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/29db0c6782db/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_generated.log",
+      "target_calls": 9,
+      "observed_failure_mentions": [
+        "ERROR: test_extract_func_with_timezone (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+        "ERROR: test_extract_func_explicit_timezone_priority (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+        "ERROR: test_trunc_timezone_applied_before_truncation (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+        "ERROR: test_trunc_func_with_timezone (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)",
+        "ERROR: test_make_aware2 (utils_tests.test_timezone.TimezoneTests) [zoneinfo.ZoneInfo(key='Europe/Paris')]",
+        "ERROR: test_make_aware2 (utils_tests.test_timezone.TimezoneTests) [<DstTzInfo 'Europe/Paris' LMT+0:09:00 STD>]",
+        "ERROR: test_make_aware2 (utils_tests.test_timezone.TimezoneTests)",
+        "FAIL: test_localtime_filters_with_iana (timezones.tests.TemplateTests)",
+        "FAILED (failures=1, errors=7, skipped=2)"
+      ],
+      "test_summary_lines": [
+        "Ran 50 tests in 0.248s",
+        "FAILED (failures=1, errors=7, skipped=2)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/29db0c6782db/batch_meta.json"
+  }
+}

@@ -1,0 +1,393 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/9400f1b21cb5/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+FFF......FFFF.FF..xFF.x...x...x...xFFF.F.xFF.xFF.xFF.xFF.xFF             [100%]
+=================================== FAILURES ===================================
+_______________________ Test_parse_format.test_shortcut ________________________
+astropy/cosmology/funcs/tests/test_comparison.py:104: in test_shortcut
+    assert _parse_format(cosmo, fmt) is cosmo, f"{fmt} failed"
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_________________ Test_parse_format.test_convert[astropy.row] __________________
+astropy/cosmology/funcs/tests/test_comparison.py:111: in test_convert
+    out = _parse_format(converted, format)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+_________ Test_parse_format.test_parse_format_vectorized[astropy.row] __________
+astropy/cosmology/funcs/tests/test_comparison.py:146: in test_parse_format_vectorized
+    out = _parse_format([[cosmo, converted], [converted, cosmo]],
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+________________ Test_parse_format.test_convert[astropy.table] _________________
+astropy/cosmology/funcs/tests/test_comparison.py:111: in test_convert
+    out = _parse_format(converted, format)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+________ Test_parse_format.test_parse_format_vectorized[astropy.table] _________
+astropy/cosmology/funcs/tests/test_comparison.py:146: in test_parse_format_vectorized
+    out = _parse_format([[cosmo, converted], [converted, cosmo]],
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+____________ Test_parse_format.test_parse_format_error_wrong_format ____________
+astropy/cosmology/funcs/tests/test_comparison.py:122: in test_parse_format_error_wrong_format
+    _parse_format(cosmo, "mapping")
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_____ Test_parse_format.test_parse_format_error_noncosmology_cant_convert ______
+astropy/cosmology/funcs/tests/test_comparison.py:132: in test_parse_format_error_noncosmology_cant_convert
+    _parse_format(notacosmo, False)
+astropy/cosmology/funcs/comparison.py:81: in _parse_format
+    raise TypeError("If cosmo is not a Cosmology, format cannot be False.")
+E   TypeError: If cosmo is not a Cosmology, format cannot be False.
+
+During handling of the above exception, another exception occurred:
+astropy/cosmology/funcs/tests/test_comparison.py:131: in test_parse_format_error_noncosmology_cant_convert
+    with pytest.raises(TypeError, match=re.escape("if 'format' is False")):
+E   AssertionError: Regex pattern did not match.
+E    Regex: "if\\ 'format'\\ is\\ False"
+E    Input: 'If cosmo is not a Cosmology, format cannot be False.'
+_______________ Test_cosmology_equal.test_cosmology_equal_simple _______________
+astropy/cosmology/funcs/tests/test_comparison.py:167: in test_cosmology_equal_simple
+    assert cosmology_equal(cosmo, cosmo) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_____________ Test_cosmology_equal.test_cosmology_equal_equivalent _____________
+astropy/cosmology/funcs/tests/test_comparison.py:175: in test_cosmology_equal_equivalent
+    assert cosmology_equal(cosmo, cosmo_eqvxflat, allow_equivalent=True) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+____ Test_cosmology_equal.test_cosmology_equal_format_specify[astropy.row] _____
+astropy/cosmology/funcs/tests/test_comparison.py:200: in test_cosmology_equal_format_specify
+    assert cosmology_equal(cosmo, converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[astropy.row] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+___ Test_cosmology_equal.test_cosmology_equal_format_specify[astropy.table] ____
+astropy/cosmology/funcs/tests/test_comparison.py:200: in test_cosmology_equal_format_specify
+    assert cosmology_equal(cosmo, converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[astropy.table] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+___________ Test_cosmology_not_equal.test_cosmology_not_equal_simple ___________
+astropy/cosmology/funcs/tests/test_comparison.py:217: in test_cosmology_not_equal_simple
+    assert _cosmology_not_equal(cosmo, cosmo) is False
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_________ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent _________
+astropy/cosmology/funcs/tests/test_comparison.py:229: in test_cosmology_not_equal_equivalent
+    assert _cosmology_not_equal(cosmo, cosmo_eqvxflat, allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_format_specify[astropy.row] _
+astropy/cosmology/funcs/tests/test_comparison.py:249: in test_cosmology_not_equal_format_specify
+    assert _cosmology_not_equal(cosmo, pert_converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.row] _
+astropy/cosmology/funcs/tests/test_comparison.py:257: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/row.py:63: in from_row
+    name = row['name'] if 'name' in row.columns else None  # get name from column
+E   AttributeError: '_CosmologyWrapper' object has no attribute 'columns'
+____ Test_cosmology_not_equal.test_cosmology_not_equal_format_specify[yaml] ____
+astropy/cosmology/funcs/tests/test_comparison.py:249: in test_cosmology_not_equal_format_specify
+    assert _cosmology_not_equal(cosmo, pert_converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[yaml] _
+astropy/cosmology/funcs/tests/test_comparison.py:257: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+__ Test_cosmology_not_equal.test_cosmology_not_equal_format_specify[mapping] ___
+astropy/cosmology/funcs/tests/test_comparison.py:249: in test_cosmology_not_equal_format_specify
+    assert _cosmology_not_equal(cosmo, pert_converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[mapping] _
+astropy/cosmology/funcs/tests/test_comparison.py:257: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_format_specify[astropy.model] _
+astropy/cosmology/funcs/tests/test_comparison.py:249: in test_cosmology_not_equal_format_specify
+    assert _cosmology_not_equal(cosmo, pert_converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.model] _
+astropy/cosmology/funcs/tests/test_comparison.py:257: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:166: in wrapper
+    result = wrapper.__wrapped__(*cosmos, **kwargs)
+astropy/cosmology/funcs/comparison.py:331: in _cosmology_not_equal
+    neq = not cosmology_equal(cosmo1, cosmo2, allow_equivalent=allow_equivalent)
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:77: in _parse_format
+    raise TypeError("If cosmo is a Cosmology, format must be None or True.")
+E   TypeError: If cosmo is a Cosmology, format must be None or True.
+_ Test_cosmology_not_equal.test_cosmology_not_equal_format_specify[astropy.table] _
+astropy/cosmology/funcs/tests/test_comparison.py:249: in test_cosmology_not_equal_format_specify
+    assert _cosmology_not_equal(cosmo, pert_converted, format=[None, format]) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.table] _
+astropy/cosmology/funcs/tests/test_comparison.py:257: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=False) is True
+astropy/cosmology/funcs/comparison.py:164: in wrapper
+    cosmos = _parse_formats(*cosmos, format=format)
+astropy/cosmology/funcs/comparison.py:125: in _parse_formats
+    return _parse_format(wcosmos, formats)
+astropy/cosmology/funcs/comparison.py:84: in _parse_format
+    return Cosmology.from_format(cosmo, format=fmt)
+astropy/cosmology/connect.py:197: in __call__
+    cosmo = self.registry.read(self._cls, obj, *args, format=format, **kwargs)
+astropy/io/registry/core.py:212: in read
+    data = reader(*args, **kwargs)
+astropy/cosmology/io/table.py:128: in from_table
+    if len(table) != 1:  # multi-row table and no index
+E   TypeError: object of type '_CosmologyWrapper' has no len()
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_formats_vectorized
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_too_many_cosmo
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_too_many_cosmo
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.table]
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.row] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[yaml] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[mapping] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.model] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.table] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.row] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[yaml] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[mapping] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.model] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.table] - reason: cannot autoidentify
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]
+25 failed, 25 passed, 10 xfailed in 1.67s

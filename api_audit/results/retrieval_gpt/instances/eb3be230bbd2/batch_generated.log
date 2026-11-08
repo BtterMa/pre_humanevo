@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        47976697
+hash randomization: off
+
+sympy/combinatorics/tests/test_group_numbers.py[3] 
+test_is_nilpotent_number ok
+test_is_abelian_number E
+test_is_cyclic_number E                                                   [FAIL]
+
+
+________________________________________________________________________________
+____ sympy/combinatorics/tests/test_group_numbers.py:test_is_abelian_number ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/tests/test_group_numbers.py", line 14, in test_is_abelian_number
+    assert is_abelian_number(4) == True
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/group_numbers.py", line 63, in is_abelian_number
+    if not is_nilpotent_number(n):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/group_numbers.py", line 8, in is_nilpotent_number
+    raise ValueError("n must be a positive integer")
+ValueError: n must be a positive integer
+________________________________________________________________________________
+____ sympy/combinatorics/tests/test_group_numbers.py:test_is_cyclic_number _____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/tests/test_group_numbers.py", line 23, in test_is_cyclic_number
+    assert is_cyclic_number(15) == True
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/group_numbers.py", line 100, in is_cyclic_number
+    if not is_nilpotent_number(n):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee/sympy/combinatorics/group_numbers.py", line 8, in is_nilpotent_number
+    raise ValueError("n must be a positive integer")
+ValueError: n must be a positive integer
+
+=========== tests finished: 1 passed, 2 exceptions, in 0.25 seconds ============
+DO *NOT* COMMIT!

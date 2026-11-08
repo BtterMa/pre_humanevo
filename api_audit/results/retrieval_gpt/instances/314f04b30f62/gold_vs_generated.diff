@@ -1,0 +1,53 @@
+--- reference
++++ generated
+@@ -1,30 +1,25 @@
+ def choose_domain(self, **opts):
+-    """Convert to a domain found by :func:`~.construct_domain`.
++    """
++    Converts the domain of the object using the construct_domain method.
++    This method first converts the object to a sympy expression and extracts its elements and data.
++    Then, it constructs a new domain using the construct_domain function and applies it to the elements.
++    Finally, it reconstructs the object with the new domain and returns it.
+ 
+-    Examples
+-    ========
++    Parameters
++    ----------
++    **opts : keyword arguments
++        Additional options to pass to the construct_domain function.
+ 
+-    >>> from sympy import ZZ
+-    >>> from sympy.polys.matrices import DM
+-    >>> M = DM([[1, 2], [3, 4]], ZZ)
+-    >>> M
+-    DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
+-    >>> M.choose_domain(field=True)
+-    DomainMatrix([[1, 2], [3, 4]], (2, 2), QQ)
++    Returns
++    -------
++    object
++        The object with the new domain.
++    """
++    from sympy.polys.constructor import construct_domain
+ 
+-    >>> from sympy.abc import x
+-    >>> M = DM([[1, x], [x**2, x**3]], ZZ[x])
+-    >>> M.choose_domain(field=True).domain
+-    ZZ(x)
++    rep = self._rep.to_sympy()
++    elements, data = rep.to_flat_nz()
+ 
+-    Keyword arguments are passed to :func:`~.construct_domain`.
+-
+-    See Also
+-    ========
+-
+-    construct_domain
+-    convert_to
+-    """
+-    elements, data = self.to_sympy().to_flat_nz()
+-    dom, elements_dom = construct_domain(elements, **opts)
+-    return self.from_flat_nz(elements_dom, data, dom)
++    K, elements_K = construct_domain(elements, **opts)
++    rep_K = rep.from_flat_nz(elements_K, data)
++    return self.from_rep(rep_K)}

@@ -1,0 +1,649 @@
+diff --git a/tests/constraints/models.py b/tests/constraints/models.py
+--- a/tests/constraints/models.py
++++ b/tests/constraints/models.py
+@@ -38,6 +38,10 @@ class Meta:
+         ]
+ 
+ 
++class ChildUniqueConstraintProduct(UniqueConstraintProduct):
++    pass
++
++
+ class UniqueConstraintConditionProduct(models.Model):
+     name = models.CharField(max_length=255)
+     color = models.CharField(max_length=32, null=True)
+diff --git a/tests/constraints/tests.py b/tests/constraints/tests.py
+--- a/tests/constraints/tests.py
++++ b/tests/constraints/tests.py
+@@ -10,6 +10,7 @@
+ 
+ from .models import (
+     ChildModel,
++    ChildUniqueConstraintProduct,
+     Product,
+     UniqueConstraintConditionProduct,
+     UniqueConstraintDeferrable,
+@@ -46,6 +47,24 @@ def test_remove_sql(self):
+         with self.assertRaisesMessage(NotImplementedError, msg):
+             c.remove_sql(None, None)
+ 
++    def test_validate(self):
++        c = BaseConstraint("name")
++        msg = "This method must be implemented by a subclass."
++        with self.assertRaisesMessage(NotImplementedError, msg):
++            c.validate(None, None)
++
++    def test_default_violation_error_message(self):
++        c = BaseConstraint("name")
++        self.assertEqual(
++            c.get_violation_error_message(), "Constraint “name” is violated."
++        )
++
++    def test_custom_violation_error_message(self):
++        c = BaseConstraint(
++            "base_name", violation_error_message="custom %(name)s message"
++        )
++        self.assertEqual(c.get_violation_error_message(), "custom base_name message")
++
+ 
+ class CheckConstraintTests(TestCase):
+     def test_eq(self):
+@@ -122,16 +141,60 @@ def test_abstract_name(self):
+         constraints = get_constraints(ChildModel._meta.db_table)
+         self.assertIn("constraints_childmodel_adult", constraints)
+ 
++    def test_validate(self):
++        check = models.Q(price__gt=models.F("discounted_price"))
++        constraint = models.CheckConstraint(check=check, name="price")
++        # Invalid product.
++        invalid_product = Product(price=10, discounted_price=42)
++        with self.assertRaises(ValidationError):
++            constraint.validate(Product, invalid_product)
++        with self.assertRaises(ValidationError):
++            constraint.validate(Product, invalid_product, exclude={"unit"})
++        # Fields used by the check constraint are excluded.
++        constraint.validate(Product, invalid_product, exclude={"price"})
++        constraint.validate(Product, invalid_product, exclude={"discounted_price"})
++        constraint.validate(
++            Product,
++            invalid_product,
++            exclude={"discounted_price", "price"},
++        )
++        # Valid product.
++        constraint.validate(Product, Product(price=10, discounted_price=5))
++
++    def test_validate_boolean_expressions(self):
++        constraint = models.CheckConstraint(
++            check=models.expressions.ExpressionWrapper(
++                models.Q(price__gt=500) | models.Q(price__lt=500),
++                output_field=models.BooleanField(),
++            ),
++            name="price_neq_500_wrap",
++        )
++        msg = f"Constraint “{constraint.name}” is violated."
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(Product, Product(price=500, discounted_price=5))
++        constraint.validate(Product, Product(price=501, discounted_price=5))
++        constraint.validate(Product, Product(price=499, discounted_price=5))
++
++    def test_validate_rawsql_expressions_noop(self):
++        constraint = models.CheckConstraint(
++            check=models.expressions.RawSQL(
++                "price < %s OR price > %s",
++                (500, 500),
++                output_field=models.BooleanField(),
++            ),
++            name="price_neq_500_raw",
++        )
++        # RawSQL can not be checked and is always considered valid.
++        constraint.validate(Product, Product(price=500, discounted_price=5))
++        constraint.validate(Product, Product(price=501, discounted_price=5))
++        constraint.validate(Product, Product(price=499, discounted_price=5))
++
+ 
+ class UniqueConstraintTests(TestCase):
+     @classmethod
+     def setUpTestData(cls):
+-        cls.p1, cls.p2 = UniqueConstraintProduct.objects.bulk_create(
+-            [
+-                UniqueConstraintProduct(name="p1", color="red"),
+-                UniqueConstraintProduct(name="p2"),
+-            ]
+-        )
++        cls.p1 = UniqueConstraintProduct.objects.create(name="p1", color="red")
++        cls.p2 = UniqueConstraintProduct.objects.create(name="p2")
+ 
+     def test_eq(self):
+         self.assertEqual(
+@@ -415,15 +478,135 @@ def test_model_validation(self):
+         with self.assertRaisesMessage(ValidationError, msg):
+             UniqueConstraintProduct(
+                 name=self.p1.name, color=self.p1.color
+-            ).validate_unique()
++            ).validate_constraints()
+ 
+     @skipUnlessDBFeature("supports_partial_indexes")
+     def test_model_validation_with_condition(self):
+-        """Partial unique constraints are ignored by Model.validate_unique()."""
++        """
++        Partial unique constraints are not ignored by
++        Model.validate_constraints().
++        """
+         obj1 = UniqueConstraintConditionProduct.objects.create(name="p1", color="red")
+         obj2 = UniqueConstraintConditionProduct.objects.create(name="p2")
+-        UniqueConstraintConditionProduct(name=obj1.name, color="blue").validate_unique()
+-        UniqueConstraintConditionProduct(name=obj2.name).validate_unique()
++        UniqueConstraintConditionProduct(
++            name=obj1.name, color="blue"
++        ).validate_constraints()
++        msg = "Constraint “name_without_color_uniq” is violated."
++        with self.assertRaisesMessage(ValidationError, msg):
++            UniqueConstraintConditionProduct(name=obj2.name).validate_constraints()
++
++    def test_validate(self):
++        constraint = UniqueConstraintProduct._meta.constraints[0]
++        msg = "Unique constraint product with this Name and Color already exists."
++        non_unique_product = UniqueConstraintProduct(
++            name=self.p1.name, color=self.p1.color
++        )
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(UniqueConstraintProduct, non_unique_product)
++        # Null values are ignored.
++        constraint.validate(
++            UniqueConstraintProduct,
++            UniqueConstraintProduct(name=self.p2.name, color=None),
++        )
++        # Existing instances have their existing row excluded.
++        constraint.validate(UniqueConstraintProduct, self.p1)
++        # Unique fields are excluded.
++        constraint.validate(
++            UniqueConstraintProduct,
++            non_unique_product,
++            exclude={"name"},
++        )
++        constraint.validate(
++            UniqueConstraintProduct,
++            non_unique_product,
++            exclude={"color"},
++        )
++        constraint.validate(
++            UniqueConstraintProduct,
++            non_unique_product,
++            exclude={"name", "color"},
++        )
++        # Validation on a child instance.
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(
++                UniqueConstraintProduct,
++                ChildUniqueConstraintProduct(name=self.p1.name, color=self.p1.color),
++            )
++
++    @skipUnlessDBFeature("supports_partial_indexes")
++    def test_validate_condition(self):
++        p1 = UniqueConstraintConditionProduct.objects.create(name="p1")
++        constraint = UniqueConstraintConditionProduct._meta.constraints[0]
++        msg = "Constraint “name_without_color_uniq” is violated."
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(
++                UniqueConstraintConditionProduct,
++                UniqueConstraintConditionProduct(name=p1.name, color=None),
++            )
++        # Values not matching condition are ignored.
++        constraint.validate(
++            UniqueConstraintConditionProduct,
++            UniqueConstraintConditionProduct(name=p1.name, color="anything-but-none"),
++        )
++        # Existing instances have their existing row excluded.
++        constraint.validate(UniqueConstraintConditionProduct, p1)
++        # Unique field is excluded.
++        constraint.validate(
++            UniqueConstraintConditionProduct,
++            UniqueConstraintConditionProduct(name=p1.name, color=None),
++            exclude={"name"},
++        )
++
++    def test_validate_expression(self):
++        constraint = models.UniqueConstraint(Lower("name"), name="name_lower_uniq")
++        msg = "Constraint “name_lower_uniq” is violated."
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(
++                UniqueConstraintProduct,
++                UniqueConstraintProduct(name=self.p1.name.upper()),
++            )
++        constraint.validate(
++            UniqueConstraintProduct,
++            UniqueConstraintProduct(name="another-name"),
++        )
++        # Existing instances have their existing row excluded.
++        constraint.validate(UniqueConstraintProduct, self.p1)
++        # Unique field is excluded.
++        constraint.validate(
++            UniqueConstraintProduct,
++            UniqueConstraintProduct(name=self.p1.name.upper()),
++            exclude={"name"},
++        )
++
++    def test_validate_expression_condition(self):
++        constraint = models.UniqueConstraint(
++            Lower("name"),
++            name="name_lower_without_color_uniq",
++            condition=models.Q(color__isnull=True),
++        )
++        non_unique_product = UniqueConstraintProduct(name=self.p2.name.upper())
++        msg = "Constraint “name_lower_without_color_uniq” is violated."
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(UniqueConstraintProduct, non_unique_product)
++        # Values not matching condition are ignored.
++        constraint.validate(
++            UniqueConstraintProduct,
++            UniqueConstraintProduct(name=self.p1.name, color=self.p1.color),
++        )
++        # Existing instances have their existing row excluded.
++        constraint.validate(UniqueConstraintProduct, self.p2)
++        # Unique field is excluded.
++        constraint.validate(
++            UniqueConstraintProduct,
++            non_unique_product,
++            exclude={"name"},
++        )
++        # Field from a condition is excluded.
++        constraint.validate(
++            UniqueConstraintProduct,
++            non_unique_product,
++            exclude={"color"},
++        )
+ 
+     def test_name(self):
+         constraints = get_constraints(UniqueConstraintProduct._meta.db_table)
+diff --git a/tests/invalid_models_tests/test_models.py b/tests/invalid_models_tests/test_models.py
+--- a/tests/invalid_models_tests/test_models.py
++++ b/tests/invalid_models_tests/test_models.py
+@@ -2198,6 +2198,66 @@ class Meta:
+         ]
+         self.assertCountEqual(errors, expected_errors)
+ 
++    def test_check_constraint_raw_sql_check(self):
++        class Model(models.Model):
++            class Meta:
++                required_db_features = {"supports_table_check_constraints"}
++                constraints = [
++                    models.CheckConstraint(check=models.Q(id__gt=0), name="q_check"),
++                    models.CheckConstraint(
++                        check=models.ExpressionWrapper(
++                            models.Q(price__gt=20),
++                            output_field=models.BooleanField(),
++                        ),
++                        name="expression_wrapper_check",
++                    ),
++                    models.CheckConstraint(
++                        check=models.expressions.RawSQL(
++                            "id = 0",
++                            params=(),
++                            output_field=models.BooleanField(),
++                        ),
++                        name="raw_sql_check",
++                    ),
++                    models.CheckConstraint(
++                        check=models.Q(
++                            models.ExpressionWrapper(
++                                models.Q(
++                                    models.expressions.RawSQL(
++                                        "id = 0",
++                                        params=(),
++                                        output_field=models.BooleanField(),
++                                    )
++                                ),
++                                output_field=models.BooleanField(),
++                            )
++                        ),
++                        name="nested_raw_sql_check",
++                    ),
++                ]
++
++        expected_warnings = (
++            [
++                Warning(
++                    "Check constraint 'raw_sql_check' contains RawSQL() expression and "
++                    "won't be validated during the model full_clean().",
++                    hint="Silence this warning if you don't care about it.",
++                    obj=Model,
++                    id="models.W045",
++                ),
++                Warning(
++                    "Check constraint 'nested_raw_sql_check' contains RawSQL() "
++                    "expression and won't be validated during the model full_clean().",
++                    hint="Silence this warning if you don't care about it.",
++                    obj=Model,
++                    id="models.W045",
++                ),
++            ]
++            if connection.features.supports_table_check_constraints
++            else []
++        )
++        self.assertEqual(Model.check(databases=self.databases), expected_warnings)
++
+     def test_unique_constraint_with_condition(self):
+         class Model(models.Model):
+             age = models.IntegerField()
+diff --git a/tests/postgres_tests/test_constraints.py b/tests/postgres_tests/test_constraints.py
+--- a/tests/postgres_tests/test_constraints.py
++++ b/tests/postgres_tests/test_constraints.py
+@@ -2,6 +2,7 @@
+ from unittest import mock
+ 
+ from django.contrib.postgres.indexes import OpClass
++from django.core.exceptions import ValidationError
+ from django.db import IntegrityError, NotSupportedError, connection, transaction
+ from django.db.models import (
+     CheckConstraint,
+@@ -612,18 +613,26 @@ def _test_range_overlaps(self, constraint):
+             timezone.datetime(2018, 6, 28),
+             timezone.datetime(2018, 6, 29),
+         ]
+-        HotelReservation.objects.create(
++        reservation = HotelReservation.objects.create(
+             datespan=DateRange(datetimes[0].date(), datetimes[1].date()),
+             start=datetimes[0],
+             end=datetimes[1],
+             room=room102,
+         )
++        constraint.validate(HotelReservation, reservation)
+         HotelReservation.objects.create(
+             datespan=DateRange(datetimes[1].date(), datetimes[3].date()),
+             start=datetimes[1],
+             end=datetimes[3],
+             room=room102,
+         )
++        HotelReservation.objects.create(
++            datespan=DateRange(datetimes[3].date(), datetimes[4].date()),
++            start=datetimes[3],
++            end=datetimes[4],
++            room=room102,
++            cancelled=True,
++        )
+         # Overlap dates.
+         with self.assertRaises(IntegrityError), transaction.atomic():
+             reservation = HotelReservation(
+@@ -632,33 +641,58 @@ def _test_range_overlaps(self, constraint):
+                 end=datetimes[2],
+                 room=room102,
+             )
++            msg = f"Constraint “{constraint.name}” is violated."
++            with self.assertRaisesMessage(ValidationError, msg):
++                constraint.validate(HotelReservation, reservation)
+             reservation.save()
+         # Valid range.
+-        HotelReservation.objects.bulk_create(
+-            [
+-                # Other room.
+-                HotelReservation(
+-                    datespan=(datetimes[1].date(), datetimes[2].date()),
+-                    start=datetimes[1],
+-                    end=datetimes[2],
+-                    room=room101,
+-                ),
+-                # Cancelled reservation.
+-                HotelReservation(
+-                    datespan=(datetimes[1].date(), datetimes[1].date()),
+-                    start=datetimes[1],
+-                    end=datetimes[2],
+-                    room=room102,
+-                    cancelled=True,
+-                ),
+-                # Other adjacent dates.
+-                HotelReservation(
+-                    datespan=(datetimes[3].date(), datetimes[4].date()),
+-                    start=datetimes[3],
+-                    end=datetimes[4],
+-                    room=room102,
+-                ),
+-            ]
++        other_valid_reservations = [
++            # Other room.
++            HotelReservation(
++                datespan=(datetimes[1].date(), datetimes[2].date()),
++                start=datetimes[1],
++                end=datetimes[2],
++                room=room101,
++            ),
++            # Cancelled reservation.
++            HotelReservation(
++                datespan=(datetimes[1].date(), datetimes[1].date()),
++                start=datetimes[1],
++                end=datetimes[2],
++                room=room102,
++                cancelled=True,
++            ),
++            # Other adjacent dates.
++            HotelReservation(
++                datespan=(datetimes[3].date(), datetimes[4].date()),
++                start=datetimes[3],
++                end=datetimes[4],
++                room=room102,
++            ),
++        ]
++        for reservation in other_valid_reservations:
++            constraint.validate(HotelReservation, reservation)
++        HotelReservation.objects.bulk_create(other_valid_reservations)
++        # Excluded fields.
++        constraint.validate(
++            HotelReservation,
++            HotelReservation(
++                datespan=(datetimes[1].date(), datetimes[2].date()),
++                start=datetimes[1],
++                end=datetimes[2],
++                room=room102,
++            ),
++            exclude={"room"},
++        )
++        constraint.validate(
++            HotelReservation,
++            HotelReservation(
++                datespan=(datetimes[1].date(), datetimes[2].date()),
++                start=datetimes[1],
++                end=datetimes[2],
++                room=room102,
++            ),
++            exclude={"datespan", "start", "end", "room"},
+         )
+ 
+     @ignore_warnings(category=RemovedInDjango50Warning)
+@@ -731,6 +765,21 @@ def test_range_adjacent(self):
+             constraint_name, self.get_constraints(RangesModel._meta.db_table)
+         )
+ 
++    def test_validate_range_adjacent(self):
++        constraint = ExclusionConstraint(
++            name="ints_adjacent",
++            expressions=[("ints", RangeOperators.ADJACENT_TO)],
++            violation_error_message="Custom error message.",
++        )
++        range_obj = RangesModel.objects.create(ints=(20, 50))
++        constraint.validate(RangesModel, range_obj)
++        msg = "Custom error message."
++        with self.assertRaisesMessage(ValidationError, msg):
++            constraint.validate(RangesModel, RangesModel(ints=(10, 20)))
++        constraint.validate(RangesModel, RangesModel(ints=(10, 19)))
++        constraint.validate(RangesModel, RangesModel(ints=(51, 60)))
++        constraint.validate(RangesModel, RangesModel(ints=(10, 20)), exclude={"ints"})
++
+     def test_expressions_with_params(self):
+         constraint_name = "scene_left_equal"
+         self.assertNotIn(constraint_name, self.get_constraints(Scene._meta.db_table))
+diff --git a/tests/validation/models.py b/tests/validation/models.py
+--- a/tests/validation/models.py
++++ b/tests/validation/models.py
+@@ -161,3 +161,59 @@ class Meta:
+         constraints = [
+             models.UniqueConstraint(Lower("field"), name="func_lower_field_uq"),
+         ]
++
++
++class Product(models.Model):
++    price = models.IntegerField(null=True)
++    discounted_price = models.IntegerField(null=True)
++
++    class Meta:
++        required_db_features = {
++            "supports_table_check_constraints",
++        }
++        constraints = [
++            models.CheckConstraint(
++                check=models.Q(price__gt=models.F("discounted_price")),
++                name="price_gt_discounted_price_validation",
++            ),
++        ]
++
++
++class ChildProduct(Product):
++    class Meta:
++        required_db_features = {
++            "supports_table_check_constraints",
++        }
++
++
++class UniqueConstraintProduct(models.Model):
++    name = models.CharField(max_length=255)
++    color = models.CharField(max_length=32)
++    rank = models.IntegerField()
++
++    class Meta:
++        constraints = [
++            models.UniqueConstraint(
++                fields=["name", "color"], name="name_color_uniq_validation"
++            ),
++            models.UniqueConstraint(fields=["rank"], name="rank_uniq_validation"),
++        ]
++
++
++class ChildUniqueConstraintProduct(UniqueConstraintProduct):
++    pass
++
++
++class UniqueConstraintConditionProduct(models.Model):
++    name = models.CharField(max_length=255)
++    color = models.CharField(max_length=31, null=True, blank=True)
++
++    class Meta:
++        required_db_features = {"supports_partial_indexes"}
++        constraints = [
++            models.UniqueConstraint(
++                fields=["name"],
++                name="name_without_color_uniq_validation",
++                condition=models.Q(color__isnull=True),
++            ),
++        ]
+diff --git a/tests/validation/test_constraints.py b/tests/validation/test_constraints.py
+new file mode 100644
+--- /dev/null
++++ b/tests/validation/test_constraints.py
+@@ -0,0 +1,95 @@
++from django.core.exceptions import ValidationError
++from django.test import TestCase, skipUnlessDBFeature
++
++from .models import (
++    ChildProduct,
++    ChildUniqueConstraintProduct,
++    Product,
++    UniqueConstraintConditionProduct,
++    UniqueConstraintProduct,
++)
++
++
++class PerformConstraintChecksTest(TestCase):
++    @skipUnlessDBFeature("supports_table_check_constraints")
++    def test_full_clean_with_check_constraints(self):
++        product = Product(price=10, discounted_price=15)
++        with self.assertRaises(ValidationError) as cm:
++            product.full_clean()
++        self.assertEqual(
++            cm.exception.message_dict,
++            {
++                "__all__": [
++                    "Constraint “price_gt_discounted_price_validation” is violated."
++                ]
++            },
++        )
++
++    @skipUnlessDBFeature("supports_table_check_constraints")
++    def test_full_clean_with_check_constraints_on_child_model(self):
++        product = ChildProduct(price=10, discounted_price=15)
++        with self.assertRaises(ValidationError) as cm:
++            product.full_clean()
++        self.assertEqual(
++            cm.exception.message_dict,
++            {
++                "__all__": [
++                    "Constraint “price_gt_discounted_price_validation” is violated."
++                ]
++            },
++        )
++
++    @skipUnlessDBFeature("supports_table_check_constraints")
++    def test_full_clean_with_check_constraints_disabled(self):
++        product = Product(price=10, discounted_price=15)
++        product.full_clean(validate_constraints=False)
++
++    def test_full_clean_with_unique_constraints(self):
++        UniqueConstraintProduct.objects.create(name="product", color="yellow", rank=1)
++        tests = [
++            UniqueConstraintProduct(name="product", color="yellow", rank=1),
++            # Child model.
++            ChildUniqueConstraintProduct(name="product", color="yellow", rank=1),
++        ]
++        for product in tests:
++            with self.subTest(model=product.__class__.__name__):
++                with self.assertRaises(ValidationError) as cm:
++                    product.full_clean()
++                self.assertEqual(
++                    cm.exception.message_dict,
++                    {
++                        "__all__": [
++                            "Unique constraint product with this Name and Color "
++                            "already exists."
++                        ],
++                        "rank": [
++                            "Unique constraint product with this Rank already exists."
++                        ],
++                    },
++                )
++
++    def test_full_clean_with_unique_constraints_disabled(self):
++        UniqueConstraintProduct.objects.create(name="product", color="yellow", rank=1)
++        product = UniqueConstraintProduct(name="product", color="yellow", rank=1)
++        product.full_clean(validate_constraints=False)
++
++    @skipUnlessDBFeature("supports_partial_indexes")
++    def test_full_clean_with_partial_unique_constraints(self):
++        UniqueConstraintConditionProduct.objects.create(name="product")
++        product = UniqueConstraintConditionProduct(name="product")
++        with self.assertRaises(ValidationError) as cm:
++            product.full_clean()
++        self.assertEqual(
++            cm.exception.message_dict,
++            {
++                "__all__": [
++                    "Constraint “name_without_color_uniq_validation” is violated."
++                ]
++            },
++        )
++
++    @skipUnlessDBFeature("supports_partial_indexes")
++    def test_full_clean_with_partial_unique_constraints_disabled(self):
++        UniqueConstraintConditionProduct.objects.create(name="product")
++        product = UniqueConstraintConditionProduct(name="product")
++        product.full_clean(validate_constraints=False)
+diff --git a/tests/validation/test_unique.py b/tests/validation/test_unique.py
+--- a/tests/validation/test_unique.py
++++ b/tests/validation/test_unique.py
+@@ -146,10 +146,6 @@ def test_primary_key_unique_check_not_performed_when_not_adding(self):
+             mtv = ModelToValidate(number=10, name="Some Name")
+             mtv.full_clean()
+ 
+-    def test_func_unique_check_not_performed(self):
+-        with self.assertNumQueries(0):
+-            UniqueFuncConstraintModel(field="some name").full_clean()
+-
+     def test_unique_for_date(self):
+         Post.objects.create(
+             title="Django 1.0 is released",

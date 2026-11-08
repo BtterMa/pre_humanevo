@@ -1,0 +1,122 @@
+{
+  "instance_id": "6c658ee83fb7",
+  "code": "def resolve_field_instance(cls_or_instance):\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "6c658ee83fb7_535",
+      "score": 0.7985954284667969,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Resolves a field “instance” from either a field class or an already-created field object. If given a class, it must be a subclass of `FieldABC`, in which case the function instantiates and returns it; if given an object, it must already be an instance of `FieldABC`, in which case it is returned unchanged. Any input that is neither a valid `FieldABC` subclass nor a `FieldABC` instance raises `FieldInstanceResolutionError`.",
+      "signature": "def resolve_field_instance(cls_or_instance)",
+      "package": "marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "def resolve_field_instance(cls_or_instance):\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance"
+    },
+    {
+      "api_id": "6c658ee83fb7_285",
+      "score": 0.5182241201400757,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `Mapping` field/container, optionally configuring separate field definitions for map keys and values. It accepts `keys` and `values` as either a marshmallow `FieldABC` subclass or instance (or `None`), plus additional keyword arguments passed to the parent initializer. It stores resolved field instances in `self.key_container` and `self.value_container`; if either argument cannot be resolved to a valid field, it raises `ValueError` with a message indicating the argument must be a subclass or instance of `marshmallow.base.FieldABC`. If `keys` or `values` is omitted, the corresponding container is set to `None`.",
+      "signature": "Mapping.__init__(self, keys = None, values = None, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 22,
+      "source_code": "def __init__(self, keys=None, values=None, **kwargs):\n        super(Mapping, self).__init__(**kwargs)\n        if keys is None:\n            self.key_container = None\n        else:\n            try:\n                self.key_container = resolve_field_instance(keys)\n            except FieldInstanceResolutionError:\n                raise ValueError(\n                    '\"keys\" must be a subclass or instance of '\n                    'marshmallow.base.FieldABC.',\n                )\n\n        if values is None:\n            self.value_container = None\n        else:\n            try:\n                self.value_container = resolve_field_instance(values)\n            except FieldInstanceResolutionError:\n                raise ValueError(\n                    '\"values\" must be a subclass or instance of '\n                    'marshmallow.base.FieldABC.',\n                )"
+    },
+    {
+      "api_id": "6c658ee83fb7_534",
+      "score": 0.4545753598213196,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldInstanceResolutionError` is a custom exception type (subclass of `Exception`) used to signal failures when resolving a field instance; it defines no custom methods or state, so it is instantiated and raised like a normal exception with optional message arguments, producing no side effects beyond standard exception propagation and handling.",
+      "signature": "FieldInstanceResolutionError pass",
+      "package": "marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "class FieldInstanceResolutionError(Exception):\n    pass"
+    },
+    {
+      "api_id": "6c658ee83fb7_172",
+      "score": 0.23969610035419464,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Nested.__init__` configures a nested-schema field by accepting the target `nested` schema/reference plus optional `default`, `exclude`, `only`, and extra keyword options; its main purpose is to set up selection/filtering and nesting behavior for later serialization/deserialization. It validates that `only` (when provided) and `exclude` (when provided) are collections (e.g., list/tuple of field names), raising `StringNotCollectionError` if a non-collection such as a plain string is passed; then it stores `nested`, `only`, `exclude`, extracts `many` (default `False`) and `unknown` from `kwargs`, initializes an internal cached schema slot `__schema` to `None`, and finally delegates to the parent field initializer via `super(...).__init__(default=default, **kwargs)`.",
+      "signature": "Nested.__init__(self, nested, default = missing_, exclude = tuple(), only = None, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, nested, default=missing_, exclude=tuple(), only=None, **kwargs):\n        # Raise error if only or exclude is passed as string, not list of strings\n        if only is not None and not is_collection(only):\n            raise StringNotCollectionError('\"only\" should be a list of strings.')\n        if exclude is not None and not is_collection(exclude):\n            raise StringNotCollectionError('\"exclude\" should be a list of strings.')\n        self.nested = nested\n        self.only = only\n        self.exclude = exclude\n        self.many = kwargs.get('many', False)\n        self.unknown = kwargs.get('unknown')\n        self.__schema = None  # Cached Schema instance\n        super(Nested, self).__init__(default=default, **kwargs)"
+    },
+    {
+      "api_id": "6c658ee83fb7_326",
+      "score": 0.23835904896259308,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC._serialize(self, value, attr, obj, **kwargs)` defines the abstract serialization hook for a field: it is intended to take a field’s raw `value` (optionally with the field name `attr`, parent `obj`, and extra keyword context) and return that value in serialized form, but in `FieldABC` it is intentionally unimplemented and always raises `NotImplementedError`. This means the base class provides no default serialization behavior, has no side effects besides throwing the exception, and requires every concrete subclass to override `_serialize` to supply actual logic.",
+      "signature": "FieldABC._serialize(self, value, attr, obj, **kwargs)",
+      "package": "marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "def _serialize(self, value, attr, obj, **kwargs):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "6c658ee83fb7_124",
+      "score": 0.22650013864040375,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.store_error(messages, field_name=SCHEMA, index=None)` normalizes and accumulates validation errors into `self.errors` by merging new data with existing errors via `merge_errors`. Its purpose is to store either field-level or schema-level errors: if `field_name` is not `SCHEMA` or `messages` is not a dict, it wraps the input as `{field_name: messages}`; if `field_name` is `SCHEMA` and `messages` is already a dict, it treats it as top-level schema error mappings and merges directly. When `index` is provided (e.g., collection item position), it further nests the payload as `{index: ...}` before merging. It returns no value and mutates `self.errors`; key constraints are the special handling of the `SCHEMA` sentinel and dict vs non-dict `messages` determining nesting behavior.",
+      "signature": "ErrorStore.store_error(self, messages, field_name = SCHEMA, index = None)",
+      "package": "marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/error_store.py",
+      "frequency": 3,
+      "source_code": "def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n            messages = {index: messages}\n        self.errors = merge_errors(self.errors, messages)"
+    },
+    {
+      "api_id": "6c658ee83fb7_329",
+      "score": 0.19502273201942444,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SchemaABC.dump(self, obj, many=None)` defines the schema serialization interface: it is intended to take an input object (or, if `many` indicates multiple items, a collection) and produce a serialized representation, but in this base `SchemaABC` it has no concrete behavior and always raises `NotImplementedError`. The key inputs are `obj` and optional `many`; there are no side effects or return value in this implementation because subclasses must override it, making implementation of `dump` a required constraint for usable schemas.",
+      "signature": "SchemaABC.dump(self, obj, many = None)",
+      "package": "marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/base.py",
+      "frequency": 3,
+      "source_code": "def dump(self, obj, many=None):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "6c658ee83fb7_133",
+      "score": 0.1844165325164795,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.normalized_messages(self)` standardizes validation error content into a dictionary keyed by field name: if the error is schema-level (`self.field_name == SCHEMA`) and `self.messages` is already a `dict`, it returns that dictionary unchanged; otherwise it wraps the current messages as `{self.field_name: self.messages}`. Its purpose is to provide a consistent mapping format for downstream error handling, with no side effects and a key constraint that only schema-level dict messages bypass wrapping.",
+      "signature": "ValidationError.normalized_messages(self)",
+      "package": "marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/exceptions.py",
+      "frequency": 2,
+      "source_code": "def normalized_messages(self):\n        if self.field_name == SCHEMA and isinstance(self.messages, dict):\n            return self.messages\n        return {self.field_name: self.messages}"
+    },
+    {
+      "api_id": "6c658ee83fb7_132",
+      "score": 0.17601731419563293,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `ValidationError` to represent schema or field validation failures, storing the error message(s), the failing field name (defaulting to `SCHEMA`), the original input data, any partially valid data, and any extra keyword metadata. `message` may be a string or a sequence of messages; strings are wrapped into a one-item `messages` list. It also forwards the original `message` to `MarshmallowError.__init__`.",
+      "signature": "ValidationError.__init__(self, message, field_name = SCHEMA, data = None, valid_data = None, **kwargs)",
+      "package": "marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/exceptions.py",
+      "frequency": 27,
+      "source_code": "def __init__(self, message, field_name=SCHEMA, data=None, valid_data=None, **kwargs):\n        self.messages = [message] if isinstance(message, basestring) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        MarshmallowError.__init__(self, message)"
+    },
+    {
+      "api_id": "6c658ee83fb7_287",
+      "score": 0.15696212649345398,
+      "matched_api_need": "def resolve_field_instance(cls_or_instance)\n\\\"\\\"\\\"Resolve and return a field instance from a class or an instance.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve and return a field instance.\\n\\n\\nParameters:\\ncls_or_instance: Union[type, FieldABC]\\n    The class or instance to resolve.\\n\\n\\nRaises:\\nFieldInstanceResolutionError\\n    If the provided argument is not a subclass of FieldABC when it's a class,\\n    or if it's not an instance of FieldABC when it's an instance.\\n\\n\\nReturns:\\nFieldABC\\n    A resolved field instance.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mapping._serialize(self, value, attr, obj, **kwargs)` serializes a mapping-like field value for output, optionally transforming keys and/or values through configured container fields: it returns `None` unchanged, and if neither `key_container` nor `value_container` is set, it returns the input `value` as-is; otherwise it requires `value` to be a mapping (`_Mapping`) and calls `self.fail('invalid')` if not. Keys are either copied directly or serialized via `key_container._serialize(k, None, None, **kwargs)`, then a new instance of `self.mapping_type()` is populated: values are copied directly when `value_container` is absent, or serialized via `value_container._serialize(v, None, None, **kwargs)` when present. The method’s side effect is only constructing and returning this new mapping, with behavior constrained by container presence and mapping-type validation.",
+      "signature": "Mapping._serialize(self, value, attr, obj, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 4,
+      "source_code": "def _serialize(self, value, attr, obj, **kwargs):\n        if value is None:\n            return None\n        if not self.value_container and not self.key_container:\n            return value\n        if not isinstance(value, _Mapping):\n            self.fail('invalid')\n\n        # Serialize keys\n        if self.key_container is None:\n            keys = {k: k for k in value.keys()}\n        else:\n            keys = {\n                k: self.key_container._serialize(k, None, None, **kwargs)\n                for k in value.keys()\n            }\n\n        # Serialize values\n        result = self.mapping_type()\n        if self.value_container is None:\n            for k, v in iteritems(value):\n                if k in keys:\n                    result[keys[k]] = v\n        else:\n            for k, v in iteritems(value):\n                result[keys[k]] = self.value_container._serialize(v, None, None, **kwargs)\n\n        return result"
+    }
+  ]
+}

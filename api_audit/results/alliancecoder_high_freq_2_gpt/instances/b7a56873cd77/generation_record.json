@@ -1,0 +1,122 @@
+{
+  "instance_id": "b7a56873cd77",
+  "code": "def _get_varchar_column(data):\n    \"\"\"Return the SQL column type for a varchar column based on the provided data.\"\"\"\n    max_length = data.get(\"max_length\")\n\n    if max_length in (None, \"\", 0):\n        return \"varchar\"\n\n    try:\n        max_length = int(max_length)\n    except (TypeError, ValueError):\n        return \"varchar\"\n\n    if max_length <= 0:\n        return \"varchar\"\n\n    return f\"varchar({max_length})\"",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "b7a56873cd77_9889",
+      "score": 0.4813677966594696,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a single schema migration step that alters the `name` field on the `permission` model to be a `CharField` with `max_length=255` and verbose label `\"name\"`. Its purpose is to update the database/model field definition during migration execution; it takes no runtime inputs beyond Django’s migration framework context and produces a side effect on the database schema (and corresponding model state), with the key constraint that `permission.name` is now limited to 255 characters.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0002_alter_permission_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0002_alter_permission_name_max_length.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"permission\",\n            name=\"name\",\n            field=models.CharField(max_length=255, verbose_name=\"name\"),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_6546",
+      "score": 0.4748287498950958,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.name` is a Django model field that stores the migration’s name as a required text value, implemented as `models.CharField(max_length=255)`. Its purpose is to hold a short identifier/string for each migration record, accepting standard string input up to 255 characters; values longer than this violate field validation/database constraints. It persists as a database column and has no additional side effects beyond normal model field storage behavior.",
+      "signature": "Migration.name",
+      "package": "django.db.migrations.recorder",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/migrations/recorder.py",
+      "frequency": 2,
+      "source_code": "name = models.CharField(max_length=255)"
+    },
+    {
+      "api_id": "b7a56873cd77_6076",
+      "score": 0.46003490686416626,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IntegerField.check(self, **kwargs)` performs field validation checks by aggregating results from two sources: it runs the parent class’s `check(**kwargs)` and appends this class’s own `_check_max_length_warning()` output, returning a single list of check messages (e.g., warnings/errors). It takes only keyword arguments passed through to the superclass check, has no direct side effects beyond producing validation diagnostics, and notably includes a max-length warning check even for an integer field.",
+      "signature": "IntegerField.check(self, **kwargs)",
+      "package": "django.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/__init__.py",
+      "frequency": 3,
+      "source_code": "def check(self, **kwargs):\n        return [\n            *super().check(**kwargs),\n            *self._check_max_length_warning(),\n        ]"
+    },
+    {
+      "api_id": "b7a56873cd77_9903",
+      "score": 0.42987528443336487,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a schema migration step that alters the `name` field on the `group` model: it sets the field to a `CharField` with `max_length=150`, enforces uniqueness, and keeps the verbose label `\"name\"`. The operation takes no runtime inputs (it is declarative migration metadata), produces a database schema change affecting the `group.name` column/index constraints, and implicitly requires existing data to satisfy the new uniqueness and length constraints for the migration to apply cleanly.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0010_alter_group_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0010_alter_group_name_max_length.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"group\",\n            name=\"name\",\n            field=models.CharField(max_length=150, unique=True, verbose_name=\"name\"),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_9881",
+      "score": 0.42191752791404724,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a Django schema migration that alters the `username` field on the `user` model: it keeps/sets the field as a unique `CharField` with `max_length=30`, applies `UnicodeUsernameValidator` to restrict allowed characters (letters, digits, and `@/./+/-/_`), sets user-facing help text and verbose name, and customizes the uniqueness error message (“A user with that username already exists.”); the main side effect is updating database/model field constraints and validation metadata, with uniqueness and length limits enforced.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0007_alter_validators_add_error_messages",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0007_alter_validators_add_error_messages.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"user\",\n            name=\"username\",\n            field=models.CharField(\n                error_messages={\"unique\": \"A user with that username already exists.\"},\n                help_text=(\n                    \"Required. 30 characters or fewer. Letters, digits and @/./+/-/_ \"\n                    \"only.\"\n                ),\n                max_length=30,\n                unique=True,\n                validators=[validators.UnicodeUsernameValidator()],\n                verbose_name=\"username\",\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_10496",
+      "score": 0.42098286747932434,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a schema migration step that alters the `domain` field on the `site` model: it remains a `CharField` but is constrained to `max_length=100`, must be `unique`, is labeled with verbose name `\"domain name\"`, and applies Django’s built-in simple domain-name validator (`_simple_domain_name_validator`). The operation takes no runtime inputs in this snippet and its side effect is a database/schema change (and model-state update) that enforces uniqueness and validation rules for stored site domains.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.sites.migrations.0002_alter_domain_unique",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/sites/migrations/0002_alter_domain_unique.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"site\",\n            name=\"domain\",\n            field=models.CharField(\n                max_length=100,\n                unique=True,\n                validators=[django.contrib.sites.models._simple_domain_name_validator],\n                verbose_name=\"domain name\",\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_9893",
+      "score": 0.3834758996963501,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a single Django schema migration step that alters the `username` field on the `user` model to a `CharField` with `max_length=150`, `unique=True`, and a `UnicodeUsernameValidator`, while also setting user-facing metadata (`verbose_name`, `help_text`) and a custom uniqueness error message; its purpose is to enforce username format/length and uniqueness constraints at the model/database level, producing a schema/state change with no direct return value beyond migration side effects.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0008_alter_user_username_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0008_alter_user_username_max_length.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"user\",\n            name=\"username\",\n            field=models.CharField(\n                error_messages={\"unique\": \"A user with that username already exists.\"},\n                help_text=(\n                    \"Required. 150 characters or fewer. Letters, digits and @/./+/-/_ \"\n                    \"only.\"\n                ),\n                max_length=150,\n                unique=True,\n                validators=[validators.UnicodeUsernameValidator()],\n                verbose_name=\"username\",\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_11065",
+      "score": 0.3809538781642914,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a single Django schema migration step that alters the `new_path` field on the `redirect` model: it remains a `CharField` with `max_length=200`, is optional (`blank=True`), and is labeled `verbose_name=\"redirect to\"` with help text clarifying that values may be either an absolute path or a full URL including a scheme (for example, `https://...`). The operation’s purpose is to update field metadata/validation constraints in the database/model state, with no direct runtime return value beyond applying this schema change.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.redirects.migrations.0002_alter_redirect_new_path_help_text",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/redirects/migrations/0002_alter_redirect_new_path_help_text.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"redirect\",\n            name=\"new_path\",\n            field=models.CharField(\n                blank=True,\n                help_text=(\n                    \"This can be either an absolute path (as above) or a full \"\n                    \"URL starting with a scheme such as “https://”.\"\n                ),\n                max_length=200,\n                verbose_name=\"redirect to\",\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_9899",
+      "score": 0.38066503405570984,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Defines a Django migration operation list that alters the `User.first_name` field to be a `CharField` with `max_length=150`, `blank=True`, and verbose name `\"first name\"`. It takes no runtime inputs and produces no direct return value; its effect is to change the database/schema metadata for the `user` model field during migration application.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0012_alter_user_first_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0012_alter_user_first_name_max_length.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"user\",\n            name=\"first_name\",\n            field=models.CharField(\n                blank=True, max_length=150, verbose_name=\"first name\"\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "b7a56873cd77_9883",
+      "score": 0.35982245206832886,
+      "matched_api_need": "def _get_varchar_column(data)\n\\\"\\\"\\\"Return the varchar column type based on the input data.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL column type for a varchar column based on the provided data.\nThis method takes a dictionary containing information about a varchar column, specifically its maximum length, and returns the corresponding SQL column type string.\\n\\n\\nParameters:\\n\\n\\ndata : dict\\nA dictionary containing information about the varchar column. It should have a key \"max_length\" indicating the maximum length of the varchar column.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This migration defines a single schema operation that alters the `last_name` field on the `user` model: it remains a `CharField` with `max_length=150` and verbose label `\"last name\"`, but explicitly allows blank values (`blank=True`). Its purpose is to relax validation requirements for user last names at the Django model/schema level; it takes no runtime inputs and its side effect is applying this database/model field alteration when the migration runs.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0009_alter_user_last_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/auth/migrations/0009_alter_user_last_name_max_length.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"user\",\n            name=\"last_name\",\n            field=models.CharField(\n                blank=True, max_length=150, verbose_name=\"last name\"\n            ),\n        ),\n    ]"
+    }
+  ]
+}

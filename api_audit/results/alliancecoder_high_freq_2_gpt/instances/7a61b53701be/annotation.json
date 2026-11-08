@@ -1,0 +1,218 @@
+{
+  "instance_id": "7a61b53701be",
+  "generation_line": 36,
+  "repo": "django/django",
+  "base_commit": "9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+  "function_name": "def database_backwards(self, app_label, schema_editor, from_state, to_state)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "SchemaEditor.remove_index / add_index",
+      "root_cause": "反向恢复索引时调用删除接口。",
+      "evidence": "restore_index_lookup_only：索引查找正确后仍失败；restore_index_action：保留其余逻辑，改为 add_index(...concurrently=True) 后通过。",
+      "api_symbols": [
+        "remove_index",
+        "add_index"
+      ],
+      "code_needles": [
+        "schema_editor.remove_index"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/generated.py",
+          "line": 8,
+          "text": "        schema_editor.remove_index(from_model, self.index)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/generated.py",
+          "line": 10,
+          "text": "        schema_editor.remove_index("
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+        "FAILED (errors=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992901613106_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/controls.json",
+      "experiments": [
+        {
+          "stage": "restore_index_lookup_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/restore_index_lookup_only.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820213291853587_restore_index_lookup_only/test.log",
+          "failures": [
+            "FAIL: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+            "FAILED (failures=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "restore_index_action",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/restore_index_action.py",
+          "returncode": 0,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820218424121464_restore_index_action/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "self.index 属性不存在，需要从目标模型状态查找索引。"
+  ],
+  "limitations": [],
+  "review_note": "排除不存在 self.index 后，remove_index 继续试图删除已经正向移除的索引。只修动作方向为 add_index 即通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.075,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992303293711_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992303293711_gold/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992303293711_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.317s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 4.008,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992901613106_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992901613106_generated/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792819992901613106_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.492s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "restore_index_lookup_only": {
+      "returncode": 1,
+      "seconds": 5.123,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820213291853587_restore_index_lookup_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820213291853587_restore_index_lookup_only/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820213291853587_restore_index_lookup_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAIL: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+        "FAILED (failures=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.510s",
+        "FAILED (failures=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/restore_index_lookup_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "restore_index_action": {
+      "returncode": 0,
+      "seconds": 3.973,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820218424121464_restore_index_action/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820218424121464_restore_index_action/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/runs/1792820218424121464_restore_index_action/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.350s",
+        "OK"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/restore_index_action.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_meta.json"
+  }
+}

@@ -1,0 +1,12 @@
+def get_fallback_language(self, request):
+    """
+    Return the fallback language for the current request based on the settings.
+    If LANGUAGE_CODE is a variant not included in the supported languages,
+    get_fallback_language() will try to fallback to a supported generic variant.
+    Can be overridden to have a fallback language depending on the request,
+    e.g. based on top level domain.
+    """
+    fallback = self.settings.LANGUAGE_CODE
+    if fallback in self.supported_language_codes:
+        return fallback
+    return fallback.split("-")[0]

@@ -1,0 +1,86 @@
+{
+  "instance_id": "ff5a1ae012af",
+  "generation_line": 200,
+  "repo": "django/django",
+  "base_commit": "d4fff711d4c97356bd6ba1273d2a5e349326eb5f",
+  "function_name": "def resolve_expression(self, *args, **kwargs):",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 2,
+  "generated_target_calls": 2,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "直接返回尚未解析的 ResolvedOuterRef，未完成基类查询解析。生成体没有实现查询解析功能，按功能遗漏记录，不因少调用一个API就自动计克隆。"
+    }
+  ],
+  "review_note": "直接返回尚未解析的 ResolvedOuterRef，未完成基类查询解析。生成体没有实现查询解析功能，按功能遗漏记录，不因少调用一个API就自动计克隆。",
+  "limitations": [],
+  "execution_evidence": "instances/ff5a1ae012af/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.43,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_gold.log",
+      "target_calls": 2,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 2 tests in 0.022s",
+        "OK (skipped=1)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.253,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_source/django-d4fff711d4c97356bd6ba1273d2a5e349326eb5f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_generated.log",
+      "target_calls": 2,
+      "observed_failure_mentions": [
+        "ERROR: test_aggregation_subquery_annotation_multivalued (aggregation.tests.AggregateTestCase)",
+        "FAILED (errors=1, skipped=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 2 tests in 0.022s",
+        "FAILED (errors=1, skipped=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ff5a1ae012af/batch_meta.json"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "instance_id": "9bdb2af67992",
+  "generation_line": 104,
+  "repo": "marshmallow-code/marshmallow",
+  "base_commit": "51238065d87d788532e50894ea52dafee1c97753",
+  "function_name": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 6,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "已消除评测替换重复 @classmethod 的问题并重跑。真正剩余失败是生成 Schema 默认加入全局注册表，未设置 Meta.register=False。类型构造调用有效，属于 from_dict 的配置/行为遗漏。"
+  ],
+  "limitations": [
+    "Generated and historical @classmethod are identical. Preserve exactly the historical decorator once; raw generated.py is unchanged."
+  ],
+  "review_note": "已消除评测替换重复 @classmethod 的问题并重跑。真正剩余失败是生成 Schema 默认加入全局注册表，未设置 Meta.register=False。类型构造调用有效，属于 from_dict 的配置/行为遗漏。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.123,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820974671555013_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_source/marshmallow-51238065d87d788532e50894ea52dafee1c97753",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820974671555013_gold/test.log",
+      "selection": [
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_generates_schema"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_name"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_generated_schemas_are_not_registered"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_meta_options_are_applied"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820974671555013_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "4 passed, 221 deselected, 1 warning in 0.66s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.04,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820975800197817_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_source/marshmallow-51238065d87d788532e50894ea52dafee1c97753",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820975800197817_generated/test.log",
+      "selection": [
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_generates_schema"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_name"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_generated_schemas_are_not_registered"
+          ]
+        ],
+        [
+          "tests/test_schema.py",
+          [
+            "TestFromDict",
+            "test_meta_options_are_applied"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/runs/1792820975800197817_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/test_schema.py::TestFromDict::test_generated_schemas_are_not_registered"
+      ],
+      "test_summary_lines": [
+        "1 failed, 3 passed, 221 deselected, 1 warning in 0.67s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9bdb2af67992/batch_meta.json"
+  }
+}

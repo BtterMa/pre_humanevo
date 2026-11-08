@@ -1,0 +1,143 @@
+{
+  "instance_id": "7ed8f0f3b707",
+  "generation_line": 111,
+  "repo": "sympy/sympy",
+  "base_commit": "d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+  "function_name": "def _set_lame_coefficient_mapping(self, curv_coord_name)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 1,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "将 tuple 赋给已有 lame_coefficients 方法，覆盖方法后使正常调用 TypeError。",
+      "api": "CoordSysCartesian.lame_coefficients",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "仅改为写入 _h1/_h2/_h3 后不可调用错误消失，剩下映射字符串和数学系数错误；见 preserve_method_only。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/generated.py",
+          "line": 28,
+          "text": "    self.lame_coefficients = mappings[curv_coord_name]"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/contract_evidence.json",
+      "failed_tests": [
+        "sympy/vector/tests/test_coordsysrect.py:test_lame_coefficients"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    {
+      "category": "incorrect_coefficient_mapping",
+      "description": "映射仍使用字符串和错误坐标/系数，控制实现继续出现断言失败。"
+    }
+  ],
+  "review_note": "将 tuple 赋给已有 lame_coefficients 方法，覆盖方法后使正常调用 TypeError。",
+  "limitations": [],
+  "execution_evidence": "instances/7ed8f0f3b707/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.131,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_gold.log",
+      "target_calls": 3,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 0.09 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.123,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "sympy/vector/tests/test_coordsysrect.py:test_lame_coefficients"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 0.10 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "preserve_method_only": {
+      "returncode": 1,
+      "seconds": 2.072,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_launch_preserve_method_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_launch_preserve_method_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_preserve_method_only.log",
+      "selection": [
+        [
+          "sympy/vector/tests/test_coordsysrect.py",
+          [
+            "test_lame_coefficients"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "sympy/vector/tests/test_coordsysrect.py:test_lame_coefficients"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 0 passed, 1 failed, in 0.12 seconds =============="
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7ed8f0f3b707/batch_meta.json"
+  }
+}

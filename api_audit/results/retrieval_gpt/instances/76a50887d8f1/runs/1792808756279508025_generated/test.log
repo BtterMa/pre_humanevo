@@ -1,0 +1,135 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/runs/1792808756279508025_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71
+Creating test database for alias 'default' ('test_he_76a50887d8f1')...
+Creating test database for alias 'other' ('test_he_76a50887d8f1_other')...
+test_requires_atomic_false (postgres_tests.test_operations.AddIndexConcurrentlyTests) ... FAIL
+test_add (postgres_tests.test_operations.AddIndexConcurrentlyTests) ... ERROR
+test_add_other_index_type (postgres_tests.test_operations.AddIndexConcurrentlyTests) ... ERROR
+test_add_with_options (postgres_tests.test_operations.AddIndexConcurrentlyTests) ... ERROR
+test_requires_atomic_false (postgres_tests.test_operations.RemoveIndexConcurrentlyTests) ... ok
+test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests) ... ok
+
+======================================================================
+ERROR: test_add (postgres_tests.test_operations.AddIndexConcurrentlyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/tests/postgres_tests/test_operations.py", line 55, in test_add
+    operation.database_forwards(self.app_label, editor, project_state, new_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  [Previous line repeated 972 more times]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 103, in database_forwards
+    def database_forwards(self, app_label, schema_editor, from_state, to_state):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/runs/1792808756279508025_generated/launch.py", line 8, in profile
+    if event=="call" and frame.f_code.co_name=='database_forwards' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py' and 103<=frame.f_code.co_firstlineno<=118: counts["target_calls"]+=1
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 392, in realpath
+    path, ok = _joinrealpath(filename[:0], filename, strict, {})
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 416, in _joinrealpath
+    if isabs(rest):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 63, in isabs
+    sep = _get_sep(s)
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 42, in _get_sep
+    if isinstance(path, bytes):
+RecursionError: maximum recursion depth exceeded while calling a Python object
+
+======================================================================
+ERROR: test_add_other_index_type (postgres_tests.test_operations.AddIndexConcurrentlyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/tests/postgres_tests/test_operations.py", line 78, in test_add_other_index_type
+    operation.database_forwards(self.app_label, editor, project_state, new_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  [Previous line repeated 977 more times]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 110, in database_forwards
+    if getattr(operation, "code", None) is not None and hasattr(operation.code, "__self__"):
+RecursionError: maximum recursion depth exceeded while calling a Python object
+
+======================================================================
+ERROR: test_add_with_options (postgres_tests.test_operations.AddIndexConcurrentlyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/tests/postgres_tests/test_operations.py", line 94, in test_add_with_options
+    operation.database_forwards(self.app_label, editor, project_state, new_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 118, in database_forwards
+    operation.database_forwards(app_label, schema_editor, from_state, to_state)
+  [Previous line repeated 977 more times]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/postgres/operations.py", line 110, in database_forwards
+    if getattr(operation, "code", None) is not None and hasattr(operation.code, "__self__"):
+RecursionError: maximum recursion depth exceeded while calling a Python object
+
+======================================================================
+FAIL: test_requires_atomic_false (postgres_tests.test_operations.AddIndexConcurrentlyTests)
+----------------------------------------------------------------------
+django.db.utils.NotSupportedError: This operation cannot be executed inside a transaction.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/tests/postgres_tests/test_operations.py", line 37, in test_requires_atomic_false
+    operation.database_forwards(self.app_label, editor, project_state, new_state)
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 137, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/test/testcases.py", line 676, in _assert_raises_or_warns_cm
+    self.assertIn(expected_message, str(getattr(cm, cm_attr)))
+AssertionError: 'The AddIndexConcurrently operation cannot be executed inside a transaction (set atomic = False on the migration).' not found in 'This operation cannot be executed inside a transaction.'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.248s
+
+FAILED (failures=1, errors=3)
+Destroying test database for alias 'default' ('test_he_76a50887d8f1')...
+Destroying test database for alias 'other' ('test_he_76a50887d8f1_other')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/76a50887d8f1/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django'
+Importing application postgres_tests
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).

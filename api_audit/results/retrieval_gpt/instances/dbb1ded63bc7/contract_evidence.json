@@ -1,0 +1,34 @@
+{
+  "base_commit": "ae848177c7cafae78e4a28a7f9871c29ac484f92",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "physical",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbb1ded63bc7/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92/pvlib/iam.py",
+          "relative_path": "pvlib/iam.py",
+          "line": 95,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def physical(aoi, n=1.526, K=4.0, L=0.002, *, n_ar=None):\n    r\"\"\"\n    Determine the incidence angle modifier using refractive index ``n``,\n    extinction coefficient ``K``, glazing thickness ``L`` and refractive\n    index ``n_ar`` of an optional anti-reflective coating.\n\n    ``iam.physical`` calculates the incidence angle modifier as described in\n    [1]_, Section 3, with additional support of an anti-reflective coating.\n    The calculation is based on a physical model of reflections, absorption,\n    and transmission through a transparent cover.\n\n    Parameters\n    ----------\n    aoi : numeric\n        The angle of incidence between the module normal vector and the\n        sun-beam vector in degrees. Angles of nan will result in nan.\n\n    n : numeric, default 1.526\n        The effective index of refraction (unitless). Reference [1]_\n        indicates that a value of 1.526 is acceptable for glass.\n\n    K : numeric, default 4.0\n        The glazing extinction coefficient in units of 1/meters.\n        Reference [1] indicates that a value of 4 is reasonable for\n        \"water white\" glass.\n\n    L : numeric, default 0.002\n        The glazing thickness in units of meters. Reference [1]_\n        indicates that 0.002 meters (2 mm) is reasonable for most\n        glass-covered PV panels.\n\n    n_ar : numeric, optional\n        The effective index of refraction of the anti-reflective (AR) coating\n        (unitless). If ``n_ar`` is not supplied, no AR coating is applied.\n        A typical value for the effective index of an AR coating is 1.29.\n\n    Returns\n    -------\n    iam : numeric\n        The incident angle modifier\n\n    Notes\n    -----\n    The pvlib python authors believe that Eqn. 14 in [1]_ is\n    incorrect, which presents :math:`\\theta_{r} = \\arcsin(n \\sin(AOI))`."
+        }
+      ]
+    },
+    {
+      "symbol": "_residual",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbb1ded63bc7/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92/pvlib/iam.py",
+          "relative_path": "pvlib/iam.py",
+          "line": 973,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _residual(aoi, source_iam, target, target_params,\n              weight=_sin_weight):\n    # computes a sum of weighted differences between the source model\n    # and target model, using the provided weight function\n\n    weights = weight(aoi)\n\n    # if aoi contains values outside of interval (0, 90), annihilate\n    # the associated weights (we don't want IAM values from AOI outside\n    # of (0, 90) to affect the fit; this is a possible issue when using\n    # `iam.fit`, but not an issue when using `iam.convert`, since in\n    # that case aoi is defined internally)\n    weights = weights * np.logical_and(aoi >= 0, aoi <= 90).astype(int)\n\n    diff = np.abs(source_iam - np.nan_to_num(target(aoi, *target_params)))\n    return np.sum(diff * weights)\n\n"
+        }
+      ]
+    }
+  ]
+}

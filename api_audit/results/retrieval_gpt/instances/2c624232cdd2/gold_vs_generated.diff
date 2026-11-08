@@ -1,0 +1,64 @@
+--- reference
++++ generated
+@@ -1,20 +1,43 @@
+ def _get_distribution_dtype(cls, dtype, n_samples, itemsize=None):
+-    dtype = np.dtype(dtype)
+-    # If not a sample dtype already, create one with a "samples" entry that holds
+-    # all the samples.  Here, we create an indirection via "sample" because
+-    # selecting an item from a structured array will necessarily give
+-    # non-consecutive samples, and these can only be dealt with samples that are
+-    # larger than a single element (plus stride tricks; see __new__). For those
+-    # cases, itemsize larger than dtype.itemsize will be passed in (note that for
+-    # the n_sample=1 case, itemsize can be 0; like itemsize=None, this will be dealt
+-    # with by "or dtype.itemsize" below).
+-    if dtype.names != ("samples",):
+-        sample_dtype = np.dtype(
+-            dict(
+-                names=["sample"],
+-                formats=[dtype],
+-                itemsize=itemsize or dtype.itemsize,
+-            )
++    """Return the dtype for a distribution given its parameters.
++
++    Constructs a distribution dtype from a base dtype and the number of samples.
++
++    Parameters
++    ----------
++    cls : type
++        The class instance.
++    dtype : numpy.dtype
++        The base dtype.
++    n_samples : int
++        The number of samples.
++    itemsize : int, optional
++        The size of each item in bytes.
++
++    Returns
++    -------
++    numpy.dtype
++        The constructed distribution dtype.
++    """
++    import numpy as np
++
++    base_dtype = np.dtype(dtype)
++    n = int(n_samples)
++    if n < 0:
++        raise ValueError("n_samples must be non-negative")
++
++    samples_dtype = np.dtype((base_dtype, (n,)))
++    fields = [("samples", samples_dtype)]
++
++    if itemsize is None:
++        return np.dtype(fields)
++
++    isz = int(itemsize)
++    if isz <= 0:
++        raise ValueError("itemsize must be a positive integer")
++    if isz < samples_dtype.itemsize:
++        raise ValueError(
++            f"itemsize ({isz}) is smaller than required size ({samples_dtype.itemsize})"
+         )
+-        dtype = np.dtype([("samples", sample_dtype, (n_samples,))])
+-    return dtype
++
++    return np.dtype(fields, align=False).newbyteorder(base_dtype.byteorder)

@@ -1,0 +1,318 @@
+{
+  "instance_id": "2c624232cdd2",
+  "generation_line": 29,
+  "repo": "astropy/astropy",
+  "base_commit": "c1942395eef233d9c60e19fc523fa24c320bd672",
+  "function_name": "def _get_distribution_dtype(cls, dtype, n_samples, itemsize=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 112,
+  "generated_target_calls": 12,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "Distribution 结构化 dtype 的嵌套 sample 字段和 itemsize 计算错误。主要使用 NumPy dtype；不能把第三方 dtype 操作计为项目 API 误用。"
+  ],
+  "review_note": "Distribution 结构化 dtype 的嵌套 sample 字段和 itemsize 计算错误。主要使用 NumPy dtype；不能把第三方 dtype 操作计为项目 API 误用。",
+  "limitations": [],
+  "execution_evidence": "instances/2c624232cdd2/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.442,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c624232cdd2/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c624232cdd2/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_gold.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": 112,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "49 passed, 86 deselected in 0.98s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 4.267,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c624232cdd2/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c624232cdd2/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_generated.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": 12,
+      "observed_failure_mentions": [
+        "FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_angle_view_as_quantity",
+        "FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype1",
+        "FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype2",
+        "FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_cannot_view_new_dtype",
+        "FAILED astropy/uncertainty/tests/test_distribution.py::TestSetItemWithSelection::test_setitem"
+      ],
+      "test_summary_lines": [
+        "5 failed, 2 passed, 86 deselected, 42 errors in 3.07s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2c624232cdd2/batch_meta.json"
+  }
+}

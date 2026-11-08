@@ -1,0 +1,122 @@
+{
+  "instance_id": "16badfc6202c",
+  "code": "def nullspace_from_rref(A, pivots=None):\n    \"\"\"\n    Returns nullspace for a :py:class:`~.SDM` matrix ``A`` in RREF.\n\n    The domain of the matrix can be any domain.\n\n    The matrix must already be in reduced row echelon form (RREF).\n    \"\"\"\n    m, n = A.shape\n    K = A.domain\n\n    if pivots is None:\n        pivots = []\n        for i in range(m):\n            row = A.get(i, None)\n            if row:\n                pivots.append(min(row))\n\n    pivot_set = set(pivots)\n    nonpivots = [j for j in range(n) if j not in pivot_set]\n\n    if not nonpivots:\n        return A.new({}, (0, n), K), nonpivots\n\n    pivots_to_rows = {p: i for i, p in enumerate(pivots)}\n    basis = {}\n\n    one = K.one\n    minus_one = -one\n\n    for k, j in enumerate(nonpivots):\n        vec = {j: one}\n        for p in pivots:\n            i = pivots_to_rows[p]\n            aij = A.get(i, {}).get(j, None)\n            if aij:\n                vec[p] = minus_one * aij\n        basis[k] = vec\n\n    return A.new(basis, (len(nonpivots), n), K), nonpivots",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "16badfc6202c_13630",
+      "score": 0.6038722991943359,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns nullspace for a :py:class:`~.SDM` matrix ``A`` in RREF.\n\nThe domain of the matrix can be any domain.\n\nThe matrix must already be in reduced row echelon form (RREF).\n\nExamples\n========\n\n>>> from sympy import QQ\n>>> from sympy.polys.matrices.sdm import SDM\n>>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0: QQ(2), 1: QQ(4)}}, (2, 2), QQ)\n>>> A_rref, pivots = A.rref()\n>>> A_null, nonpivots = A_rref.nullspace_from_rref(pivots)\n>>> A_null\n{0: {0: -2, 1: 1}}\n>>> pivots\n[0]\n>>> nonpivots\n[1]\n\nSee Also\n========\n\nsympy.polys.matrices.domainmatrix.DomainMatrix.nullspace\n    The higher-level function that would usually be called instead of\n    calling this one directly.\n\nsympy.polys.matrices.domainmatrix.DomainMatrix.nullspace_from_rref\n    The higher-level direct equivalent of this function.\n\nsympy.polys.matrices.ddm.DDM.nullspace_from_rref\n    The equivalent function for dense :py:class:`~.DDM` matrices.",
+      "signature": "SDM.nullspace_from_rref(A, pivots = None)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 2,
+      "source_code": "def nullspace_from_rref(A, pivots=None):\n        \"\"\"\n        Returns nullspace for a :py:class:`~.SDM` matrix ``A`` in RREF.\n\n        The domain of the matrix can be any domain.\n\n        The matrix must already be in reduced row echelon form (RREF).\n\n        Examples\n        ========\n\n        >>> from sympy import QQ\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0: QQ(2), 1: QQ(4)}}, (2, 2), QQ)\n        >>> A_rref, pivots = A.rref()\n        >>> A_null, nonpivots = A_rref.nullspace_from_rref(pivots)\n        >>> A_null\n        {0: {0: -2, 1: 1}}\n        >>> pivots\n        [0]\n        >>> nonpivots\n        [1]\n\n        See Also\n        ========\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.nullspace\n            The higher-level function that would usually be called instead of\n            calling this one directly.\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.nullspace_from_rref\n            The higher-level direct equivalent of this function.\n\n        sympy.polys.matrices.ddm.DDM.nullspace_from_rref\n            The equivalent function for dense :py:class:`~.DDM` matrices.\n\n        \"\"\"\n        m, n = A.shape\n        K = A.domain\n\n        if pivots is None:\n            pivots = sorted(map(min, A.values()))\n\n        if not pivots:\n            return A.eye((n, n), K), list(range(n))\n        elif len(pivots) == n:\n            return A.zeros((0, n), K), []\n\n        # In fraction-free RREF the nonzero entry inserted for the pivots is\n        # not necessarily 1.\n        pivot_val = A[0][pivots[0]]\n        assert not K.is_zero(pivot_val)\n\n        pivots_set = set(pivots)\n\n        # Loop once over all nonzero entries making a map from column indices\n        # to the nonzero entries in that column along with the row index of the\n        # nonzero entry. This is basically the transpose of the matrix.\n        nonzero_cols = defaultdict(list)\n        for i, Ai in A.items():\n            for j, Aij in Ai.items():\n                nonzero_cols[j].append((i, Aij))\n\n        # Usually in SDM we want to avoid looping over the dimensions of the\n        # matrix because it is optimised to support extremely sparse matrices.\n        # Here in nullspace though every zero column becomes a nonzero column\n        # so we need to loop once over the columns at least (range(n)) rather\n        # than just the nonzero entries of the matrix. We can still avoid\n        # an inner loop over the rows though by using the nonzero_cols map.\n        basis = []\n        nonpivots = []\n        for j in range(n):\n            if j in pivots_set:\n                continue\n            nonpivots.append(j)\n\n            vec = {j: pivot_val}\n            for ip, Aij in nonzero_cols[j]:\n                vec[pivots[ip]] = -Aij\n\n            basis.append(vec)\n\n        sdm = dict(enumerate(basis))\n        A_null = A.new(sdm, (len(basis), n), K)\n\n        return (A_null, nonpivots)"
+    },
+    {
+      "api_id": "16badfc6202c_13416",
+      "score": 0.5375245809555054,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Reduced-row echelon form of a and list of pivots.\n\nSee Also\n========\n\nsympy.polys.matrices.domainmatrix.DomainMatrix.rref\n    Higher level interface to this function.\nsympy.polys.matrices.dense.ddm_irref\n    The underlying algorithm.",
+      "signature": "DDM.rref(a)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 2,
+      "source_code": "def rref(a):\n        \"\"\"Reduced-row echelon form of a and list of pivots.\n\n        See Also\n        ========\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.rref\n            Higher level interface to this function.\n        sympy.polys.matrices.dense.ddm_irref\n            The underlying algorithm.\n        \"\"\"\n        b = a.copy()\n        K = a.domain\n        partial_pivot = K.is_RealField or K.is_ComplexField\n        pivots = ddm_irref(b, _partial_pivot=partial_pivot)\n        return b, pivots"
+    },
+    {
+      "api_id": "16badfc6202c_13624",
+      "score": 0.5316243767738342,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns reduced-row echelon form (RREF) with denominator and pivots.\n\nExamples\n========\n\n>>> from sympy import QQ\n>>> from sympy.polys.matrices.sdm import SDM\n>>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n>>> A.rref_den()\n({0: {0: 1, 1: 2}}, 1, [0])",
+      "signature": "SDM.rref_den(A)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 2,
+      "source_code": "def rref_den(A):\n        \"\"\"\n\n        Returns reduced-row echelon form (RREF) with denominator and pivots.\n\n        Examples\n        ========\n\n        >>> from sympy import QQ\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n        >>> A.rref_den()\n        ({0: {0: 1, 1: 2}}, 1, [0])\n\n        \"\"\"\n        K = A.domain\n        A_rref_sdm, denom, pivots = sdm_rref_den(A, K)\n        A_rref = A.new(A_rref_sdm, A.shape, A.domain)\n        return A_rref, denom, pivots"
+    },
+    {
+      "api_id": "16badfc6202c_13623",
+      "score": 0.5256237983703613,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns reduced-row echelon form and list of pivots for the :py:class:`~.SDM`\n\nExamples\n========\n\n>>> from sympy import QQ\n>>> from sympy.polys.matrices.sdm import SDM\n>>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n>>> A.rref()\n({0: {0: 1, 1: 2}}, [0])",
+      "signature": "SDM.rref(A)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 3,
+      "source_code": "def rref(A):\n        \"\"\"\n\n        Returns reduced-row echelon form and list of pivots for the :py:class:`~.SDM`\n\n        Examples\n        ========\n\n        >>> from sympy import QQ\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n        >>> A.rref()\n        ({0: {0: 1, 1: 2}}, [0])\n\n        \"\"\"\n        B, pivots, _ = sdm_irref(A)\n        return A.new(B, A.shape, A.domain), pivots"
+    },
+    {
+      "api_id": "16badfc6202c_13417",
+      "score": 0.4901803433895111,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Reduced-row echelon form of a with denominator and list of pivots\n\nSee Also\n========\n\nsympy.polys.matrices.domainmatrix.DomainMatrix.rref_den\n    Higher level interface to this function.\nsympy.polys.matrices.dense.ddm_irref_den\n    The underlying algorithm.",
+      "signature": "DDM.rref_den(a)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 2,
+      "source_code": "def rref_den(a):\n        \"\"\"Reduced-row echelon form of a with denominator and list of pivots\n\n        See Also\n        ========\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.rref_den\n            Higher level interface to this function.\n        sympy.polys.matrices.dense.ddm_irref_den\n            The underlying algorithm.\n        \"\"\"\n        b = a.copy()\n        K = a.domain\n        denom, pivots = ddm_irref_den(b, K)\n        return b, denom, pivots"
+    },
+    {
+      "api_id": "16badfc6202c_13531",
+      "score": 0.4777742922306061,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns reduced-row echelon form and list of pivots for the DomainMatrix\n\nReturns\n=======\n\n(DomainMatrix, list)\n    reduced-row echelon form and list of pivots for the DomainMatrix\n\nRaises\n======\n\nValueError\n    If the domain of DomainMatrix not a Field\n\nExamples\n========\n\n>>> from sympy import QQ\n>>> from sympy.polys.matrices import DomainMatrix\n>>> A = DomainMatrix([\n...     [QQ(2), QQ(-1), QQ(0)],\n...     [QQ(-1), QQ(2), QQ(-1)],\n...     [QQ(0), QQ(0), QQ(2)]], (3, 3), QQ)\n\n>>> rref_matrix, rref_pivots = A.rref()\n>>> rref_matrix\nDomainMatrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]], (3, 3), QQ)\n>>> rref_pivots\n(0, 1, 2)\n\nSee Also\n========\n\nconvert_to, lu\nrref_den",
+      "signature": "DomainMatrix.rref(self)",
+      "package": "sympy.polys.matrices.domainmatrix",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/domainmatrix.py",
+      "frequency": 2,
+      "source_code": "def rref(self):\n        r\"\"\"\n        Returns reduced-row echelon form and list of pivots for the DomainMatrix\n\n        Returns\n        =======\n\n        (DomainMatrix, list)\n            reduced-row echelon form and list of pivots for the DomainMatrix\n\n        Raises\n        ======\n\n        ValueError\n            If the domain of DomainMatrix not a Field\n\n        Examples\n        ========\n\n        >>> from sympy import QQ\n        >>> from sympy.polys.matrices import DomainMatrix\n        >>> A = DomainMatrix([\n        ...     [QQ(2), QQ(-1), QQ(0)],\n        ...     [QQ(-1), QQ(2), QQ(-1)],\n        ...     [QQ(0), QQ(0), QQ(2)]], (3, 3), QQ)\n\n        >>> rref_matrix, rref_pivots = A.rref()\n        >>> rref_matrix\n        DomainMatrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]], (3, 3), QQ)\n        >>> rref_pivots\n        (0, 1, 2)\n\n        See Also\n        ========\n\n        convert_to, lu\n        rref_den\n\n        \"\"\"\n        if not self.domain.is_Field:\n            raise DMNotAField('Not a field')\n        rref_ddm, pivots = self.rep.rref()\n        return self.from_rep(rref_ddm), tuple(pivots)"
+    },
+    {
+      "api_id": "16badfc6202c_13393",
+      "score": 0.4302902817726135,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DDM.zeros(cls, shape, domain)` constructs and returns a new dense domain matrix initialized entirely with the additive identity of the provided domain, primarily for creating zero-filled matrices of a given size. It takes `shape` as a 2-tuple `(m, n)` for row and column counts and `domain` (which must expose `zero`), builds `m` rows each containing `n` copies of `domain.zero`, and returns a `DDM` instance with that data, shape, and domain; it has no external side effects beyond allocation, and it assumes `shape` is exactly two dimensions and compatible with `DDM` construction.",
+      "signature": "DDM.zeros(cls, shape, domain)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 3,
+      "source_code": "def zeros(cls, shape, domain):\n        z = domain.zero\n        m, n = shape\n        rowslist = ([z] * n for _ in range(m))\n        return DDM(rowslist, shape, domain)"
+    },
+    {
+      "api_id": "16badfc6202c_13778",
+      "score": 0.40089327096939087,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a matrix of zeros with ``rows`` rows and ``cols`` columns;\nif ``cols`` is omitted a square matrix will be returned.\n\nSee Also\n========\n\nones\neye\ndiag",
+      "signature": "def zeros(*args, **kwargs)",
+      "package": "sympy.matrices.dense",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/matrices/dense.py",
+      "frequency": 3,
+      "source_code": "def zeros(*args, **kwargs):\n    \"\"\"Returns a matrix of zeros with ``rows`` rows and ``cols`` columns;\n    if ``cols`` is omitted a square matrix will be returned.\n\n    See Also\n    ========\n\n    ones\n    eye\n    diag\n    \"\"\"\n\n    if 'c' in kwargs:\n        kwargs['cols'] = kwargs.pop('c')\n\n    return Matrix.zeros(*args, **kwargs)"
+    },
+    {
+      "api_id": "16badfc6202c_13460",
+      "score": 0.39795583486557007,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DomainMatrix.rep` is an attribute that stores the internal matrix representation used by a `DomainMatrix`, with type constrained to either `SDM` (sparse domain matrix) or `DDM` (dense domain matrix). Its purpose is to expose/hold the concrete backend data structure for domain-aware matrix operations; it takes no call-time inputs (it is a field, not a method), and reading it returns that underlying representation object. The main constraint is the union type: consumers should expect exactly one of these two matrix formats and handle sparse vs. dense behavior accordingly.",
+      "signature": "DomainMatrix.rep",
+      "package": "sympy.polys.matrices.domainmatrix",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/domainmatrix.py",
+      "frequency": 9,
+      "source_code": "rep: tUnion[SDM, DDM]"
+    },
+    {
+      "api_id": "16badfc6202c_13584",
+      "score": 0.3778747618198395,
+      "matched_api_need": "def nullspace_from_rref(A, pivots=None)\n\\\"\\\"\\\"Returns nullspace for a matrix in reduced row echelon form (RREF).\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Returns the nullspace for a SDM matrix A in RREF.\\n\\n\\nParameters:\\nA : :class:`~.SDM`\\n    The matrix in reduced row echelon form (RREF).\\npivots : list, optional\\n    Indices of pivot columns. If not provided, they are inferred from the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the nullspace matrix and a list of non-pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SDM.__init__(elemsdict, shape, domain)` constructs a sparse-domain matrix from a dictionary of nonzero entries, storing the data via the parent `dict` initializer and recording matrix dimensions and algebraic domain. It expects `shape` as `(m, n)` and sets `self.shape`, `self.rows`, and `self.cols` accordingly, and saves `domain` to `self.domain`. It validates that every stored row index key in `elemsdict` is within `0 <= r < m`, and every column index present in each row-mapping value is within `0 <= c < n`; if either check fails, it raises `DMBadInputError` with “Row out of range” or “Column out of range”.",
+      "signature": "SDM.__init__(self, elemsdict, shape, domain)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 11,
+      "source_code": "def __init__(self, elemsdict, shape, domain):\n        super().__init__(elemsdict)\n        self.shape = self.rows, self.cols = m, n = shape\n        self.domain = domain\n\n        if not all(0 <= r < m for r in self):\n            raise DMBadInputError(\"Row out of range\")\n        if not all(0 <= c < n for row in self.values() for c in row):\n            raise DMBadInputError(\"Column out of range\")"
+    }
+  ]
+}

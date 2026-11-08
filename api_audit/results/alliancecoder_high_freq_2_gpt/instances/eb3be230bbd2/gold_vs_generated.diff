@@ -1,0 +1,95 @@
+--- reference
++++ generated
+@@ -1,39 +1,60 @@
+ def is_nilpotent_number(n):
+-    """
+-    Check whether `n` is a nilpotent number. A number `n` is said to be
+-    nilpotent if and only if every finite group of order `n` is nilpotent.
+-    For more information see [1]_.
++    """Check whether `n` is a nilpotent number.
+ 
+-    Examples
+-    ========
+-
+-    >>> from sympy.combinatorics.group_numbers import is_nilpotent_number
+-    >>> from sympy import randprime
+-    >>> is_nilpotent_number(21)
+-    False
+-    >>> is_nilpotent_number(randprime(1, 30)**12)
+-    True
+-
+-    References
+-    ==========
+-
+-    .. [1] Pakianathan, J., Shankar, K., *Nilpotent Numbers*,
+-            The American Mathematical Monthly, 107(7), 631-634.
++    A number `n` is said to be nilpotent if and only if every finite group of order `n` is nilpotent.
+ 
+ 
++    Parameters:
++
++    n : int
++        The number to be checked for nilpotency.
++
++
++    Raises:
++
++    ValueError
++        If `n` is not a positive integer.
++
++
++    Returns:
++
++    bool
++        True if `n` is a nilpotent number, False otherwise.
+     """
+-    if n <= 0 or int(n) != n:
+-        raise ValueError("n must be a positive integer, not %i" % n)
++    if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
++        raise ValueError("n must be a positive integer")
+ 
+-    n = Integer(n)
+-    prime_factors = list(factorint(n).items())
+-    is_nilpotent = True
+-    for p_j, a_j in prime_factors:
+-        for p_i, a_i in prime_factors:
+-            if any([Mod(Pow(p_i, k), p_j) == 1 for k in range(1, a_i + 1)]):
+-                is_nilpotent = False
+-                break
+-        if not is_nilpotent:
+-            break
++    # 1 is vacuously nilpotent (only the trivial group).
++    if n == 1:
++        return True
+ 
+-    return is_nilpotent
++    m = n
++    factors = []
++    p = 2
++    while p * p <= m:
++        if m % p == 0:
++            e = 0
++            while m % p == 0:
++                m //= p
++                e += 1
++            factors.append((p, e))
++        p = 3 if p == 2 else p + 2
++    if m > 1:
++        factors.append((m, 1))
++
++    primes = [p for p, _ in factors]
++
++    # Characterization:
++    # n is a nilpotent number iff for every pair of distinct primes p,q | n
++    # and every 1 <= k <= v_p(n), q^k != 1 (mod p).
++    for p, exp_p in factors:
++        for q in primes:
++            if q == p:
++                continue
++            q_pow_mod_p = q % p
++            for _ in range(exp_p):
++                if q_pow_mod_p == 1:
++                    return False
++                q_pow_mod_p = (q_pow_mod_p * q) % p
++
++    return True

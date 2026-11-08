@@ -1,0 +1,34 @@
+{
+  "base_commit": "599f3e2cda50ab084915ffd08edb5ad6cad61415",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Query",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 171,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Query(BaseExpression):\n    \"\"\"A single SQL query.\"\"\"\n\n    alias_prefix = \"T\"\n    empty_result_set_value = None\n    subq_aliases = frozenset([alias_prefix])\n\n    compiler = \"SQLCompiler\"\n\n    base_table_class = BaseTable\n    join_class = Join\n\n    default_cols = True\n    default_ordering = True\n    standard_ordering = True\n\n    filter_is_sticky = False\n    subquery = False\n\n    # SQL-related attributes.\n    # Select and related select clauses are expressions to use in the SELECT\n    # clause of the query. The select is used for cases where we want to set up\n    # the select clause to contain other than default fields (values(),\n    # subqueries...). Note that annotations go to annotations dictionary.\n    select = ()\n    # The group_by attribute can have one of the following forms:\n    #  - None: no group by at all in the query\n    #  - A tuple of expressions: group by (at least) those expressions.\n    #    String refs are also allowed for now.\n    #  - True: group by all select fields of the model\n    # See compiler.get_group_by() for details.\n    group_by = None\n    order_by = ()\n    low_mark = 0  # Used for offset/limit.\n    high_mark = None  # Used for offset/limit.\n    distinct = False\n    distinct_fields = ()\n    select_for_update = False\n    select_for_update_nowait = False\n    select_for_update_skip_locked = False\n    select_for_update_of = ()\n    select_for_no_key_update = False\n    select_related = False\n    has_select_fields = False\n    # Arbitrary limit for select_related to prevents infinite recursion."
+        }
+      ]
+    },
+    {
+      "symbol": "db_default_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 409,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def db_default_sql(self, field):\n        \"\"\"Return the sql and params for the field's database default.\"\"\"\n        from django.db.models.expressions import Value\n\n        sql = \"%s\" if isinstance(field.db_default, Value) else \"(%s)\"\n        query = Query(model=field.model)\n        compiler = query.get_compiler(connection=self.connection)\n        default_sql, params = compiler.compile(field.db_default)\n        if self.connection.features.requires_literal_defaults:\n            # Some databases doesn't support parameterized defaults (Oracle,\n            # SQLite). If this is the case, the individual schema backend\n            # should implement prepare_default().\n            default_sql %= tuple(self.prepare_default(p) for p in params)\n            params = []\n        return sql % default_sql, params\n"
+        }
+      ]
+    }
+  ]
+}

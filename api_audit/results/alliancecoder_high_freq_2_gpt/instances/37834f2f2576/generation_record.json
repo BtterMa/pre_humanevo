@@ -1,0 +1,122 @@
+{
+  "instance_id": "37834f2f2576",
+  "code": "def _sqlite_prepare_dtdelta_param(conn, param):\n    import datetime\n\n    if isinstance(param, datetime.timedelta):\n        return param.days * 86400000000 + param.seconds * 1000000 + param.microseconds\n    return param",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "37834f2f2576_3196",
+      "score": 0.44507426023483276,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DurationField.prepare_value(self, value)` normalizes values for display/serialization by converting `datetime.timedelta` instances into a standardized duration string via `duration_string(value)`, while leaving all other input types unchanged. Its purpose is to make duration objects renderable in forms or similar interfaces without altering non-duration data. Input is any `value`; output is either the formatted duration string (for timedeltas) or the original value, with no side effects or validation beyond the `isinstance(value, datetime.timedelta)` check.",
+      "signature": "DurationField.prepare_value(self, value)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/fields.py",
+      "frequency": 2,
+      "source_code": "def prepare_value(self, value):\n        if isinstance(value, datetime.timedelta):\n            return duration_string(value)\n        return value"
+    },
+    {
+      "api_id": "37834f2f2576_7583",
+      "score": 0.44399094581604004,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.input_size` defines the expected Oracle bind/input type for datetime values, setting it to `Database.TIMESTAMP`. Its purpose is to tell the database driver that values handled by this API should be bound as timestamp fields (date/time precision), influencing parameter binding behavior during SQL execution. It takes no runtime inputs itself (it is a class/module attribute), produces no direct return value, and has the side effect of enforcing timestamp typing where this attribute is used; the key constraint is that consumers must be compatible with Oracle `TIMESTAMP` semantics.",
+      "signature": "Oracle_datetime.input_size",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/oracle/utils.py",
+      "frequency": 2,
+      "source_code": "input_size = Database.TIMESTAMP"
+    },
+    {
+      "api_id": "37834f2f2576_3192",
+      "score": 0.43761324882507324,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DateTimeField.prepare_value(self, value)` normalizes a field value before further form handling by converting timezone-aware `datetime.datetime` inputs into the current active timezone via `to_current_timezone`; for any non-`datetime` input, it returns the value unchanged. Its purpose is display/preparation consistency for datetime form values, with no visible side effects beyond producing the possibly converted value, and it only applies timezone conversion when the input is specifically a `datetime.datetime` instance.",
+      "signature": "DateTimeField.prepare_value(self, value)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/fields.py",
+      "frequency": 6,
+      "source_code": "def prepare_value(self, value):\n        if isinstance(value, datetime.datetime):\n            value = to_current_timezone(value)\n        return value"
+    },
+    {
+      "api_id": "37834f2f2576_1219",
+      "score": 0.42485737800598145,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a duration string and return a datetime.timedelta.\n\nThe preferred format for durations in Django is '%d %H:%M:%S.%f'.\n\nAlso supports ISO 8601 representation and PostgreSQL's day-time interval\nformat.",
+      "signature": "def parse_duration(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_duration(value):\n    \"\"\"Parse a duration string and return a datetime.timedelta.\n\n    The preferred format for durations in Django is '%d %H:%M:%S.%f'.\n\n    Also supports ISO 8601 representation and PostgreSQL's day-time interval\n    format.\n    \"\"\"\n    match = (\n        standard_duration_re.match(value) or\n        iso8601_duration_re.match(value) or\n        postgres_interval_re.match(value)\n    )\n    if match:\n        kw = match.groupdict()\n        sign = -1 if kw.pop('sign', '+') == '-' else 1\n        if kw.get('microseconds'):\n            kw['microseconds'] = kw['microseconds'].ljust(6, '0')\n        if kw.get('seconds') and kw.get('microseconds') and kw['seconds'].startswith('-'):\n            kw['microseconds'] = '-' + kw['microseconds']\n        kw = {k: float(v.replace(',', '.')) for k, v in kw.items() if v is not None}\n        days = datetime.timedelta(kw.pop('days', .0) or .0)\n        if match.re == iso8601_duration_re:\n            days *= sign\n        return days + sign * datetime.timedelta(**kw)"
+    },
+    {
+      "api_id": "37834f2f2576_4307",
+      "score": 0.4026373028755188,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.as_sql(self, compiler, connection)` renders a literal value expression into SQL plus parameters, first verifying backend support via `connection.ops.check_expression_support(self)`. It reads `self.value` and, when an `output_field` is present, coerces the value to a DB-ready form using `get_db_prep_save()` if `self.for_save` is true, otherwise `get_db_prep_value()`. If that field defines `get_placeholder`, it returns that backend/field-specific placeholder along with a single-item params list `[val]`. Without a custom placeholder, `None` is emitted as the literal SQL `'NULL'` (to avoid backend issues like Oracle null typing), with no params; all other values use the generic `'%s'` placeholder and `[val]` as bound parameters.",
+      "signature": "Value.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 10,
+      "source_code": "def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]"
+    },
+    {
+      "api_id": "37834f2f2576_6534",
+      "score": 0.39561766386032104,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Executes the SQL command to create a test database by formatting and running `CREATE DATABASE %(dbname)s %(suffix)s` on the given cursor. It takes a database cursor, a parameters mapping containing at least `dbname` and `suffix`, and an optional `keepdb` flag (which is accepted but not used here). The only side effect is issuing the database creation statement; it returns nothing and assumes the provided parameters are valid for string interpolation.",
+      "signature": "BaseDatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb = False)",
+      "package": "django.db.backends.base.creation",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/base/creation.py",
+      "frequency": 2,
+      "source_code": "def _execute_create_test_db(self, cursor, parameters, keepdb=False):\n        cursor.execute('CREATE DATABASE %(dbname)s %(suffix)s' % parameters)"
+    },
+    {
+      "api_id": "37834f2f2576_4313",
+      "score": 0.3766747713088989,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.as_sql(self, compiler, connection)` is a simple serializer for a raw SQL expression: it ignores `compiler` and `connection`, wraps the instance’s stored SQL fragment (`self.sql`) in parentheses, and returns a 2-tuple of `(sql_string, params)` where `params` is `self.params` for parameter binding. Its main purpose is to inject prewritten SQL into a larger query while preserving separate parameters; a key constraint is that it performs no validation, compilation, or backend-specific transformation beyond adding surrounding parentheses.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return '(%s)' % self.sql, self.params"
+    },
+    {
+      "api_id": "37834f2f2576_1232",
+      "score": 0.35239407420158386,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Check if value is a datetime and converts it to local time if necessary.\n\nIf use_tz is provided and is not None, that will force the value to\nbe converted (or not), overriding the value of settings.USE_TZ.\n\nThis function is designed for use by the template engine.",
+      "signature": "def template_localtime(value, use_tz = None)",
+      "package": "django.utils.timezone",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/timezone.py",
+      "frequency": 2,
+      "source_code": "def template_localtime(value, use_tz=None):\n    \"\"\"\n    Check if value is a datetime and converts it to local time if necessary.\n\n    If use_tz is provided and is not None, that will force the value to\n    be converted (or not), overriding the value of settings.USE_TZ.\n\n    This function is designed for use by the template engine.\n    \"\"\"\n    should_convert = (\n        isinstance(value, datetime) and\n        (settings.USE_TZ if use_tz is None else use_tz) and\n        not is_naive(value) and\n        getattr(value, 'convert_to_local_time', True)\n    )\n    return localtime(value) if should_convert else value"
+    },
+    {
+      "api_id": "37834f2f2576_4760",
+      "score": 0.33585605025291443,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_sql(self, compiler, connection, **extra_context)` generates SQL for a cast expression by first computing the target database type from `self.output_field.cast_db_type(connection)` and storing it in `extra_context['db_type']`, then delegating to the parent implementation to build the final SQL fragment. Its main purpose is to ensure backend-specific cast type information is injected before SQL compilation; key inputs are the SQL compiler, database connection, and optional context kwargs, and its output/side effect is the superclass SQL result (typically SQL string plus params) with `extra_context` mutated to include `db_type`.",
+      "signature": "Cast.as_sql(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/functions/comparison.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection, **extra_context):\n        extra_context['db_type'] = self.output_field.cast_db_type(connection)\n        return super().as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "37834f2f2576_4485",
+      "score": 0.3214963674545288,
+      "matched_api_need": "def _sqlite_prepare_dtdelta_param(conn, param)\n\\\"\\\"\\\"Prepare a parameter for SQLite backend, handling date and time deltas appropriately.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prepare a value for SQLite by converting it to the appropriate type, particularly for datetime.timedelta.\\n\\n\\nParameters:\\n    conn : str\\n        The connection to the database.\\n    param\\n        The parameter value to prepare.\\n\\n\\nReturns:\\n    datetime.timedelta or param\\n        The prepared value, converted if necessary.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.process_rhs()` prepares and compiles the right-hand side of a lookup for SQL generation: it starts from `self.rhs`, and if bilateral transforms are enabled, it wraps direct literal RHS values in a `Value` tied to `self.lhs.output_field`, applies bilateral transforms, and resolves the result against `compiler.query`; then, if the resulting RHS object supports `as_sql`, it is compiled via `compiler.compile(value)`, otherwise it falls back to `self.get_db_prep_lookup(value, connection)` for DB-specific preparation. A key constraint is that when bilateral transforms are active, direct values intentionally skip immediate `get_db_prep_lookup()` so transformation happens first.",
+      "signature": "Lookup.process_rhs(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/lookups.py",
+      "frequency": 3,
+      "source_code": "def process_rhs(self, compiler, connection):\n        value = self.rhs\n        if self.bilateral_transforms:\n            if self.rhs_is_direct_value():\n                # Do not call get_db_prep_lookup here as the value will be\n                # transformed before being used for lookup\n                value = Value(value, output_field=self.lhs.output_field)\n            value = self.apply_bilateral_transforms(value)\n            value = value.resolve_expression(compiler.query)\n        if hasattr(value, 'as_sql'):\n            return compiler.compile(value)\n        else:\n            return self.get_db_prep_lookup(value, connection)"
+    }
+  ]
+}

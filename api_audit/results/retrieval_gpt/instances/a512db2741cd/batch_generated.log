@@ -1,0 +1,64 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        29001687
+hash randomization: off
+
+sympy/polys/matrices/tests/test_domainmatrix.py[2] 
+test_DomainMatrix_scalarmul ok
+test_DomainMatrix_truediv E                                               [FAIL]
+
+sympy/polys/matrices/tests/test_domainscalar.py[18] 
+test_DomainScalar___new__ ok
+test_DomainScalar_new ok
+test_DomainScalar_repr ok
+test_DomainScalar_from_sympy ok
+test_DomainScalar_to_domain ok
+test_DomainScalar_convert_to ok
+test_DomainScalar_unify ok
+test_DomainScalar_add ok
+test_DomainScalar_sub ok
+test_DomainScalar_mul ok
+test_DomainScalar_floordiv ok
+test_DomainScalar_mod ok
+test_DomainScalar_divmod ok
+test_DomainScalar_pow ok
+test_DomainScalar_pos ok
+test_DomainScalar_eq ok
+test_DomainScalar_isZero ok
+test_DomainScalar_isOne ok                                                  [OK]
+
+
+________________________________________________________________________________
+__ sympy/polys/matrices/tests/test_domainmatrix.py:test_DomainMatrix_truediv ___
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/tests/test_domainmatrix.py", line 558, in test_DomainMatrix_truediv
+    assert A / lamda == DomainMatrix([[QQ(2, 3), QQ(4, 3)], [QQ(2), QQ(8, 3)]], (2, 2), QQ)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py", line 811, in __truediv__
+    return A / lamda
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py", line 811, in __truediv__
+    return A / lamda
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py", line 811, in __truediv__
+    return A / lamda
+  [Previous line repeated 985 more times]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py", line 792, in __truediv__
+    def __truediv__(A, lamda):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_launch_generated.py", line 7, in profile
+    if event=="call" and frame.f_code.co_name=='__truediv__' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py' and 792<=frame.f_code.co_firstlineno<=811: counts["target_calls"]+=1
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 392, in realpath
+    path, ok = _joinrealpath(filename[:0], filename, strict, {})
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 416, in _joinrealpath
+    if isabs(rest):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 63, in isabs
+    sep = _get_sep(s)
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/posixpath.py", line 42, in _get_sep
+    if isinstance(path, bytes):
+RecursionError: maximum recursion depth exceeded while calling a Python object
+
+=========== tests finished: 19 passed, 1 exceptions, in 0.24 seconds ===========
+DO *NOT* COMMIT!

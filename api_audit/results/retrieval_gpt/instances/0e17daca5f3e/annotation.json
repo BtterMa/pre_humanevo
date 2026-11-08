@@ -1,0 +1,131 @@
+{
+  "instance_id": "0e17daca5f3e",
+  "generation_line": 9,
+  "repo": "django/django",
+  "base_commit": "bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+  "function_name": "def _format_names_with_class(self, cls, objs)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 184,
+  "generated_target_calls": 26,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "以对象全部 __dict__ 作为项目类构造参数，触发不接受 fields_orders 的 TypeError。",
+      "api": "Index.__init__ / Index.clone",
+      "code_location": "generated.py",
+      "api_availability": "同一历史补丁构造的目标项目代码；见 batch_gold_module.py 与 task.json",
+      "evidence": "仅将复制方式改为 obj.clone() 后构造器错误消失，后续暴露名称未插值导致索引冲突；见 batch_copy_api_only.log。",
+      "failed_tests_log": "batch_generated.log",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/generated.py",
+          "line": 6,
+          "text": "                **getattr(obj, \"__dict__\", {}),"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/generated.py",
+          "line": 10,
+          "text": "            if hasattr(obj, \"__class__\") and hasattr(obj, \"__dict__\")"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    {
+      "category": "missing_name_interpolation",
+      "description": "复制修正后仍未格式化 %(app_label)s/%(class)s，占位符名称产生冲突。"
+    }
+  ],
+  "review_note": "以对象全部 __dict__ 作为项目类构造参数，触发不接受 fields_orders 的 TypeError。",
+  "limitations": [],
+  "execution_evidence": "instances/0e17daca5f3e/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.342,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_gold.log",
+      "target_calls": 184,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 10 tests in 0.053s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.923,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_generated.log",
+      "target_calls": 26,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "copy_api_only": {
+      "returncode": 1,
+      "seconds": 2.748,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_launch_copy_api_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_launch_copy_api_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_source/django-bc91f27a86090b4c688b56cd4e37f95eebe6e969",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_copy_api_only.log",
+      "target_calls": 62,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0e17daca5f3e/batch_meta.json"
+  }
+}

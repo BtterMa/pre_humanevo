@@ -1,0 +1,93 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/runs/1792808767239609391_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e
+Creating test database for alias 'default' ('test_he_b7a56873cd77')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django'
+Importing application inspectdb
+Importing application invalid_models_tests
+Importing application admin_docs
+Importing application postgres_tests
+Found 5 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_docs, auth, contenttypes, inspectdb, invalid_models_tests, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table inspectdb_people
+    Creating table inspectdb_message
+    Creating table inspectdb_peopledata
+    Creating table inspectdb_peoplemoredata
+    Creating table inspectdb_foreignkeytofield
+    Creating table inspectdb_digitsincolumnname
+    Creating table inspectdb_special.table name
+    Creating table inspectdb_columntypes
+    Creating table inspectdb_jsonfieldcolumntype
+    Creating table inspectdb_charfielddbcollation
+    Creating table inspectdb_textfielddbcollation
+    Creating table inspectdb_charfieldunlimited
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/utils.py", line 87, in _execute
+    return self.cursor.execute(sql)
+psycopg2.errors.SyntaxError: syntax error at or near "None"
+LINE 1: ...ATED BY DEFAULT AS IDENTITY, "char_field" VARCHAR(None) NOT ...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/runs/1792808767239609391_generated/launch.py", line 18, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 773, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 432, in django_tests
+    failures = test_runner.run_tests(test_labels)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/test/runner.py", line 1055, in run_tests
+    old_config = self.setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/test/runner.py", line 951, in setup_databases
+    return _setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/test/utils.py", line 221, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/base/creation.py", line 78, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/core/management/base.py", line 448, in execute
+    output = self.handle(*args, **options)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/core/management/base.py", line 96, in wrapper
+    res = handle_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/core/management/commands/migrate.py", line 321, in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/core/management/commands/migrate.py", line 483, in sync_apps
+    editor.create_model(model)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/base/schema.py", line 451, in create_model
+    self.execute(sql, params or None)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/postgresql/schema.py", line 46, in execute
+    return super().execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/base/schema.py", line 201, in execute
+    cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django/db/backends/utils.py", line 87, in _execute
+    return self.cursor.execute(sql)
+django.db.utils.ProgrammingError: syntax error at or near "None"
+LINE 1: ...ATED BY DEFAULT AS IDENTITY, "char_field" VARCHAR(None) NOT ...
+                                                             ^
+

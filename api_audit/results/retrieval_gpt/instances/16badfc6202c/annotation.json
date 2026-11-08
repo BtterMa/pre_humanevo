@@ -1,0 +1,408 @@
+{
+  "instance_id": "16badfc6202c",
+  "generation_line": 16,
+  "repo": "sympy/sympy",
+  "base_commit": "feb31ed7e161c5389bc614f51040c77c6301fcdf",
+  "function_name": "def nullspace_from_rref(A, pivots=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 22,
+  "generated_target_calls": 21,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "零空间基底的行列方向和非单位枢轴处理错误。A.new 的调用形态合法，但传入的数据来自错误算法；没有将数学结果不正确机械算成构造 API 误用。"
+  ],
+  "review_note": "零空间基底的行列方向和非单位枢轴处理错误。A.new 的调用形态合法，但传入的数据来自错误算法；没有将数学结果不正确机械算成构造 API 误用。",
+  "limitations": [],
+  "execution_evidence": "instances/16badfc6202c/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 6.153,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/16badfc6202c/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/16badfc6202c/batch_source/sympy-feb31ed7e161c5389bc614f51040c77c6301fcdf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_source/sympy-feb31ed7e161c5389bc614f51040c77c6301fcdf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_gold.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_ddm.py",
+          [
+            "test_DDM_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_cancel_denom"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_Matrix_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_dense_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_sparse_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_ddm_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_sdm_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_dense_nullspace_fracfree"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_sparse_nullspace_fracfree"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_Matrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_dense_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_dense_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_sparse_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_sparse_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_irref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_sdm.py",
+          [
+            "test_SDM_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_sdm.py",
+          [
+            "test_SDM_rref"
+          ]
+        ]
+      ],
+      "target_calls": 22,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "======================= 455 passed, 17 warnings in 3.07s ======================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 6.133,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/16badfc6202c/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/16badfc6202c/batch_source/sympy-feb31ed7e161c5389bc614f51040c77c6301fcdf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_source/sympy-feb31ed7e161c5389bc614f51040c77c6301fcdf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_generated.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_ddm.py",
+          [
+            "test_DDM_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_cancel_denom"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_Matrix_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_dense_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_sparse_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_ddm_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_sdm_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_dense_nullspace_fracfree"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_nullspace.py",
+          [
+            "test_dm_sparse_nullspace_fracfree"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_Matrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_dense_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_dense_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_sparse_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_sparse_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_irref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_sdm.py",
+          [
+            "test_SDM_nullspace"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_sdm.py",
+          [
+            "test_SDM_rref"
+          ]
+        ]
+      ],
+      "target_calls": 21,
+      "observed_failure_mentions": [
+        "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_nullspace",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_1-A0-A_null0]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_6-A5-A_null5]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_7-A6-A_null6]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_8-A7-A_null7]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_9-A8-A_null8]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_10-A9-A_null9]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_1-A0-A_null0]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_6-A5-A_null5]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_7-A6-A_null6]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_8-A7-A_null7]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_9-A8-A_null8]",
+        "FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_10-A9-A_null9]"
+      ],
+      "test_summary_lines": [
+        "================= 13 failed, 442 passed, 17 warnings in 4.10s =================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16badfc6202c/batch_meta.json"
+  }
+}

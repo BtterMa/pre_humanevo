@@ -1,0 +1,19 @@
+{
+  "instance_id": "785f3ec7eb32",
+  "repo": "astropy/astropy",
+  "pull_number": 14878,
+  "pr_link": "https://github.com/astropy/astropy/pull/14878/files",
+  "base_commit": "88790514bdf248e43c2fb15ee18cfd3390846145",
+  "dependency_level": "intra-class",
+  "func_name": "def get(self, key, default=None, /)",
+  "file_path": "astropy/table/row.py",
+  "start_line": "109",
+  "end_line": "136",
+  "commit_sha": "d87cde4144b926eb2ca1831bbb18483cd9ad2b2b",
+  "docstring_brief": "\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"",
+  "docstring_detail": "\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+  "patch": "diff --git a/astropy/table/row.py b/astropy/table/row.py\n--- a/astropy/table/row.py\n+++ b/astropy/table/row.py\n@@ -106,6 +106,35 @@ def __iter__(self):\n         for col in self._table.columns.values():\n             yield col[index]\n \n+    def get(self, key, default=None, /):\n+        \"\"\"Return the value for key if key is in the columns, else default.\n+\n+        Parameters\n+        ----------\n+        key : `str`, positional-only\n+            The name of the column to look for.\n+        default : `object`, optional, positional-only\n+            The value to return if the ``key`` is not among the columns.\n+\n+        Returns\n+        -------\n+        `object`\n+            The value in the ``key`` column of the row if present,\n+            ``default`` otherwise.\n+\n+        Examples\n+        --------\n+        >>> from astropy.table import Table\n+        >>> t = Table({\"a\": [2, 3, 5], \"b\": [7, 11, 13]})\n+        >>> t[0].get(\"a\")\n+        2\n+        >>> t[1].get(\"b\", 0)\n+        11\n+        >>> t[2].get(\"c\", 0)\n+        0\n+        \"\"\"\n+        return self[key] if key in self._table.columns else default\n+\n     def keys(self):\n         return self._table.columns.keys()\n \n",
+  "test_patch": "diff --git a/astropy/table/tests/test_row.py b/astropy/table/tests/test_row.py\n--- a/astropy/table/tests/test_row.py\n+++ b/astropy/table/tests/test_row.py\n@@ -372,3 +372,11 @@ def test_uint_indexing():\n     assert repr(t[1]).splitlines() == trepr\n     assert repr(t[np.int_(1)]).splitlines() == trepr\n     assert repr(t[np.uint(1)]).splitlines() == trepr\n+\n+\n+def test_row_get():\n+    row = table.Table({\"a\": [2, 4], \"b\": [3, 9]})[0]\n+    assert row.get(\"a\") == 2\n+    assert row.get(\"x\") is None\n+    assert row.get(\"b\", -1) == 3\n+    assert row.get(\"y\", -1) == -1\n",
+  "created_at": "2023-05-29T22:12:40Z",
+  "version": "6.0"
+}

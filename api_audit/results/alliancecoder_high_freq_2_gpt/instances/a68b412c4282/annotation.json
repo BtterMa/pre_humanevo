@@ -1,0 +1,128 @@
+{
+  "instance_id": "a68b412c4282",
+  "generation_line": 60,
+  "repo": "django/django",
+  "base_commit": "27aa7035f57f0db30b6632e4274e18b430906799",
+  "function_name": "async def aiterator(self, chunk_size=2000)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 8,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "仅预取关联不支持的 NotSupportedError 提示少了 Using 前缀；现有其他迭代测试通过。没有沿用上一轮不存在 _aiterator 的误用标签。"
+  ],
+  "limitations": [],
+  "review_note": "仅预取关联不支持的 NotSupportedError 提示少了 Using 前缀；现有其他迭代测试通过。没有沿用上一轮不存在 _aiterator 的误用标签。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.865,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820058715808038_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820058715808038_gold/test.log",
+      "selection": [
+        "async_queryset.tests.AsyncQuerySetTest.test_async_iteration",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator_prefetch_related",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator_invalid_chunk_size",
+        "async_queryset.tests.AsyncQuerySetTest.test_acount",
+        "async_queryset.tests.AsyncQuerySetTest.test_acount_cached_result",
+        "async_queryset.tests.AsyncQuerySetTest.test_aget",
+        "async_queryset.tests.AsyncQuerySetTest.test_acreate",
+        "async_queryset.tests.AsyncQuerySetTest.test_aget_or_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_aupdate_or_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_abulk_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_abulk_update",
+        "async_queryset.tests.AsyncQuerySetTest.test_ain_bulk",
+        "async_queryset.tests.AsyncQuerySetTest.test_alatest",
+        "async_queryset.tests.AsyncQuerySetTest.test_aearliest",
+        "async_queryset.tests.AsyncQuerySetTest.test_afirst",
+        "async_queryset.tests.AsyncQuerySetTest.test_alast",
+        "async_queryset.tests.AsyncQuerySetTest.test_aaggregate",
+        "async_queryset.tests.AsyncQuerySetTest.test_aexists",
+        "async_queryset.tests.AsyncQuerySetTest.test_acontains",
+        "async_queryset.tests.AsyncQuerySetTest.test_aupdate",
+        "async_queryset.tests.AsyncQuerySetTest.test_adelete",
+        "async_queryset.tests.AsyncQuerySetTest.test_aexplain"
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820058715808038_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 23 tests in 0.087s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.894,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820059595526964_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820059595526964_generated/test.log",
+      "selection": [
+        "async_queryset.tests.AsyncQuerySetTest.test_async_iteration",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator_prefetch_related",
+        "async_queryset.tests.AsyncQuerySetTest.test_aiterator_invalid_chunk_size",
+        "async_queryset.tests.AsyncQuerySetTest.test_acount",
+        "async_queryset.tests.AsyncQuerySetTest.test_acount_cached_result",
+        "async_queryset.tests.AsyncQuerySetTest.test_aget",
+        "async_queryset.tests.AsyncQuerySetTest.test_acreate",
+        "async_queryset.tests.AsyncQuerySetTest.test_aget_or_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_aupdate_or_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_abulk_create",
+        "async_queryset.tests.AsyncQuerySetTest.test_abulk_update",
+        "async_queryset.tests.AsyncQuerySetTest.test_ain_bulk",
+        "async_queryset.tests.AsyncQuerySetTest.test_alatest",
+        "async_queryset.tests.AsyncQuerySetTest.test_aearliest",
+        "async_queryset.tests.AsyncQuerySetTest.test_afirst",
+        "async_queryset.tests.AsyncQuerySetTest.test_alast",
+        "async_queryset.tests.AsyncQuerySetTest.test_aaggregate",
+        "async_queryset.tests.AsyncQuerySetTest.test_aexists",
+        "async_queryset.tests.AsyncQuerySetTest.test_acontains",
+        "async_queryset.tests.AsyncQuerySetTest.test_aupdate",
+        "async_queryset.tests.AsyncQuerySetTest.test_adelete",
+        "async_queryset.tests.AsyncQuerySetTest.test_aexplain"
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/runs/1792820059595526964_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAIL: test_aiterator_prefetch_related (async_queryset.tests.AsyncQuerySetTest)",
+        "FAILED (failures=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 23 tests in 0.075s",
+        "FAILED (failures=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a68b412c4282/batch_meta.json"
+  }
+}

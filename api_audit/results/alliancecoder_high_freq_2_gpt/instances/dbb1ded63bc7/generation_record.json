@@ -1,0 +1,56 @@
+{
+  "instance_id": "dbb1ded63bc7",
+  "code": "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r):\n    \"\"\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\"\"\"\n    def residual(n, K, L):\n        n = np.atleast_1d(n)[0]\n        n = float(np.clip(n, 1.0001, 2.0))\n        sintheta_t = np.clip(sind(aoi) / n, -1.0, 1.0)\n        theta_t = np.degrees(np.arcsin(sintheta_t))\n        rs_num = sind(theta_t - aoi)\n        rs_den = sind(theta_t + aoi)\n        rp_num = tand(theta_t - aoi)\n        rp_den = tand(theta_t + aoi)\n        rs = (rs_num / rs_den) ** 2\n        rp = (rp_num / rp_den) ** 2\n        rho = 0.5 * (rs + rp)\n        tau = 1 - rho\n        tau0 = 1 - ((n - 1) / (n + 1)) ** 2\n        physical_iam = np.maximum(tau / tau0, 0)\n        diff = physical_iam - martin_ruiz_iam\n        return np.nansum(weight * diff * diff) + K * (n - a_r) ** 2 + L * np.abs(n - a_r)\n\n    aoi = np.asarray(aoi, dtype=float)\n    martin_ruiz_iam = np.asarray(martin_ruiz_iam, dtype=float)\n    weight = np.asarray(weight, dtype=float)\n\n    bounds = (1.0001, 2.0)\n    n0 = np.clip(a_r, *bounds)\n\n    best = None\n    for K, L in ((0.0, 0.0), (1e-2, 0.0), (0.0, 1e-3)):\n        out = minimize(residual, x0=[n0], args=(K, L), bounds=[bounds], method='L-BFGS-B')\n        if best is None or out.fun < best.fun:\n            best = out\n\n    n_opt = float(best.x[0])\n\n    def physical_model(aoi_eval):\n        aoi_eval = np.asarray(aoi_eval, dtype=float)\n        sintheta_t = np.clip(sind(aoi_eval) / n_opt, -1.0, 1.0)\n        theta_t = np.degrees(np.arcsin(sintheta_t))\n        rs = (sind(theta_t - aoi_eval) / sind(theta_t + aoi_eval)) ** 2\n        rp = (tand(theta_t - aoi_eval) / tand(theta_t + aoi_eval)) ** 2\n        rho = 0.5 * (rs + rp)\n        tau = 1 - rho\n        tau0 = 1 - ((n_opt - 1) / (n_opt + 1)) ** 2\n        iam = np.maximum(tau / tau0, 0)\n        return iam\n\n    return n_opt, physical_model",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r)\n\\\"\\\"\\\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Optimize parameters for the Martin-Ruiz incident angle modifier to match a physical model.\\n\\nParameters:\\n\\naoi : float\\n    Angle of incidence [degrees].\\nmartin_ruiz_iam : callable\\n    The Martin-Ruiz incident angle modifier function.\\nweight : float\\n    Weighting coefficient.\\na_r : float\\n    The angle of refraction. Determines optimization bounds and initial guess order.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n"
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "dbb1ded63bc7_285",
+      "score": 0.3248026669025421,
+      "matched_api_need": "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r)\n\\\"\\\"\\\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Optimize parameters for the Martin-Ruiz incident angle modifier to match a physical model.\\n\\nParameters:\\n\\naoi : float\\n    Angle of incidence [degrees].\\nmartin_ruiz_iam : callable\\n    The Martin-Ruiz incident angle modifier function.\\nweight : float\\n    Weighting coefficient.\\na_r : float\\n    The angle of refraction. Determines optimization bounds and initial guess order.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric inverse cosine returning an angle in degrees.\n\nParameters\n----------\nnumber : float\n    Input number\n\nReturns\n-------\nresult : float\n    arccos result",
+      "signature": "def acosd(number)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 2,
+      "source_code": "def acosd(number):\n    \"\"\"\n    Trigonometric inverse cosine returning an angle in degrees.\n\n    Parameters\n    ----------\n    number : float\n        Input number\n\n    Returns\n    -------\n    result : float\n        arccos result\n    \"\"\"\n    res = np.degrees(np.arccos(number))\n    return res"
+    },
+    {
+      "api_id": "dbb1ded63bc7_282",
+      "score": 0.3201765716075897,
+      "matched_api_need": "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r)\n\\\"\\\"\\\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Optimize parameters for the Martin-Ruiz incident angle modifier to match a physical model.\\n\\nParameters:\\n\\naoi : float\\n    Angle of incidence [degrees].\\nmartin_ruiz_iam : callable\\n    The Martin-Ruiz incident angle modifier function.\\nweight : float\\n    Weighting coefficient.\\na_r : float\\n    The angle of refraction. Determines optimization bounds and initial guess order.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric sine with angle input in degrees.\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Sin of the angle",
+      "signature": "def sind(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 14,
+      "source_code": "def sind(angle):\n    \"\"\"\n    Trigonometric sine with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Sin of the angle\n    \"\"\"\n    res = np.sin(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "dbb1ded63bc7_283",
+      "score": 0.30365729331970215,
+      "matched_api_need": "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r)\n\\\"\\\"\\\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Optimize parameters for the Martin-Ruiz incident angle modifier to match a physical model.\\n\\nParameters:\\n\\naoi : float\\n    Angle of incidence [degrees].\\nmartin_ruiz_iam : callable\\n    The Martin-Ruiz incident angle modifier function.\\nweight : float\\n    Weighting coefficient.\\na_r : float\\n    The angle of refraction. Determines optimization bounds and initial guess order.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric tangent with angle input in degrees.\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Tan of the angle",
+      "signature": "def tand(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 4,
+      "source_code": "def tand(angle):\n    \"\"\"\n    Trigonometric tangent with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Tan of the angle\n    \"\"\"\n    res = np.tan(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "dbb1ded63bc7_281",
+      "score": 0.2771855592727661,
+      "matched_api_need": "def _martin_ruiz_to_physical(aoi, martin_ruiz_iam, weight, a_r)\n\\\"\\\"\\\"Optimize parameters for a physical model using Martin-Ruiz's isotropic angular model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Optimize parameters for the Martin-Ruiz incident angle modifier to match a physical model.\\n\\nParameters:\\n\\naoi : float\\n    Angle of incidence [degrees].\\nmartin_ruiz_iam : callable\\n    The Martin-Ruiz incident angle modifier function.\\nweight : float\\n    Weighting coefficient.\\na_r : float\\n    The angle of refraction. Determines optimization bounds and initial guess order.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric cosine with angle input in degrees.\n\nParameters\n----------\nangle : float or array-like\n    Angle in degrees\n\nReturns\n-------\nresult : float or array-like\n    Cosine of the angle",
+      "signature": "def cosd(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 25,
+      "source_code": "def cosd(angle):\n    \"\"\"\n    Trigonometric cosine with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float or array-like\n        Angle in degrees\n\n    Returns\n    -------\n    result : float or array-like\n        Cosine of the angle\n    \"\"\"\n    res = np.cos(np.radians(angle))\n    return res"
+    }
+  ]
+}

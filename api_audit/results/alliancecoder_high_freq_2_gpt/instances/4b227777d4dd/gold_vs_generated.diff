@@ -1,0 +1,12 @@
+--- reference
++++ generated
+@@ -1,4 +1,6 @@
+ def _convert_from_variance(cls, var_uncert):
+-    new_array = None if var_uncert.array is None else var_uncert.array ** (1 / 2)
+-    new_unit = None if var_uncert.unit is None else var_uncert.unit ** (1 / 2)
+-    return cls(new_array, unit=new_unit)
++    """Converts from variance uncertainty to another uncertainty type by taking the square root of the array and unit, if available."""
++    if var_uncert.unit is not None:
++        return cls(np.sqrt(var_uncert.array), unit=var_uncert.unit ** 0.5)
++    else:
++        return cls(np.sqrt(var_uncert.array))

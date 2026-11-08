@@ -1,0 +1,89 @@
+{
+  "instance_id": "7902699be42c",
+  "code": "def get_n_samples(*arrays):\n    \"\"\"Get n_samples from the first Distribution amount arrays.\n    The logic of getting ``n_samples`` from the first |Distribution| is that\n    the code will raise an appropriate exception later if distributions do\n    not have the same ``n_samples``.\n    \"\"\"\n    for array in arrays:\n        if hasattr(array, \"distribution\"):\n            return array.distribution.n_samples\n        if hasattr(array, \"dtype\") and getattr(array.dtype, \"names\", None):\n            if \"samples\" in array.dtype.names:\n                return array.dtype[\"samples\"].shape[0]\n    raise RuntimeError(\"no Distribution found in input arrays\")",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7902699be42c_5348",
+      "score": 0.45094799995422363,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The number of samples of this distribution.  A single `int`.",
+      "signature": "Distribution.n_samples(self)",
+      "package": "astropy.uncertainty.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/uncertainty/core.py",
+      "frequency": 2,
+      "source_code": "def n_samples(self):\n        \"\"\"\n        The number of samples of this distribution.  A single `int`.\n        \"\"\"\n        return super().dtype[\"samples\"].shape[0]"
+    },
+    {
+      "api_id": "7902699be42c_2238",
+      "score": 0.2808130979537964,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split data into unmasked and mask, if present.\n\nParameters\n----------\ndata : array-like\n    Possibly masked item, judged by whether it has a ``mask`` attribute.\n    If so, checks for being an instance of `~astropy.utils.masked.Masked`\n    or `~numpy.ma.MaskedArray`, and gets unmasked data appropriately.\nallow_ma_masked : bool, optional\n    Whether or not to process `~numpy.ma.masked`, i.e., an item that\n    implies no data but the presence of a mask.\n\nReturns\n-------\nunmasked, mask : array-like\n    Unmasked will be `None` for `~numpy.ma.masked`.\n\nRaises\n------\nValueError\n    If `~numpy.ma.masked` is passed in and ``allow_ma_masked`` is not set.",
+      "signature": "Masked._get_data_and_mask(cls, data, allow_ma_masked = False)",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 10,
+      "source_code": "def _get_data_and_mask(cls, data, allow_ma_masked=False):\n        \"\"\"Split data into unmasked and mask, if present.\n\n        Parameters\n        ----------\n        data : array-like\n            Possibly masked item, judged by whether it has a ``mask`` attribute.\n            If so, checks for being an instance of `~astropy.utils.masked.Masked`\n            or `~numpy.ma.MaskedArray`, and gets unmasked data appropriately.\n        allow_ma_masked : bool, optional\n            Whether or not to process `~numpy.ma.masked`, i.e., an item that\n            implies no data but the presence of a mask.\n\n        Returns\n        -------\n        unmasked, mask : array-like\n            Unmasked will be `None` for `~numpy.ma.masked`.\n\n        Raises\n        ------\n        ValueError\n            If `~numpy.ma.masked` is passed in and ``allow_ma_masked`` is not set.\n\n        \"\"\"\n        mask = getattr(data, \"mask\", None)\n        if mask is not None:\n            try:\n                data = data.unmasked\n            except AttributeError:\n                if not isinstance(data, np.ma.MaskedArray):\n                    raise\n                if data is np.ma.masked:\n                    if allow_ma_masked:\n                        data = None\n                    else:\n                        raise ValueError(\"cannot handle np.ma.masked here.\") from None\n                else:\n                    data = data.data\n\n        return data, mask"
+    },
+    {
+      "api_id": "7902699be42c_2235",
+      "score": 0.19392995536327362,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Create an instance from unmasked data and a mask.",
+      "signature": "Masked.from_unmasked(cls, data, mask = None, copy = False)",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 2,
+      "source_code": "def from_unmasked(cls, data, mask=None, copy=False):\n        \"\"\"Create an instance from unmasked data and a mask.\"\"\"\n        return cls(data, mask=mask, copy=copy)"
+    },
+    {
+      "api_id": "7902699be42c_2243",
+      "score": 0.18271544575691223,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The unmasked values.\n\nSee Also\n--------\nastropy.utils.masked.Masked.filled",
+      "signature": "Masked.unmasked(self)",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 23,
+      "source_code": "def unmasked(self):\n        \"\"\"The unmasked values.\n\n        See Also\n        --------\n        astropy.utils.masked.Masked.filled\n        \"\"\"\n        return self._unmasked"
+    },
+    {
+      "api_id": "7902699be42c_2233",
+      "score": 0.17835655808448792,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Masked.__new__` acts as a factory for either creating a masked subclass or constructing a masked instance. When called on `Masked` itself, it inspects the arguments: if there is exactly one positional argument, it is a type, and no keyword arguments are given, it returns a new masked class via `_get_masked_cls`; otherwise it returns a masked instance via `_get_masked_instance(*args, **kwargs)`. When invoked on a subclass of `Masked`, it defers to `super().__new__` and passes all arguments through unchanged.",
+      "signature": "Masked.__new__(cls, *args, **kwargs)",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 19,
+      "source_code": "def __new__(cls, *args, **kwargs):\n        if cls is Masked:\n            # Initializing with Masked itself means we're in \"factory mode\".\n            if not kwargs and len(args) == 1 and isinstance(args[0], type):\n                # Create a new masked class.\n                return cls._get_masked_cls(args[0])\n            else:\n                return cls._get_masked_instance(*args, **kwargs)\n        else:\n            # Otherwise we're a subclass and should just pass information on.\n            return super().__new__(cls, *args, **kwargs)"
+    },
+    {
+      "api_id": "7902699be42c_2244",
+      "score": 0.16492225229740143,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get a copy of the underlying data, with masked values filled in.\n\nParameters\n----------\nfill_value : object\n    Value to replace masked values with.\n\nSee Also\n--------\nastropy.utils.masked.Masked.unmasked",
+      "signature": "Masked.filled(self, fill_value)",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 4,
+      "source_code": "def filled(self, fill_value):\n        \"\"\"Get a copy of the underlying data, with masked values filled in.\n\n        Parameters\n        ----------\n        fill_value : object\n            Value to replace masked values with.\n\n        See Also\n        --------\n        astropy.utils.masked.Masked.unmasked\n        \"\"\"\n        unmasked = self.unmasked.copy()\n        if self.mask.dtype.names:\n            np.ma.core._recursive_filled(unmasked, self.mask, fill_value)\n        else:\n            unmasked[self.mask] = fill_value\n\n        return unmasked"
+    },
+    {
+      "api_id": "7902699be42c_2242",
+      "score": 0.08671870082616806,
+      "matched_api_need": "def get_n_samples(*arrays)\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays. The logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get n_samples from the first Distribution amount arrays.\nThe logic of getting ``n_samples`` from the first |Distribution| is that the code will raise an appropriate exception later if distributions do not have the same ``n_samples``.\\n\\n\\nParameters:\\n    *arrays : array_like\\n        Arrays to extract n_samples from.\\n\\n\\nRaises:\\n    RuntimeError\\n        If no |Distribution| is found among the input arrays.\\n\\n\\nReturns:\\n    int\\n        The number of samples from the first |Distribution| found.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Masked.mask` is a read/write property that exposes the object’s internal mask via getter/setter methods (`_get_mask` and `_set_mask`). Its purpose is to let callers retrieve the current masking state or assign a new mask without directly touching internal fields; reading returns whatever `_get_mask` provides, while writing triggers `_set_mask` and any validation/conversion or side effects implemented there. The visible constraint is that behavior and accepted values are fully defined by those underlying methods, not by the property declaration itself.",
+      "signature": "Masked.mask",
+      "package": "astropy.utils.masked.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/utils/masked/core.py",
+      "frequency": 21,
+      "source_code": "mask = property(_get_mask, _set_mask)"
+    }
+  ]
+}

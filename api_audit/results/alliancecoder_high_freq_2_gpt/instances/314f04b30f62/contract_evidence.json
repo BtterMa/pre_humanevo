@@ -1,0 +1,55 @@
+{
+  "base_commit": "e27ef417a02e7ec61b234236b1160e054f74dd89",
+  "commit_sha": "1f93e4aae22dde0bc3d85d92d47891f0207773ef",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "construct_domain",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89/sympy/polys/constructor.py",
+          "relative_path": "sympy/polys/constructor.py",
+          "line": 267,
+          "qualified_name": "construct_domain",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def construct_domain(obj, **args):\n    \"\"\"Construct a minimal domain for a list of expressions.\n\n    Explanation\n    ===========\n\n    Given a list of normal SymPy expressions (of type :py:class:`~.Expr`)\n    ``construct_domain`` will find a minimal :py:class:`~.Domain` that can\n    represent those expressions. The expressions will be converted to elements\n    of the domain and both the domain and the domain elements are returned.\n\n    Parameters\n    ==========\n\n    obj: list or dict\n        The expressions to build a domain for.\n\n    **args: keyword arguments\n        Options that affect the choice of domain.\n\n    Returns\n    =======\n\n    (K, elements): Domain and list of domain elements\n        The domain K that can represent the expressions and the list or dict\n        of domain elements representing the same expressions as elements of K.\n\n    Examples\n    ========\n\n    Given a list of :py:class:`~.Integer` ``construct_domain`` will return the\n    domain :ref:`ZZ` and a list of integers as elements of :ref:`ZZ`.\n\n    >>> from sympy import construct_domain, S\n    >>> expressions = [S(2), S(3), S(4)]\n    >>> K, elements = construct_domain(expressions)\n    >>> K\n    ZZ\n    >>> elements\n    [2, 3, 4]\n    >>> type(elements[0])  # doctest: +SKIP\n    <class 'int'>\n    >>> type(expressions[0])\n    <class 'sympy.core.numbers.Integer'>\n"
+        }
+      ]
+    },
+    {
+      "symbol": "from_flat_nz",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 817,
+          "qualified_name": "DomainMatrix.from_flat_nz",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def from_flat_nz(self, elements, data, domain):\n        \"\"\"\n        Reconstruct :class:`DomainMatrix` after calling :meth:`to_flat_nz`.\n\n        See :meth:`to_flat_nz` for explanation.\n\n        See Also\n        ========\n\n        to_flat_nz\n        \"\"\"\n        rep = self.rep.from_flat_nz(elements, data, domain)\n        return self.from_rep(rep)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89/sympy/polys/matrices/ddm.py",
+          "relative_path": "sympy/polys/matrices/ddm.py",
+          "line": 224,
+          "qualified_name": "DDM.from_flat_nz",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def from_flat_nz(cls, elements, data, domain):\n        \"\"\"\n        Reconstruct a :class:`DDM` after calling :meth:`to_flat_nz`.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.matrices.ddm import DDM\n        >>> from sympy import QQ\n        >>> A = DDM([[1, 2], [3, 4]], (2, 2), QQ)\n        >>> elements, data = A.to_flat_nz()\n        >>> elements\n        [1, 2, 3, 4]\n        >>> A == DDM.from_flat_nz(elements, data, A.domain)\n        True\n\n        See Also\n        ========\n\n        to_flat_nz\n        sympy.polys.matrices.sdm.SDM.from_flat_nz\n        sympy.polys.matrices.domainmatrix.DomainMatrix.from_flat_nz\n        \"\"\"\n        shape = data\n        return cls.from_list_flat(elements, shape, domain)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89/sympy/polys/matrices/sdm.py",
+          "relative_path": "sympy/polys/matrices/sdm.py",
+          "line": 429,
+          "qualified_name": "SDM.from_flat_nz",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def from_flat_nz(cls, elements, data, domain):\n        \"\"\"\n        Reconstruct a :class:`~.SDM` after calling :meth:`to_flat_nz`.\n\n        See :meth:`to_flat_nz` for explanation.\n\n        See Also\n        ========\n\n        to_flat_nz\n        from_list_flat\n        sympy.polys.matrices.ddm.DDM.from_flat_nz\n        sympy.polys.matrices.domainmatrix.DomainMatrix.from_flat_nz\n        \"\"\"\n        indices, shape = data\n        dok = dict(zip(indices, elements))\n        return cls.from_dok(dok, shape, domain)\n"
+        }
+      ]
+    }
+  ]
+}

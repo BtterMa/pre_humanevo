@@ -1,0 +1,28 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "smith_normal_form",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/284de502c984/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/matrices/normalforms.py",
+          "relative_path": "sympy/matrices/normalforms.py",
+          "line": 27,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def smith_normal_form(m, domain=None):\n    '''\n    Return the Smith Normal Form of a matrix `m` over the ring `domain`.\n    This will only work if the ring is a principal ideal domain.\n\n    Examples\n    ========\n\n    >>> from sympy import Matrix, ZZ\n    >>> from sympy.matrices.normalforms import smith_normal_form\n    >>> m = Matrix([[12, 6, 4], [3, 9, 6], [2, 16, 14]])\n    >>> print(smith_normal_form(m, domain=ZZ))\n    Matrix([[1, 0, 0], [0, 10, 0], [0, 0, -30]])\n\n    '''\n    dM = _to_domain(m, domain)\n    return _snf(dM).to_Matrix()\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/284de502c984/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/matrices/normalforms.py",
+          "relative_path": "sympy/polys/matrices/normalforms.py",
+          "line": 17,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def smith_normal_form(m):\n    '''\n    Return the Smith Normal Form of a matrix `m` over the ring `domain`.\n    This will only work if the ring is a principal ideal domain.\n\n    Examples\n    ========\n\n    >>> from sympy import ZZ\n    >>> from sympy.polys.matrices import DomainMatrix\n    >>> from sympy.polys.matrices.normalforms import smith_normal_form\n    >>> m = DomainMatrix([[ZZ(12), ZZ(6), ZZ(4)],\n    ...                   [ZZ(3), ZZ(9), ZZ(6)],\n    ...                   [ZZ(2), ZZ(16), ZZ(14)]], (3, 3), ZZ)\n    >>> print(smith_normal_form(m).to_Matrix())\n    Matrix([[1, 0, 0], [0, 10, 0], [0, 0, -30]])\n\n    '''\n    invs = invariant_factors(m)\n    smf = DomainMatrix.diag(invs, m.domain, m.shape)\n    return smf\n\n"
+        }
+      ]
+    }
+  ]
+}

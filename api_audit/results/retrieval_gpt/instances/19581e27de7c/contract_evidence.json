@@ -1,0 +1,42 @@
+{
+  "base_commit": "c1942395eef233d9c60e19fc523fa24c320bd672",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_result_as_distribution",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/uncertainty/core.py",
+          "relative_path": "astropy/uncertainty/core.py",
+          "line": 284,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _result_as_distribution(self, result, out, ncore_out=None, axis=None):\n        \"\"\"Turn result into a distribution.\n\n        If no output is given, it will create a Distribution from the array,\n        If an output is given, it should be fine as is.\n\n        Parameters\n        ----------\n        result : ndarray or tuple thereof\n            Array(s) which need to be turned into Distribution.\n        out : Distribution, tuple of Distribution or None\n            Possible output |Distribution|. Should be `None` or a tuple if result\n            is a tuple.\n        ncore_out: int or tuple thereof\n            The number of core dimensions for the output array for a gufunc.  This\n            is used to determine which axis should be used for the samples.\n        axis: int or None\n            The axis a gufunc operated on.  Used only if ``ncore_out`` is given.\n\n        Returns\n        -------\n        out : Distribution\n        \"\"\"\n        if isinstance(result, (tuple, list)):\n            if out is None:\n                out = (None,) * len(result)\n            if ncore_out is None:\n                ncore_out = (None,) * len(result)\n            # Some np.linalg functions return namedtuple, which is handy to access\n            # elements by name, but cannot be directly initialized with an iterator.\n            result_cls = getattr(result, \"_make\", result.__class__)\n            return result_cls(\n                self._result_as_distribution(result_, out_, axis=axis, ncore_out=ncore)\n                for (result_, out_, ncore) in zip(result, out, ncore_out)\n            )\n\n        if out is None:\n            # Turn the result into a Distribution if needed.\n            if not isinstance(result, Distribution) and getattr(result, \"shape\", ()):\n                if ncore_out is not None:\n                    result = np.moveaxis(\n                        result, normalize_axis_index(axis, result.ndim) - ncore_out, -1\n                    )\n                return Distribution(result)\n            else:"
+        }
+      ]
+    },
+    {
+      "symbol": "FUNCTION_HELPERS",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/uncertainty/function_helpers.py",
+          "relative_path": "astropy/uncertainty/function_helpers.py",
+          "line": 44,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "FUNCTION_HELPERS = {}\n\"\"\"Dict of functions for which Distribution can be used after some conversions.\n\nThe `dict` is keyed by the numpy function and the values are functions\nthat take the input arguments of the numpy function and organize these\nfor passing the distribution data to the numpy function.\n\"\"\"\n\n\nUNSUPPORTED_FUNCTIONS = set()\n\"\"\"Set of numpy functions that are not supported for distributions.\n\nFor most, distributions simply make no sense, but for others it may have\nbeen lack of time.  Issues or PRs for support for functions are welcome.\n\"\"\"\n\n\nfunction_helper = FunctionAssigner(FUNCTION_HELPERS)\ndispatched_function = FunctionAssigner(DISPATCHED_FUNCTIONS)\n\n\n@function_helper\ndef empty_like(prototype, dtype=None, *args, **kwargs):\n    dtype = prototype._get_distribution_dtype(\n        prototype.dtype if dtype is None else dtype, prototype.n_samples\n    )\n    return (prototype, dtype) + args, kwargs, None\n\n\n@function_helper\ndef broadcast_arrays(*args, subok=True):\n    \"\"\"Broadcast arrays to a common shape.\n\n    Like `numpy.broadcast_arrays`, applied to both distributions and other data.\n    Note that ``subok`` is taken to mean whether or not subclasses of\n    the distribution are allowed, i.e., for ``subok=False``,\n    `~astropy.uncertainty.NdarrayDistribution` instances will be returned.\n    \"\"\"\n    if not subok:\n        args = tuple(\n            arg.view(np.ndarray) if isinstance(arg, np.ndarray) else np.array(arg)\n            for arg in args\n        )\n    return args, {\"subok\": True}, None"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/units/quantity_helper/function_helpers.py",
+          "relative_path": "astropy/units/quantity_helper/function_helpers.py",
+          "line": 58,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "FUNCTION_HELPERS = {}\n\"\"\"Functions with implementations usable with proper unit conversion.\"\"\"\nDISPATCHED_FUNCTIONS = {}\n\"\"\"Functions for which we provide our own implementation.\"\"\"\nUNSUPPORTED_FUNCTIONS = set()\n\"\"\"Functions that cannot sensibly be used with quantities.\"\"\"\nSUBCLASS_SAFE_FUNCTIONS |= {\n    np.shape, np.size, np.ndim,\n    np.reshape, np.ravel, np.moveaxis, np.rollaxis, np.swapaxes,\n    np.transpose, np.atleast_1d, np.atleast_2d, np.atleast_3d,\n    np.expand_dims, np.squeeze, np.broadcast_to, np.broadcast_arrays,\n    np.flip, np.fliplr, np.flipud, np.rot90,\n    np.argmin, np.argmax, np.argsort, np.lexsort, np.searchsorted,\n    np.nonzero, np.argwhere, np.flatnonzero,\n    np.diag_indices_from, np.triu_indices_from, np.tril_indices_from,\n    np.real, np.imag, np.diagonal, np.diagflat, np.empty_like,\n    np.compress, np.extract, np.delete, np.trim_zeros, np.roll, np.take,\n    np.put, np.fill_diagonal, np.tile, np.repeat,\n    np.split, np.array_split, np.hsplit, np.vsplit, np.dsplit,\n    np.stack, np.column_stack, np.hstack, np.vstack, np.dstack,\n    np.max, np.min, np.amax, np.amin, np.ptp, np.sum, np.cumsum,\n    np.prod, np.cumprod,\n    np.round, np.around,\n    np.fix, np.angle, np.i0, np.clip,\n    np.isposinf, np.isneginf, np.isreal, np.iscomplex,\n    np.average, np.mean, np.std, np.var, np.trace,\n    np.nanmax, np.nanmin, np.nanargmin, np.nanargmax, np.nanmean,\n    np.nansum, np.nancumsum, np.nanstd, np.nanvar,\n    np.nanprod, np.nancumprod,\n    np.einsum_path, np.linspace,\n    np.trapz,  # deprecated in not NUMPY_LT_2_0\n    np.sort, np.partition, np.meshgrid,\n    np.common_type, np.result_type, np.can_cast, np.min_scalar_type,\n    np.iscomplexobj, np.isrealobj,\n    np.shares_memory, np.may_share_memory,\n    np.apply_along_axis, np.take_along_axis, np.put_along_axis,\n    np.linalg.cond, np.linalg.multi_dot,\n}  # fmt: skip\nSUBCLASS_SAFE_FUNCTIONS |= {  # Deprecated\n    np.product, np.cumproduct,  # noqa: NPY003\n}  # fmt: skip\n\nSUBCLASS_SAFE_FUNCTIONS |= {np.median}\n\nif NUMPY_LT_2_0:"
+        }
+      ]
+    }
+  ]
+}

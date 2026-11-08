@@ -1,0 +1,122 @@
+{
+  "instance_id": "580811fa9526",
+  "code": "def pdf(self, x):\n    if not isinstance(x, (Matrix, MatrixSymbol)):\n        raise ValueError(\"x must be an instance of Matrix or MatrixSymbol\")\n\n    n = self.mu.shape[0]\n    nu = self.dof\n    delta = ((x - self.mu).T * self.sigma.inv() * (x - self.mu))[0, 0]\n\n    return (gamma((nu + n)/2) /\n            (gamma(nu/2) * (nu*pi)**(n/2) * sqrt(self.sigma.det())) *\n            (1 + delta/nu)**(-(nu + n)/2))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "580811fa9526_14376",
+      "score": 0.5298264026641846,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SinglePSpace.pdf(self)` is a thin wrapper that returns the probability-density/mass expression of the space’s underlying distribution evaluated at the space’s own random symbol; it takes no arguments beyond `self`, delegates directly to `self.distribution.pdf(self.symbol)`, and produces whatever symbolic/object output that distribution’s `pdf` method returns, with no additional validation, transformation, or side effects.",
+      "signature": "SinglePSpace.pdf(self)",
+      "package": "sympy.stats.rv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/rv.py",
+      "frequency": 2,
+      "source_code": "def pdf(self):\n        return self.distribution.pdf(self.symbol)"
+    },
+    {
+      "api_id": "580811fa9526_14507",
+      "score": 0.5268495082855225,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DiscreteDistribution.__call__(*args)` is a convenience wrapper that makes a `DiscreteDistribution` instance callable by delegating directly to `self.pdf(*args)`, so its purpose is to evaluate the distribution’s probability mass/density using the same positional inputs expected by `pdf`; it returns exactly whatever `pdf` returns (typically a numeric probability-like value) and introduces no additional side effects, validation, argument transformation, or constraints beyond those already imposed by the underlying `pdf` implementation.",
+      "signature": "DiscreteDistribution.__call__(self, *args)",
+      "package": "sympy.stats.drv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/drv.py",
+      "frequency": 3,
+      "source_code": "def __call__(self, *args):\n        return self.pdf(*args)"
+    },
+    {
+      "api_id": "580811fa9526_14199",
+      "score": 0.523449718952179,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ContinuousDistribution.__call__(*args)` makes a continuous distribution instance callable by delegating directly to `self.pdf(*args)`, so its purpose is to provide function-like access to the probability density function; it accepts any positional arguments expected by `pdf`, returns exactly whatever `pdf` returns (typically density values), and introduces no extra validation, transformation, or side effects beyond those performed inside `pdf` itself.",
+      "signature": "ContinuousDistribution.__call__(self, *args)",
+      "package": "sympy.stats.crv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/crv.py",
+      "frequency": 3,
+      "source_code": "def __call__(self, *args):\n        return self.pdf(*args)"
+    },
+    {
+      "api_id": "580811fa9526_14240",
+      "score": 0.4721904397010803,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SingleContinuousPSpace.compute_expectation` computes the expected value of an expression over a single continuous random variable space: it takes `expr`, optional `rvs`, an `evaluate` flag, and extra kwargs, defaults `rvs` to this space’s variable, and if that variable is not among `rvs` it returns `expr` unchanged (no integration). Otherwise it sympifies `expr`, substitutes each requested random variable with its underlying symbol, and asks the distribution to compute the expectation with respect to `self.value.symbol`, forwarding `evaluate` and kwargs. If the distribution-level expectation raises `PoleError`, it falls back to returning a symbolic `Integral(expr * self.pdf, (x, self.set), **kwargs)` instead of failing, so output is either a computed expectation or an unevaluated integral.",
+      "signature": "SingleContinuousPSpace.compute_expectation(self, expr, rvs = None, evaluate = False, **kwargs)",
+      "package": "sympy.stats.crv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/crv.py",
+      "frequency": 3,
+      "source_code": "def compute_expectation(self, expr, rvs=None, evaluate=False, **kwargs):\n        rvs = rvs or (self.value,)\n        if self.value not in rvs:\n            return expr\n\n        expr = _sympify(expr)\n        expr = expr.xreplace(dict((rv, rv.symbol) for rv in rvs))\n\n        x = self.value.symbol\n        try:\n            return self.distribution.expectation(expr, x, evaluate=evaluate, **kwargs)\n        except PoleError:\n            return Integral(expr * self.pdf, (x, self.set), **kwargs)"
+    },
+    {
+      "api_id": "580811fa9526_14431",
+      "score": 0.45007842779159546,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Probability density of a random expression, optionally given a second\ncondition.\n\nThis density will take on different forms for different types of\nprobability spaces. Discrete variables produce Dicts. Continuous\nvariables produce Lambdas.\n\nParameters\n==========\n\nexpr : Expr containing RandomSymbols\n    The expression of which you want to compute the density value\ncondition : Relational containing RandomSymbols\n    A conditional expression. density(X > 1, X > 0) is density of X > 1\n    given X > 0\nnumsamples : int\n    Enables sampling and approximates the density with this many samples\n\nExamples\n========\n\n>>> from sympy.stats import density, Die, Normal\n>>> from sympy import Symbol\n\n>>> x = Symbol('x')\n>>> D = Die('D', 6)\n>>> X = Normal(x, 0, 1)\n\n>>> density(D).dict\n{1: 1/6, 2: 1/6, 3: 1/6, 4: 1/6, 5: 1/6, 6: 1/6}\n>>> density(2*D).dict\n{2: 1/6, 4: 1/6, 6: 1/6, 8: 1/6, 10: 1/6, 12: 1/6}\n>>> density(X)(x)\nsqrt(2)*exp(-x**2/2)/(2*sqrt(pi))",
+      "signature": "def density(expr, condition = None, evaluate = True, numsamples = None, **kwargs)",
+      "package": "sympy.stats.rv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/rv.py",
+      "frequency": 2,
+      "source_code": "def density(expr, condition=None, evaluate=True, numsamples=None, **kwargs):\n    \"\"\"\n    Probability density of a random expression, optionally given a second\n    condition.\n\n    This density will take on different forms for different types of\n    probability spaces. Discrete variables produce Dicts. Continuous\n    variables produce Lambdas.\n\n    Parameters\n    ==========\n\n    expr : Expr containing RandomSymbols\n        The expression of which you want to compute the density value\n    condition : Relational containing RandomSymbols\n        A conditional expression. density(X > 1, X > 0) is density of X > 1\n        given X > 0\n    numsamples : int\n        Enables sampling and approximates the density with this many samples\n\n    Examples\n    ========\n\n    >>> from sympy.stats import density, Die, Normal\n    >>> from sympy import Symbol\n\n    >>> x = Symbol('x')\n    >>> D = Die('D', 6)\n    >>> X = Normal(x, 0, 1)\n\n    >>> density(D).dict\n    {1: 1/6, 2: 1/6, 3: 1/6, 4: 1/6, 5: 1/6, 6: 1/6}\n    >>> density(2*D).dict\n    {2: 1/6, 4: 1/6, 6: 1/6, 8: 1/6, 10: 1/6, 12: 1/6}\n    >>> density(X)(x)\n    sqrt(2)*exp(-x**2/2)/(2*sqrt(pi))\n    \"\"\"\n\n    if numsamples:\n        return sampling_density(expr, condition, numsamples=numsamples,\n                **kwargs)\n\n    return Density(expr, condition).doit(evaluate=evaluate, **kwargs)"
+    },
+    {
+      "api_id": "580811fa9526_13971",
+      "score": 0.43789395689964294,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Create a discrete random variable with a Zeta distribution.\n\nThe density of the Zeta distribution is given by\n\n.. math::\n    f(k) := \\frac{1}{k^s \\zeta{(s)}}\n\nParameters\n==========\n\ns: A value greater than 1\n\nReturns\n=======\n\nRandomSymbol\n\nExamples\n========\n\n>>> from sympy.stats import Zeta, density, E, variance\n>>> from sympy import Symbol\n\n>>> s = 5\n>>> z = Symbol(\"z\")\n\n>>> X = Zeta(\"x\", s)\n\n>>> density(X)(z)\n1/(z**5*zeta(5))\n\n>>> E(X)\npi**4/(90*zeta(5))\n\n>>> variance(X)\n-pi**8/(8100*zeta(5)**2) + zeta(3)/zeta(5)\n\nReferences\n==========\n\n.. [1] https://en.wikipedia.org/wiki/Zeta_distribution",
+      "signature": "def Zeta(name, s)",
+      "package": "sympy.stats.drv_types",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/drv_types.py",
+      "frequency": 4,
+      "source_code": "def Zeta(name, s):\n    r\"\"\"\n    Create a discrete random variable with a Zeta distribution.\n\n    The density of the Zeta distribution is given by\n\n    .. math::\n        f(k) := \\frac{1}{k^s \\zeta{(s)}}\n\n    Parameters\n    ==========\n\n    s: A value greater than 1\n\n    Returns\n    =======\n\n    RandomSymbol\n\n    Examples\n    ========\n\n    >>> from sympy.stats import Zeta, density, E, variance\n    >>> from sympy import Symbol\n\n    >>> s = 5\n    >>> z = Symbol(\"z\")\n\n    >>> X = Zeta(\"x\", s)\n\n    >>> density(X)(z)\n    1/(z**5*zeta(5))\n\n    >>> E(X)\n    pi**4/(90*zeta(5))\n\n    >>> variance(X)\n    -pi**8/(8100*zeta(5)**2) + zeta(3)/zeta(5)\n\n    References\n    ==========\n\n    .. [1] https://en.wikipedia.org/wiki/Zeta_distribution\n\n    \"\"\"\n    return rv(name, ZetaDistribution, s)"
+    },
+    {
+      "api_id": "580811fa9526_14550",
+      "score": 0.43578076362609863,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SingleDiscretePSpace.compute_expectation` computes the expected value of an expression over a single discrete random variable in the probability space: it defaults `rvs` to the space’s own variable, and if that variable is not among the requested random variables, it returns the input expression unchanged (no marginalization). Otherwise it sympifies the expression, replaces each random variable in `rvs` with its underlying symbol, and asks the distribution to compute `expectation(expr, x, evaluate=evaluate, **kwargs)` where `x` is the variable symbol; if the distribution does not implement expectation (raises `NotImplementedError`), it falls back to a symbolic discrete sum `Sum(expr * self.pdf, (x, self.set.inf, self.set.sup), **kwargs)`. Inputs are `expr`, optional `rvs`, `evaluate`, and extra keyword args; output is either a simplified expectation result or a symbolic `Sum`, with no side effects.",
+      "signature": "SingleDiscretePSpace.compute_expectation(self, expr, rvs = None, evaluate = True, **kwargs)",
+      "package": "sympy.stats.drv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/drv.py",
+      "frequency": 3,
+      "source_code": "def compute_expectation(self, expr, rvs=None, evaluate=True, **kwargs):\n        rvs = rvs or (self.value,)\n        if self.value not in rvs:\n            return expr\n\n        expr = _sympify(expr)\n        expr = expr.xreplace(dict((rv, rv.symbol) for rv in rvs))\n\n        x = self.value.symbol\n        try:\n            return self.distribution.expectation(expr, x, evaluate=evaluate,\n                    **kwargs)\n        except NotImplementedError:\n            return Sum(expr * self.pdf, (x, self.set.inf, self.set.sup),\n                    **kwargs)"
+    },
+    {
+      "api_id": "580811fa9526_14368",
+      "score": 0.4157250225543976,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PSpace.compute_density(self, expr)` is an abstract/protocol method intended to compute the probability density associated with a given expression `expr` within a probability space (`PSpace`), where `self` provides the distribution context and `expr` identifies the random quantity to evaluate; its expected output is a density representation/value compatible with the concrete subclass’s probabilistic model, with no side effects implied by this stub, and the key constraint is that the base implementation is not usable—it always raises `NotImplementedError`, so subclasses must implement it before density computation is possible.",
+      "signature": "PSpace.compute_density(self, expr)",
+      "package": "sympy.stats.rv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/rv.py",
+      "frequency": 2,
+      "source_code": "def compute_density(self, expr):\n        raise NotImplementedError()"
+    },
+    {
+      "api_id": "580811fa9526_14422",
+      "score": 0.41000962257385254,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the underlying Probability Space of a random expression.\n\nFor internal use.\n\nExamples\n========\n\n>>> from sympy.stats import pspace, Normal\n>>> X = Normal('X', 0, 1)\n>>> pspace(2*X + 1) == X.pspace\nTrue",
+      "signature": "def pspace(expr)",
+      "package": "sympy.stats.rv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/stats/rv.py",
+      "frequency": 8,
+      "source_code": "def pspace(expr):\n    \"\"\"\n    Returns the underlying Probability Space of a random expression.\n\n    For internal use.\n\n    Examples\n    ========\n\n    >>> from sympy.stats import pspace, Normal\n    >>> X = Normal('X', 0, 1)\n    >>> pspace(2*X + 1) == X.pspace\n    True\n    \"\"\"\n    expr = sympify(expr)\n    if isinstance(expr, RandomSymbol) and expr.pspace is not None:\n        return expr.pspace\n    if expr.has(RandomMatrixSymbol):\n        rm = list(expr.atoms(RandomMatrixSymbol))[0]\n        return rm.pspace\n\n    rvs = random_symbols(expr)\n    if not rvs:\n        raise ValueError(\"Expression containing Random Variable expected, not %s\" % (expr))\n    # If only one space present\n    if all(rv.pspace == rvs[0].pspace for rv in rvs):\n        return rvs[0].pspace\n    from sympy.stats.compound_rv import CompoundPSpace\n    for rv in rvs:\n        if isinstance(rv.pspace, CompoundPSpace):\n            return rv.pspace\n    # Otherwise make a product space\n    return IndependentProductPSpace(*[rv.pspace for rv in rvs])"
+    },
+    {
+      "api_id": "580811fa9526_10474",
+      "score": 0.39682042598724365,
+      "matched_api_need": "def pdf(self, x)\n\\\"\\\"\\\"Calculate the probability density function (PDF) for a given input value. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the probability density function (PDF) of a multivariate t-distribution at the given points. \\n\\n\\nParameters:\\n    x : Matrix or MatrixSymbol\\n        The point or points at which to evaluate the PDF.\\n\\n\\n Raises:\\n    ValueError\\n        If `x` is not an instance of Matrix or MatrixSymbol.\\n\\n\\n Returns:\\n    Expr\\n        The value of the PDF at the given point or points.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Unify representations of two multivariate polynomials.",
+      "signature": "DMP.unify(f, g)",
+      "package": "sympy.polys.polyclasses",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/polyclasses.py",
+      "frequency": 5,
+      "source_code": "def unify(f, g):\n        \"\"\"Unify representations of two multivariate polynomials. \"\"\"\n        if not isinstance(g, DMP) or f.lev != g.lev:\n            raise UnificationFailed(\"can't unify %s with %s\" % (f, g))\n\n        if f.dom == g.dom and f.ring == g.ring:\n            return f.lev, f.dom, f.per, f.rep, g.rep\n        else:\n            lev, dom = f.lev, f.dom.unify(g.dom)\n            ring = f.ring\n            if g.ring is not None:\n                if ring is not None:\n                    ring = ring.unify(g.ring)\n                else:\n                    ring = g.ring\n\n            F = dmp_convert(f.rep, lev, f.dom, dom)\n            G = dmp_convert(g.rep, lev, g.dom, dom)\n\n            def per(rep, dom=dom, lev=lev, kill=False):\n                if kill:\n                    if not lev:\n                        return rep\n                    else:\n                        lev -= 1\n\n                return DMP(rep, dom, lev, ring)\n\n            return lev, dom, per, F, G"
+    }
+  ]
+}

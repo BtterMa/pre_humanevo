@@ -1,0 +1,122 @@
+{
+  "instance_id": "0fecf9247f3d",
+  "code": "def _print_Derivative(self, expr):\n    dexpr = self._print(expr.expr)\n    dvars = [self._print(v) for v in expr.variables]\n    return 'diff(%s, %s)' % (dexpr, ', '.join(dvars))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "0fecf9247f3d_7556",
+      "score": 0.564267098903656,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Expr.diff(self, *symbols, **assumptions)` is a convenience method for constructing a symbolic derivative of an expression: it forwards the expression (`self`) plus any differentiation targets in `symbols` (e.g., variables and optional orders) into `Derivative(...)`. It ensures the keyword assumption `evaluate` defaults to `True` unless explicitly provided, so derivatives are evaluated by default when possible. The method returns a `Derivative` object (possibly already simplified/evaluated depending on `evaluate`) and has no other side effects beyond creating that symbolic derivative representation.",
+      "signature": "Expr.diff(self, *symbols, **assumptions)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/expr.py",
+      "frequency": 44,
+      "source_code": "def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return Derivative(self, *symbols, **assumptions)"
+    },
+    {
+      "api_id": "0fecf9247f3d_7388",
+      "score": 0.5178383588790894,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.expr(self)` is a simple accessor that returns the underlying expression being differentiated, specifically the first positional argument stored in `self._args` (`self._args[0]`). Its purpose is to expose the base expression of a derivative object; it takes no additional inputs, produces that expression as output, and has no side effects. A visible constraint is that the derivative instance must have at least one argument in `_args`, since the method directly indexes position 0.",
+      "signature": "Derivative.expr(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/function.py",
+      "frequency": 14,
+      "source_code": "def expr(self):\n        return self._args[0]"
+    },
+    {
+      "api_id": "0fecf9247f3d_4211",
+      "score": 0.5009092092514038,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BooleanFunction.diff(self, *symbols, **assumptions)` creates and returns a symbolic derivative object of the boolean function with respect to the provided differentiation symbols, forwarding any derivative assumptions/options; if no `evaluate` option is supplied, it defaults to `True` so differentiation is evaluated immediately when possible. It does not mutate the original function and has no side effects beyond constructing `Derivative(self, *symbols, **assumptions)`.",
+      "signature": "BooleanFunction.diff(self, *symbols, **assumptions)",
+      "package": "sympy.logic.boolalg",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/logic/boolalg.py",
+      "frequency": 7,
+      "source_code": "def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return Derivative(self, *symbols, **assumptions)"
+    },
+    {
+      "api_id": "0fecf9247f3d_6106",
+      "score": 0.49879395961761475,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return whether a partial derivative symbol is required for printing\n\nThis requires checking how many free variables there are,\nfiltering out the ones that are integers. Some expressions don't have\nfree variables. In that case, check its variable list explicitly to\nget the context of the expression.",
+      "signature": "def requires_partial(expr)",
+      "package": "sympy.printing.conventions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/printing/conventions.py",
+      "frequency": 4,
+      "source_code": "def requires_partial(expr):\n    \"\"\"Return whether a partial derivative symbol is required for printing\n\n    This requires checking how many free variables there are,\n    filtering out the ones that are integers. Some expressions don't have\n    free variables. In that case, check its variable list explicitly to\n    get the context of the expression.\n    \"\"\"\n\n    if isinstance(expr, Derivative):\n        return requires_partial(expr.expr)\n\n    if not isinstance(expr.free_symbols, Iterable):\n        return len(set(expr.variables)) > 1\n\n    return sum(not s.is_integer for s in expr.free_symbols) > 1"
+    },
+    {
+      "api_id": "0fecf9247f3d_7207",
+      "score": 0.49787718057632446,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Basic._visit_eval_derivative_array(self, base)` is a dispatch helper used when differentiating array- or matrix-like objects by a scalar variable (`self`): it delegates derivative evaluation to the array/matrix operand by calling `base._eval_derivative_array(self)`. Its purpose is to let container types control elementwise/structured differentiation logic, effectively assuming `base` implements array-derivative support (conceptually like applying `x.diff(self)` across entries). It returns whatever derivative array/matrix object `base` produces and has no side effects beyond this delegation; a key constraint is that `base` must provide `_eval_derivative_array` (or compatible behavior), otherwise the call will fail.",
+      "signature": "Basic._visit_eval_derivative_array(self, base)",
+      "package": "sympy.core.basic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/basic.py",
+      "frequency": 2,
+      "source_code": "def _visit_eval_derivative_array(self, base):\n        # Types are (base: array/matrix, self: scalar)\n        # Base is some kind of array/matrix,\n        # it should have `.applyfunc(lambda x: x.diff(self)` implemented:\n        return base._eval_derivative_array(self)"
+    },
+    {
+      "api_id": "0fecf9247f3d_1237",
+      "score": 0.4764350950717926,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get the first derivative of the argument to Abs().\n\nExamples\n========\n\n>>> from sympy.abc import x\n>>> from sympy.functions import Abs\n>>> Abs(-x).fdiff()\nsign(x)",
+      "signature": "Abs.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.elementary.complexes",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/functions/elementary/complexes.py",
+      "frequency": 15,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Get the first derivative of the argument to Abs().\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> from sympy.functions import Abs\n        >>> Abs(-x).fdiff()\n        sign(x)\n        \"\"\"\n        if argindex == 1:\n            return sign(self.args[0])\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "0fecf9247f3d_7451",
+      "score": 0.44920992851257324,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if one can differentiate with respect to this\nobject, else False.\n\nSubclasses such as Symbol, Function and Derivative return True\nto enable derivatives wrt them. The implementation in Derivative\nseparates the Symbol and non-Symbol (_diff_wrt=True) variables and\ntemporarily converts the non-Symbols into Symbols when performing\nthe differentiation. By default, any object deriving from Expr\nwill behave like a scalar with self.diff(self) == 1. If this is\nnot desired then the object must also set `is_scalar = False` or\nelse define an _eval_derivative routine.\n\nNote, see the docstring of Derivative for how this should work\nmathematically. In particular, note that expr.subs(yourclass, Symbol)\nshould be well-defined on a structural level, or this will lead to\ninconsistent results.\n\nExamples\n========\n\n>>> from sympy import Expr\n>>> e = Expr()\n>>> e._diff_wrt\nFalse\n>>> class MyScalar(Expr):\n...     _diff_wrt = True\n...\n>>> MyScalar().diff(MyScalar())\n1\n>>> class MySymbol(Expr):\n...     _diff_wrt = True\n...     is_scalar = False\n...\n>>> MySymbol().diff(MySymbol())\nDerivative(MySymbol(), MySymbol())",
+      "signature": "Expr._diff_wrt(self)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/expr.py",
+      "frequency": 3,
+      "source_code": "def _diff_wrt(self):\n        \"\"\"Return True if one can differentiate with respect to this\n        object, else False.\n\n        Subclasses such as Symbol, Function and Derivative return True\n        to enable derivatives wrt them. The implementation in Derivative\n        separates the Symbol and non-Symbol (_diff_wrt=True) variables and\n        temporarily converts the non-Symbols into Symbols when performing\n        the differentiation. By default, any object deriving from Expr\n        will behave like a scalar with self.diff(self) == 1. If this is\n        not desired then the object must also set `is_scalar = False` or\n        else define an _eval_derivative routine.\n\n        Note, see the docstring of Derivative for how this should work\n        mathematically. In particular, note that expr.subs(yourclass, Symbol)\n        should be well-defined on a structural level, or this will lead to\n        inconsistent results.\n\n        Examples\n        ========\n\n        >>> from sympy import Expr\n        >>> e = Expr()\n        >>> e._diff_wrt\n        False\n        >>> class MyScalar(Expr):\n        ...     _diff_wrt = True\n        ...\n        >>> MyScalar().diff(MyScalar())\n        1\n        >>> class MySymbol(Expr):\n        ...     _diff_wrt = True\n        ...     is_scalar = False\n        ...\n        >>> MySymbol().diff(MySymbol())\n        Derivative(MySymbol(), MySymbol())\n        \"\"\"\n        return False"
+    },
+    {
+      "api_id": "0fecf9247f3d_7391",
+      "score": 0.43515509366989136,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.variable_count(self)` is a simple accessor that returns the stored sequence of variables associated with a derivative expression, specifically all elements of `self._args` except the first (`self._args[1:]`), where the first argument is implicitly treated as the differentiated expression itself; it takes no additional inputs beyond the instance, produces this sliced collection directly without transformation, and has no side effects, with the main constraint being that correctness depends on `_args` being ordered so index `0` is non-variable content and subsequent items represent derivative variables/count metadata.",
+      "signature": "Derivative.variable_count(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/function.py",
+      "frequency": 3,
+      "source_code": "def variable_count(self):\n        return self._args[1:]"
+    },
+    {
+      "api_id": "0fecf9247f3d_1989",
+      "score": 0.42380189895629883,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nThe difference between ``diff()`` and ``fdiff()`` is:-\n``diff()`` is the user-level function and ``fdiff()`` is an object method.\n``fdiff()`` is just a convenience method available in the ``Function`` class.\nIt returns the derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn calls\n``fdiff()`` internally to compute the derivative of the function.\n\nExamples\n========\n\n>>> from sympy import DiracDelta, diff\n>>> from sympy.abc import x\n\n>>> DiracDelta(x).fdiff()\nDiracDelta(x, 1)\n\n>>> DiracDelta(x, 1).fdiff()\nDiracDelta(x, 2)\n\n>>> DiracDelta(x**2 - 1).fdiff()\nDiracDelta(x**2 - 1, 1)\n\n>>> diff(DiracDelta(x, 1)).fdiff()\nDiracDelta(x, 3)",
+      "signature": "DiracDelta.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.delta_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/functions/special/delta_functions.py",
+      "frequency": 4,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        The difference between ``diff()`` and ``fdiff()`` is:-\n        ``diff()`` is the user-level function and ``fdiff()`` is an object method.\n        ``fdiff()`` is just a convenience method available in the ``Function`` class.\n        It returns the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn calls\n        ``fdiff()`` internally to compute the derivative of the function.\n\n        Examples\n        ========\n\n        >>> from sympy import DiracDelta, diff\n        >>> from sympy.abc import x\n\n        >>> DiracDelta(x).fdiff()\n        DiracDelta(x, 1)\n\n        >>> DiracDelta(x, 1).fdiff()\n        DiracDelta(x, 2)\n\n        >>> DiracDelta(x**2 - 1).fdiff()\n        DiracDelta(x**2 - 1, 1)\n\n        >>> diff(DiracDelta(x, 1)).fdiff()\n        DiracDelta(x, 3)\n\n        \"\"\"\n        if argindex == 1:\n            #I didn't know if there is a better way to handle default arguments\n            k = 0\n            if len(self.args) > 1:\n                k = self.args[1]\n            return self.func(self.args[0], k + 1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "0fecf9247f3d_7208",
+      "score": 0.4164804220199585,
+      "matched_api_need": "def _print_Derivative(self, expr)\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of a derivative expression.\\n\\n\\nParameters:\\n    expr : Derivative\\n        The derivative expression to be converted to a string.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the derivative expression in the form of a 'diff' function call.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Basic._eval_derivative_n_times(self, s, n)` is the default repeated-derivative evaluator used by `diff`/`Derivative`: it computes the derivative of `self` with respect to `s` up to `n` times when `n` is an integer (`int` or `sympy.Integer`) by iteratively calling `obj._accept_eval_derivative(s)`. It starts from `self`, stops early if differentiation makes no change (`obj == obj2`) or returns `None` (unevaluable), and returns the last computed `obj2`; if `n` is non-integer/symbolic, it returns `None` to leave the n-th derivative unevaluated. The method is intended as a fallback and should be overridden by classes that can provide a closed form for symbolic n-th derivatives.",
+      "signature": "Basic._eval_derivative_n_times(self, s, n)",
+      "package": "sympy.core.basic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/basic.py",
+      "frequency": 2,
+      "source_code": "def _eval_derivative_n_times(self, s, n):\n        # This is the default evaluator for derivatives (as called by `diff`\n        # and `Derivative`), it will attempt a loop to derive the expression\n        # `n` times by calling the corresponding `_eval_derivative` method,\n        # while leaving the derivative unevaluated if `n` is symbolic.  This\n        # method should be overridden if the object has a closed form for its\n        # symbolic n-th derivative.\n        from sympy import Integer\n        if isinstance(n, (int, Integer)):\n            obj = self\n            for i in range(n):\n                obj2 = obj._accept_eval_derivative(s)\n                if obj == obj2 or obj2 is None:\n                    break\n                obj = obj2\n            return obj2\n        else:\n            return None"
+    }
+  ]
+}

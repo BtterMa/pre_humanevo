@@ -1,0 +1,83 @@
+{
+  "instance_id": "36ebe205bcdf",
+  "generation_line": 39,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "5596be380227cc71ef67fa066683f1edd22606b0",
+  "function_name": "def louche(ghi, solar_zenith, datetime_or_doy, max_zenith=90)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "Louche 模型被写成另一组漫射比例多项式，参考模型的 kb 五次多项式及 DNI 计算被替换。已调用 get_extra_radiation、clearness_index、cosd 的参数合法，失败主要为数学模型错误。"
+    }
+  ],
+  "review_note": "Louche 模型被写成另一组漫射比例多项式，参考模型的 kb 五次多项式及 DNI 计算被替换。已调用 get_extra_radiation、clearness_index、cosd 的参数合法，失败主要为数学模型错误。",
+  "limitations": [],
+  "execution_evidence": "instances/36ebe205bcdf/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 5.058,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/36ebe205bcdf/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/36ebe205bcdf/batch_source/pvlib-python-5596be380227cc71ef67fa066683f1edd22606b0",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_source/pvlib-python-5596be380227cc71ef67fa066683f1edd22606b0",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_gold.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 6 warnings in 0.41s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.124,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/36ebe205bcdf/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/36ebe205bcdf/batch_source/pvlib-python-5596be380227cc71ef67fa066683f1edd22606b0",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_source/pvlib-python-5596be380227cc71ef67fa066683f1edd22606b0",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_louche - AssertionError: DataFram..."
+      ],
+      "test_summary_lines": [
+        "1 failed, 1 passed, 6 warnings in 0.62s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/36ebe205bcdf/batch_meta.json"
+  }
+}

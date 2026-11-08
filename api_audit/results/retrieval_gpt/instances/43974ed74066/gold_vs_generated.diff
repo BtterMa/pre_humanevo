@@ -1,0 +1,44 @@
+--- reference
++++ generated
+@@ -1,22 +1,25 @@
+ def __divmod__(self, other):
+-    if not other:
+-        raise ZeroDivisionError('divmod({}, 0)'.format(self))
+-    x, y = self._get_xy(other)
+-    if x is None:
++    try:
++        other = complex(other)
++    except Exception:
+         return NotImplemented
+ 
+-    # multiply self and other by x - I*y
+-    # self/other == (a + I*b)/c
+-    a, b = self.x*x + self.y*y, -self.x*y + self.y*x
+-    c = x*x + y*y
++    if other == 0:
++        raise ZeroDivisionError("modulo by zero")
+ 
+-    # find integers qx and qy such that
+-    # |a - qx*c| <= c/2 and |b - qy*c| <= c/2
+-    qx = (2*a + c) // (2*c)  # -c <= 2*a - qx*2*c < c
+-    qy = (2*b + c) // (2*c)
++    a = self.real
++    b = self.imag
++    c = other.real
++    d = other.imag
+ 
+-    q = GaussianInteger(qx, qy)
+-    # |self/other - q| < 1 since
+-    # |a/c - qx|**2 + |b/c - qy|**2 <= 1/4 + 1/4 < 1
++    denom = c * c + d * d
++    q_real = round((a * c + b * d) / denom)
++    q_imag = round((b * c - a * d) / denom)
+ 
+-    return q, self - q*other  # |r| < |other|
++    q = type(self)(q_real, q_imag)
++    r = self - q * type(self)(c, d) if hasattr(type(self), "__mul__") else None
++
++    if r is None:
++        r = type(self)(a - (q_real * c - q_imag * d), b - (q_real * d + q_imag * c))
++
++    return (q, r)

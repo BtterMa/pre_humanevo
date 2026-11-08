@@ -1,0 +1,20 @@
+{
+  "base_commit": "3f397ed44075b01f4ba535750356859195a51b2d",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_tuple_from_dfs",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8/pvlib/modelchain.py",
+          "relative_path": "pvlib/modelchain.py",
+          "line": 2041,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def _tuple_from_dfs(dfs, name):\n    \"\"\"Extract a column from each DataFrame in `dfs` if `dfs` is a tuple.\n\n    Returns a tuple of Series if `dfs` is a tuple or a Series if `dfs` is\n    a DataFrame.\n    \"\"\"\n    if isinstance(dfs, tuple):\n        return tuple(df[name] for df in dfs)\n    else:\n        return dfs[name]\n\n"
+        }
+      ]
+    }
+  ]
+}

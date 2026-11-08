@@ -1,0 +1,122 @@
+{
+  "instance_id": "349c41201b62",
+  "code": "def db_default_sql(self, field):\n    \"\"\"Return the sql and params for the field's database default.\"\"\"\n    compiler = self.query.get_compiler(connection=self.connection)\n    return compiler.compile(field.db_default)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "349c41201b62_4594",
+      "score": 0.5400410890579224,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DatabaseDefault.as_sql(self, compiler, connection)` returns the SQL literal `DEFAULT` with no parameters (`[]`), allowing an insert/update expression to emit the database’s default value keyword; it has no side effects and ignores both `compiler` and `connection`.",
+      "signature": "DatabaseDefault.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return \"DEFAULT\", []"
+    },
+    {
+      "api_id": "349c41201b62_4581",
+      "score": 0.507277250289917,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.as_sql(self, compiler, connection)` converts a literal expression value into SQL plus parameters, first verifying backend support via `connection.ops.check_expression_support(self)`. It reads `self.value` and, if an `output_field` exists, prepares the value for DB use using `get_db_prep_save()` when `self.for_save` is true or `get_db_prep_value()` otherwise; if that field provides `get_placeholder()`, it returns that custom placeholder with the prepared value as a single bound param. Without a custom placeholder, it special-cases `None` to return literal `\"NULL\"` with no params (to avoid backend null-typing issues, e.g., cx_Oracle), and otherwise returns the default placeholder `\"%s\"` with `[val]`.",
+      "signature": "Value.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 16,
+      "source_code": "def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, \"get_placeholder\"):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return \"NULL\", []\n        return \"%s\", [val]"
+    },
+    {
+      "api_id": "349c41201b62_5062",
+      "score": 0.433634877204895,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_sql` generates SQL for a cast expression by first determining the database-specific target type from `self.output_field.cast_db_type(connection)` and injecting it into `extra_context` under `db_type`, then delegating to the parent implementation (`super().as_sql(...)`) to produce the final SQL (and params) in the compiler’s expected format. Its key inputs are the query `compiler`, DB `connection`, and optional template context overrides; the main side effect is mutating `extra_context` to include/overwrite `db_type`, and it relies on `output_field` providing a valid cast type for the active backend.",
+      "signature": "Cast.as_sql(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/functions/comparison.py",
+      "frequency": 31,
+      "source_code": "def as_sql(self, compiler, connection, **extra_context):\n        extra_context[\"db_type\"] = self.output_field.cast_db_type(connection)\n        return super().as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "349c41201b62_4660",
+      "score": 0.43203526735305786,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Builds the SQL fragment for a `CASE` expression, using the given `compiler` and `connection`; it first checks backend support, returns the compiled default directly when there are no cases, otherwise compiles each case and the default, skipping cases that raise `EmptyResultSet` and treating `FullResultSet` as an immediate match that replaces the default with that case’s result. It accepts optional `template`, `case_joiner`, and extra template context, merges those with instance extras, and returns a `(sql, params)` tuple. If any compiled case remains, it joins them into the template along with the default SQL, appends parameters in order, and wraps the final SQL in an output-field cast when an output field is present.",
+      "signature": "Case.as_sql(self, compiler, connection, template = None, case_joiner = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def as_sql(\n        self, compiler, connection, template=None, case_joiner=None, **extra_context\n    ):\n        connection.ops.check_expression_support(self)\n        if not self.cases:\n            return compiler.compile(self.default)\n        template_params = {**self.extra, **extra_context}\n        case_parts = []\n        sql_params = []\n        default_sql, default_params = compiler.compile(self.default)\n        for case in self.cases:\n            try:\n                case_sql, case_params = compiler.compile(case)\n            except EmptyResultSet:\n                continue\n            except FullResultSet:\n                default_sql, default_params = compiler.compile(case.result)\n                break\n            case_parts.append(case_sql)\n            sql_params.extend(case_params)\n        if not case_parts:\n            return default_sql, default_params\n        case_joiner = case_joiner or self.case_joiner\n        template_params[\"cases\"] = case_joiner.join(case_parts)\n        template_params[\"default\"] = default_sql\n        sql_params.extend(default_params)\n        template = template or template_params.get(\"template\", self.template)\n        sql = template % template_params\n        if self._output_field_or_none is not None:\n            sql = connection.ops.unification_cast_sql(self.output_field) % sql\n        return sql, sql_params"
+    },
+    {
+      "api_id": "349c41201b62_5364",
+      "score": 0.40296095609664917,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_compiler(using=None, connection=None, elide_empty=True)` constructs and returns a database-specific compiler instance for the query, used to translate it into executable SQL. It requires either a database alias (`using`) or an explicit `connection`; if both are missing it raises `ValueError`. When `using` is provided, it resolves the connection from `connections[using]` and then instantiates the compiler class selected by `connection.ops.compiler(self.compiler)`, passing the query object, resolved connection, alias, and `elide_empty` flag. It has no other side effects beyond connection lookup and object creation.",
+      "signature": "Query.get_compiler(self, using = None, connection = None, elide_empty = True)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/sql/query.py",
+      "frequency": 9,
+      "source_code": "def get_compiler(self, using=None, connection=None, elide_empty=True):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(\n            self, connection, using, elide_empty\n        )"
+    },
+    {
+      "api_id": "349c41201b62_4589",
+      "score": 0.4007578194141388,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the raw SQL fragment wrapped in parentheses, along with its bound parameters, for use in query compilation. It takes a `compiler` and `connection` but does not use them, and simply outputs the stored `self.sql` string as `(%s)` plus `self.params`.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection):\n        return \"(%s)\" % self.sql, self.params"
+    },
+    {
+      "api_id": "349c41201b62_4587",
+      "score": 0.38539212942123413,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.__init__(sql, params, output_field=None)` initializes a raw SQL expression object by storing the SQL template/string and its parameter values on the instance (`self.sql`, `self.params`), then delegating to the parent expression initializer with an output field type. Its main purpose is to wrap custom SQL plus bind parameters for later query compilation/execution; if no `output_field` is provided, it defaults to a generic `fields.Field()` so the expression always has a defined output type. The method has no other side effects or validation in this snippet, so callers are responsible for supplying appropriate SQL text and matching parameters.",
+      "signature": "RawSQL.__init__(self, sql, params, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 7,
+      "source_code": "def __init__(self, sql, params, output_field=None):\n        if output_field is None:\n            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)"
+    },
+    {
+      "api_id": "349c41201b62_3820",
+      "score": 0.37587541341781616,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get a database connection by name, or the default database connection\nif no name is provided. This is a private API.",
+      "signature": "def get_connection(using = None)",
+      "package": "django.db.transaction",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/transaction.py",
+      "frequency": 2,
+      "source_code": "def get_connection(using=None):\n    \"\"\"\n    Get a database connection by name, or the default database connection\n    if no name is provided. This is a private API.\n    \"\"\"\n    if using is None:\n        using = DEFAULT_DB_ALIAS\n    return connections[using]"
+    },
+    {
+      "api_id": "349c41201b62_6193",
+      "score": 0.3754270672798157,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `TextField` by forwarding all positional and keyword arguments to its superclass initializer, then stores an optional `db_collation` setting on the instance (`self.db_collation`) to control database collation behavior for the field. Inputs are arbitrary `*args`/`**kwargs` plus the explicit keyword-only `db_collation` (default `None`); output is the configured field object with no direct return value, and the main side effect is persisting the collation attribute without additional validation or processing in this constructor.",
+      "signature": "TextField.__init__(self, *args, **kwargs)",
+      "package": "django.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/fields/__init__.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, *args, db_collation=None, **kwargs):\n        super().__init__(*args, **kwargs)\n        self.db_collation = db_collation"
+    },
+    {
+      "api_id": "349c41201b62_4573",
+      "score": 0.3744744658470154,
+      "matched_api_need": "def db_default_sql(self, field)\n\\\"\\\"\\\"Return the sql and params for the field's database default.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for the field's database default.\\nThe method compiles the field's database default value using a query compiler and returns the SQL and parameters.\\n\\n\\nParameters:\\n    field: django.db.models.Field\\n        The field for which to retrieve the database default SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, List]\\n        A tuple containing the SQL string and a list of parameters for the field's database default.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.as_sql()` renders a function-like SQL expression by first validating backend support (`connection.ops.check_expression_support(self)`), then compiling each item in `self.source_expressions` into SQL fragments and parameters via `compiler.compile`; if an argument raises `EmptyResultSet`, it substitutes that argument’s `empty_result_set_value` (or re-raises if unavailable), and if it raises `FullResultSet`, it substitutes `Value(True)`. It merges formatting context from `self.extra` and `**extra_context`, resolves `function`, `template`, and `arg_joiner` with precedence of explicit method args over instance `extra` over class defaults, joins compiled argument SQL into a single expression string (`data[\"expressions\"]`/`data[\"field\"]`), and returns a `(sql_string, params_list)` tuple by applying `%` interpolation to the chosen template. Key constraints are backend expression support and the fallback behavior for empty/full result-set exceptions during argument compilation.",
+      "signature": "Func.as_sql(self, compiler, connection, function = None, template = None, arg_joiner = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def as_sql(\n        self,\n        compiler,\n        connection,\n        function=None,\n        template=None,\n        arg_joiner=None,\n        **extra_context,\n    ):\n        connection.ops.check_expression_support(self)\n        sql_parts = []\n        params = []\n        for arg in self.source_expressions:\n            try:\n                arg_sql, arg_params = compiler.compile(arg)\n            except EmptyResultSet:\n                empty_result_set_value = getattr(\n                    arg, \"empty_result_set_value\", NotImplemented\n                )\n                if empty_result_set_value is NotImplemented:\n                    raise\n                arg_sql, arg_params = compiler.compile(Value(empty_result_set_value))\n            except FullResultSet:\n                arg_sql, arg_params = compiler.compile(Value(True))\n            sql_parts.append(arg_sql)\n            params.extend(arg_params)\n        data = {**self.extra, **extra_context}\n        # Use the first supplied value in this order: the parameter to this\n        # method, a value supplied in __init__()'s **extra (the value in\n        # `data`), or the value defined on the class.\n        if function is not None:\n            data[\"function\"] = function\n        else:\n            data.setdefault(\"function\", self.function)\n        template = template or data.get(\"template\", self.template)\n        arg_joiner = arg_joiner or data.get(\"arg_joiner\", self.arg_joiner)\n        data[\"expressions\"] = data[\"field\"] = arg_joiner.join(sql_parts)\n        return template % data, params"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "instance_id": "8241649609f8",
+  "generation_line": 117,
+  "repo": "django/django",
+  "base_commit": "795da6306a048b18c0158496b0d49e8e4f197a32",
+  "function_name": "def __xor__(self, other)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 13,
+  "generated_target_calls": 10,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "对已切片的 Query 调用 combine，违反可过滤查询前置条件，导致异常或错误结果。",
+      "api": "Query.combine",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "slice_preconditions_only 修正切片归一化后只剩组合查询操作检查失败。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/generated.py",
+          "line": 3,
+          "text": "    self._not_support_combined_queries(\"xor\")"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/generated.py",
+          "line": 13,
+          "text": "    combined.query.combine(other.query, sql.XOR)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_xor_with_lhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice_and_ordering (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='union')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='difference')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='intersection')",
+        "FAIL: test_xor_with_rhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAILED (failures=4, errors=3)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "使用检查当前查询的辅助API替代运算符两侧检查，漏检右侧 union/difference/intersection 查询。",
+      "api": "QuerySet._check_operator_queryset / _not_support_combined_queries",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "slice_and_operator_guard 再替换一处检查API后，相同24项项目测试通过。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/generated.py",
+          "line": 3,
+          "text": "    self._not_support_combined_queries(\"xor\")"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/generated.py",
+          "line": 13,
+          "text": "    combined.query.combine(other.query, sql.XOR)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_xor_with_lhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice_and_ordering (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='union')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='difference')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='intersection')",
+        "FAIL: test_xor_with_rhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAILED (failures=4, errors=3)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "两个独立API问题：组合查询前置条件，以及错误的操作数检查接口。",
+  "limitations": [],
+  "execution_evidence": "instances/8241649609f8/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.116,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_gold.log",
+      "target_calls": 13,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 24 tests in 0.167s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 4.141,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_generated.log",
+      "target_calls": 10,
+      "observed_failure_mentions": [
+        "ERROR: test_xor_with_lhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "ERROR: test_xor_with_both_slice_and_ordering (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='union')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='difference')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='intersection')",
+        "FAIL: test_xor_with_rhs_slice (queries.tests.QuerySetBitwiseOperationTests)",
+        "FAILED (failures=4, errors=3)"
+      ],
+      "test_summary_lines": [
+        "Ran 24 tests in 0.151s",
+        "FAILED (failures=4, errors=3)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "slice_preconditions_only": {
+      "returncode": 1,
+      "seconds": 2.802,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_launch_slice_preconditions_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_launch_slice_preconditions_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_slice_preconditions_only.log",
+      "selection": [
+        "aggregation_regress.tests.AggregationTests.test_filter_aggregates_xor_connector",
+        "aggregation_regress.tests.AggregationTests.test_filter_aggregates_negated_xor_connector",
+        "expressions.tests.CombinableTests.test_xor",
+        "expressions.tests.CombinableTests.test_reversed_xor",
+        "queries.test_q.QTests.test_combine_xor_empty",
+        "queries.test_q.QTests.test_combine_empty_copy",
+        "queries.test_q.QTests.test_combine_xor_both_empty",
+        "queries.test_q.QTests.test_combine_not_q_object",
+        "queries.test_q.QTests.test_combine_negated_boolean_expression",
+        "queries.test_q.QTests.test_deconstruct_xor",
+        "queries.test_q.QTests.test_reconstruct_xor",
+        "queries.test_qs_combinators.QuerySetSetOperationTests.test_operator_on_combined_qs_error",
+        "queries.tests.Queries5Tests.test_ticket5261",
+        "queries.tests.Queries6Tests.test_xor_subquery",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_rhs_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_lhs_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_both_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_both_slice_and_ordering",
+        "xor_lookups.tests.XorLookupsTests.test_filter",
+        "xor_lookups.tests.XorLookupsTests.test_filter_negated",
+        "xor_lookups.tests.XorLookupsTests.test_exclude",
+        "xor_lookups.tests.XorLookupsTests.test_stages",
+        "xor_lookups.tests.XorLookupsTests.test_pk_q",
+        "xor_lookups.tests.XorLookupsTests.test_empty_in"
+      ],
+      "target_calls": 10,
+      "observed_failure_mentions": [
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='union')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='difference')",
+        "FAIL: test_operator_on_combined_qs_error (queries.test_qs_combinators.QuerySetSetOperationTests) (combinator='intersection')",
+        "FAILED (failures=3)"
+      ],
+      "test_summary_lines": [
+        "Ran 24 tests in 0.152s",
+        "FAILED (failures=3)"
+      ],
+      "log_exists": true
+    },
+    "slice_and_operator_guard": {
+      "returncode": 0,
+      "seconds": 2.353,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_launch_slice_and_operator_guard.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_launch_slice_and_operator_guard.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_slice_and_operator_guard.log",
+      "selection": [
+        "aggregation_regress.tests.AggregationTests.test_filter_aggregates_xor_connector",
+        "aggregation_regress.tests.AggregationTests.test_filter_aggregates_negated_xor_connector",
+        "expressions.tests.CombinableTests.test_xor",
+        "expressions.tests.CombinableTests.test_reversed_xor",
+        "queries.test_q.QTests.test_combine_xor_empty",
+        "queries.test_q.QTests.test_combine_empty_copy",
+        "queries.test_q.QTests.test_combine_xor_both_empty",
+        "queries.test_q.QTests.test_combine_not_q_object",
+        "queries.test_q.QTests.test_combine_negated_boolean_expression",
+        "queries.test_q.QTests.test_deconstruct_xor",
+        "queries.test_q.QTests.test_reconstruct_xor",
+        "queries.test_qs_combinators.QuerySetSetOperationTests.test_operator_on_combined_qs_error",
+        "queries.tests.Queries5Tests.test_ticket5261",
+        "queries.tests.Queries6Tests.test_xor_subquery",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_rhs_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_lhs_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_both_slice",
+        "queries.tests.QuerySetBitwiseOperationTests.test_xor_with_both_slice_and_ordering",
+        "xor_lookups.tests.XorLookupsTests.test_filter",
+        "xor_lookups.tests.XorLookupsTests.test_filter_negated",
+        "xor_lookups.tests.XorLookupsTests.test_exclude",
+        "xor_lookups.tests.XorLookupsTests.test_stages",
+        "xor_lookups.tests.XorLookupsTests.test_pk_q",
+        "xor_lookups.tests.XorLookupsTests.test_empty_in"
+      ],
+      "target_calls": 13,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 24 tests in 0.131s",
+        "OK"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_meta.json"
+  }
+}

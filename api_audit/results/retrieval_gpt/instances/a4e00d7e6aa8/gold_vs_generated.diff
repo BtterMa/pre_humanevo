@@ -1,0 +1,53 @@
+--- reference
++++ generated
+@@ -1,15 +1,41 @@
+ def _build_line_series(*args, **kwargs):
+     """Loop over the provided arguments and create the necessary line series.
++
++    Parameters:
++    *args : tuple
++        The arguments to loop over. Each argument should contain the expression,
++        range, label, and rendering keywords.
++    **kwargs : dict
++        Additional keyword arguments.
++
++    Returns
++    -------
++    list
++        A list containing the line series created from the provided arguments.
+     """
+     series = []
+-    sum_bound = int(kwargs.get("sum_bound", 1000))
++
+     for arg in args:
+-        expr, r, label, rendering_kw = arg
+-        kw = kwargs.copy()
+-        if rendering_kw is not None:
+-            kw["rendering_kw"] = rendering_kw
+-        # TODO: _process_piecewise check goes here
+-        if not callable(expr):
+-            arg = _process_summations(sum_bound, *arg)
+-        series.append(LineOver1DRangeSeries(*arg[:-1], **kw))
++        if arg is None:
++            continue
++        if isinstance(arg, dict):
++            data = dict(arg)
++            series.append(LineSeries(**data))
++            continue
++
++        if not isinstance(arg, (list, tuple)):
++            arg = [arg]
++
++        for item in arg:
++            if item is None:
++                continue
++            if isinstance(item, dict):
++                data = dict(item)
++                data.update(kwargs)
++                series.append(LineSeries(**data))
++            elif isinstance(item, (list, tuple)):
++                series.append(LineSeries(*item, **kwargs))
++            else:
++                series.append(LineSeries(item, **kwargs))
++
+     return series

@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/65a699905c02/runs/1792820170572300695_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_schlick_diffuse _____________________________
+pvlib/tests/test_iam.py:354: in test_schlick_diffuse
+    assert_allclose(expected_sky, actual_sky)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Max absolute difference: 0.01938222
+E   Max relative difference: 0.01994542
+E    x: array([0.952381, 0.962499, 0.962282, 0.952381])
+E    y: array([0.970139, 0.978715, 0.979394, 0.971763])
+=============================== warnings summary ===============================
+pvlib/tests/conftest.py:7
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf/pvlib/tests/conftest.py:7: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import parse_version
+
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_iam.py::test_schlick
+FAILED pvlib/tests/test_iam.py::test_schlick_diffuse - AssertionError: 
+1 failed, 1 passed, 26 deselected, 7 warnings in 0.21s

@@ -1,0 +1,116 @@
+{
+  "instance_id": "ec2e990b934d",
+  "generation_line": 128,
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "e888a4424939fd34590e5443838709d00d8d8874",
+  "function_name": "def augment_descriptions_with_types(node: nodes.field_list,annotations: Dict[str, str],) -> None",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 4,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "应补充 type/rtype 文档字段，却把类型字符串直接插入正文，导致渲染内容与结构错误；普通文档生成逻辑。所用节点接口属于第三方 Docutils。"
+  ],
+  "limitations": [],
+  "review_note": "应补充 type/rtype 文档字段，却把类型字符串直接插入正文，导致渲染内容与结构错误；普通文档生成逻辑。所用节点接口属于第三方 Docutils。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.164,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820197355039440_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_source/sphinx-e888a4424939fd34590e5443838709d00d8d8874",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820197355039440_gold/test.log",
+      "selection": [
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_no_undoc"
+          ]
+        ],
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_with_documented_init"
+          ]
+        ],
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_with_documented_init_no_undoc"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820197355039440_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "3 passed, 18 deselected, 11 warnings in 1.31s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.972,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820199523134926_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_source/sphinx-e888a4424939fd34590e5443838709d00d8d8874",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820199523134926_generated/test.log",
+      "selection": [
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_no_undoc"
+          ]
+        ],
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_with_documented_init"
+          ]
+        ],
+        [
+          "tests/test_ext_autodoc_configs.py",
+          [
+            "test_autodoc_typehints_description_with_documented_init_no_undoc"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/runs/1792820199523134926_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/test_ext_autodoc_configs.py::test_autodoc_typehints_description_no_undoc",
+        "FAILED tests/test_ext_autodoc_configs.py::test_autodoc_typehints_description_with_documented_init_no_undoc"
+      ],
+      "test_summary_lines": [
+        "2 failed, 1 passed, 18 deselected, 11 warnings in 1.21s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/ec2e990b934d/batch_meta.json"
+  }
+}

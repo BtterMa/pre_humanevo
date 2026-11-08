@@ -1,0 +1,20 @@
+{
+  "base_commit": "68022011872a20c27abd047125e5feb8ce3289cc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_simplex",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7559ca4a957c/batch_source/sympy-68022011872a20c27abd047125e5feb8ce3289cc/sympy/solvers/inequalities.py",
+          "relative_path": "sympy/solvers/inequalities.py",
+          "line": 1035,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _simplex(M, R, S, random_seed=0):\n    \"\"\"\n    Simplex method with randomized pivoting\n    http://web.tecnico.ulisboa.pt/mcasquilho/acad/or/ftp/FergusonUCLA_LP.pdf\n    \"\"\"\n    rand = random.Random(x=random_seed)\n    while True:\n        B = M[:-1, -1]\n        A = M[:-1, :-1]\n        C = M[-1, :-1]\n        if all(B[i] >= 0 for i in range(B.rows)):\n            piv_cols = []\n            for j in range(C.cols):\n                if C[j] < 0:\n                    piv_cols.append(j)\n\n            if not piv_cols:\n                return M, R, S\n            rand.shuffle(piv_cols)\n            j0 = piv_cols[0]\n\n            piv_rows = []\n            for i in range(A.rows):\n                if A[i, j0] > 0:\n                    ratio = B[i] / A[i, j0]\n                    piv_rows.append((ratio, i))\n\n            if not piv_rows:\n                raise UnboundedLinearProgrammingError('Objective function can assume arbitrarily large positive (resp. negative) values at feasible vectors!')\n            piv_rows = sorted(piv_rows, key=lambda x: (x[0], x[1]))\n            piv_rows = [(ratio, i) for ratio, i in piv_rows if ratio == piv_rows[0][0]]\n            rand.shuffle(piv_rows)\n            _, i0 = piv_rows[0]\n\n            M = _pivot(M, i0, j0)\n            R[j0], S[i0] = S[i0], R[j0]\n        else:\n            for k in range(B.rows):\n                if B[k] < 0:\n                    break\n\n            piv_cols = []\n            for j in range(A.cols):\n                if A[k, j] < 0:\n                    piv_cols.append(j)"
+        }
+      ]
+    }
+  ]
+}

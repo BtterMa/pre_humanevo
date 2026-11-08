@@ -1,0 +1,320 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_launch_query_argument_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django'
+Importing application invalid_models_tests
+Importing application migrations
+Importing application postgres_tests
+Importing application schema
+Importing application constraints
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_eq_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_field_or_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_and_fields_mutually_exclusive (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_name (constraints.tests.UniqueConstraintTests) ... ok
+test_func_unique_constraint (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_expression_custom_lookup (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_missing_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_missing_field_nested (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_m2m_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_non_local_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_fk (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_opclass_func (postgres_tests.test_constraints.SchemaTests) ... skipped 'PostgreSQL specific tests'
+test_contains_expressions (constraints.tests.BaseConstraintTests) ... ok
+test_add_func_unique_constraint (migrations.test_operations.OperationTests) ... ERROR
+test_remove_func_unique_constraint (migrations.test_operations.OperationTests) ... ERROR
+test_func_unique_constraint (schema.tests.SchemaTests) ... ERROR
+test_composite_func_unique_constraint (schema.tests.SchemaTests) ... ERROR
+test_unique_constraint_field_and_expression (schema.tests.SchemaTests) ... ERROR
+test_func_unique_constraint_partial (schema.tests.SchemaTests) ... ERROR
+test_func_unique_constraint_covering (schema.tests.SchemaTests) ... skipped "Database doesn't support feature(s): supports_expression_indexes, supports_covering_indexes"
+test_func_unique_constraint_lookups (schema.tests.SchemaTests) ... ERROR
+test_func_unique_constraint_collate (schema.tests.SchemaTests) ... ERROR
+test_func_unique_constraint_unsupported (schema.tests.SchemaTests) ... skipped 'Database has feature(s) supports_expression_indexes'
+test_func_unique_constraint_nonexistent_field (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_nondeterministic (schema.tests.SchemaTests) ... ERROR
+
+======================================================================
+ERROR: test_add_func_unique_constraint (migrations.test_operations.OperationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/migrations/test_operations.py", line 2586, in test_add_func_unique_constraint
+    operation.database_forwards(app_label, editor, project_state, new_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/migrations/operations/models.py", line 858, in database_forwards
+    schema_editor.add_constraint(model, self.constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_remove_func_unique_constraint (migrations.test_operations.OperationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/migrations/test_operations.py", line 2615, in test_remove_func_unique_constraint
+    project_state = self.set_up_test_model(app_label, constraints=[
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/migrations/test_base.py", line 309, in set_up_test_model
+    return self.apply_operations(app_label, ProjectState(), operations)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/migrations/test_base.py", line 188, in apply_operations
+    return migration.apply(project_state, editor)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/migrations/migration.py", line 126, in apply
+    operation.database_forwards(self.app_label, schema_editor, old_state, project_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/migrations/operations/models.py", line 858, in database_forwards
+    schema_editor.add_constraint(model, self.constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_func_unique_constraint (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2199, in test_func_unique_constraint
+    editor.add_constraint(Author, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_composite_func_unique_constraint (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2227, in test_composite_func_unique_constraint
+    editor.add_constraint(BookWithSlug, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_unique_constraint_field_and_expression (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2257, in test_unique_constraint_field_and_expression
+    editor.add_constraint(Author, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_func_unique_constraint_partial (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2287, in test_func_unique_constraint_partial
+    editor.add_constraint(Author, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_func_unique_constraint_lookups (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2353, in test_func_unique_constraint_lookups
+    editor.add_constraint(Author, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_func_unique_constraint_collate (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2384, in test_func_unique_constraint_collate
+    editor.add_constraint(BookWithSlug, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+======================================================================
+ERROR: test_func_unique_constraint_nondeterministic (schema.tests.SchemaTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/test/testcases.py", line 1314, in skip_wrapper
+    return test_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/tests/schema/tests.py", line 2430, in test_func_unique_constraint_nondeterministic
+    editor.add_constraint(Author, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/sqlite3/schema.py", line 425, in add_constraint
+    super().add_constraint(model, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 379, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/constraints.py", line 203, in create_sql
+    return schema_editor._create_unique_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/base/schema.py", line 1249, in _create_unique_sql
+    columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in __init__
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/backends/ddl_references.py", line 209, in <listcomp>
+    columns = [col.target.column for col in self.compiler.query._gen_cols([self.expressions])]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django/db/models/sql/query.py", line 1715, in _gen_cols
+    yield from cls._gen_cols(expr.get_source_expressions())
+AttributeError: 'list' object has no attribute 'get_source_expressions'
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.099s
+
+FAILED (errors=9, skipped=3)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...

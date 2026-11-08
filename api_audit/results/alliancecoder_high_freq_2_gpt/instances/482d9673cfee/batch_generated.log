@@ -1,0 +1,38 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820160630317694_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django'
+Importing application urlpatterns
+Importing application check_framework
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_check_view_not_class (check_framework.test_urls.CheckUrlConfigTests) ... ERROR
+test_invalid_view (urlpatterns.tests.SimplifiedURLTests) ... ok
+test_invalid_view_instance (urlpatterns.tests.SimplifiedURLTests) ... ok
+
+======================================================================
+ERROR: test_check_view_not_class (check_framework.test_urls.CheckUrlConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/test/utils.py", line 430, in inner
+    return func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/tests/check_framework/test_urls.py", line 139, in test_check_view_not_class
+    self.assertEqual(check_url_config(None), [
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/core/checks/urls.py", line 13, in check_url_config
+    return check_resolver(resolver)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/core/checks/urls.py", line 23, in check_resolver
+    return check_method()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/urls/resolvers.py", line 467, in check
+    messages.extend(check_resolver(pattern))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/core/checks/urls.py", line 23, in check_resolver
+    return check_method()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/urls/resolvers.py", line 348, in check
+    warnings.extend(self._check_callback())
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/urls/resolvers.py", line 367, in _check_callback
+    from django.urls.resolvers import _path
+ImportError: cannot import name '_path' from 'django.urls.resolvers' (/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8/django/urls/resolvers.py)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (errors=1)

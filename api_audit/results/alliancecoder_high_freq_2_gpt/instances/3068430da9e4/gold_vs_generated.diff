@@ -1,0 +1,47 @@
+--- reference
++++ generated
+@@ -1,21 +1,29 @@
+ def field_isomorphism_factor(a, b):
+-    """Construct field isomorphism via factorization. """
+-    _, factors = factor_list(a.minpoly, extension=b)
++    """Construct field isomorphism via factorization."""
+ 
+-    for f, _ in factors:
+-        if f.degree() == 1:
+-            coeffs = f.rep.TC().to_sympy_list()
+-            d, terms = len(coeffs) - 1, []
++    minpoly = a.minpoly
++    ext = b.ext
+ 
+-            for i, coeff in enumerate(coeffs):
+-                terms.append(coeff*b.root**(d - i))
++    try:
++        factors = minpoly.rep.factor_list()[1]
++    except Exception:
++        return None
+ 
+-            root = Add(*terms)
+-
+-            if (a.root - root).evalf(chop=True) == 0:
+-                return coeffs
+-
+-            if (a.root + root).evalf(chop=True) == 0:
+-                return [-c for c in coeffs]
++    for factor, _ in factors:
++        if factor.degree() == 1:
++            coeffs = factor.all_coeffs()
++            if len(coeffs) == 2 and coeffs[0] != 0:
++                root = -coeffs[1] / coeffs[0]
++                try:
++                    image = ext.field.to_number_field(root)
++                    return image.rep.to_list()
++                except Exception:
++                    try:
++                        return root.rep.to_list()
++                    except Exception:
++                        try:
++                            return [root]
++                        except Exception:
++                            return None
+ 
+     return None

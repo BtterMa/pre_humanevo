@@ -1,0 +1,126 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821196041193529_albedo_table_api/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8
+.............FF.........                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_prepare_inputs_multi_weather[tuple] ___________________
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'albedo'
+
+The above exception was the direct cause of the following exception:
+pvlib/tests/test_modelchain.py:495: in test_prepare_inputs_multi_weather
+    mc.prepare_inputs(input_type((weather, weather)))
+pvlib/modelchain.py:1526: in prepare_inputs
+    self._prep_inputs_albedo(weather)
+pvlib/modelchain.py:1348: in _prep_inputs_albedo
+    self.results.albedo = _tuple_from_dfs(weather, 'albedo')
+pvlib/modelchain.py:2043: in _tuple_from_dfs
+    return tuple(df[name] for df in dfs)
+pvlib/modelchain.py:2043: in <genexpr>
+    return tuple(df[name] for df in dfs)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'albedo'
+___________________ test_prepare_inputs_multi_weather[list] ____________________
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'albedo'
+
+The above exception was the direct cause of the following exception:
+pvlib/tests/test_modelchain.py:495: in test_prepare_inputs_multi_weather
+    mc.prepare_inputs(input_type((weather, weather)))
+pvlib/modelchain.py:1526: in prepare_inputs
+    self._prep_inputs_albedo(weather)
+pvlib/modelchain.py:1348: in _prep_inputs_albedo
+    self.results.albedo = _tuple_from_dfs(weather, 'albedo')
+pvlib/modelchain.py:2043: in _tuple_from_dfs
+    return tuple(df[name] for df in dfs)
+pvlib/modelchain.py:2043: in <genexpr>
+    return tuple(df[name] for df in dfs)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'albedo'
+=============================== warnings summary ===============================
+pvlib/tests/conftest.py:7
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8/pvlib/tests/conftest.py:7: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import parse_version
+
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+pvlib/tests/test_clearsky.py::test_bird
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/_pytest/python.py:198: PytestReturnNotNoneWarning: Expected None, but pvlib/tests/test_clearsky.py::test_bird returned                            Eb  Ebh  Gh  Dh
+  2015-01-01 00:00:00-07:00 NaN  NaN NaN NaN
+  2015-01-01 01:00:00-07:00 NaN  NaN NaN NaN
+  2015-01-01 02:00:00-07:00 NaN  NaN NaN NaN
+  2015-01-01 03:00:00-07:00 NaN  NaN NaN NaN
+  2015-01-01 04:00:00-07:00 NaN  NaN NaN NaN
+  ...                        ..  ...  ..  ..
+  2015-12-31 19:00:00-07:00 NaN  NaN NaN NaN
+  2015-12-31 20:00:00-07:00 NaN  NaN NaN NaN
+  2015-12-31 21:00:00-07:00 NaN  NaN NaN NaN
+  2015-12-31 22:00:00-07:00 NaN  NaN NaN NaN
+  2015-12-31 23:00:00-07:00 NaN  NaN NaN NaN
+  
+  [8760 rows x 4 columns], which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_clearsky.py::test_bird
+PASSED pvlib/tests/test_irradiance.py::test_get_ground_diffuse_simple_float
+PASSED pvlib/tests/test_irradiance.py::test_get_ground_diffuse_simple_series
+PASSED pvlib/tests/test_irradiance.py::test_get_ground_diffuse_albedo_0
+PASSED pvlib/tests/test_irradiance.py::test_get_ground_diffuse_albedo_series
+PASSED pvlib/tests/test_irradiance.py::test_get_ground_diffuse_albedo_surface
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[isotropic]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[klucher]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[haydavies]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[reindl]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[king]
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance_albedo[perez]
+PASSED pvlib/tests/test_irradiance.py::test_gti_dirint
+PASSED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[tuple]
+PASSED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[list]
+PASSED pvlib/tests/test_pvsystem.py::test_PVSystem_get_irradiance
+PASSED pvlib/tests/test_pvsystem.py::test_PVSystem_get_irradiance_albedo
+PASSED pvlib/tests/test_pvsystem.py::test_PVSystem_get_irradiance_model
+PASSED pvlib/tests/test_pvsystem.py::test_PVSystem_multi_array_get_irradiance
+PASSED pvlib/tests/test_pvsystem.py::test_PVSystem_multi_array_get_irradiance_multi_irrad
+PASSED pvlib/tests/test_pvsystem.py::test_Array_get_irradiance
+PASSED pvlib/tests/test_tracking.py::test_get_irradiance
+FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]
+FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]
+2 failed, 22 passed, 554 deselected, 8 warnings in 4.31s

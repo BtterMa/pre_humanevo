@@ -1,0 +1,68 @@
+--- reference
++++ generated
+@@ -1,30 +1,38 @@
+ def bit_scan1(x, n=0):
+-    if not x:
+-        return
+-    x = abs(x >> n)
+-    low_byte = x & 0xFF
+-    if low_byte:
+-        return _small_trailing[low_byte] + n
++    """Finds the position of the least significant set bit (1-bit).
+ 
+-    t = 8 + n
+-    x >>= 8
+-    # 2**m is quick for z up through 2**30
+-    z = x.bit_length() - 1
+-    if x == 1 << z:
+-        return z + t
++    Find the position of the least significant set bit (1) in a non-negative integer.
+ 
+-    if z < 300:
+-        # fixed 8-byte reduction
+-        while not x & 0xFF:
+-            x >>= 8
+-            t += 8
+-    else:
+-        # binary reduction important when there might be a large
+-        # number of trailing 0s
+-        p = z >> 1
+-        while not x & 0xFF:
+-            while x & ((1 << p) - 1):
+-                p >>= 1
+-            x >>= p
+-            t += p
+-    return t + _small_trailing[x & 0xFF]
++    Parameters:
++    x : int
++        The integer to scan for the least significant set bit.
++    n : int, optional
++        The starting bit position to scan from (default is 0).
++
++    Raises:
++    None
++
++    Returns:
++    int or None
++        The position of the least significant set bit (1), counting from the least significant bit position,
++        or None if 'x' is 0.
++    """
++    x = int(x)
++    n = int(n)
++
++    if x == 0:
++        return None
++
++    if n < 0:
++        n = 0
++
++    x >>= n
++    if x == 0:
++        return None
++
++    pos = n
++    while (x & 1) == 0:
++        x >>= 1
++        pos += 1
++
++    return pos

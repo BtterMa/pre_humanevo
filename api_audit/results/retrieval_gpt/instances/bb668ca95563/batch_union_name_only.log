@@ -1,0 +1,44 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_launch_union_name_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        6346073
+hash randomization: off
+
+sympy/core/tests/test_args.py[1] 
+test_sympy__sets__sets__DisjointUnion ok                                    [OK]
+
+sympy/sets/tests/test_sets.py[10] 
+test_is_finiteset ok
+test_complement ok
+test_SymmetricDifference_as_relational ok
+test_SymmetricDifference ok
+test_DisjointUnion E
+test_DisjointUnion_is_empty ok
+test_DisjointUnion_is_iterable ok
+test_DisjointUnion_contains ok
+test_DisjointUnion_iter ok
+test_DisjointUnion_len ok                                                 [FAIL]
+
+
+________________________________________________________________________________
+_______________ sympy/sets/tests/test_sets.py:test_DisjointUnion _______________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/sets/tests/test_sets.py", line 1495, in test_DisjointUnion
+    assert DisjointUnion(Interval(1, 3), Interval(2, 4)).rewrite(Union) == Union(Interval(1, 3) * FiniteSet(0), Interval(2, 4) * FiniteSet(1))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/core/basic.py", line 1768, in rewrite
+    return self._eval_rewrite(None, rule, **hints)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/core/basic.py", line 1672, in _eval_rewrite
+    rewritten = getattr(self, rule)(*args, **hints)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/sets/sets.py", line 2104, in _eval_rewrite_as_Union
+    indexed_products = [
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/sets/sets.py", line 2105, in <listcomp>
+    s * type(s)(i) if hasattr(type(s), "__call__") else s
+TypeError: __new__() missing 1 required positional argument: 'end'
+
+=========== tests finished: 10 passed, 1 exceptions, in 1.25 seconds ===========
+DO *NOT* COMMIT!

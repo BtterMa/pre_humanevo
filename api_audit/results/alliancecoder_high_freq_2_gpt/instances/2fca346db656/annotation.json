@@ -1,0 +1,243 @@
+{
+  "instance_id": "2fca346db656",
+  "generation_line": 51,
+  "repo": "django/django",
+  "base_commit": "594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+  "function_name": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 12,
+  "generated_target_calls": 1,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DatabaseOperations.quote_name",
+      "root_cause": "将 Field 对象传给要求标识符字符串的 quote_name。",
+      "evidence": "join_field_names_only 改为 .column 后该错误消失，转入下一不存在接口。",
+      "api_symbols": [
+        "quote_name"
+      ],
+      "code_needles": [
+        "quote_name(lhs_field)",
+        "quote_name(rhs_field)"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generated.py",
+          "line": 2,
+          "text": "    lhs_expr = self.quote_name(lhs_table) + \".\" + self.quote_name(lhs_field)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generated.py",
+          "line": 3,
+          "text": "    rhs_expr = self.quote_name(rhs_table) + \".\" + self.quote_name(rhs_field)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820035494857586_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/controls.json",
+      "experiments": [
+        {
+          "stage": "join_field_names_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/join_field_names_only.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820747771973604_join_field_names_only/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Field.db_type / DatabaseOperations._get_column_type",
+      "root_cause": "调用后端没有的 _get_column_type。",
+      "evidence": "join_types_api 用 Field.db_type 替换这两处，消除接口异常，继续暴露 str.as_sql。",
+      "api_symbols": [
+        "db_type"
+      ],
+      "code_needles": [
+        "_get_column_type"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generated.py",
+          "line": 5,
+          "text": "    lhs_type = self._get_column_type(lhs_table, lhs_field)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generated.py",
+          "line": 6,
+          "text": "    rhs_type = self._get_column_type(rhs_table, rhs_field)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820035494857586_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/controls.json",
+      "experiments": [
+        {
+          "stage": "join_types_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/join_types_api.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820750104516751_join_types_api/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "结果不是 Col/Cast 表达式，后续 SQL 协议错误尚未全部隔离。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "依次证实两个项目接口错误；修正后仍返回字符串，未满足调用方表达式协议，完整归因尚未完成。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.236,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820033254567928_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820033254567928_gold/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 12,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820033254567928_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 9 tests in 0.028s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.747,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820035494857586_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820035494857586_generated/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820035494857586_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "join_field_names_only": {
+      "returncode": 1,
+      "seconds": 2.295,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820747771973604_join_field_names_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820747771973604_join_field_names_only/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820747771973604_join_field_names_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/join_field_names_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "join_types_api": {
+      "returncode": 1,
+      "seconds": 1.733,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820750104516751_join_types_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820750104516751_join_types_api/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/runs/1792820750104516751_join_types_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/join_types_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_meta.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "fa2b7af0a811",
+  "code": "def dup_bernoulli(n, K):\n    \"\"\"Low-level implementation of Bernoulli polynomials.\"\"\"\n    if n < 0:\n        return []\n\n    # Bernoulli numbers B_0 ... B_n via Akiyama-Tanigawa algorithm\n    A = [K.zero]*(n + 1)\n    B = [K.zero]*(n + 1)\n\n    for m in range(n + 1):\n        A[m] = K.one / K(m + 1)\n        for j in range(m, 0, -1):\n            A[j - 1] = K(j) * (A[j - 1] - A[j])\n        B[m] = A[0]\n\n    # B_n(x) = sum_{k=0}^n binom(n,k) B_k x^(n-k)\n    # Dense univariate format in this module uses high-to-low degree order.\n    from sympy.polys.densearith import dup_mul_ground, dup_add\n    from sympy.polys.densetools import dup_integrate\n\n    # Build using recurrence:\n    # B_0(x)=1\n    # B_m'(x)=m*B_{m-1}(x), and integral_0^1 B_m(x)dx = 0 for m>0\n    p = [K.one]\n    if n == 0:\n        return p\n\n    for m in range(1, n + 1):\n        p = dup_mul_ground(dup_integrate(p, 1, K), K(m), K)\n        # adjust constant term so that p(1)-p(0)=0, i.e. integral constraint equivalent\n        # For Bernoulli polynomials this yields p(0)=B_m.\n        c = B[m]\n        p[-1] = c\n\n    return p",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "fa2b7af0a811_9896",
+      "score": 0.5025970935821533,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Low-level implementation of Chebyshev polynomials of the first kind.",
+      "signature": "def dup_chebyshevt(n, K)",
+      "package": "sympy.polys.orthopolys",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/orthopolys.py",
+      "frequency": 2,
+      "source_code": "def dup_chebyshevt(n, K):\n    \"\"\"Low-level implementation of Chebyshev polynomials of the first kind.\"\"\"\n    if n < 1:\n        return [K.one]\n    m2, m1 = [K.one], [K.one, K.zero]\n    for i in range(2, n+1):\n        m2, m1 = m1, dup_sub(dup_mul_ground(dup_lshift(m1, 1, K), K(2), K), m2, K)\n    return m1"
+    },
+    {
+      "api_id": "fa2b7af0a811_9771",
+      "score": 0.46139955520629883,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Computes Groebner basis for a set of polynomials in `K[X]`.\n\nWrapper around the (default) improved Buchberger and the other algorithms\nfor computing Groebner bases. The choice of algorithm can be changed via\n``method`` argument or :func:`sympy.polys.polyconfig.setup`, where\n``method`` can be either ``buchberger`` or ``f5b``.",
+      "signature": "def groebner(seq, ring, method = None)",
+      "package": "sympy.polys.groebnertools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/groebnertools.py",
+      "frequency": 4,
+      "source_code": "def groebner(seq, ring, method=None):\n    \"\"\"\n    Computes Groebner basis for a set of polynomials in `K[X]`.\n\n    Wrapper around the (default) improved Buchberger and the other algorithms\n    for computing Groebner bases. The choice of algorithm can be changed via\n    ``method`` argument or :func:`sympy.polys.polyconfig.setup`, where\n    ``method`` can be either ``buchberger`` or ``f5b``.\n\n    \"\"\"\n    if method is None:\n        method = query('groebner')\n\n    _groebner_methods = {\n        'buchberger': _buchberger,\n        'f5b': _f5b,\n    }\n\n    try:\n        _groebner = _groebner_methods[method]\n    except KeyError:\n        raise ValueError(\"'%s' is not a valid Groebner bases algorithm (valid are 'buchberger' and 'f5b')\" % method)\n\n    domain, orig = ring.domain, None\n\n    if not domain.is_Field or not domain.has_assoc_Field:\n        try:\n            orig, ring = ring, ring.clone(domain=domain.get_field())\n        except DomainError:\n            raise DomainError(\"Cannot compute a Groebner basis over %s\" % domain)\n        else:\n            seq = [ s.set_ring(ring) for s in seq ]\n\n    G = _groebner(seq, ring)\n\n    if orig is not None:\n        G = [ g.clear_denoms()[1].set_ring(orig) for g in G ]\n\n    return G"
+    },
+    {
+      "api_id": "fa2b7af0a811_9589",
+      "score": 0.4410771429538727,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Generates symmetric polynomial of order `n`.\n\nReturns a Poly object when ``polys=True``, otherwise\n(default) returns an expression.",
+      "signature": "def symmetric_poly(n, *gens, **args)",
+      "package": "sympy.polys.specialpolys",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/specialpolys.py",
+      "frequency": 2,
+      "source_code": "def symmetric_poly(n, *gens, **args):\n    \"\"\"Generates symmetric polynomial of order `n`.\n\n    Returns a Poly object when ``polys=True``, otherwise\n    (default) returns an expression.\n    \"\"\"\n    # TODO: use an explicit keyword argument\n    gens = _analyze_gens(gens)\n\n    if n < 0 or n > len(gens) or not gens:\n        raise ValueError(\"Cannot generate symmetric polynomial of order %s for %s\" % (n, gens))\n    elif not n:\n        poly = S.One\n    else:\n        poly = Add(*[Mul(*s) for s in subsets(gens, int(n))])\n\n    if not args.get('polys', False):\n        return poly\n    else:\n        return Poly(poly, *gens)"
+    },
+    {
+      "api_id": "fa2b7af0a811_9588",
+      "score": 0.43953531980514526,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Generates cyclotomic polynomial of order `n` in `x`.\n\nParameters\n----------\nn : int\n    `n` decides the order of polynomial\nx : optional\npolys : bool, optional\n    ``polys=True`` returns an expression, otherwise\n    (default) returns an expression.",
+      "signature": "def cyclotomic_poly(n, x = None, polys = False)",
+      "package": "sympy.polys.specialpolys",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/specialpolys.py",
+      "frequency": 3,
+      "source_code": "def cyclotomic_poly(n, x=None, polys=False):\n    \"\"\"Generates cyclotomic polynomial of order `n` in `x`.\n\n    Parameters\n    ----------\n    n : int\n        `n` decides the order of polynomial\n    x : optional\n    polys : bool, optional\n        ``polys=True`` returns an expression, otherwise\n        (default) returns an expression.\n    \"\"\"\n    if n <= 0:\n        raise ValueError(\n            \"Cannot generate cyclotomic polynomial of order %s\" % n)\n\n    poly = DMP(dup_zz_cyclotomic_poly(int(n), ZZ), ZZ)\n\n    if x is not None:\n        poly = Poly.new(poly, x)\n    else:\n        poly = PurePoly.new(poly, Dummy('x'))\n\n    return poly if polys else poly.as_expr()"
+    },
+    {
+      "api_id": "fa2b7af0a811_18774",
+      "score": 0.4135923981666565,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Find the solutions to a polynomial congruence equation modulo m.\n\nParameters\n==========\n\ncoefficients : Coefficients of the Polynomial\nm : positive integer\n\nExamples\n========\n\n>>> from sympy.ntheory import polynomial_congruence\n>>> from sympy.abc import x\n>>> expr = x**6 - 2*x**5 -35\n>>> polynomial_congruence(expr, 6125)\n[3257]",
+      "signature": "def polynomial_congruence(expr, m)",
+      "package": "sympy.ntheory.residue_ntheory",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/ntheory/residue_ntheory.py",
+      "frequency": 2,
+      "source_code": "def polynomial_congruence(expr, m):\n    \"\"\"\n    Find the solutions to a polynomial congruence equation modulo m.\n\n    Parameters\n    ==========\n\n    coefficients : Coefficients of the Polynomial\n    m : positive integer\n\n    Examples\n    ========\n\n    >>> from sympy.ntheory import polynomial_congruence\n    >>> from sympy.abc import x\n    >>> expr = x**6 - 2*x**5 -35\n    >>> polynomial_congruence(expr, 6125)\n    [3257]\n    \"\"\"\n    coefficients = _valid_expr(expr)\n    coefficients = [num % m for num in coefficients]\n    rank = len(coefficients)\n    if rank == 3:\n        return quadratic_congruence(*coefficients, m)\n    if rank == 2:\n        return quadratic_congruence(0, *coefficients, m)\n    if coefficients[0] == 1 and 1 + coefficients[-1] == sum(coefficients):\n        return nthroot_mod(-coefficients[-1], rank - 1, m, True)\n    if isprime(m):\n        return _polynomial_congruence_prime(coefficients, m)\n    return _help(m,\n        lambda p: _polynomial_congruence_prime(coefficients, p),\n        lambda root, p: _diff_poly(root, coefficients, p),\n        lambda root, p: _val_poly(root, coefficients, p))"
+    },
+    {
+      "api_id": "fa2b7af0a811_29058",
+      "score": 0.39461976289749146,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RecurrenceOperator.order` stores the recurrence order (or degree) implied by the operator’s polynomial list by setting `self.order` to `len(self.listofpoly) - 1`; it takes no direct inputs beyond the already-populated `self.listofpoly`, produces no return value, and has the side effect of updating the instance attribute `order`. A key constraint is that correctness depends on `self.listofpoly` being initialized and sequence-like, with the resulting order becoming `-1` if the list is empty.",
+      "signature": "RecurrenceOperator.order",
+      "package": "sympy.holonomic.recurrence",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/holonomic/recurrence.py",
+      "frequency": 10,
+      "source_code": "self.order = len(self.listofpoly) - 1"
+    },
+    {
+      "api_id": "fa2b7af0a811_10576",
+      "score": 0.39292997121810913,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Evaluate a polynomial at ``x_0 = a`` in ``K[X]`` using the Horner scheme.\n\nExamples\n========\n\n>>> from sympy.polys import ring, ZZ\n>>> R, x,y = ring(\"x,y\", ZZ)\n\n>>> R.dmp_eval(2*x*y + 3*x + y + 2, 2)\n5*y + 8",
+      "signature": "def dmp_eval(f, a, u, K)",
+      "package": "sympy.polys.densetools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/densetools.py",
+      "frequency": 3,
+      "source_code": "def dmp_eval(f, a, u, K):\n    \"\"\"\n    Evaluate a polynomial at ``x_0 = a`` in ``K[X]`` using the Horner scheme.\n\n    Examples\n    ========\n\n    >>> from sympy.polys import ring, ZZ\n    >>> R, x,y = ring(\"x,y\", ZZ)\n\n    >>> R.dmp_eval(2*x*y + 3*x + y + 2, 2)\n    5*y + 8\n\n    \"\"\"\n    if not u:\n        return dup_eval(f, a, K)\n\n    if not a:\n        return dmp_TC(f, K)\n\n    result, v = dmp_LC(f, K), u - 1\n\n    for coeff in f[1:]:\n        result = dmp_mul_ground(result, a, v, K)\n        result = dmp_add(result, coeff, v, K)\n\n    return result"
+    },
+    {
+      "api_id": "fa2b7af0a811_10997",
+      "score": 0.3901018500328064,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns all coefficients from a univariate polynomial ``f``.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x\n\n>>> Poly(x**3 + 2*x - 1, x).all_coeffs()\n[1, 0, 2, -1]",
+      "signature": "Poly.all_coeffs(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/polytools.py",
+      "frequency": 13,
+      "source_code": "def all_coeffs(f):\n        \"\"\"\n        Returns all coefficients from a univariate polynomial ``f``.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> Poly(x**3 + 2*x - 1, x).all_coeffs()\n        [1, 0, 2, -1]\n\n        \"\"\"\n        return [f.rep.dom.to_sympy(c) for c in f.rep.all_coeffs()]"
+    },
+    {
+      "api_id": "fa2b7af0a811_10456",
+      "score": 0.38962727785110474,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a list of roots of a linear polynomial.",
+      "signature": "def roots_linear(f)",
+      "package": "sympy.polys.polyroots",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/polyroots.py",
+      "frequency": 2,
+      "source_code": "def roots_linear(f):\n    \"\"\"Returns a list of roots of a linear polynomial.\"\"\"\n    r = -f.nth(0)/f.nth(1)\n    dom = f.get_domain()\n\n    if not dom.is_Numerical:\n        if dom.is_Composite:\n            r = factor(r)\n        else:\n            from sympy.simplify.simplify import simplify\n            r = simplify(r)\n\n    return [r]"
+    },
+    {
+      "api_id": "fa2b7af0a811_10575",
+      "score": 0.3863467574119568,
+      "matched_api_need": "def dup_bernoulli(n, K)\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Low-level implementation of Bernoulli polynomials.\\nThis function computes the Bernoulli polynomials up to a given degree using a low-level implementation.\\n\\n\\nParameters:\\nn : int\\n    The degree of the Bernoulli polynomial to compute.\\nK : Ring\\n    The coefficient ring for the polynomial.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nlist\\n    A list representing the coefficients of the Bernoulli polynomial up to degree n.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Evaluate a polynomial at ``x = a`` in ``K[x]`` using Horner scheme.\n\nExamples\n========\n\n>>> from sympy.polys import ring, ZZ\n>>> R, x = ring(\"x\", ZZ)\n\n>>> R.dup_eval(x**2 + 2*x + 3, 2)\n11",
+      "signature": "def dup_eval(f, a, K)",
+      "package": "sympy.polys.densetools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/polys/densetools.py",
+      "frequency": 10,
+      "source_code": "def dup_eval(f, a, K):\n    \"\"\"\n    Evaluate a polynomial at ``x = a`` in ``K[x]`` using Horner scheme.\n\n    Examples\n    ========\n\n    >>> from sympy.polys import ring, ZZ\n    >>> R, x = ring(\"x\", ZZ)\n\n    >>> R.dup_eval(x**2 + 2*x + 3, 2)\n    11\n\n    \"\"\"\n    if not a:\n        return K.convert(dup_TC(f, K))\n\n    result = K.zero\n\n    for c in f:\n        result *= a\n        result += c\n\n    return result"
+    }
+  ]
+}

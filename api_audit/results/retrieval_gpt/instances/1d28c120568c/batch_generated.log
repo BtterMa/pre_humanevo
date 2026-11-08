@@ -1,0 +1,130 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/1d28c120568c/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/1d28c120568c/batch_source/sphinx-79d8e4eb3470d2aa804ba75eb418872c4fd21ede
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_html_code_role ______________________________
+tests/test_build_html.py:1717: in test_html_code_role
+    app.build()
+sphinx/application.py:330: in build
+    self.builder.build_update()
+sphinx/builders/__init__.py:286: in build_update
+    self.build(to_build,
+sphinx/builders/__init__.py:300: in build
+    updated_docnames = set(self.read())
+sphinx/builders/__init__.py:407: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:428: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:468: in read_doc
+    doctree = read_doc(self.app, self.env, self.env.doc2path(docname))
+sphinx/io.py:181: in read_doc
+    pub.publish()
+../../../.venv/lib/python3.9/site-packages/docutils/core.py:217: in publish
+    self.document = self.reader.read(self.source, self.parser,
+sphinx/io.py:101: in read
+    self.parse()
+../../../.venv/lib/python3.9/site-packages/docutils/readers/__init__.py:78: in parse
+    self.parser.parse(self.input, document)
+sphinx/parsers.py:93: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:170: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+../../../.venv/lib/python3.9/site-packages/docutils/statemachine.py:239: in run
+    context, next_state, result = self.check_line(
+../../../.venv/lib/python3.9/site-packages/docutils/statemachine.py:451: in check_line
+    return method(match, context, next_state)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:2703: in blank
+    paragraph, literalnext = self.paragraph(
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:418: in paragraph
+    textnodes, messages = self.inline_text(text, lineno)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:427: in inline_text
+    nodes, messages = self.inliner.parse(text, lineno,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:646: in parse
+    before, inlines, remaining, sysmessages = method(self, match,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:789: in interpreted_or_phrase_ref
+    nodelist, messages = self.interpreted(rawsource, escaped, role,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:886: in interpreted
+    nodes, messages2 = role_fn(role, rawsource, text, lineno, self)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/roles.py:227: in __call__
+    return self.base_role(role, rawtext, text, lineno, inliner,
+sphinx/roles.py:382: in code_role
+    node = nodes.literal(rawtext, code_text, classes=["code", language], **options)
+E   TypeError: docutils.nodes.literal() got multiple values for keyword argument 'classes'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-betterman/pytest-5/reST-code-role
+# outdir: /tmp/pytest-of-betterman/pytest-5/reST-code-role/_build/html
+# status: 
+[01mRunning Sphinx v4.5.0+[39;49;00m
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mbuilding [html]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m                                                
+# warning: 
+
+_____________________________ test_latex_code_role _____________________________
+tests/test_build_latex.py:1627: in test_latex_code_role
+    app.build()
+sphinx/application.py:330: in build
+    self.builder.build_update()
+sphinx/builders/__init__.py:283: in build_update
+    self.build(['__all__'], to_build)
+sphinx/builders/__init__.py:300: in build
+    updated_docnames = set(self.read())
+sphinx/builders/__init__.py:407: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:428: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:468: in read_doc
+    doctree = read_doc(self.app, self.env, self.env.doc2path(docname))
+sphinx/io.py:181: in read_doc
+    pub.publish()
+../../../.venv/lib/python3.9/site-packages/docutils/core.py:217: in publish
+    self.document = self.reader.read(self.source, self.parser,
+sphinx/io.py:101: in read
+    self.parse()
+../../../.venv/lib/python3.9/site-packages/docutils/readers/__init__.py:78: in parse
+    self.parser.parse(self.input, document)
+sphinx/parsers.py:93: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:170: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+../../../.venv/lib/python3.9/site-packages/docutils/statemachine.py:239: in run
+    context, next_state, result = self.check_line(
+../../../.venv/lib/python3.9/site-packages/docutils/statemachine.py:451: in check_line
+    return method(match, context, next_state)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:2703: in blank
+    paragraph, literalnext = self.paragraph(
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:418: in paragraph
+    textnodes, messages = self.inline_text(text, lineno)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:427: in inline_text
+    nodes, messages = self.inliner.parse(text, lineno,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:646: in parse
+    before, inlines, remaining, sysmessages = method(self, match,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:789: in interpreted_or_phrase_ref
+    nodelist, messages = self.interpreted(rawsource, escaped, role,
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/states.py:886: in interpreted
+    nodes, messages2 = role_fn(role, rawsource, text, lineno, self)
+../../../.venv/lib/python3.9/site-packages/docutils/parsers/rst/roles.py:227: in __call__
+    return self.base_role(role, rawtext, text, lineno, inliner,
+sphinx/roles.py:382: in code_role
+    node = nodes.literal(rawtext, code_text, classes=["code", language], **options)
+E   TypeError: docutils.nodes.literal() got multiple values for keyword argument 'classes'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: latex
+# srcdir: /tmp/pytest-of-betterman/pytest-5/reST-code-role
+# outdir: /tmp/pytest-of-betterman/pytest-5/reST-code-role/_build/latex
+# status: 
+[01mRunning Sphinx v4.5.0+[39;49;00m
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mbuilding [latex]: [39;49;00mall documents
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m                                                
+# warning: 
+
+=========================== short test summary info ============================
+FAILED tests/test_build_html.py::test_html_code_role - TypeError: docutils.no...
+FAILED tests/test_build_latex.py::test_latex_code_role - TypeError: docutils....
+2 failed in 1.53s

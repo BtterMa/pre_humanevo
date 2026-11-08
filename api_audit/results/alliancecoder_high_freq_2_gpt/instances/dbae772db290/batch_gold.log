@@ -1,0 +1,43 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/dbae772db290/runs/1792820183464874693_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/dbae772db290/batch_source/pytest-646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a
+.....                                                                    [100%]
+==================================== PASSES ====================================
+_________ TestConfigTmpPath.test_policy_failed_removes_only_passed_dir _________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-7/test_policy_failed_removes_only_passed_dir0
+collected 2 items
+
+test_policy_failed_removes_only_passed_dir.py .F                         [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test_2 ____________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-betterman/pytest-7/tmp-test_policy_failed_removes_only_passed_dir0/pytest-of-betterman/pytest-0/test_20')
+
+    def test_2(tmp_path):
+>       assert 0 == 1
+E       assert 0 == 1
+
+test_policy_failed_removes_only_passed_dir.py:4: AssertionError
+=========================== short test summary info ============================
+FAILED test_policy_failed_removes_only_passed_dir.py::test_2 - assert 0 == 1
+========================= 1 failed, 1 passed in 0.04s ==========================
+_____ TestConfigTmpPath.test_policy_failed_removes_basedir_when_all_passed _____
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-7/test_policy_failed_removes_basedir_when_all_passed0
+collected 1 item
+
+test_policy_failed_removes_basedir_when_all_passed.py .                  [100%]
+
+============================== 1 passed in 0.01s ===============================
+=========================== short test summary info ============================
+PASSED testing/test_tmpdir.py::TestNumberedDir::test_cleanup_keep_0
+PASSED testing/test_tmpdir.py::test_tmp_path_factory_create_directory_with_safe_permissions
+PASSED testing/test_tmpdir.py::test_tmp_path_factory_fixes_up_world_readable_permissions
+PASSED testing/test_tmpdir.py::TestConfigTmpPath::test_policy_failed_removes_only_passed_dir
+PASSED testing/test_tmpdir.py::TestConfigTmpPath::test_policy_failed_removes_basedir_when_all_passed
+5 passed, 32 deselected in 0.26s

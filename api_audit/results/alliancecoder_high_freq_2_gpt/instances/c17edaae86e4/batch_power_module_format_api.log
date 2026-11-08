@@ -1,0 +1,52 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/runs/1792821850394979371_power_module_format_api/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/solvers/diophantine.py:3185: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/plotting/plot.py:645: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/plotting/plot.py:674: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/plotting/plot.py:681: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        67220482
+hash randomization: off
+
+sympy/codegen/tests/test_pyutils.py[1] 
+test_standard ok                                                            [OK]
+
+sympy/printing/tests/test_lambdarepr.py[1] 
+test_sqrt ok                                                                [OK]
+
+sympy/printing/tests/test_pycode.py[5] 
+test_PythonCodePrinter F
+test_PythonCodePrinter_standard ok
+test_NumPyPrinter ok
+test_sqrt F
+test_NumPyPrinter_print_seq ok                                            [FAIL]
+
+sympy/utilities/tests/test_lambdify.py[2] 
+test_sqrt ok
+test_special_printers ok                                                    [OK]
+
+
+________________________________________________________________________________
+__________ sympy/printing/tests/test_pycode.py:test_PythonCodePrinter __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/printing/tests/test_pycode.py", line 38, in test_PythonCodePrinter
+    assert prntr.module_imports == {'math': {'pi', 'sqrt'}}
+AssertionError
+________________________________________________________________________________
+________________ sympy/printing/tests/test_pycode.py:test_sqrt _________________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/printing/tests/test_pycode.py", line 102, in test_sqrt
+    assert prntr._print_Pow(1/sqrt(x), rational=False) == '1/math.sqrt(x)'
+AssertionError
+
+============= tests finished: 7 passed, 2 failed, in 0.63 seconds ==============
+DO *NOT* COMMIT!

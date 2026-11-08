@@ -1,0 +1,122 @@
+{
+  "instance_id": "670671cd9740",
+  "code": "def _rename_index_sql(self, model, old_name, new_name):\n    return self.sql_rename_index % {\n        \"table\": self.quote_name(model._meta.db_table),\n        \"old_name\": self.quote_name(old_name),\n        \"new_name\": self.quote_name(new_name),\n    }",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "670671cd9740_3871",
+      "score": 0.4348900318145752,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.remove_sql(self, model, schema_editor, **kwargs)` builds and returns the SQL needed to drop this index from a database table by delegating to `schema_editor._delete_index_sql(model, self.name, **kwargs)`. It requires a model object and a schema editor, uses the index’s own `name` as the identifier to remove, and forwards any extra keyword options to the schema editor backend; it does not execute SQL itself, so its effect is limited to producing the backend-specific drop-index SQL representation.",
+      "signature": "Index.remove_sql(self, model, schema_editor, **kwargs)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 2,
+      "source_code": "def remove_sql(self, model, schema_editor, **kwargs):\n        return schema_editor._delete_index_sql(model, self.name, **kwargs)"
+    },
+    {
+      "api_id": "670671cd9740_6810",
+      "score": 0.32696130871772766,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Strip quotes off of quoted table names to make them safe for use in index\nnames, sequence names, etc. For example '\"USER\".\"TABLE\"' (an Oracle naming\nscheme) becomes 'USER\".\"TABLE'.",
+      "signature": "def strip_quotes(table_name)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/utils.py",
+      "frequency": 5,
+      "source_code": "def strip_quotes(table_name):\n    \"\"\"\n    Strip quotes off of quoted table names to make them safe for use in index\n    names, sequence names, etc. For example '\"USER\".\"TABLE\"' (an Oracle naming\n    scheme) becomes 'USER\".\"TABLE'.\n    \"\"\"\n    has_quotes = table_name.startswith('\"') and table_name.endswith('\"')\n    return table_name[1:-1] if has_quotes else table_name"
+    },
+    {
+      "api_id": "670671cd9740_6756",
+      "score": 0.2850726842880249,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `IndexName` object for naming database indexes by storing a `suffix` and a `create_index_name` strategy/callback, then delegating to the parent initializer with `table` and `columns` to complete base setup. Inputs are the target `table`, indexed `columns`, a `suffix` used in name construction, and `create_index_name` (likely a function or flag controlling name generation). The constructor’s direct side effects are setting two instance attributes (`self.suffix`, `self.create_index_name`) and invoking `super().__init__(table, columns)`; it returns no value and performs no visible validation in this method.",
+      "signature": "IndexName.__init__(self, table, columns, suffix, create_index_name)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/ddl_references.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table, columns, suffix, create_index_name):\n        self.suffix = suffix\n        self.create_index_name = create_index_name\n        super().__init__(table, columns)"
+    },
+    {
+      "api_id": "670671cd9740_3859",
+      "score": 0.2654634118080139,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.name` stores the index’s human-readable name as a string, primarily for identification/metadata purposes. It takes an input `name` and assigns it to `self.name`, but normalizes falsy values (e.g., `None`, empty-like values) to an empty string via `name or \"\"`. The effect is an in-place object state update with no returned value, and a key constraint is that `self.name` is guaranteed to be a string-like non-`None` value after assignment.",
+      "signature": "Index.name",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 8,
+      "source_code": "self.name = name or \"\""
+    },
+    {
+      "api_id": "670671cd9740_6807",
+      "score": 0.25977879762649536,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Shorten an SQL identifier to a repeatable mangled version with the given\nlength.\n\nIf a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\ntruncate the table portion only.",
+      "signature": "def truncate_name(identifier, length = None, hash_len = 4)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/utils.py",
+      "frequency": 2,
+      "source_code": "def truncate_name(identifier, length=None, hash_len=4):\n    \"\"\"\n    Shorten an SQL identifier to a repeatable mangled version with the given\n    length.\n\n    If a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\n    truncate the table portion only.\n    \"\"\"\n    namespace, name = split_identifier(identifier)\n\n    if length is None or len(name) <= length:\n        return identifier\n\n    digest = names_digest(name, length=hash_len)\n    return \"%s%s%s\" % (\n        '%s\".\"' % namespace if namespace else \"\",\n        name[: length - hash_len],\n        digest,\n    )"
+    },
+    {
+      "api_id": "670671cd9740_6806",
+      "score": 0.25178807973861694,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split an SQL identifier into a two element tuple of (namespace, name).\n\nThe identifier could be a table, column, or sequence name might be prefixed\nby a namespace.",
+      "signature": "def split_identifier(identifier)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/utils.py",
+      "frequency": 4,
+      "source_code": "def split_identifier(identifier):\n    \"\"\"\n    Split an SQL identifier into a two element tuple of (namespace, name).\n\n    The identifier could be a table, column, or sequence name might be prefixed\n    by a namespace.\n    \"\"\"\n    try:\n        namespace, name = identifier.split('\".\"')\n    except ValueError:\n        namespace, name = \"\", identifier\n    return namespace.strip('\"'), name.strip('\"')"
+    },
+    {
+      "api_id": "670671cd9740_3865",
+      "score": 0.2194022536277771,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the fixed string suffix used for index-related identifiers, namely `\"idx\"`. It takes no inputs, produces no side effects, and always yields the same constant value.",
+      "signature": "Index.suffix",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 5,
+      "source_code": "suffix = \"idx\""
+    },
+    {
+      "api_id": "670671cd9740_5276",
+      "score": 0.20539706945419312,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return an alias for the 'join', either reusing an existing alias for\nthat join or creating a new one. 'join' is either a base_table_class or\njoin_class.\n\nThe 'reuse' parameter can be either None which means all joins are\nreusable, or it can be a set containing the aliases that can be reused.\n\nThe 'reuse_with_filtered_relation' parameter is used when computing\nFilteredRelation instances.\n\nA join is always created as LOUTER if the lhs alias is LOUTER to make\nsure chains like t1 LOUTER t2 INNER t3 aren't generated. All new\njoins are created as LOUTER if the join is nullable.",
+      "signature": "Query.join(self, join, reuse = None, reuse_with_filtered_relation = False)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def join(self, join, reuse=None, reuse_with_filtered_relation=False):\n        \"\"\"\n        Return an alias for the 'join', either reusing an existing alias for\n        that join or creating a new one. 'join' is either a base_table_class or\n        join_class.\n\n        The 'reuse' parameter can be either None which means all joins are\n        reusable, or it can be a set containing the aliases that can be reused.\n\n        The 'reuse_with_filtered_relation' parameter is used when computing\n        FilteredRelation instances.\n\n        A join is always created as LOUTER if the lhs alias is LOUTER to make\n        sure chains like t1 LOUTER t2 INNER t3 aren't generated. All new\n        joins are created as LOUTER if the join is nullable.\n        \"\"\"\n        if reuse_with_filtered_relation and reuse:\n            reuse_aliases = [\n                a for a, j in self.alias_map.items() if a in reuse and j.equals(join)\n            ]\n        else:\n            reuse_aliases = [\n                a\n                for a, j in self.alias_map.items()\n                if (reuse is None or a in reuse) and j == join\n            ]\n        if reuse_aliases:\n            if join.table_alias in reuse_aliases:\n                reuse_alias = join.table_alias\n            else:\n                # Reuse the most recent alias of the joined table\n                # (a many-to-many relation may be joined multiple times).\n                reuse_alias = reuse_aliases[-1]\n            self.ref_alias(reuse_alias)\n            return reuse_alias\n\n        # No reuse is possible, so we need a new alias.\n        alias, _ = self.table_alias(\n            join.table_name, create=True, filtered_relation=join.filtered_relation\n        )\n        if join.join_type:\n            if self.alias_map[join.parent_alias].join_type == LOUTER or join.nullable:\n                join_type = LOUTER\n            else:\n                join_type = INNER\n            join.join_type = join_type\n        join.table_alias = alias\n        self.alias_map[alias] = join\n        return alias"
+    },
+    {
+      "api_id": "670671cd9740_3870",
+      "score": 0.20427751541137695,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.create_sql()` builds and returns the backend-specific SQL object needed to create a database index for a Django model via `schema_editor`, choosing between expression-based and field-based indexes: it resolves `self.include` field names to column names, computes any partial-index condition SQL, and if `self.expressions` is set wraps each expression as an `IndexExpression`, applies backend wrapper classes, and resolves them against a `Query(model, alias_cols=False)` (with `fields`/`col_suffixes` unset); otherwise it resolves `self.fields_orders` to model fields and sets per-column ordering suffixes only if the backend supports index column ordering (empty suffixes otherwise). It then delegates to `schema_editor._create_index_sql(...)` with model, index name, optional `using`, tablespace, opclasses, condition, include columns, expressions/fields, and passthrough `**kwargs`, producing SQL without directly executing it; it depends on valid model field names and backend feature flags.",
+      "signature": "Index.create_sql(self, model, schema_editor, using = '', **kwargs)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 4,
+      "source_code": "def create_sql(self, model, schema_editor, using=\"\", **kwargs):\n        include = [\n            model._meta.get_field(field_name).column for field_name in self.include\n        ]\n        condition = self._get_condition_sql(model, schema_editor)\n        if self.expressions:\n            index_expressions = []\n            for expression in self.expressions:\n                index_expression = IndexExpression(expression)\n                index_expression.set_wrapper_classes(schema_editor.connection)\n                index_expressions.append(index_expression)\n            expressions = ExpressionList(*index_expressions).resolve_expression(\n                Query(model, alias_cols=False),\n            )\n            fields = None\n            col_suffixes = None\n        else:\n            fields = [\n                model._meta.get_field(field_name)\n                for field_name, _ in self.fields_orders\n            ]\n            if schema_editor.connection.features.supports_index_column_ordering:\n                col_suffixes = [order[1] for order in self.fields_orders]\n            else:\n                col_suffixes = [\"\"] * len(self.fields_orders)\n            expressions = None\n        return schema_editor._create_index_sql(\n            model,\n            fields=fields,\n            name=self.name,\n            using=using,\n            db_tablespace=self.db_tablespace,\n            col_suffixes=col_suffixes,\n            opclasses=self.opclasses,\n            condition=condition,\n            include=include,\n            expressions=expressions,\n            **kwargs,\n        )"
+    },
+    {
+      "api_id": "670671cd9740_7133",
+      "score": 0.19824424386024475,
+      "matched_api_need": "def _rename_index_sql(self, model, old_name, new_name)\n\\\"\\\"\\\"Generate SQL statement to rename an index.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate SQL statement for renaming an index.\nThis method generates an SQL statement for renaming an index in the database.\\n\\n\\nParameters:\\n\\n\\nmodel : Model\\nThe model associated with the index to be renamed.\\nold_name : str\\nThe name of the old index.\\nnew_name : str\\nThe new name for the index.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the SQL suffix used to support `ON CONFLICT` behavior for insert operations, but this base implementation always returns an empty string. It accepts the inserted `fields`, the conflict handling mode `on_conflict`, the columns to update in `update_fields`, and the conflict target columns in `unique_fields`, but ignores all of them and produces no SQL or side effects.",
+      "signature": "BaseDatabaseOperations.on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):\n        return \"\""
+    }
+  ]
+}

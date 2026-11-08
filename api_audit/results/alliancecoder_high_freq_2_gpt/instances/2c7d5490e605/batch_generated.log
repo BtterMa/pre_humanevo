@@ -1,0 +1,384 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/runs/1792820186402648148_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_date_format_log _____________________________
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/testing/logging/test_reporting.py:1281: in test_date_format_log
+    result.stdout.re_match_lines([r"^[0-9-]{10} [0-9:]{8}; WARNING; text"])
+E   Failed:  nomatch: '^[0-9-]{10} [0-9:]{8}; WARNING; text'
+E        and: '============================= test session starts =============================='
+E        and: 'platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0'
+E        and: 'rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_log0'
+E        and: 'configfile: tox.ini'
+E        and: 'collected 1 item'
+E        and: ''
+E        and: 'test_date_format_log.py F                                                [100%]'
+E        and: ''
+E        and: '=================================== FAILURES ==================================='
+E        and: '___________________________________ test_foo ___________________________________'
+E        and: ''
+E        and: '    def test_foo():'
+E        and: ">       logger.warning('text')"
+E        and: ''
+E        and: 'test_date_format_log.py:6: '
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning'
+E        and: '    self._log(WARNING, msg, args, **kwargs)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log'
+E        and: '    self.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle'
+E        and: '    self.callHandlers(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers'
+E        and: '    hdlr.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle'
+E        and: '    self.emit(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit'
+E        and: '    super().emit(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit'
+E        and: '    self.handleError(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit'
+E        and: '    msg = self.format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format'
+E        and: '    return fmt.format(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format'
+E        and: '    return super().format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format'
+E        and: '    record.asctime = self.formatTime(record, self.datefmt)'
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: ''
+E        and: 'self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a91533f40>'
+E        and: 'record = <LogRecord: test_date_format_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_log0/test_date_format_log.py, 6, "text">'
+E        and: "datefmt = '%Y-%m-%d %H:%M:%S'"
+E        and: ''
+E        and: '    def formatTime(self, record: LogRecord, datefmt=None) -> str:'
+E        and: '        ct = self.converter(record.created)'
+E        and: '        if datefmt:'
+E        and: '>           return time.strftime(datefmt, ct)'
+E        and: "E           NameError: name 'time' is not defined"
+E        and: ''
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError'
+E        and: '=========================== short test summary info ============================'
+E        and: "FAILED test_date_format_log.py::test_foo - NameError: name 'time' is not defined"
+E        and: '============================== 1 failed in 0.39s ==============================='
+E   remains unmatched: '^[0-9-]{10} [0-9:]{8}; WARNING; text'
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_log.py F                                                [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+>       logger.warning('text')
+
+test_date_format_log.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning
+    self._log(WARNING, msg, args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log
+    self.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle
+    self.callHandlers(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers
+    hdlr.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle
+    self.emit(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit
+    super().emit(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit
+    self.handleError(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit
+    msg = self.format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format
+    return fmt.format(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format
+    return super().format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format
+    record.asctime = self.formatTime(record, self.datefmt)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a91533f40>
+record = <LogRecord: test_date_format_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_log0/test_date_format_log.py, 6, "text">
+datefmt = '%Y-%m-%d %H:%M:%S'
+
+    def formatTime(self, record: LogRecord, datefmt=None) -> str:
+        ct = self.converter(record.created)
+        if datefmt:
+>           return time.strftime(datefmt, ct)
+E           NameError: name 'time' is not defined
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError
+=========================== short test summary info ============================
+FAILED test_date_format_log.py::test_foo - NameError: name 'time' is not defined
+============================== 1 failed in 0.39s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_log:test_date_format_log.py:6 text
+________________________ test_date_format_percentf_log _________________________
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/testing/logging/test_reporting.py:1306: in test_date_format_percentf_log
+    result.stdout.re_match_lines([r"^[0-9-]{10} [0-9:]{8}.[0-9]{6}; WARNING; text"])
+E   Failed:  nomatch: '^[0-9-]{10} [0-9:]{8}.[0-9]{6}; WARNING; text'
+E        and: '============================= test session starts =============================='
+E        and: 'platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0'
+E        and: 'rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_log0'
+E        and: 'configfile: tox.ini'
+E        and: 'collected 1 item'
+E        and: ''
+E        and: 'test_date_format_percentf_log.py F                                       [100%]'
+E        and: ''
+E        and: '=================================== FAILURES ==================================='
+E        and: '___________________________________ test_foo ___________________________________'
+E        and: ''
+E        and: '    def test_foo():'
+E        and: ">       logger.warning('text')"
+E        and: ''
+E        and: 'test_date_format_percentf_log.py:6: '
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning'
+E        and: '    self._log(WARNING, msg, args, **kwargs)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log'
+E        and: '    self.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle'
+E        and: '    self.callHandlers(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers'
+E        and: '    hdlr.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle'
+E        and: '    self.emit(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit'
+E        and: '    super().emit(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit'
+E        and: '    self.handleError(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit'
+E        and: '    msg = self.format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format'
+E        and: '    return fmt.format(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format'
+E        and: '    return super().format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format'
+E        and: '    record.asctime = self.formatTime(record, self.datefmt)'
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: ''
+E        and: 'self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a9189a9d0>'
+E        and: 'record = <LogRecord: test_date_format_percentf_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_log0/test_date_format_percentf_log.py, 6, "text">'
+E        and: "datefmt = '%Y-%m-%d %H:%M:%S.%f'"
+E        and: ''
+E        and: '    def formatTime(self, record: LogRecord, datefmt=None) -> str:'
+E        and: '        ct = self.converter(record.created)'
+E        and: '        if datefmt:'
+E        and: '>           return time.strftime(datefmt, ct)'
+E        and: "E           NameError: name 'time' is not defined"
+E        and: ''
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError'
+E        and: '=========================== short test summary info ============================'
+E        and: "FAILED test_date_format_percentf_log.py::test_foo - NameError: name 'time' is..."
+E        and: '============================== 1 failed in 0.37s ==============================='
+E   remains unmatched: '^[0-9-]{10} [0-9:]{8}.[0-9]{6}; WARNING; text'
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_percentf_log.py F                                       [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+>       logger.warning('text')
+
+test_date_format_percentf_log.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning
+    self._log(WARNING, msg, args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log
+    self.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle
+    self.callHandlers(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers
+    hdlr.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle
+    self.emit(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit
+    super().emit(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit
+    self.handleError(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit
+    msg = self.format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format
+    return fmt.format(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format
+    return super().format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format
+    record.asctime = self.formatTime(record, self.datefmt)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a9189a9d0>
+record = <LogRecord: test_date_format_percentf_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_log0/test_date_format_percentf_log.py, 6, "text">
+datefmt = '%Y-%m-%d %H:%M:%S.%f'
+
+    def formatTime(self, record: LogRecord, datefmt=None) -> str:
+        ct = self.converter(record.created)
+        if datefmt:
+>           return time.strftime(datefmt, ct)
+E           NameError: name 'time' is not defined
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError
+=========================== short test summary info ============================
+FAILED test_date_format_percentf_log.py::test_foo - NameError: name 'time' is...
+============================== 1 failed in 0.37s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_percentf_log:test_date_format_percentf_log.py:6 text
+_______________________ test_date_format_percentf_tz_log _______________________
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/testing/logging/test_reporting.py:1331: in test_date_format_percentf_tz_log
+    result.stdout.re_match_lines(
+E   Failed:  nomatch: '^[0-9-]{10} [0-9:]{8}.[0-9]{6}[+-][0-9\\.]+; WARNING; text'
+E        and: '============================= test session starts =============================='
+E        and: 'platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0'
+E        and: 'rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_tz_log0'
+E        and: 'configfile: tox.ini'
+E        and: 'collected 1 item'
+E        and: ''
+E        and: 'test_date_format_percentf_tz_log.py F                                    [100%]'
+E        and: ''
+E        and: '=================================== FAILURES ==================================='
+E        and: '___________________________________ test_foo ___________________________________'
+E        and: ''
+E        and: '    def test_foo():'
+E        and: ">       logger.warning('text')"
+E        and: ''
+E        and: 'test_date_format_percentf_tz_log.py:6: '
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning'
+E        and: '    self._log(WARNING, msg, args, **kwargs)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log'
+E        and: '    self.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle'
+E        and: '    self.callHandlers(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers'
+E        and: '    hdlr.handle(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle'
+E        and: '    self.emit(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit'
+E        and: '    super().emit(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit'
+E        and: '    self.handleError(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit'
+E        and: '    msg = self.format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format'
+E        and: '    return fmt.format(record)'
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format'
+E        and: '    return super().format(record)'
+E        and: '/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format'
+E        and: '    record.asctime = self.formatTime(record, self.datefmt)'
+E        and: '_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ '
+E        and: ''
+E        and: 'self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a9149a490>'
+E        and: 'record = <LogRecord: test_date_format_percentf_tz_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_tz_log0/test_date_format_percentf_tz_log.py, 6, "text">'
+E        and: "datefmt = '%Y-%m-%d %H:%M:%S.%f%z'"
+E        and: ''
+E        and: '    def formatTime(self, record: LogRecord, datefmt=None) -> str:'
+E        and: '        ct = self.converter(record.created)'
+E        and: '        if datefmt:'
+E        and: '>           return time.strftime(datefmt, ct)'
+E        and: "E           NameError: name 'time' is not defined"
+E        and: ''
+E        and: '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError'
+E        and: '=========================== short test summary info ============================'
+E        and: "FAILED test_date_format_percentf_tz_log.py::test_foo - NameError: name 'time'..."
+E        and: '============================== 1 failed in 0.39s ==============================='
+E   remains unmatched: '^[0-9-]{10} [0-9:]{8}.[0-9]{6}[+-][0-9\\.]+; WARNING; text'
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_tz_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_percentf_tz_log.py F                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+>       logger.warning('text')
+
+test_date_format_percentf_tz_log.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1458: in warning
+    self._log(WARNING, msg, args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1589: in _log
+    self.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1599: in handle
+    self.callHandlers(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1661: in callHandlers
+    hdlr.handle(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:952: in handle
+    self.emit(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:371: in emit
+    super().emit(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1091: in emit
+    self.handleError(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:1083: in emit
+    msg = self.format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:927: in format
+    return fmt.format(record)
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:135: in format
+    return super().format(record)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/logging/__init__.py:665: in format
+    record.asctime = self.formatTime(record, self.datefmt)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_pytest.logging.ColoredLevelFormatter object at 0x7a2a9149a490>
+record = <LogRecord: test_date_format_percentf_tz_log, 30, /tmp/pytest-of-betterman/pytest-9/test_date_format_percentf_tz_log0/test_date_format_percentf_tz_log.py, 6, "text">
+datefmt = '%Y-%m-%d %H:%M:%S.%f%z'
+
+    def formatTime(self, record: LogRecord, datefmt=None) -> str:
+        ct = self.converter(record.created)
+        if datefmt:
+>           return time.strftime(datefmt, ct)
+E           NameError: name 'time' is not defined
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313/src/_pytest/logging.py:69: NameError
+=========================== short test summary info ============================
+FAILED test_date_format_percentf_tz_log.py::test_foo - NameError: name 'time'...
+============================== 1 failed in 0.39s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_percentf_tz_log:test_date_format_percentf_tz_log.py:6 text
+==================================== PASSES ====================================
+_________________________ test_without_date_format_log _________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-9/test_without_date_format_log0
+collected 1 item
+
+test_without_date_format_log.py F                                        [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        logger.warning('text')
+>       assert False
+E       assert False
+
+test_without_date_format_log.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  test_without_date_format_log:test_without_date_format_log.py:6 text
+=========================== short test summary info ============================
+FAILED test_without_date_format_log.py::test_foo - assert False
+============================== 1 failed in 0.05s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_without_date_format_log:test_without_date_format_log.py:6 text
+=========================== short test summary info ============================
+PASSED testing/logging/test_reporting.py::test_without_date_format_log
+FAILED testing/logging/test_reporting.py::test_date_format_log - Failed:  nom...
+FAILED testing/logging/test_reporting.py::test_date_format_percentf_log - Fai...
+FAILED testing/logging/test_reporting.py::test_date_format_percentf_tz_log - ...
+3 failed, 1 passed, 43 deselected in 1.58s

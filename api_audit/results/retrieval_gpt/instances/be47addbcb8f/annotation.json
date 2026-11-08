@@ -1,0 +1,372 @@
+{
+  "instance_id": "be47addbcb8f",
+  "generation_line": 158,
+  "repo": "mwaskom/seaborn",
+  "base_commit": "bf4695466d742f301f361b8d0c8168c5c4bdf889",
+  "function_name": "def _get_support(self, data: DataFrame, orient: str) -> ndarray",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 31,
+  "generated_target_calls": 31,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "root_cause": "手写固定/近似带宽计算代替 KDE 拟合接口，忽略拟合协方差与带宽调整，支持区间错误。",
+      "api": "KDE._fit",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "bandwidth_api_only 修复 cut 失败，剩 gridsize=None；补齐无网格分支后相同27项测试通过；见 bandwidth_and_no_grid。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/generated.py",
+          "line": 1,
+          "text": "def _get_support(self, data: DataFrame, orient: str) -> ndarray:"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/contract_evidence.json",
+      "failed_tests": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - assert -4.7909371..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    {
+      "category": "missing_gridsize_none_branch",
+      "description": "gridsize=None 应直接返回原始支持点，生成代码尝试 int(None)。"
+    }
+  ],
+  "review_note": "手写固定/近似带宽计算代替 KDE 拟合接口，忽略拟合协方差与带宽调整，支持区间错误。",
+  "limitations": [],
+  "execution_evidence": "instances/be47addbcb8f/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 4.092,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_gold.log",
+      "target_calls": 31,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "27 passed, 18 warnings in 2.89s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.783,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_generated.log",
+      "target_calls": 31,
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - assert -4.7909371..."
+      ],
+      "test_summary_lines": [
+        "2 failed, 25 passed, 18 warnings in 2.69s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "bandwidth_api_only": {
+      "returncode": 1,
+      "seconds": 3.53,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_launch_bandwidth_api_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_launch_bandwidth_api_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_bandwidth_api_only.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError..."
+      ],
+      "test_summary_lines": [
+        "1 failed, 32 passed, 21 deselected in 2.74s"
+      ],
+      "log_exists": true
+    },
+    "bandwidth_and_no_grid": {
+      "returncode": 0,
+      "seconds": 2.511,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_launch_bandwidth_and_no_grid.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_launch_bandwidth_and_no_grid.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_bandwidth_and_no_grid.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "33 passed, 21 deselected in 1.70s"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/be47addbcb8f/batch_meta.json"
+  }
+}

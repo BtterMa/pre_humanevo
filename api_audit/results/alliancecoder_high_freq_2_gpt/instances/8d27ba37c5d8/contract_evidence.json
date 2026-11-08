@@ -1,0 +1,132 @@
+{
+  "base_commit": "398783521383e7f0d9897da679e8c12061024f30",
+  "commit_sha": "8d69d0774066ea73f9ff16b14db75caffd74ef4a",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "fail",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/outcomes.py",
+          "relative_path": "src/_pytest/outcomes.py",
+          "line": 180,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def fail(\n    reason: str = \"\", pytrace: bool = True, msg: Optional[str] = None"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/test_skipping.py",
+          "relative_path": "testing/test_skipping.py",
+          "line": 1093,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def fail():\n            assert 0"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/test_terminal.py",
+          "relative_path": "testing/test_terminal.py",
+          "line": 191,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                fail = False\n\n                def test_p1(self):\n                    if self.fail: assert 0\n                \"\"\",\n                \"tests/test_p2\": \"\"\"\n            from test_p1 import BaseTests\n\n            class TestMore(BaseTests): pass\n                \"\"\",\n                \"tests/test_p3.py\": \"\"\"\n            from test_p1 import BaseTests\n\n            BaseTests.fail = True\n\n            class TestMore(BaseTests): pass\n        \"\"\",\n            }\n        )\n        result = pytester.runpytest(\"tests/test_p2.py\", \"--rootdir=tests\")\n        result.stdout.fnmatch_lines([\"tests/test_p2.py .*\", \"=* 1 passed in *\"])\n\n        result = pytester.runpytest(\"-vv\", \"-rA\", \"tests/test_p2.py\", \"--rootdir=tests\")\n        result.stdout.fnmatch_lines(\n            [\n                \"tests/test_p2.py::TestMore::test_p1 <- test_p1.py PASSED *\",\n                \"*= short test summary info =*\",\n                \"PASSED tests/test_p2.py::TestMore::test_p1\",\n            ]\n        )\n        result = pytester.runpytest(\"-vv\", \"-rA\", \"tests/test_p3.py\", \"--rootdir=tests\")\n        result.stdout.fnmatch_lines(\n            [\n                \"tests/test_p3.py::TestMore::test_p1 <- test_p1.py FAILED *\",\n                \"*_ TestMore.test_p1 _*\",\n                \"    def test_p1(self):\",\n                \">       if self.fail: assert 0\",\n                \"E       assert 0\",\n                \"\",\n                \"tests/test_p1.py:5: AssertionError\",\n                \"*= short test summary info =*\",\n                \"FAILED tests/test_p3.py::TestMore::test_p1 - assert 0\",\n                \"*= 1 failed in *\",\n            ]\n        )"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/test_terminal.py",
+          "relative_path": "testing/test_terminal.py",
+          "line": 1161,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def fail():\n            assert 0\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/python/fixtures.py",
+          "relative_path": "testing/python/fixtures.py",
+          "line": 1332,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            def fail(missing):\n                return\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/code/test_excinfo.py",
+          "relative_path": "testing/code/test_excinfo.py",
+          "line": 271,
+          "qualified_name": "TestTraceback_f_g_h.test_traceback_messy_recursion.fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def fail():\n            raise ValueError(\"\")\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/code/test_excinfo.py",
+          "relative_path": "testing/code/test_excinfo.py",
+          "line": 274,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        fail = log(log(fail))\n\n        excinfo = pytest.raises(ValueError, fail)\n        assert excinfo.traceback.recursionindex() is None\n\n    def test_traceback_getcrashentry(self):\n        def i():\n            __tracebackhide__ = True\n            raise ValueError\n\n        def h():\n            i()\n\n        def g():\n            __tracebackhide__ = True\n            h()\n\n        def f():\n            g()\n\n        excinfo = pytest.raises(ValueError, f)\n        tb = excinfo.traceback\n        entry = tb.getcrashentry()\n        co = _pytest._code.Code.from_function(h)\n        assert entry.frame.code.path == co.path\n        assert entry.lineno == co.firstlineno + 1\n        assert entry.frame.code.name == \"h\"\n\n    def test_traceback_getcrashentry_empty(self):\n        def g():\n            __tracebackhide__ = True\n            raise ValueError\n\n        def f():\n            __tracebackhide__ = True\n            g()\n\n        excinfo = pytest.raises(ValueError, f)\n        tb = excinfo.traceback\n        entry = tb.getcrashentry()\n        co = _pytest._code.Code.from_function(g)\n        assert entry.frame.code.path == co.path\n        assert entry.lineno == co.firstlineno + 2\n        assert entry.frame.code.name == \"g\"\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/testing/code/test_excinfo.py",
+          "relative_path": "testing/code/test_excinfo.py",
+          "line": 1316,
+          "qualified_name": "fail",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            def fail():\n                return 0 / 0"
+        }
+      ]
+    },
+    {
+      "symbol": "UsageError",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/config/exceptions.py",
+          "relative_path": "src/_pytest/config/exceptions.py",
+          "line": 5,
+          "qualified_name": "UsageError",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class UsageError(Exception):\n    \"\"\"Error in pytest usage or invocation.\"\"\"\n\n\nclass PrintHelp(Exception):\n    \"\"\"Raised when pytest should print its help to skip the rest of the\n    argument parsing and validation.\"\"\"",
+          "constructors": []
+        }
+      ]
+    },
+    {
+      "symbol": "KEYWORD_MSG_ARG",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/deprecated.py",
+          "relative_path": "src/_pytest/deprecated.py",
+          "line": 109,
+          "qualified_name": "KEYWORD_MSG_ARG",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "KEYWORD_MSG_ARG = UnformattedWarning(\n    PytestDeprecationWarning,\n    \"pytest.{func}(msg=...) is now deprecated, use pytest.{func}(reason=...) instead\",\n)\n\n# You want to make some `__init__` or function \"private\".\n#\n#   def my_private_function(some, args):\n#       ...\n#\n# Do this:\n#\n#   def my_private_function(some, args, *, _ispytest: bool = False):\n#       check_ispytest(_ispytest)\n#       ...\n#\n# Change all internal/allowed calls to\n#\n#   my_private_function(some, args, _ispytest=True)\n#\n# All other calls will get the default _ispytest=False and trigger\n# the warning (possibly error in the future).\n\n\ndef check_ispytest(ispytest: bool) -> None:\n    if not ispytest:\n        warn(PRIVATE, stacklevel=3)"
+        }
+      ]
+    },
+    {
+      "symbol": "UnformattedWarning",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/warning_types.py",
+          "relative_path": "src/_pytest/warning_types.py",
+          "line": 120,
+          "qualified_name": "UnformattedWarning",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class UnformattedWarning(Generic[_W]):\n    \"\"\"A warning meant to be formatted during runtime.\n\n    This is used to hold warnings that need to format their message at runtime,\n    as opposed to a direct message.\n    \"\"\"\n\n    category = attr.ib(type=Type[\"_W\"])\n    template = attr.ib(type=str)\n\n    def format(self, **kwargs: Any) -> _W:\n        \"\"\"Return an instance of the warning category, formatted with given kwargs.\"\"\"\n        return self.category(self.template.format(**kwargs))",
+          "constructors": []
+        }
+      ]
+    }
+  ]
+}

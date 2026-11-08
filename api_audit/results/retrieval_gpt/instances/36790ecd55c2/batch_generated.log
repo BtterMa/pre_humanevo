@@ -1,0 +1,100 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/36790ecd55c2/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/36790ecd55c2/batch_source/sympy-68a011f75ec8a2c2edb2f3ee7de2349af0b0d567
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4.4, pluggy-1.6.0 -- /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python
+cachedir: .pytest_cache
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/36790ecd55c2/batch_source/sympy-68a011f75ec8a2c2edb2f3ee7de2349af0b0d567
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+sympy/physics/continuum_mechanics/tests/test_cable.py::test_cable FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_cable __________________________________
+
+    def test_cable():
+        c = Cable(('A', 0, 10), ('B', 10, 10))
+        assert c.supports == {'A': [0, 10], 'B': [10, 10]}
+        assert c.left_support == [0, 10]
+        assert c.right_support == [10, 10]
+        assert c.loads == {'distributed': {}, 'point_load': {}}
+        assert c.loads_position == {}
+        assert c.length == 0
+        assert c.reaction_loads == {Symbol("R_A_x"): 0, Symbol("R_A_y"): 0, Symbol("R_B_x"): 0, Symbol("R_B_y"): 0}
+    
+        # tests for change_support method
+        c.change_support('A', ('C', 12, 3))
+        assert c.supports == {'B': [10, 10], 'C': [12, 3]}
+        assert c.left_support == [10, 10]
+        assert c.right_support == [12, 3]
+        assert c.reaction_loads == {Symbol("R_B_x"): 0, Symbol("R_B_y"): 0, Symbol("R_C_x"): 0, Symbol("R_C_y"): 0}
+    
+        c.change_support('C', ('A', 0, 10))
+    
+        # tests for apply_load method for point loads
+        c.apply_load(-1, ('X', 2, 5, 3, 30))
+        c.apply_load(-1, ('Y', 5, 8, 5, 60))
+>       assert c.loads == {'distributed': {}, 'point_load': {'X': [3, 30], 'Y': [5, 60]}}
+E       AssertionError: assert {'distributed...int_load': {}} == {'distributed...'Y': [5, 60]}}
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'point_load': {}} != {'point_load': {'X': [3, 30], 'Y': [5, 60]}}
+E         Full diff:
+E         - {'distributed': {}, 'point_load': {'X': [3, 30], 'Y': [5, 60]}}
+E         + {'distributed': {}, 'point_load': {}}
+
+sympy/physics/continuum_mechanics/tests/test_cable.py:26: AssertionError
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    family = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    size = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    name = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    value = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    families = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    point_sizes = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    property = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self._parser.parseString(pattern)
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    self._parser.resetCache()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/physics/continuum_mechanics/tests/test_cable.py::test_cable - As...
+======================== 1 failed, 17 warnings in 0.70s ========================

@@ -1,0 +1,22 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "nilradical_mod_p",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/284de502c984/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py",
+          "relative_path": "sympy/polys/numberfields/basis.py",
+          "line": 37,
+          "qualified_name": "nilradical_mod_p",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def nilradical_mod_p(H, p, q=None):\n    r\"\"\"\n    Compute the nilradical mod *p* for a given order *H*, and prime *p*.\n\n    Explanation\n    ===========\n\n    This is the ideal $I$ in $H/pH$ consisting of all elements some positive\n    power of which is zero in this quotient ring, i.e. is a multiple of *p*.\n\n    Parameters\n    ==========\n\n    H : :py:class:`~.Submodule`\n        The given order.\n    p : int\n        The rational prime.\n    q : int, optional\n        If known, the smallest power of *p* that is $>=$ the dimension of *H*.\n        If not provided, we compute it here.\n\n    Returns\n    =======\n\n    :py:class:`~.Module` representing the nilradical mod *p* in *H*.\n\n    References\n    ==========\n\n    .. [1] Cohen, H. *A Course in Computational Algebraic Number Theory*.\n    (See Lemma 6.1.6.)\n\n    \"\"\"\n    n = H.n\n    if q is None:\n        q = p\n        while q < n:\n            q *= p\n    phi = ModuleEndomorphism(H, lambda x: x**q)\n    return phi.kernel(modulus=p)\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "base_commit": "c80194d7a9bdace718a40147af6e2b5e45630d59",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "__truediv__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 792,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __truediv__(A, lamda):\n        \"\"\" Method for Scalar Divison\"\"\"\n        if isinstance(lamda, int):\n            lamda = DomainScalar(ZZ(lamda), ZZ)\n\n        if not isinstance(lamda, DomainScalar):\n            return NotImplemented\n\n        A, lamda = A.to_field().unify(lamda)\n        if lamda.element == lamda.domain.zero:\n            raise ZeroDivisionError\n        if lamda.element == lamda.domain.one:\n            return A.to_field()\n\n        return A.mul(1 / lamda.element)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/expr.py",
+          "relative_path": "sympy/core/expr.py",
+          "line": 261,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        denom = Pow(other, S.NegativeOne)\n        if self is S.One:\n            return denom\n        else:\n            return Mul(self, denom)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 1326,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(p1, p2):\n        ring = p1.ring\n\n        if not p2:\n            raise ZeroDivisionError(\"polynomial division\")\n        elif isinstance(p2, ring.dtype):\n            if p2.is_monomial:\n                return p1*(p2**(-1))\n            else:\n                return p1.quo(p2)\n        elif isinstance(p2, PolyElement):\n            if isinstance(ring.domain, PolynomialRing) and ring.domain.ring == p2.ring:\n                pass\n            elif isinstance(p2.ring.domain, PolynomialRing) and p2.ring.domain.ring == ring:\n                return p2.__rtruediv__(p1)\n            else:\n                return NotImplemented\n\n        try:\n            p2 = ring.domain_new(p2)\n        except CoercionFailed:\n            return NotImplemented\n        else:\n            return p1.quo_ground(p2)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 761,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.NaN:\n                return S.NaN\n            elif other is S.Infinity or other is S.NegativeInfinity:\n                return S.Zero\n        return AtomicExpr.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 1313,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and other != 0 and global_parameters.evaluate:\n            rhs, prec = other._as_mpf_op(self._prec)\n            return Float._new(mlib.mpf_div(self._mpf_, rhs, prec, rnd), prec)\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 1751,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if global_parameters.evaluate:\n            if isinstance(other, Integer):\n                if self.p and other.p == S.Zero:\n                    return S.ComplexInfinity\n                else:\n                    return Rational(self.p, self.q*other.p, igcd(self.p, other.p))\n            elif isinstance(other, Rational):\n                return Rational(self.p*other.q, self.q*other.p, igcd(self.p, other.p)*igcd(self.q, other.q))\n            elif isinstance(other, Float):\n                return self*(1/other)\n            else:\n                return Number.__truediv__(self, other)\n        return Number.__truediv__(self, other)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2897,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.Infinity or \\\n                other is S.NegativeInfinity or \\\n                    other is S.NaN:\n                return S.NaN\n            if other.is_extended_nonnegative:\n                return self\n            return S.NegativeInfinity\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3063,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Number) and global_parameters.evaluate:\n            if other is S.Infinity or \\\n                other is S.NegativeInfinity or \\\n                    other is S.NaN:\n                return S.NaN\n            if other.is_extended_nonnegative:\n                return self\n            return S.Infinity\n        return Number.__truediv__(self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3242,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        return self\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/polys/fields.py",
+          "relative_path": "sympy/polys/fields.py",
+          "line": 527,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(f, g):\n        \"\"\"Computes quotient of fractions ``f`` and ``g``. \"\"\"\n        field = f.field\n\n        if not g:\n            raise ZeroDivisionError\n        elif isinstance(g, field.dtype):\n            return f.new(f.numer*g.denom, f.denom*g.numer)\n        elif isinstance(g, field.ring.dtype):\n            return f.new(f.numer, f.denom*g)\n        else:\n            if isinstance(g, FracElement):\n                if isinstance(field.domain, FractionField) and field.domain.field == g.field:\n                    pass\n                elif isinstance(g.field.domain, FractionField) and g.field.domain.field == field:\n                    return g.__rtruediv__(f)\n                else:\n                    return NotImplemented\n            elif isinstance(g, PolyElement):\n                if isinstance(field.domain, PolynomialRing) and field.domain.ring == g.ring:\n                    pass\n                else:\n                    return g.__rtruediv__(f)\n\n        op, g_numer, g_denom = f._extract_ground(g)\n\n        if op == 1:\n            return f.new(f.numer, f.denom*g_numer)\n        elif not op:\n            return NotImplemented\n        else:\n            return f.new(f.numer*g_denom, f.denom*g_numer)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/sets/setexpr.py",
+          "relative_path": "sympy/sets/setexpr.py",
+          "line": 74,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        return _setexpr_apply_operation(set_div, self, other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a512db2741cd/batch_source/sympy-c80194d7a9bdace718a40147af6e2b5e45630d59/sympy/calculus/util.py",
+          "relative_path": "sympy/calculus/util.py",
+          "line": 1205,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __truediv__(self, other):\n        if isinstance(other, Expr):\n            if isinstance(other, AccumBounds):\n                if other.min.is_positive or other.max.is_negative:\n                    return self * AccumBounds(1/other.max, 1/other.min)\n\n                if (self.min.is_extended_nonpositive and self.max.is_extended_nonnegative and\n                    other.min.is_extended_nonpositive and other.max.is_extended_nonnegative):\n                    if self.min.is_zero and other.min.is_zero:\n                        return AccumBounds(0, oo)\n                    if self.max.is_zero and other.min.is_zero:\n                        return AccumBounds(-oo, 0)\n                    return AccumBounds(-oo, oo)\n\n                if self.max.is_extended_negative:\n                    if other.min.is_extended_negative:\n                        if other.max.is_zero:\n                            return AccumBounds(self.max / other.min, oo)\n                        if other.max.is_extended_positive:\n                            # the actual answer is a Union of AccumBounds,\n                            # Union(AccumBounds(-oo, self.max/other.max),\n                            #       AccumBounds(self.max/other.min, oo))\n                            return AccumBounds(-oo, oo)\n\n                    if other.min.is_zero and other.max.is_extended_positive:\n                        return AccumBounds(-oo, self.max / other.max)\n\n                if self.min.is_extended_positive:\n                    if other.min.is_extended_negative:\n                        if other.max.is_zero:\n                            return AccumBounds(-oo, self.min / other.min)\n                        if other.max.is_extended_positive:\n                            # the actual answer is a Union of AccumBounds,\n                            # Union(AccumBounds(-oo, self.min/other.min),\n                            #       AccumBounds(self.min/other.max, oo))\n                            return AccumBounds(-oo, oo)\n\n                    if other.min.is_zero and other.max.is_extended_positive:\n                        return AccumBounds(self.min / other.max, oo)\n\n            elif other.is_extended_real:\n                if other is S.Infinity or other is S.NegativeInfinity:\n                    if self == AccumBounds(-oo, oo):\n                        return AccumBounds(-oo, oo)\n                    if self.max is S.Infinity:"
+        }
+      ]
+    }
+  ]
+}

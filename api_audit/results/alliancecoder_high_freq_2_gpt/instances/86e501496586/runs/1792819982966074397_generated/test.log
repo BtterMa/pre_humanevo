@@ -1,0 +1,69 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/runs/1792819982966074397_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django'
+Importing application aggregation
+Found 4 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_unused_aliased_aggregate_pruned (aggregation.tests.AggregateAnnotationPruningTests) ... ok
+test_non_aggregate_annotation_pruned (aggregation.tests.AggregateAnnotationPruningTests) ... ok
+test_unreferenced_aggregate_annotation_pruned (aggregation.tests.AggregateAnnotationPruningTests) ... ERROR
+test_referenced_aggregate_annotation_kept (aggregation.tests.AggregateAnnotationPruningTests) ... ERROR
+
+======================================================================
+ERROR: test_unreferenced_aggregate_annotation_pruned (aggregation.tests.AggregateAnnotationPruningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/tests/aggregation/tests.py", line 2111, in test_unreferenced_aggregate_annotation_pruned
+    Book.objects.annotate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/query.py", line 625, in count
+    return self.query.get_count(using=self.db)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/sql/query.py", line 576, in get_count
+    return obj.get_aggregation(using, ["__count"])["__count"]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/sql/query.py", line 502, in get_aggregation
+    annotation_mask |= inner_query.annotations[name].get_refs()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/expressions.py", line 410, in get_refs
+    for expr in self.expressions:
+AttributeError: 'Count' object has no attribute 'expressions'
+
+======================================================================
+ERROR: test_referenced_aggregate_annotation_kept (aggregation.tests.AggregateAnnotationPruningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/tests/aggregation/tests.py", line 2120, in test_referenced_aggregate_annotation_kept
+    Book.objects.annotate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/query.py", line 609, in aggregate
+    return query.get_aggregation(self.db, kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/sql/query.py", line 502, in get_aggregation
+    annotation_mask |= inner_query.annotations[name].get_refs()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/86e501496586/batch_source/django-321ecb40f4da842926e1bc07e11df4aabe53ca4b/django/db/models/expressions.py", line 410, in get_refs
+    for expr in self.expressions:
+AttributeError: 'Avg' object has no attribute 'expressions'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

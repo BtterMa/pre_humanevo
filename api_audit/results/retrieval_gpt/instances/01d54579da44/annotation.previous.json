@@ -1,0 +1,45 @@
+{
+  "instance_id": "01d54579da44",
+  "generation_line": 1,
+  "repo": "sympy/sympy",
+  "file_path": "sympy/polys/numberfields/isomorphism.py",
+  "function_name": "field_isomorphism_pslq",
+  "base_commit": "4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "count_unit": "independent_defect_root_cause",
+  "review_status": "manual_review_completed_with_selected_tests",
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "api_clone_definition": "Available project API was reimplemented and this reimplementation caused a test failure.",
+  "api_misuses": [],
+  "api_clones": [],
+  "reuse_candidates_not_counted": [
+    {
+      "generated_lines": [53, 54, 55, 56],
+      "candidate_api": "sympy.polys.polytools.Poly.eval",
+      "reason": "Manual polynomial evaluation is a potential reuse opportunity. No causal test failure was observed; the historical reference also uses this loop.",
+      "replacement_equivalence_verified": false,
+      "status": "not_a_confirmed_failure_causing_clone"
+    }
+  ],
+  "evidence": {
+    "execution": "execution.json",
+    "reference_diff": "gold_vs_generated.diff",
+    "reference_log": "gold.log",
+    "generated_log": "generated.log",
+    "reference_exitcode": 0,
+    "generated_exitcode": 0,
+    "reference_passed_tests": 121,
+    "generated_passed_tests": 121,
+    "skipped_tests_each_stage": 51,
+    "expected_failures_each_stage": 6,
+    "unexpected_passes_each_stage": 1,
+    "direct_function_test_passed": true,
+    "full_repository_suite_run": false
+  },
+  "limitations": [
+    "No proof of correctness over all possible inputs.",
+    "Optional dependency tests were skipped.",
+    "Only the first of 200 generated functions was reviewed.",
+    "The dataset does not pin an exact mpmath version; reproduction used 1.2.1."
+  ]
+}

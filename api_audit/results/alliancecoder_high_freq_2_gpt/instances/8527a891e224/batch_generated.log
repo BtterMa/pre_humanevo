@@ -1,0 +1,73 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819916005279117_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_source/astropy-fe3486171d866c758d27470f0100c92f1d4c2f84
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+....FFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_non_finite_filter_1D[LevMarLSQFitter] __________________
+astropy/modeling/tests/test_fitters.py:1302: in test_non_finite_filter_1D
+    fit(m_init, x, y, filter_non_finite=True)
+astropy/modeling/fitting.py:269: in wrapper
+    return func(self, model, x, y, z=z, **kwargs)
+astropy/modeling/fitting.py:1236: in __call__
+    x, y, z = self._filter_non_finite(x, y, z)
+E   ValueError: not enough values to unpack (expected 3, got 2)
+___________________ test_non_finite_filter_1D[TRFLSQFitter] ____________________
+astropy/modeling/tests/test_fitters.py:1302: in test_non_finite_filter_1D
+    fit(m_init, x, y, filter_non_finite=True)
+astropy/modeling/fitting.py:269: in wrapper
+    return func(self, model, x, y, z=z, **kwargs)
+astropy/modeling/fitting.py:1236: in __call__
+    x, y, z = self._filter_non_finite(x, y, z)
+E   ValueError: not enough values to unpack (expected 3, got 2)
+____________________ test_non_finite_filter_1D[LMLSQFitter] ____________________
+astropy/modeling/tests/test_fitters.py:1302: in test_non_finite_filter_1D
+    fit(m_init, x, y, filter_non_finite=True)
+astropy/modeling/fitting.py:269: in wrapper
+    return func(self, model, x, y, z=z, **kwargs)
+astropy/modeling/fitting.py:1236: in __call__
+    x, y, z = self._filter_non_finite(x, y, z)
+E   ValueError: not enough values to unpack (expected 3, got 2)
+__________________ test_non_finite_filter_1D[DogBoxLSQFitter] __________________
+astropy/modeling/tests/test_fitters.py:1302: in test_non_finite_filter_1D
+    fit(m_init, x, y, filter_non_finite=True)
+astropy/modeling/fitting.py:269: in wrapper
+    return func(self, model, x, y, z=z, **kwargs)
+astropy/modeling/fitting.py:1236: in __call__
+    x, y, z = self._filter_non_finite(x, y, z)
+E   ValueError: not enough values to unpack (expected 3, got 2)
+__________________ test_non_finite_filter_2D[LevMarLSQFitter] __________________
+astropy/modeling/tests/test_fitters.py:1322: in test_non_finite_filter_2D
+    with pytest.warns(AstropyUserWarning,
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.utils.exceptions.AstropyUserWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+___________________ test_non_finite_filter_2D[TRFLSQFitter] ____________________
+astropy/modeling/tests/test_fitters.py:1322: in test_non_finite_filter_2D
+    with pytest.warns(AstropyUserWarning,
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.utils.exceptions.AstropyUserWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+____________________ test_non_finite_filter_2D[LMLSQFitter] ____________________
+astropy/modeling/tests/test_fitters.py:1322: in test_non_finite_filter_2D
+    with pytest.warns(AstropyUserWarning,
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.utils.exceptions.AstropyUserWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+__________________ test_non_finite_filter_2D[DogBoxLSQFitter] __________________
+astropy/modeling/tests/test_fitters.py:1322: in test_non_finite_filter_2D
+    with pytest.warns(AstropyUserWarning,
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.utils.exceptions.AstropyUserWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/modeling/tests/test_fitters.py::test_non_finite_error[LevMarLSQFitter]
+PASSED astropy/modeling/tests/test_fitters.py::test_non_finite_error[TRFLSQFitter]
+PASSED astropy/modeling/tests/test_fitters.py::test_non_finite_error[LMLSQFitter]
+PASSED astropy/modeling/tests/test_fitters.py::test_non_finite_error[DogBoxLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[LevMarLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[TRFLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[LMLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[DogBoxLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[LevMarLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[TRFLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[LMLSQFitter]
+FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[DogBoxLSQFitter]
+8 failed, 4 passed, 154 deselected in 1.33s

@@ -1,0 +1,122 @@
+{
+  "instance_id": "108c995b953c",
+  "code": "def _unique_constraint_name(self, table, columns, quote=True):\n    name = self.quote_name if quote else str\n    return IndexName(table, columns, \"_uniq\", self._create_index_name, name)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "108c995b953c_6813",
+      "score": 0.5156892538070679,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Strip quotes off of quoted table names to make them safe for use in index\nnames, sequence names, etc. For example '\"USER\".\"TABLE\"' (an Oracle naming\nscheme) becomes 'USER\".\"TABLE'.",
+      "signature": "def strip_quotes(table_name)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/utils.py",
+      "frequency": 5,
+      "source_code": "def strip_quotes(table_name):\n    \"\"\"\n    Strip quotes off of quoted table names to make them safe for use in index\n    names, sequence names, etc. For example '\"USER\".\"TABLE\"' (an Oracle naming\n    scheme) becomes 'USER\".\"TABLE'.\n    \"\"\"\n    has_quotes = table_name.startswith('\"') and table_name.endswith('\"')\n    return table_name[1:-1] if has_quotes else table_name"
+    },
+    {
+      "api_id": "108c995b953c_3994",
+      "score": 0.4550792872905731,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.expressions` stores the set of expressions that define a uniqueness constraint, normalizing them at initialization into an immutable tuple. Each provided item from the `expressions` input is kept as-is if it is already an expression object, but plain string items are converted into expression references via `F(...)`, so column-name strings can be used directly. The resulting value is assigned to `self.expressions`, and its tuple form enforces stable ordering and non-mutability after creation.",
+      "signature": "UniqueConstraint.expressions",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 2,
+      "source_code": "self.expressions = tuple(\n            F(expression) if isinstance(expression, str) else expression\n            for expression in expressions\n        )"
+    },
+    {
+      "api_id": "108c995b953c_6810",
+      "score": 0.4459202289581299,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Shorten an SQL identifier to a repeatable mangled version with the given\nlength.\n\nIf a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\ntruncate the table portion only.",
+      "signature": "def truncate_name(identifier, length = None, hash_len = 4)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/utils.py",
+      "frequency": 3,
+      "source_code": "def truncate_name(identifier, length=None, hash_len=4):\n    \"\"\"\n    Shorten an SQL identifier to a repeatable mangled version with the given\n    length.\n\n    If a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\n    truncate the table portion only.\n    \"\"\"\n    namespace, name = split_identifier(identifier)\n\n    if length is None or len(name) <= length:\n        return identifier\n\n    digest = names_digest(name, length=hash_len)\n    return \"%s%s%s\" % (\n        '%s\".\"' % namespace if namespace else \"\",\n        name[: length - hash_len],\n        digest,\n    )"
+    },
+    {
+      "api_id": "108c995b953c_6809",
+      "score": 0.44303378462791443,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split an SQL identifier into a two element tuple of (namespace, name).\n\nThe identifier could be a table, column, or sequence name might be prefixed\nby a namespace.",
+      "signature": "def split_identifier(identifier)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/utils.py",
+      "frequency": 4,
+      "source_code": "def split_identifier(identifier):\n    \"\"\"\n    Split an SQL identifier into a two element tuple of (namespace, name).\n\n    The identifier could be a table, column, or sequence name might be prefixed\n    by a namespace.\n    \"\"\"\n    try:\n        namespace, name = identifier.split('\".\"')\n    except ValueError:\n        namespace, name = \"\", identifier\n    return namespace.strip('\"'), name.strip('\"')"
+    },
+    {
+      "api_id": "108c995b953c_4528",
+      "score": 0.38754409551620483,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the stored reference name as a quoted SQL identifier using the database connection’s `quote_name` operation. It takes a SQL compiler and connection, but only uses the connection; it produces a `(sql, params)` tuple where `sql` is the quoted `self.refs` value and `params` is an empty list. This is a pure formatting method with no side effects, and it relies on `self.refs` being a valid identifier-like value accepted by the backend’s quoting rules.",
+      "signature": "Ref.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.quote_name(self.refs), []"
+    },
+    {
+      "api_id": "108c995b953c_6759",
+      "score": 0.3800409138202667,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `IndexName` object for naming database indexes by storing a `suffix` and a `create_index_name` strategy/callback, then delegating to the parent initializer with `table` and `columns` to complete base setup. Inputs are the target `table`, indexed `columns`, a `suffix` used in name construction, and `create_index_name` (likely a function or flag controlling name generation). The constructor’s direct side effects are setting two instance attributes (`self.suffix`, `self.create_index_name`) and invoking `super().__init__(table, columns)`; it returns no value and performs no visible validation in this method.",
+      "signature": "IndexName.__init__(self, table, columns, suffix, create_index_name)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/ddl_references.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table, columns, suffix, create_index_name):\n        self.suffix = suffix\n        self.create_index_name = create_index_name\n        super().__init__(table, columns)"
+    },
+    {
+      "api_id": "108c995b953c_6265",
+      "score": 0.3588430881500244,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AmbiguityError` is a custom exception raised when more than one migration matches a given name prefix. It takes no special inputs beyond normal exception construction, produces no return value, and has no side effects beyond signaling an ambiguous migration lookup; callers should treat it as an error condition indicating the prefix is not unique.",
+      "signature": "AmbiguityError pass",
+      "package": "django.db.migrations.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/migrations/exceptions.py",
+      "frequency": 2,
+      "source_code": "class AmbiguityError(Exception):\n    \"\"\"More than one migration matches a name prefix.\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "108c995b953c_6743",
+      "score": 0.35868358612060547,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Table.quote_name` stores a quote-name setting on the table instance by assigning the provided `quote_name` value to `self.quote_name`. It has no return value and no visible side effects beyond updating this object attribute; it simply records the name-quoting configuration for later use.",
+      "signature": "Table.quote_name",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/ddl_references.py",
+      "frequency": 3,
+      "source_code": "self.quote_name = quote_name"
+    },
+    {
+      "api_id": "108c995b953c_3989",
+      "score": 0.34624552726745605,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.fields` stores the set of model field names that participate in a uniqueness rule, converting the provided `fields` input into an immutable tuple (`self.fields = tuple(fields)`) at assignment time. Its purpose is to preserve the exact field sequence for defining or validating a composite unique constraint, with the key input being an iterable of field identifiers. The main effect is internal state initialization (no external side effects shown), and an important constraint is that `fields` must be iterable; after conversion, the stored value is fixed-size and order-preserving.",
+      "signature": "UniqueConstraint.fields",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 7,
+      "source_code": "self.fields = tuple(fields)"
+    },
+    {
+      "api_id": "108c995b953c_3769",
+      "score": 0.334642231464386,
+      "matched_api_need": "def _unique_constraint_name(self, table, columns, quote=True)\n\\\"\\\"\\\"Create a unique constraint name for a given table and columns, optionally quoting the name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate a unique constraint name for the given table and columns.\\n\\n\\nParameters:\\ntable : str\\n    The name of the table for which the unique constraint name is generated.\\n\\ncolumns : List[str]\\n    The list of column names that constitute the unique constraint.\\n\\nquote : bool, optional\\n    If True, the generated name will be quoted.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    IndexName\\n    An IndexName object representing the unique constraint name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get a database connection by name, or the default database connection\nif no name is provided. This is a private API.",
+      "signature": "def get_connection(using = None)",
+      "package": "django.db.transaction",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/transaction.py",
+      "frequency": 2,
+      "source_code": "def get_connection(using=None):\n    \"\"\"\n    Get a database connection by name, or the default database connection\n    if no name is provided. This is a private API.\n    \"\"\"\n    if using is None:\n        using = DEFAULT_DB_ALIAS\n    return connections[using]"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+--- reference
++++ generated
+@@ -1,13 +1,44 @@
+ def _second_enlargement(H, p, q):
+-    r"""
+-    Perform the second enlargement in the Round Two algorithm.
++    """Perform the second enlargement in the Round Two algorithm.
++
++    Parameters
++    ----------
++    H : module
++        The module.
++    p : int
++        The first prime number.
++    q : int
++        The second prime number.
++
++    Returns
++    -------
++    tuple
++        A tuple containing the result of the second enlargement and the nilradical modulo p.
+     """
+-    Ip = nilradical_mod_p(H, p, q=q)
+-    B = H.parent.submodule_from_matrix(H.matrix * Ip.matrix, denom=H.denom)
+-    C = B + p*H
+-    E = C.endomorphism_ring()
+-    phi = ModuleHomomorphism(H, E, lambda x: E.inner_endomorphism(x))
+-    gamma = phi.kernel(modulus=p)
+-    G = H.parent.submodule_from_matrix(H.matrix * gamma.matrix, denom=H.denom * p)
+-    H1 = G + H
+-    return H1, Ip
++    try:
++        from sympy.polys.domains import ZZ
++        from sympy.polys.matrices import DomainMatrix
++        from sympy.matrices.normalforms import smith_normal_form
++    except Exception:
++        raise ImportError("Required SymPy components are not available.")
++
++    M = H
++    if hasattr(H, "rep"):
++        M = H.rep
++    if hasattr(M, "to_Matrix"):
++        M = M.to_Matrix()
++    elif isinstance(M, DomainMatrix):
++        M = M.to_Matrix()
++
++    S = smith_normal_form(M, domain=ZZ)
++    diag = []
++    rows = min(S.rows, S.cols)
++    for i in range(rows):
++        d = int(S[i, i])
++        if d != 0:
++            diag.append(abs(d))
++
++    nilradical_mod_p = [d % p for d in diag if d % p == 0]
++    enlargement = [(d // p) if d % p == 0 else d for d in diag]
++
++    return enlargement, nilradical_mod_p

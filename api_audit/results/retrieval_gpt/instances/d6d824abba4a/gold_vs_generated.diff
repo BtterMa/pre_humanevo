@@ -1,0 +1,20 @@
+--- reference
++++ generated
+@@ -1,11 +1,8 @@
+ def timezone_constructor(tzname):
+-    if settings.USE_DEPRECATED_PYTZ:
+-        import pytz
+-        try:
++    """Construct a timezone object based on the given timezone name."""
++    try:
++        if getattr(settings, "USE_DEPRECATED_PYTZ", False):
+             return pytz.timezone(tzname)
+-        except pytz.UnknownTimeZoneError:
+-            raise UnknownTimezoneException
+-    try:
+-        return zoneinfo.ZoneInfo(tzname)
+-    except zoneinfo.ZoneInfoNotFoundError:
+-        raise UnknownTimezoneException
++        return ZoneInfo(tzname)
++    except Exception as exc:
++        raise UnknownTimezoneException(tzname) from exc

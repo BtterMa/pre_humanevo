@@ -1,0 +1,108 @@
+{
+  "instance_id": "41cfc0d1f2d1",
+  "generation_line": 49,
+  "repo": "django/django",
+  "base_commit": "601ffb0da3a8c3900164b356c585650c00d238b0",
+  "function_name": "def _validate_force_insert(cls, force_insert)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 36,
+  "generated_target_calls": 24,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "force_insert 的 issubclass 方向反了，且模型类型校验/布尔语义不符。Python 类型判断和逻辑错误，不是已观察到的项目 API 调用契约错误。"
+  ],
+  "review_note": "force_insert 的 issubclass 方向反了，且模型类型校验/布尔语义不符。Python 类型判断和逻辑错误，不是已观察到的项目 API 调用契约错误。",
+  "limitations": [],
+  "execution_evidence": "instances/41cfc0d1f2d1/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.251,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_gold.log",
+      "selection": [
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_bool_or_tuple",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_false",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti"
+      ],
+      "target_calls": 36,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 8 tests in 0.022s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.773,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_generated.log",
+      "selection": [
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_bool_or_tuple",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_false",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent",
+        "force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti"
+      ],
+      "target_calls": 24,
+      "observed_failure_mentions": [
+        "ERROR: test_force_insert_not_base (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base)",
+        "ERROR: test_force_insert_parent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent)",
+        "ERROR: test_force_insert_with_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent)",
+        "ERROR: test_force_insert_with_existing_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent)",
+        "ERROR: test_force_insert_diamond_mti (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti)",
+        "FAIL: test_force_insert_not_model (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model)",
+        "FAILED (failures=1, errors=5)"
+      ],
+      "test_summary_lines": [
+        "Ran 8 tests in 0.018s",
+        "FAILED (failures=1, errors=5)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/41cfc0d1f2d1/batch_meta.json"
+  }
+}

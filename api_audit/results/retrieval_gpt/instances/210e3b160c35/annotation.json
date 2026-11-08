@@ -1,0 +1,92 @@
+{
+  "instance_id": "210e3b160c35",
+  "generation_line": 22,
+  "repo": "sympy/sympy",
+  "base_commit": "2d700c4b3c0871a26741456787b0555eed9d5546",
+  "function_name": "def _get_matrix(self, expr, sparse=False)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 19,
+  "generated_target_calls": 11,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "生成函数返回描述性矩阵字符串，没有输出 Maple Matrix([...], storage=...) 表达式。属于输出功能未实现，未确认项目API契约违规。"
+    }
+  ],
+  "review_note": "生成函数返回描述性矩阵字符串，没有输出 Maple Matrix([...], storage=...) 表达式。属于输出功能未实现，未确认项目API契约违规。",
+  "limitations": [],
+  "execution_evidence": "instances/210e3b160c35/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.407,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/210e3b160c35/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_gold.log",
+      "target_calls": 19,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 34 passed, in 0.27 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.311,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/210e3b160c35/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_generated.log",
+      "target_calls": 11,
+      "observed_failure_mentions": [
+        "sympy/printing/tests/test_maple.py:test_Matrices",
+        "sympy/printing/tests/test_maple.py:test_SparseMatrices",
+        "sympy/printing/tests/test_maple.py:test_vector_entries_hadamard",
+        "sympy/printing/tests/test_maple.py:test_Matrices_entries_not_hadamard",
+        "sympy/printing/tests/test_maple.py:test_special_matrices",
+        "sympy/printing/tests/test_maple.py:test_containers",
+        "sympy/printing/tests/test_maple.py:test_maple_matrix_assign_to",
+        "sympy/printing/tests/test_maple.py:test_maple_matrix_assign_to_more",
+        "sympy/printing/tests/test_maple.py:test_maple_matrix_1x1",
+        "sympy/printing/tests/test_maple.py:test_sparse"
+      ],
+      "test_summary_lines": [
+        "============ tests finished: 24 passed, 10 failed, in 0.27 seconds ============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/210e3b160c35/batch_meta.json"
+  }
+}

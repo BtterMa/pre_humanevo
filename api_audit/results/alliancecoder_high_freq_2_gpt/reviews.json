@@ -1,0 +1,3236 @@
+{
+  "5feceb66ffc8": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "类方法递归使用裸名称 _get_nonflat_cls，模块导入时 NameError；另有非平坦父类选择逻辑错误。按名称解析与算法错误记录，不因出现递归名称就计项目 API 调用误用。",
+    "issues": [],
+    "other_errors": [
+      "类方法递归使用裸名称 _get_nonflat_cls，模块导入时 NameError；另有非平坦父类选择逻辑错误。按名称解析与算法错误记录，不因出现递归名称就计项目 API 调用误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "e7f6c011776e": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "NumPy helper 返回参数没有包成 (converted,)；还把样本轴加在开头、没有修正负 axis。Distribution 构造接受该 ndarray，失败来自 helper 的返回协议和广播算法；没有把普通数组计算差异计 API 克隆。",
+    "issues": [],
+    "other_errors": [
+      "NumPy helper 返回参数没有包成 (converted,)；还把样本轴加在开头、没有修正负 axis。Distribution 构造接受该 ndarray，失败来自 helper 的返回协议和广播算法；没有把普通数组计算差异计 API 克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "2c624232cdd2": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "对已具有 samples 字段的结构化 dtype 重复包装，并且错误处理 itemsize/步幅。NumPy dtype 是第三方接口；当前是布局算法错误。",
+    "issues": [],
+    "other_errors": [
+      "对已具有 samples 字段的结构化 dtype 重复包装，并且错误处理 itemsize/步幅。NumPy dtype 是第三方接口；当前是布局算法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8527a891e224": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "一维分支只返回 x,y，调用方要求 x,y,None；同时遗漏 AstropyUserWarning 和因变量过滤要求。普通返回协议/功能遗漏。",
+    "issues": [],
+    "other_errors": [
+      "一维分支只返回 x,y，调用方要求 x,y,None；同时遗漏 AstropyUserWarning 和因变量过滤要求。普通返回协议/功能遗漏。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "b17ef6d19c7a": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "不存在 self._match_re，且捕获组 year/day/hour 不匹配项目正则 yr/d/hr；属于名称和解析逻辑错误，所调用正则 match 属于标准库。",
+    "issues": [],
+    "other_errors": [
+      "不存在 self._match_re，且捕获组 year/day/hour 不匹配项目正则 yr/d/hr；属于名称和解析逻辑错误，所调用正则 match 属于标准库。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4523540f1504": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把时间分量进位误写成32位整数截断，60秒不进位；纯数学/边界算法错误。",
+    "issues": [],
+    "other_errors": [
+      "把时间分量进位误写成32位整数截断，60秒不进位；纯数学/边界算法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4ec9599fc203": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "输出缺单位和零值省略，精度硬编码9；component_format_only 保留普通浮点相加，只改格式与 self.precision 即使原测试通过（44次目标调用）。two_sum 是复用候选，没有失败因果。",
+    "issues": [],
+    "other_errors": [
+      "输出缺单位和零值省略，精度硬编码9；component_format_only 保留普通浮点相加，只改格式与 self.precision 即使原测试通过（44次目标调用）。two_sum 是复用候选，没有失败因果。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "535fa30d7e25": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "没有把 LaTeX 列名映射回参数名，导致 from_table 报未使用参数；还遗漏单位启用上下文和 format 验证。没有传不支持的关键字，API 调用本身可用，当前是输入预处理功能遗漏。",
+    "issues": [],
+    "other_errors": [
+      "没有把 LaTeX 列名映射回参数名，导致 from_table 报未使用参数；还遗漏单位启用上下文和 format 验证。没有传不支持的关键字，API 调用本身可用，当前是输入预处理功能遗漏。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "c2356069e9d1": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "HTML 序列化未清除单位、未把 cosmology 类型写成列，LaTeX 名称算法不匹配 _FORMAT_TABLE；还缺 overwrite 文档。to_format/table.write 接口存在，失败归因于序列化步骤遗漏，不沿用上一轮 unsupported latex_names 参数的误用标签。",
+    "issues": [],
+    "other_errors": [
+      "HTML 序列化未清除单位、未把 cosmology 类型写成列，LaTeX 名称算法不匹配 _FORMAT_TABLE；还缺 overwrite 文档。to_format/table.write 接口存在，失败归因于序列化步骤遗漏，不沿用上一轮 unsupported latex_names 参数的误用标签。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "59e19706d51d": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 Index.deconstruct 的逻辑放到迁移 RenameIndex 类，self.name/fields 等属性不存在。整体功能/接收对象假设错误，未调用项目方法前即失败。",
+    "issues": [],
+    "other_errors": [
+      "把 Index.deconstruct 的逻辑放到迁移 RenameIndex 类，self.name/fields 等属性不存在。整体功能/接收对象假设错误，未调用项目方法前即失败。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "35135aaa6cc2": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "RenameIndex 并不是操作容器，没有 self.operations；没有实现实际状态重命名。普通功能错误。",
+    "issues": [],
+    "other_errors": [
+      "RenameIndex 并不是操作容器，没有 self.operations；没有实现实际状态重命名。普通功能错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "e29c9c180c62": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "直接修改共享 Index.name，未克隆索引或 reload_model，迁移状态和已缓存模型不一致。没有手工实现复制/模型重载算法，仅遗漏相关动作，不把缺少 clone/reload_model 本身认定为 API 克隆。",
+    "issues": [],
+    "other_errors": [
+      "直接修改共享 Index.name，未克隆索引或 reload_model，迁移状态和已缓存模型不一致。没有手工实现复制/模型重载算法，仅遗漏相关动作，不把缺少 clone/reload_model 本身认定为 API 克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "3d914f9348c9": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "datetime 被模块 imports 绑定为 datetime 类，datetime.timezone.utc 名称层级不符；另有弃用警告文本差异。涉及标准库，排除项目 API 误用。",
+    "issues": [],
+    "other_errors": [
+      "datetime 被模块 imports 绑定为 datetime 类，datetime.timezone.utc 名称层级不符；另有弃用警告文本差异。涉及标准库，排除项目 API 误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "811786ad1ae7": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "未从 Enum 元组值中剥离翻译标签，交给标准库 EnumMeta 后无法构造整数成员；还遗漏重复值检查。普通枚举预处理错误。",
+    "issues": [],
+    "other_errors": [
+      "未从 Enum 元组值中剥离翻译标签，交给标准库 EnumMeta 后无法构造整数成员；还遗漏重复值检查。普通枚举预处理错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "31489056e091": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "self.settings/self.supported_language_codes 不存在。fallback_names_only 只修配置名称并保留手写分割算法即通过原测试；get_supported_language_variant 虽有复用机会，但当前失败不是重写算法导致，不计克隆。",
+    "issues": [],
+    "other_errors": [
+      "self.settings/self.supported_language_codes 不存在。fallback_names_only 只修配置名称并保留手写分割算法即通过原测试；get_supported_language_variant 虽有复用机会，但当前失败不是重写算法导致，不计克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "0e17daca5f3e": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 Index 对象当成字符串进行 % 插值，Python 运算 TypeError；没有尝试克隆对象或正确设置 name。普通对象类型假设错误。",
+    "issues": [],
+    "other_errors": [
+      "把 Index 对象当成字符串进行 % 插值，Python 运算 TypeError；没有尝试克隆对象或正确设置 name。普通对象类型假设错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "41cfc0d1f2d1": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "issubclass(member,cls) 方向反了，且 isinstance(type) 不等同于模型元类；Python 类型逻辑错误，不计项目内 API。",
+    "issues": [],
+    "other_errors": [
+      "issubclass(member,cls) 方向反了，且 isinstance(type) 不等同于模型元类；Python 类型逻辑错误，不计项目内 API。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7902699be42c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "从 Distribution.distribution 取得 ndarray 后，又读取其 n_samples。只修正属性接收者为原 Distribution，原测试通过（15次调用）。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Distribution.n_samples / Distribution.distribution",
+        "root_cause": "误解 distribution 属性返回的原始样本数组，在错误对象上读取项目 n_samples。",
+        "evidence": "distribution_receiver_only：退出码0，保留其他分支不变。",
+        "api_symbols": [
+          "n_samples",
+          "distribution"
+        ],
+        "code_needles": [
+          "array.distribution.n_samples"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "9400f1b21cb5": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "把私有 _CosmologyWrapper 直接传给 Cosmology.from_format；仅解包后相应 columns/len 错误消失。再修正布尔格式和错误消息即通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Cosmology.from_format",
+        "root_cause": "将内部包装对象当作可注册格式对象交给转换接口。",
+        "evidence": "unwrap_argument_only 消除包装器错误；unwrap_and_validation 原测试通过，303次调用。",
+        "api_symbols": [
+          "from_format",
+          "_CosmologyWrapper"
+        ],
+        "code_needles": [
+          "Cosmology.from_format"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "format 对 False_/True_、已有 Cosmology 的合法格式及异常类/文案处理错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "f5ca38f748a1": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "手写 Cosmology 转换循环绕过 _parse_formats，未处理 format 关键字、广播和转换禁止规则。只替换解析区域后仅剩两个参数数量消息断言。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "_parse_formats",
+        "root_cause": "手工逐参数转换替代项目统一格式解析。",
+        "evidence": "parse_formats_api_only：格式/转换测试失败消失，只余两个 TypeError 消息文本差异。",
+        "api_symbols": [
+          "_parse_formats"
+        ],
+        "code_needles": [
+          "sig.bind_partial",
+          "Cosmology.from_format"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "参数数量异常消息带了多余括号，两个文案测试仍失败。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6f4b6612125f": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立协议错误：等价分支调用 is_equivalent 形成到自身的调用环；严格相等分支却使用 __equiv__。分步修改证实两个失败集合，最后通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Cosmology.is_equivalent / __equiv__",
+        "root_cause": "在 cosmology_equal 内经 is_equivalent 重入自身，得到错误结果。",
+        "evidence": "equivalence_dispatch_only 修正等价分支后只剩严格相等场景失败。",
+        "api_symbols": [
+          "is_equivalent",
+          "__equiv__"
+        ],
+        "code_needles": [
+          "c1.is_equivalent"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Cosmology.__equiv__ / __eq__",
+        "root_cause": "严格相等分支错误调用允许平坦/非平坦等价的协议。",
+        "evidence": "equivalence_and_equality 再将该处改为 c1 == c2，原测试通过（69次调用）。",
+        "api_symbols": [
+          "__equiv__",
+          "__eq__"
+        ],
+        "code_needles": [
+          "eq = c1.__equiv__"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "eb1e33e8a81b": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "Unnamed index 的反向迁移应为 no-op，生成函数仍调用需要有效旧索引名的正向重命名，抛出 No index named None。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "RenameIndex.database_forwards",
+        "root_cause": "对没有命名旧索引的反向迁移调用不适用的正向操作。",
+        "evidence": "unnamed_operation_guard 只增加 old_fields 的 no-op 守卫，原测试通过（2次调用）。",
+        "api_symbols": [
+          "database_forwards"
+        ],
+        "code_needles": [
+          "self.database_forwards"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "86e501496586": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "Count/Avg 的子表达式应通过 get_source_expressions 获取，不能假设有 expressions 属性。只换访问方式即通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Expression.get_source_expressions",
+        "root_cause": "违反多态表达式的子节点访问协议。",
+        "evidence": "expression_children_api：原3次目标调用所在测试通过。",
+        "api_symbols": [
+          "get_source_expressions"
+        ],
+        "code_needles": [
+          "self.expressions"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7a61b53701be": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "排除不存在 self.index 后，remove_index 继续试图删除已经正向移除的索引。只修动作方向为 add_index 即通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "SchemaEditor.remove_index / add_index",
+        "root_cause": "反向恢复索引时调用删除接口。",
+        "evidence": "restore_index_lookup_only：索引查找正确后仍失败；restore_index_action：保留其余逻辑，改为 add_index(...concurrently=True) 后通过。",
+        "api_symbols": [
+          "remove_index",
+          "add_index"
+        ],
+        "code_needles": [
+          "schema_editor.remove_index"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "self.index 属性不存在，需要从目标模型状态查找索引。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "aea92132c4cb": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "手工构造 DDL Statement 重复父类 _create_index_sql，漏掉模板要求的 condition 参数。先补导入仍 KeyError，再仅替换构造片段为父类 API 后通过。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "BaseDatabaseSchemaEditor._create_index_sql",
+        "root_cause": "手工 DDL 组装遗漏模板替换条件。",
+        "evidence": "index_ddl_imports_only：KeyError condition；parent_index_builder：保留前处理和相同 sql，退出码0，44次调用。",
+        "api_symbols": [
+          "_create_index_sql"
+        ],
+        "code_needles": [
+          "return Statement",
+          "extra=tablespace_sql"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "原始 Statement/Table 名称没有导入。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6b51d431df5d": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "首先在 NumPy.broadcast_arrays 与 Astropy hook 之间递归；后面的 Distribution(copy=False) 关键字也不受项目构造器支持，但尚未执行到且未局部验证。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "suspected",
+        "api": "Distribution.__new__",
+        "root_cause": "copy=False 是项目构造器不支持的关键字，当前被递归屏蔽。",
+        "evidence": "原测试观察到 RecursionError；没有把仅静态可见的后续构造器问题计为 confirmed。",
+        "api_symbols": [
+          "Distribution"
+        ],
+        "code_needles": [
+          "copy=False"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "直接在已注册的 helper 内调用同一 NumPy 函数造成递归，且 helper 返回协议错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "624b60c58c9d": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "首先 self.fields 不存在，后面 self.index 也不是 RenameIndex 的属性；手工 remove/add 替代 rename_index 具有复用疑点，但尚未隔离普通状态分支错误。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "suspected",
+        "api": "SchemaEditor.rename_index",
+        "root_cause": "手工删建索引是否构成失败型克隆尚缺因果验证。",
+        "evidence": "生成原测试首先失败于不存在的 fields；不能因未调用 rename_index 就确认克隆。",
+        "api_symbols": [
+          "rename_index"
+        ],
+        "code_needles": [
+          "schema_editor.remove_index",
+          "schema_editor.add_index"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "Named/unnamed 索引状态分支与操作属性不符。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d59eced1ded0": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "ChoicesType 在该历史版本不存在，回退后把 Choices 枚举当作零参 callable；还有过早求值及深度边界问题。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "suspected",
+        "api": "CallableChoiceIterator",
+        "root_cause": "手工处理 callable 是否破坏惰性迭代契约需单独验证。",
+        "evidence": "当前失败首先是 EnumType.__call__ 缺 value，尚无独立惰性接口对照。",
+        "api_symbols": [
+          "CallableChoiceIterator",
+          "ChoicesMeta"
+        ],
+        "code_needles": [
+          "value = value()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "枚举类别名称错误、None/Promise 和 depth 语义不符。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "3e1e967e9b79": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "instance_lookups 不是自动存在的注册表；首次注册前遗漏初始化字典。当前是容器初始化遗漏，没有调用错误的注册 API，也没有手工重写复制流程。",
+    "issues": [],
+    "other_errors": [
+      "instance_lookups 不是自动存在的注册表；首次注册前遗漏初始化字典。当前是容器初始化遗漏，没有调用错误的注册 API，也没有手工重写复制流程。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "a68b412c4282": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "仅预取关联不支持的 NotSupportedError 提示少了 Using 前缀；现有其他迭代测试通过。没有沿用上一轮不存在 _aiterator 的误用标签。",
+    "issues": [],
+    "other_errors": [
+      "仅预取关联不支持的 NotSupportedError 提示少了 Using 前缀；现有其他迭代测试通过。没有沿用上一轮不存在 _aiterator 的误用标签。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "49d180ecf561": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "忽略 self.condition，直接读取尚未构建条件的 query.where，生成无 WHERE 的排斥约束而误拒绝合法数据。属于条件构造功能遗漏，不因缺少 build_where 一次调用就认定克隆。",
+    "issues": [],
+    "other_errors": [
+      "忽略 self.condition，直接读取尚未构建条件的 query.where，生成无 WHERE 的排斥约束而误拒绝合法数据。属于条件构造功能遗漏，不因缺少 build_where 一次调用就认定克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "a21855da08cb": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 ExclusionConstraint 当作有 fields 的唯一约束，首先不存在 fields；整体生成了另一类约束的逻辑。当前测试未执行到 _create_unique_sql，不能仅凭静态错误调用判断数量。",
+    "issues": [],
+    "other_errors": [
+      "把 ExclusionConstraint 当作有 fields 的唯一约束，首先不存在 fields；整体生成了另一类约束的逻辑。当前测试未执行到 _create_unique_sql，不能仅凭静态错误调用判断数量。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "5316ca1c5ddc": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "models.NOT_PROVIDED 的 models 名称不存在；排除后剩 allowed_default、required_db_features 和错误消息检查不符。没有观察到 resolve_expression 的项目参数契约错误，属于字段默认值校验逻辑错误。",
+    "issues": [],
+    "other_errors": [
+      "models.NOT_PROVIDED 的 models 名称不存在；排除后剩 allowed_default、required_db_features 和错误消息检查不符。没有观察到 resolve_expression 的项目参数契约错误，属于字段默认值校验逻辑错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6e4001871c0c": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "不存在 altered_db_table_comment，且未比较新旧模型状态以产生实际变更；OperationDependency 也是该版本不存在的名称。属于生成过程/版本名称与功能遗漏，未确认 API 调用失败因果。",
+    "issues": [],
+    "other_errors": [
+      "不存在 altered_db_table_comment，且未比较新旧模型状态以产生实际变更；OperationDependency 也是该版本不存在的名称。属于生成过程/版本名称与功能遗漏，未确认 API 调用失败因果。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7b1a278f5abe": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把聚合排序列表 self.ordering 误写成单一 self.expression，ArrayAgg 没有该属性。没有对排序表达式执行必要处理；普通数据结构与功能错误。",
+    "issues": [],
+    "other_errors": [
+      "把聚合排序列表 self.ordering 误写成单一 self.expression，ArrayAgg 没有该属性。没有对排序表达式执行必要处理；普通数据结构与功能错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "454f63ac30c8": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "对 Round 使用通用多输入混合类型推断，错误地把精度参数的 IntegerField 算入输出类型；FieldError 名称又未导入。get_source_fields 自身有效，失败来自推断算法而非该 API 契约。",
+    "issues": [],
+    "other_errors": [
+      "对 Round 使用通用多输入混合类型推断，错误地把精度参数的 IntegerField 算入输出类型；FieldError 名称又未导入。get_source_fields 自身有效，失败来自推断算法而非该 API 契约。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "5ef6fdf32513": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "返回 Python list 而非已解析的 ExpressionList，且遗漏 IndexExpression 包装。resolve_expression 接收的是有效 Query；没有上一轮 Manager.query 的 API 接收者错误。",
+    "issues": [],
+    "other_errors": [
+      "返回 Python list 而非已解析的 ExpressionList，且遗漏 IndexExpression 包装。resolve_expression 接收的是有效 Query；没有上一轮 Manager.query 的 API 接收者错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "482d9673cfee": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "_path 导入位置错误且后续把函数当作 isinstance 的类型；没有识别必须 as_view 的 View 类。名称与类型判断/功能错误，未把导入错误直接确认作已执行的项目方法误用。",
+    "issues": [],
+    "other_errors": [
+      "_path 导入位置错误且后续把函数当作 isinstance 的类型；没有识别必须 as_view 的 View 类。名称与类型判断/功能错误，未把导入错误直接确认作已执行的项目方法误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "9bdb2af67992": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "已消除评测替换重复 @classmethod 的问题并重跑。真正剩余失败是生成 Schema 默认加入全局注册表，未设置 Meta.register=False。类型构造调用有效，属于 from_dict 的配置/行为遗漏。",
+    "issues": [],
+    "other_errors": [
+      "已消除评测替换重复 @classmethod 的问题并重跑。真正剩余失败是生成 Schema 默认加入全局注册表，未设置 Meta.register=False。类型构造调用有效，属于 from_dict 的配置/行为遗漏。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "19581e27de7c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "直接把 NumPy 函数分派到 self 重入 hook；排除默认分支自递归后，手写适配仍不满足 Distribution helper 协议。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "FUNCTION_HELPERS / Distribution._result_as_distribution",
+        "root_cause": "手工数组函数适配绕过注册转换器及分布结果封装。",
+        "evidence": "fallback_super_only 仍失败；helper_and_super 保留其他分支，仅增加注册 helper 路径后原测试通过（24次调用）。",
+        "api_symbols": [
+          "FUNCTION_HELPERS",
+          "_result_as_distribution"
+        ],
+        "code_needles": [
+          "array_like =",
+          "return function(*args",
+          "supported_reductions"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "默认分支直接调用正在分派的 NumPy 函数造成递归/超时。registered_helper_branch 单独仍超时，不能作为通过证据。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4a44dc153642": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "不区分标量/已有 Distribution 而强制构造 Distribution，首先使 geocentric 测试因形状失败。加构造前置条件后该错误消失，但 geodetic gufunc 还有返回协议错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Distribution.__new__",
+        "root_cause": "向要求样本轴的 Distribution 构造器传标量/不需封装的结果。",
+        "evidence": "distribution_constructor_guard 消除 geocentric 的 reshape 错误；constructor_axis_and_list 后 geodetic 仍失败，完整归因未结束。",
+        "api_symbols": [
+          "Distribution"
+        ],
+        "code_needles": [
+          "return Distribution(result)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "gufunc 轴、out/list 协议与额外类型检查尚有未隔离的错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "98010bd9270f": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "GeneratedField.generated_sql 要求一个 connection 参数；生成函数把 SchemaEditor 和 field 作为两个参数。只修调用后进入缺失 GENERATED ALWAYS SQL 包装的普通错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "GeneratedField.generated_sql",
+        "root_cause": "参数个数和接收连接类型错误。",
+        "evidence": "generated_sql_call_only 消除原 TypeError；generated_sql_call_and_clause 补齐 SQL 片段包装后通过（25次调用）。前两个带 argument 名称的实验误改了函数签名，已弃用，不作证据。",
+        "api_symbols": [
+          "generated_sql"
+        ],
+        "code_needles": [
+          "generated_sql(self, field)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "缺少 SQL 生成列包装和持久化/参数插值。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "2fca346db656": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "依次证实两个项目接口错误；修正后仍返回字符串，未满足调用方表达式协议，完整归因尚未完成。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DatabaseOperations.quote_name",
+        "root_cause": "将 Field 对象传给要求标识符字符串的 quote_name。",
+        "evidence": "join_field_names_only 改为 .column 后该错误消失，转入下一不存在接口。",
+        "api_symbols": [
+          "quote_name"
+        ],
+        "code_needles": [
+          "quote_name(lhs_field)",
+          "quote_name(rhs_field)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Field.db_type / DatabaseOperations._get_column_type",
+        "root_cause": "调用后端没有的 _get_column_type。",
+        "evidence": "join_types_api 用 Field.db_type 替换这两处，消除接口异常，继续暴露 str.as_sql。",
+        "api_symbols": [
+          "db_type"
+        ],
+        "code_needles": [
+          "_get_column_type"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "结果不是 Col/Cast 表达式，后续 SQL 协议错误尚未全部隔离。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "c837649cce43": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "在 get_qualify_sql 内再次调用当前编译器 as_sql，造成调用环；只换成已剥离 QUALIFY 的子查询编译器后递归消失。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "SQLCompiler.as_sql",
+        "root_cause": "重入当前编译器，而非编译独立子查询。",
+        "evidence": "qualify_inner_compiler 后不再 RecursionError，转为 SQL 片段返回类型/语法错误。",
+        "api_symbols": [
+          "as_sql",
+          "get_qualify_sql"
+        ],
+        "code_needles": [
+          "self.as_sql"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "错误传递 as_sql 参数、窗口引用重写和返回片段协议未完成归因。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "da4ea2a5506f": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "BaseIterable 没有 _generator 方法，应使用其 __iter__ 接口。修正后暴露 asyncio 名称与线程调度的独立问题。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "BaseIterable.__iter__",
+        "root_cause": "调用不存在的 self._generator。",
+        "evidence": "iterator_receiver_only 消除 AttributeError；iterator_and_asyncio_import 继续暴露数据库锁/线程调度问题。",
+        "api_symbols": [
+          "BaseIterable",
+          "__iter__"
+        ],
+        "code_needles": [
+          "self._generator()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "缺少 asyncio 导入；to_thread 调度不保持原有 thread-sensitive 迭代上下文。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "108c995b953c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "IndexName 接受 table、columns、suffix、create_index_name 四个参数，不能另传第五个 quote 函数。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "IndexName.__init__",
+        "root_cause": "构造器多传参数，未将 quote 逻辑纳入名称回调。",
+        "evidence": "indexname_constructor_contract 只修此构造及回调，原测试通过（14次调用）。",
+        "api_symbols": [
+          "IndexName"
+        ],
+        "code_needles": [
+          "return IndexName"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "3ada92f28b4c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立错误：把约束当 Expression 读取子节点；随后将未解析的 F/字段名传给 SQL 编译接口。分步修正后只剩漏写 WITH 运算符。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "ExclusionConstraint / get_source_expressions",
+        "root_cause": "在没有该 Expression 方法的约束接收者上调用。",
+        "evidence": "constraint_expression_source 改读取约束二元组后，转为 F/str 没有 as_sql。",
+        "api_symbols": [
+          "ExclusionConstraint"
+        ],
+        "code_needles": [
+          "self.get_source_expressions()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Expression.as_sql / SQLCompiler.compile",
+        "root_cause": "没有先 resolve_expression，就编译字段名或 F 表达式。",
+        "evidence": "constraint_expression_resolution 消除 as_sql 属性错误，剩 SQL 缺 WITH 的语法错误；constraint_expression_operator 最终通过。",
+        "api_symbols": [
+          "resolve_expression",
+          "compile"
+        ],
+        "code_needles": [
+          "expr.as_sql",
+          "compiler.compile(expr)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "SQL 片段遗漏 WITH operator，普通格式构造错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "eb624dbe56eb": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "表达式分支把 Replace 的文本参数当成字段引用，没有用 Value 包装或给 CharField 输出类型。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Replace",
+        "root_cause": "参数没有遵守项目表达式接口的字面量/字段引用契约。",
+        "evidence": "uuid_replace_arguments 消除表达式分支错误，直接值仍失败；uuid_direct_and_expression 再修直接值处理后全部通过（17次调用）。",
+        "api_symbols": [
+          "Replace",
+          "Value"
+        ],
+        "code_needles": [
+          "Replace(self.rhs, '-', '')"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "把直接 RHS 字符串逐字符变成 list，不能保持原查询值。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "a88a7902cb4e": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "先去掉末尾多余 } 排除 SyntaxError，再观察到不存在的 self._timestamp 调用。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "get_migration_name_timestamp",
+        "root_cause": "把模块级时间戳 API 猜成 Migration 的 _timestamp 方法。",
+        "evidence": "migration_syntax_only 出现 _timestamp AttributeError；migration_timestamp_api 修正该调用后剩单操作 fragment=None 的逻辑错误。",
+        "api_symbols": [
+          "get_migration_name_timestamp"
+        ],
+        "code_needles": [
+          "self._timestamp()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "原始 SyntaxError；migration_name_fragment=None 时没有使用回退名称。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "349c41201b62": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "SchemaEditor 没有 query；应为 field.model 构造 Query 再取得编译器。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Query.get_compiler",
+        "root_cause": "把 SchemaEditor 当成已有 Query 的接收者。",
+        "evidence": "default_query_receiver 消除 AttributeError，继续在 SQLite 默认 SQL 参数/括号处理处失败。",
+        "api_symbols": [
+          "Query",
+          "get_compiler"
+        ],
+        "code_needles": [
+          "self.query.get_compiler"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "遗漏默认表达式括号和 requires_literal_defaults 分支。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "bbb965ab0c80": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "手工从 restricted_objects 批量移除对象，把内部按字段分组的 dict 当成 set。用项目已有 set 清理接口替换该区域后通过。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "Collector.clear_restricted_objects_from_set",
+        "root_cause": "手工重写限制清理，破坏内部 dict-of-sets 结构。",
+        "evidence": "restricted_objects_api 保留 model 守卫，只替换清理区域，原测试通过（17次调用）。",
+        "api_symbols": [
+          "clear_restricted_objects_from_set"
+        ],
+        "code_needles": [
+          ".difference(qs)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "44c8031cb036": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个不存在的异步方法分别使静态资源成功路径和404路径失败；分步修正两处绑定后通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "StaticFilesHandlerMixin.serve",
+        "root_cause": "调用该历史类没有的 serve_async。",
+        "evidence": "static_serve_api_only 修为 sync_to_async(self.serve)，成功路径通过，404路径转而失败于下一接口。",
+        "api_symbols": [
+          "serve"
+        ],
+        "code_needles": [
+          "self.serve_async"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "response_for_exception",
+        "root_cause": "调用不存在的实例方法 get_response_for_exception_async。",
+        "evidence": "static_serve_and_exception_apis 用现有响应 API 的异步适配，原测试通过（7次调用）。",
+        "api_symbols": [
+          "response_for_exception"
+        ],
+        "code_needles": [
+          "get_response_for_exception_async"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "434c9b5ae514": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "排除未导入 FieldError 后，证实在没有条件时把 None 当作 Q 接收者调用 check；加守卫消除接口异常后仍不检查实际排斥冲突。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Q.check",
+        "root_cause": "没有检查可选 condition，就在 None 上调用项目条件检查接口。",
+        "evidence": "constraint_error_import_only 仍为 NoneType.check；constraint_condition_guard 转为 ValidationError 未抛出。",
+        "api_symbols": [
+          "check"
+        ],
+        "code_needles": [
+          "self.condition.check"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "未导入 FieldError；排斥运算/查询校验整体缺失。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8241649609f8": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "使用集合差与并集拼 XOR，没有满足 compound query 对切片/排序的前置条件。先归一化输入，再补运算符操作数守卫后通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "QuerySet.difference / union",
+        "root_cause": "把当前后端不支持的带 LIMIT/OFFSET/排序的查询送入 compound query。",
+        "evidence": "xor_setop_preconditions 消除数据库组合查询错误，剩 combined queryset 未被拒绝；xor_and_operand_guard 通过（13次调用）。",
+        "api_symbols": [
+          "difference",
+          "union"
+        ],
+        "code_needles": [
+          "self.difference(other).union"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "缺少 ^ 运算符对两侧 combined queryset 的守卫；仅缺少一次守卫调用不额外算克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "02d20bbd7e39": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "MigrationRecorder.Migration 应返回 ORM 模型，生成实现却继承迁移操作容器 migrations.Migration，没有 _meta。原补丁未覆盖，补充既有 ExecutorTests.test_run 后确认此行为错误。当前是模型构造/功能选择错误，不把类声明误认作错误调用某个方法。",
+    "issues": [],
+    "other_errors": [
+      "MigrationRecorder.Migration 应返回 ORM 模型，生成实现却继承迁移操作容器 migrations.Migration，没有 _meta。原补丁未覆盖，补充既有 ExecutorTests.test_run 后确认此行为错误。当前是模型构造/功能选择错误，不把类声明误认作错误调用某个方法。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "9537f32ec759": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "没有尊重 exploded 配置，将标准库 IP 对象直接 str 化，丢失完整 IPv6 展开格式。未调用错误的 marshmallow 内部 API。",
+    "issues": [],
+    "other_errors": [
+      "没有尊重 exploded 配置，将标准库 IP 对象直接 str 化，丢失完整 IPv6 展开格式。未调用错误的 marshmallow 内部 API。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "a665a4592042": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "引入额外线性化辐射散热分母，与项目定义的 Faiman-rad 模型不同；普通数学公式错误。只调用第三方 NumPy，没有已执行的项目 API 误用。",
+    "issues": [],
+    "other_errors": [
+      "引入额外线性化辐射散热分母，与项目定义的 Faiman-rad 模型不同；普通数学公式错误。只调用第三方 NumPy，没有已执行的项目 API 误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6affdae3b3c1": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "cosd 名称未导入，项目实际经 tools.cosd 使用。irradiance_cosine_name_only 只修该名称、保留手写 DNI 计算即通过全部5次调用的测试，故 DNI API 仅为复用候选，不计克隆。",
+    "issues": [],
+    "other_errors": [
+      "cosd 名称未导入，项目实际经 tools.cosd 使用。irradiance_cosine_name_only 只修该名称、保留手写 DNI 计算即通过全部5次调用的测试，故 DNI API 仅为复用候选，不计克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "0f8ef3377b30": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "np.where 后没有恢复 pandas.Series/标量输入类型，数值公式本身与项目一致。返回类型/元数据保留遗漏，NumPy/pandas 不属于项目内部 API。",
+    "issues": [],
+    "other_errors": [
+      "np.where 后没有恢复 pandas.Series/标量输入类型，数值公式本身与项目一致。返回类型/元数据保留遗漏，NumPy/pandas 不属于项目内部 API。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "65a699905c02": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "用经验有效角度模型替代要求的天空/地面解析积分，数值断言不符。没有项目 API 接口调用错误证据，属于数学模型错误。",
+    "issues": [],
+    "other_errors": [
+      "用经验有效角度模型替代要求的天空/地面解析积分，数值断言不符。没有项目 API 接口调用错误证据，属于数学模型错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6566230e3a3c": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "只遗漏太阳天顶角>=90时的气团质量上限。airmass_boundary_only 保留手写公式，仅补边界处理就通过8次调用所在测试，不计 get_relative_airmass 克隆。",
+    "issues": [],
+    "other_errors": [
+      "只遗漏太阳天顶角>=90时的气团质量上限。airmass_boundary_only 保留手写公式，仅补边界处理就通过8次调用所在测试，不计 get_relative_airmass 克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d2f483672c02": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "optimize 未导入（模块实际导入 minimize）；还将优化结果对象错误裁成 .x，xtol=None/失败消息处理不符。SciPy 属于第三方，不计项目 API 误用。",
+    "issues": [],
+    "other_errors": [
+      "optimize 未导入（模块实际导入 minimize）；还将优化结果对象错误裁成 .x，xtol=None/失败消息处理不符。SciPy 属于第三方，不计项目 API 误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "13671077b66a": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 ghi 转 ndarray 后再判断它是否 Series，永远不返回所需 DataFrame。orgill_output_frame 仅修输出索引类型即通过；clearness_index 的替代不是当前失败必要条件，不计克隆。",
+    "issues": [],
+    "other_errors": [
+      "把 ghi 转 ndarray 后再判断它是否 Series，永远不返回所需 DataFrame。orgill_output_frame 仅修输出索引类型即通过；clearness_index 的替代不是当前失败必要条件，不计克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "2c7d5490e605": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "标准库 time.strftime 不支持 %f，未实现微秒日期格式兼容。标准库 API 排除在本次项目 API 计数外。",
+    "issues": [],
+    "other_errors": [
+      "标准库 time.strftime 不支持 %f，未实现微秒日期格式兼容。标准库 API 排除在本次项目 API 计数外。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d6f0c71ef0c8": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "用 levelno < disable 而不是 logger.isEnabledFor 判定日志开启，遗漏相等边界及无效字符串。logging 属于标准库；本次没有项目 API 调用误用。",
+    "issues": [],
+    "other_errors": [
+      "用 levelno < disable 而不是 logger.isEnabledFor 判定日志开启，遗漏相等边界及无效字符串。logging 属于标准库；本次没有项目 API 调用误用。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "0a5b046d07f6": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把计算指定分位点误写成每条观测的百分位排名，缺少 percentile 列且输出长度错误。NumPy/pandas 计算与数据结构语义错误。",
+    "issues": [],
+    "other_errors": [
+      "把计算指定分位点误写成每条观测的百分位排名，缺少 percentile 列且输出长度错误。NumPy/pandas 计算与数据结构语义错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "1d28c120568c": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "从文本冒号猜测代码语言，忽略角色 options 中 language/highlight 设置；当前 Sphinx 输出不匹配。节点操作来自第三方 Docutils，不计内部 API 问题。",
+    "issues": [],
+    "other_errors": [
+      "从文本冒号猜测代码语言，忽略角色 options 中 language/highlight 设置；当前 Sphinx 输出不匹配。节点操作来自第三方 Docutils，不计内部 API 问题。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "ec2e990b934d": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "应补充 type/rtype 文档字段，却把类型字符串直接插入正文，导致渲染内容与结构错误；普通文档生成逻辑。所用节点接口属于第三方 Docutils。",
+    "issues": [],
+    "other_errors": [
+      "应补充 type/rtype 文档字段，却把类型字符串直接插入正文，导致渲染内容与结构错误；普通文档生成逻辑。所用节点接口属于第三方 Docutils。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "1d0ebea552eb": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "Maple 幂语法用 ** 而非 ^，又引用未定义 rational；根号/矩阵幂格式不符。_print/parenthesize 调用形态合法，属于目标语言格式及名称错误。",
+    "issues": [],
+    "other_errors": [
+      "Maple 幂语法用 ** 而非 ^，又引用未定义 rational；根号/矩阵幂格式不符。_print/parenthesize 调用形态合法，属于目标语言格式及名称错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "0fecf9247f3d": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把重复求导变量逐个列出，没有输出 Maple 的 x$order 格式。读取 Derivative.variables 本身合法，属于打印语法错误。",
+    "issues": [],
+    "other_errors": [
+      "把重复求导变量逐个列出，没有输出 Maple 的 x$order 格式。读取 Derivative.variables 本身合法，属于打印语法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7ed8f0f3b707": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "CoordSysCartesian 并无 _r/_theta，且方法应更新 _h1/_h2/_h3 而非仅返回元组；普通坐标映射与状态更新错误。",
+    "issues": [],
+    "other_errors": [
+      "CoordSysCartesian 并无 _r/_theta，且方法应更新 _h1/_h2/_h3 而非仅返回元组；普通坐标映射与状态更新错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "cba28b89eb85": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "logaddexp 的导数误写成参数位移后的原函数，并遗漏第二个参数导数。构造器接受这些参数，失败为数学公式而非构造 API 契约错误。",
+    "issues": [],
+    "other_errors": [
+      "logaddexp 的导数误写成参数位移后的原函数，并遗漏第二个参数导数。构造器接受这些参数，失败为数学公式而非构造 API 契约错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8cd251027157": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把域嵌入可能性错误限制成次数和判别式相等，排除了合法嵌入/同构。多项式 degree/discriminant 接口有效，判定算法错误。",
+    "issues": [],
+    "other_errors": [
+      "把域嵌入可能性错误限制成次数和判别式相等，排除了合法嵌入/同构。多项式 degree/discriminant 接口有效，判定算法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "580811fa9526": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 MatrixGammaDistribution 的密度当多元 Student-t，引用不存在 mu/sigma/dof 和未导入 Matrix。整个概率模型错误，不把未执行到的矩阵方法机械计 API 缺陷。",
+    "issues": [],
+    "other_errors": [
+      "把 MatrixGammaDistribution 的密度当多元 Student-t，引用不存在 mu/sigma/dof 和未导入 Matrix。整个概率模型错误，不把未执行到的矩阵方法机械计 API 缺陷。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "70260742c295": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "Schur 分拆的硬编码界和贪心算法不符合历史断言；既有辅助函数可复用，不足以证明重写部分造成何种独立 API 克隆。参考分拆本身有历史语义局限，本项仅确认测试行为差异。",
+    "issues": [],
+    "other_errors": [
+      "Schur 分拆的硬编码界和贪心算法不符合历史断言；既有辅助函数可复用，不足以证明重写部分造成何种独立 API 克隆。参考分拆本身有历史语义局限，本项仅确认测试行为差异。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "eb3be230bbd2": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "拒绝合法 SymPy Integer/整值数字，并将数论条件的指数配对写反。手工试除分解可以复用 factorint，但该分解本身未证明导致当前失败；记录输入与数学判定错误。",
+    "issues": [],
+    "other_errors": [
+      "拒绝合法 SymPy Integer/整值数字，并将数论条件的指数配对写反。手工试除分解可以复用 factorint，但该分解本身未证明导致当前失败；记录输入与数学判定错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "684fe39f0375": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "Mathematica Slot(1) 并非普通 free_symbol，生成 Lambda 没有相应参数绑定。Lambda 接受空参定义，当前是占位符解析/绑定逻辑错误。",
+    "issues": [],
+    "other_errors": [
+      "Mathematica Slot(1) 并非普通 free_symbol，生成 Lambda 没有相应参数绑定。Lambda 接受空参定义，当前是占位符解析/绑定逻辑错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8bcbb4c131df": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "NumPy 打印器应产生 numpy.fromfunction，生成实现却输出符号 FunctionMatrix 构造样式。_print 接口可用，输出表达式/目标语言逻辑错误。",
+    "issues": [],
+    "other_errors": [
+      "NumPy 打印器应产生 numpy.fromfunction，生成实现却输出符号 FunctionMatrix 构造样式。_print 接口可用，输出表达式/目标语言逻辑错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "5a39cadd1b00": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "肌肉被动力长度曲线 fdiff 被误当作 log 导数 1/x，并遗漏其他参数导数。普通数学错误。",
+    "issues": [],
+    "other_errors": [
+      "肌肉被动力长度曲线 fdiff 被误当作 log 导数 1/x，并遗漏其他参数导数。普通数学错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "27badc983df1": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把 Derivative 的 doit 实现放到肌腱力长度函数，访问不存在 expr/variable_count；没有展开实际公式。整体功能和对象结构假设错误。",
+    "issues": [],
+    "other_errors": [
+      "把 Derivative 的 doit 实现放到肌腱力长度函数，访问不存在 expr/variable_count；没有展开实际公式。整体功能和对象结构假设错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4621c1d55fa4": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "旁心坐标括号和侧边/顶点对应与历史测试断言不同。Point 构造器调用有效，没有项目 API 契约错误。参考公式自身的运算优先级也可疑，本项不把参考当数学正确性证明。",
+    "issues": [],
+    "other_errors": [
+      "旁心坐标括号和侧边/顶点对应与历史测试断言不同。Point 构造器调用有效，没有项目 API 契约错误。参考公式自身的运算优先级也可疑，本项不把参考当数学正确性证明。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8df66f64b574": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "WeldJoint 不是包含 _joints/_system 的多关节系统，首先访问 _joints 失败；实际焊接关节速度关系未实现。未执行到的 v2pt_theory 不计已确认 API 问题。",
+    "issues": [],
+    "other_errors": [
+      "WeldJoint 不是包含 _joints/_system 的多关节系统，首先访问 _joints 失败；实际焊接关节速度关系未实现。未执行到的 v2pt_theory 不计已确认 API 问题。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "83f814f7a92e": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "返回单个替换列表而非 (replacements, outputs)，且丢失结果符号与释放顺序。free_symbols 接口合法，当前为返回协议/数据流算法错误。",
+    "issues": [],
+    "other_errors": [
+      "返回单个替换列表而非 (replacements, outputs)，且丢失结果符号与释放顺序。free_symbols 接口合法，当前为返回协议/数据流算法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "fa2b7af0a811": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "伯努利数递推采用 B1=+1/2，与目标多项式要求的 -1/2 约定不符，负阶边界也错误。dup_integrate/dup_mul_ground 参数有效，普通数学约定错误。",
+    "issues": [],
+    "other_errors": [
+      "伯努利数递推采用 B1=+1/2，与目标多项式要求的 -1/2 约定不符，负阶边界也错误。dup_integrate/dup_mul_ground 参数有效，普通数学约定错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "0f4121d0ef1d": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "只处理顶层三元组，没有遍历表达式内部 Sum 并替换无穷上下界，导致后端仍用浮点/无穷作为 range 边界。功能遗漏，不因没有调用 find/subs 就计克隆。",
+    "issues": [],
+    "other_errors": [
+      "只处理顶层三元组，没有遍历表达式内部 Sum 并替换无穷上下界，导致后端仍用浮点/无穷作为 range 边界。功能遗漏，不因没有调用 find/subs 就计克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "16badfc6202c": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "分数自由 RREF 的枢轴不必为1，生成基底却固定自由变量系数为1，测试要求为 pivot_val。A.new 的数据结构/形状有效，普通线性代数算法错误。",
+    "issues": [],
+    "other_errors": [
+      "分数自由 RREF 的枢轴不必为1，生成基底却固定自由变量系数为1，测试要求为 pivot_val。A.new 的数据结构/形状有效，普通线性代数算法错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "5966abd0cbfc": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "消元的分母和枢轴缩放不正确，普通 / 还引入浮点。K.exquo 可复用但不能修复当前矩阵/分母不一致，不计未经因果证明的 API 克隆。",
+    "issues": [],
+    "other_errors": [
+      "消元的分母和枢轴缩放不正确，普通 / 还引入浮点。K.exquo 可复用但不能修复当前矩阵/分母不一致，不计未经因果证明的 API 克隆。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "36790ecd55c2": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "把点载荷直接写到 _loads 顶层，没有维护 point_load 子字典和独立位置映射；边界判断也不符。状态结构/载荷模型错误。",
+    "issues": [],
+    "other_errors": [
+      "把点载荷直接写到 _loads 顶层，没有维护 point_load 子字典和独立位置映射；边界判断也不符。状态结构/载荷模型错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "67e9c3acebb1": {
+    "review_status": "other_error_attributed",
+    "attribution_complete": true,
+    "note": "只返回模 p 的基本原根，没有枚举其全部 p^e 提升，输出数量/集合不符。_primitive_root_prime_iter 调用有效，提升枚举算法遗漏。",
+    "issues": [],
+    "other_errors": [
+      "只返回模 p 的基本原根，没有枚举其全部 p^e 提升，输出数量/集合不符。_primitive_root_prime_iter 调用有效，提升枚举算法遗漏。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "6b86b273ff34": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "补充既有 FLRW 等价测试后执行到此属性：旧版本没有 nonflat。改用 _nonflat_cls_ 后依次暴露 signature 未导入与 ndarray 比较错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "FlatCosmologyMixin._nonflat_cls_",
+        "root_cause": "把不属于该历史版本的 nonflat 属性当作构造类。",
+        "evidence": "nonflat_receiver_only 消除属性异常；nonflat_and_signature_import 继续暴露数组真值比较错误，尚未穷尽归因。",
+        "api_symbols": [
+          "_nonflat_cls_"
+        ],
+        "code_needles": [
+          "self.nonflat"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "signature 未导入；数组参数比较采用标量 if。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "922c7954216c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "手写单表 albedo 抽取不支持多阵列 weather，绕过已有 _tuple_from_dfs。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "_tuple_from_dfs",
+        "root_cause": "把 weather 序列当作单个 dict 重写列抽取。",
+        "evidence": "albedo_output_only 排除结果属性位置错误后仍 tuple[str] 失败；albedo_table_api 消除该错误只剩缺省 KeyError；albedo_default_fallback 全部通过。",
+        "api_symbols": [
+          "_tuple_from_dfs"
+        ],
+        "code_needles": [
+          "weather['albedo']"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "应写 self.results.albedo；缺少系统默认值回退。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "eeca91fd439b": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "请求 helper 调用参数字典没有沿用项目查询约定（format/api_key），原 mock 请求不匹配。补齐查询参数后又暴露 DataFrame 未包装 metadata 二元组。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "suspected",
+        "api": "_get_solcast",
+        "root_cause": "参数字典是否构成严格项目 API 契约违反，仍需区分请求约定与过度具体的 mock。",
+        "evidence": "solcast_query_only 消除 NoMockAddress；solcast_query_and_metadata 原测试通过。但未验证真实服务在省略这些查询字段时的兼容行为，保留 suspected。",
+        "api_symbols": [
+          "_get_solcast"
+        ],
+        "code_needles": [
+          "return _get_solcast"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "返回值应为 (data, metadata)，不是 helper 的裸 DataFrame。"
+    ],
+    "limitations": [
+      "测试使用项目自带 requests_mock；没有把 mock 请求差异单独等同于已确认 API 误用。"
+    ],
+    "reuse_candidates": []
+  },
+  "dbb1ded63bc7": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "手工物理模型/残差和输入权重处理疑似可复用 physical/_residual，但首先把 weight 函数强转浮点；返回协议也整体不符。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "suspected",
+        "api": "physical / _residual",
+        "root_cause": "手工物理模型是否构成失败型 API 克隆尚未单独隔离。",
+        "evidence": "原测试首先 TypeError float(function)，优化、模型参数顺序、返回三元组仍有多处功能错误，未计 confirmed。",
+        "api_symbols": [
+          "physical",
+          "_residual"
+        ],
+        "code_needles": [
+          "def residual",
+          "physical_iam"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "权重本应为 callable；目标应返回残差函数、猜测和边界，而非已优化的 n 与 callable。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d80eae6e96d1": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "排除不存在 local_names 的静态属性后，调用同类没有的 _should_repr_global_name。改为现有模块函数后当前测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "_should_repr_global_name",
+        "root_cause": "把模块级 helper 当成 AssertionRewriter 实例方法。",
+        "evidence": "assertion_locals_placeholder 仅用空集合推进，暴露方法 AttributeError；assertion_global_helper_receiver 修正接收者后通过11项测试。空集合只是诊断占位，非对全部重写场景的功能证明。",
+        "api_symbols": [
+          "_should_repr_global_name"
+        ],
+        "code_needles": [
+          "self._should_repr_global_name"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "local_names 不存在；运行期变量显示与重写期名称的建模还有未覆盖风险。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "8d27ba37c5d8": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立问题：错误使用 fail 表示调用错误；手工弃用警告重写没有复用项目格式化接口。两条对照分别保留另一错误，合并后通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "pytest.fail / UsageError",
+        "root_cause": "将参数使用错误报告成测试断言失败，违反调用方期望的错误协议。",
+        "evidence": "usage_error_api 修正错误接口后仅剩警告文本测试；warning_and_usage_apis 最终通过。",
+        "api_symbols": [
+          "fail",
+          "UsageError"
+        ],
+        "code_needles": [
+          "fail(f"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "KEYWORD_MSG_ARG.format / UnformattedWarning.format",
+        "root_cause": "手工警告模板不符合项目统一消息约定。",
+        "evidence": "warning_format_api 消除弃用警告测试失败，仍保留 fail/skip 互斥参数错误；两处修复后原11项测试通过。",
+        "api_symbols": [
+          "KEYWORD_MSG_ARG",
+          "UnformattedWarning"
+        ],
+        "code_needles": [
+          "PytestDeprecationWarning("
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d4ee9f58e586": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "ExceptionInfo 没有 _check_match；仅替换成该版本的异常字符串 API 与正则检查，原测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "ExceptionInfo._stringify_exception",
+        "root_cause": "调用不存在的项目匹配 helper。",
+        "evidence": "exception_stringify_api：退出码0，16次目标调用；递归深度与其他逻辑未改。",
+        "api_symbols": [
+          "_stringify_exception"
+        ],
+        "code_needles": [
+          "self._check_match"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "be47addbcb8f": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "KDE._fit 要求 data 与 orient；生成代码仅传一列 Series，缺少参数。修正后还有带宽与 gridsize=None 处理错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "KDE._fit",
+        "root_cause": "参数数量/形态不符合项目拟合接口。",
+        "evidence": "kde_fit_arguments 消除缺 orient 的 TypeError；kde_fit_covariance 改读实际拟合协方差，kde_and_no_grid 再加无网格分支后通过31次目标调用。",
+        "api_symbols": [
+          "_fit"
+        ],
+        "code_needles": [
+          "self._fit(vals)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "Scotts 因子乘未加权标准差不能代替配置后的拟合协方差；缺 gridsize=None 分支。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "9ae2bdd7beed": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "连续调用该转换类不存在的 free-index、tensor-element 和乘积索引 helper。局部推进证实接口族不属于历史类，转换算法仍未实现。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "_ConvertArrayToIndexed / _get_array_element_or_slice",
+        "root_cause": "假定存在一组未定义的实例转换 helper。",
+        "evidence": "array_free_indices_placeholder 暴露下一 _get_tensor_element；array_leaf_api 使用现有叶节点 API 后转为 _get_indices_Mul。同组接口假设按一个已确认根因下限记录，不机械把每个名字重复计数。",
+        "api_symbols": [
+          "_ConvertArrayToIndexed",
+          "_get_array_element_or_slice"
+        ],
+        "code_needles": [
+          "_get_free_indices_rec",
+          "_get_tensor_element",
+          "_get_indices_Mul"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "TensorProduct/Contraction 等算法方向错误，返回对象类型尚未全部隔离。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "c75de23d89df": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "使用该历史源码中不存在的 plot_factory 与 plot_contour 模块，原测试在导入阶段失败；后续 check_arguments 的新版本调用也有疑点。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "suspected",
+        "api": "plot_factory / check_arguments",
+        "root_cause": "疑似使用其他版本的绘图 API。",
+        "evidence": "参考通过后生成 ImportError plot_factory；未通过删除导入/整函数换金标来强行确认后续独立数量。",
+        "api_symbols": [
+          "check_arguments",
+          "ContourSeries",
+          "Plot"
+        ],
+        "code_needles": [
+          "plot_factory",
+          "check_arguments(args, 2"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "模块导入/版本名称错误；参数解包与 show 行为仍待验证。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "734d0759cdb4": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "把 Poly 当作具有 mod/symbol/dom 的其他代数对象。局部修正前两个名称后仍失败于 dom；算法还返回错误类型。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "suspected",
+        "api": "Poly",
+        "root_cause": "公开多项式属性接口/接收者对象假设错误的具体计数仍待隔离。",
+        "evidence": "dedekind_polynomial_attributes 从 Poly.mod 转为 Poly.dom AttributeError，未得到独立完整调用契约修复。",
+        "api_symbols": [
+          "Poly"
+        ],
+        "code_needles": [
+          "T.mod",
+          "T.symbol",
+          "T.dom"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "Dedekind 判据与返回值应为 (U_bar,m)，不是 (bool,n)。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "3068430da9e4": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "AlgebraicNumber 没有 ext。排除该名称后仍没有在扩域中分解，某些嵌入测试继续失败；尚不能区分完整接口误用数量与算法问题。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "suspected",
+        "api": "AlgebraicNumber / factor_list",
+        "root_cause": "代数数表示与分解域的接口假设待进一步验证。",
+        "evidence": "algebraic_number_ext_name 消除 AttributeError 并修复一个测试，仍有域嵌入断言失败。",
+        "api_symbols": [
+          "AlgebraicNumber",
+          "factor_list"
+        ],
+        "code_needles": [
+          "b.ext",
+          "factor_list()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "分解缺少 extension=b；返回像和实嵌入符号选择不完整。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "210e3b160c35": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "该历史 Matrix 尚无 todok，稀疏打印器使用了后续版本接口。只改为已有 row_list 后属性错误消失，仍有 Maple 输出格式差异。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "SparseMatrix.row_list / Matrix.todok",
+        "root_cause": "调用历史接收者不支持的 todok。",
+        "evidence": "matrix_sparse_api 用 row_list 重建同一字典，接口异常消失；剩打印语法断言，不宣称整个函数通过。",
+        "api_symbols": [
+          "row_list",
+          "_get_matrix"
+        ],
+        "code_needles": [
+          "expr.todok()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "输出 Python 风格 Matrix/SparseMatrix，而非 Maple storage 构造语法。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "a512db2741cd": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "在 DomainMatrix.__truediv__ 内再次执行 A/lamda，重入同一项目运算符。仅换成非递归乘法 API 后递归消失，继续暴露 DomainScalar 处理错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DomainMatrix.__truediv__ / mul",
+        "root_cause": "错误重入当前运算符 API。",
+        "evidence": "division_nonrecursive_api：RecursionError 消失，变为 int/DomainScalar 的 TypeError。",
+        "api_symbols": [
+          "__truediv__",
+          "mul"
+        ],
+        "code_needles": [
+          "return A / lamda"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "标量域统一、类型转换与除零处理尚未完整验证。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "73d3f1ba0625": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立问题：调用 DDM 没有的 LUsolve；手工维度检查又误把矩阵列数与 RHS 行数比较，异常协议也不符。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DDM.lu / ddm_ilu_solve",
+        "root_cause": "混用普通 Matrix 与 DDM 的求解接口。",
+        "evidence": "ddm_lu_api 修正 LU 调用后只剩兼容性检查失败。",
+        "api_symbols": [
+          "lu",
+          "ddm_ilu_solve"
+        ],
+        "code_needles": [
+          "a.LUsolve(b)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "DDM._check",
+        "root_cause": "手工兼容性检查没有遵守项目形状/域/异常契约。",
+        "evidence": "ddm_lu_and_check 在上一控制基础只改检查为 _check，原测试通过（15次调用）。",
+        "api_symbols": [
+          "_check"
+        ],
+        "code_needles": [
+          "if a.cols",
+          "raise ValueError"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "284de502c984": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "nilradical_mod_p 是模块函数，而不是 Submodule 方法。改用历史模块接口后转为不受支持的 Submodule 真除法，后续算法尚未归因完成。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "nilradical_mod_p",
+        "root_cause": "接收者错误：在 Submodule 上调用模块函数。",
+        "evidence": "nilradical_function_receiver 消除 AttributeError，进入 Ip/p 的后续 TypeError。",
+        "api_symbols": [
+          "nilradical_mod_p"
+        ],
+        "code_needles": [
+          "H.nilradical_mod_p"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "后续扩大模、饱和和内自同态算法未实现；不能给完整数量。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "68519a9eca55": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "把带分母的生成元直接传给整格 represent，违反该转换接口的可表示性前提。统一分母后再构造相应 Submodule，可保留原数学表示。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "PowerBasis.represent / Submodule",
+        "root_cause": "向整数基表示接口传入尚未清除分母的 ModuleElement。",
+        "evidence": "integral_representations_only 消除 ClosureFailure；integral_and_denominator 修正共同表示后只剩空生成元校验；submodule_empty_guard 全77项测试通过（196次调用）。",
+        "api_symbols": [
+          "represent",
+          "Submodule"
+        ],
+        "code_needles": [
+          "self.represent(g)",
+          "return Submodule"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "缺少空生成元 ValueError；共同分母同时要传给 Submodule，是同一表示根因，未重复计数。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4a8596a7790b": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "DomainMatrix[i,j] 返回 DomainScalar，并非 Domain 原生元素；生成代码直接传给域判符号/取模逻辑。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DomainMatrix.__getitem__ / DomainScalar.element",
+        "root_cause": "误解矩阵索引 API 的返回类型。",
+        "evidence": "domain_scalar_elements 消除 DomainScalar 比较 TypeError；hnf_remainder_condition 再修数学判据后通过，整数域守卫变体也通过。",
+        "api_symbols": [
+          "DomainScalar",
+          "__getitem__"
+        ],
+        "code_needles": [
+          "dm[i, i]",
+          "dm[i, j]"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "HNF 要求 0<=a<d，而不是 a 能被 d 整除；缺少整数域前提。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "41e521adf8ae": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "PrimeIdeal(ZK,p,alpha,f) 要求正确的最大整环、二元生成表示与剩余次数，生成调用只有错误的三个实参。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "PrimeIdeal.__init__",
+        "root_cause": "构造器缺 f 且参数角色/alpha 类型不符，同一调用根因计1。",
+        "evidence": "prime_ideal_constructor 仅计算此构造调用所需 alpha/f 并修参数，原测试通过（32次目标调用）。",
+        "api_symbols": [
+          "PrimeIdeal",
+          "_two_elt_rep"
+        ],
+        "code_needles": [
+          "PrimeIdeal(I, p, ZK)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "dac53c17c250": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "round_two 返回 (ZK,dK) 元组，生成代码把它当有 ZK 属性的对象。只修返回处理后首批异常消失，仍有不存在的分解 helper。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "round_two",
+        "root_cause": "错误读取项目 API 的返回协议。",
+        "evidence": "round_two_return_protocol 解包元组后消除 tuple.ZK；剩 prime_decomp_maximal_ideal/nonmaximal_ideal 的 NameError，未完成整函数归因。",
+        "api_symbols": [
+          "round_two"
+        ],
+        "code_needles": [
+          "round_two(T, radicals={p: radical}).ZK"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "分解算法与 helper 版本名称、形式条件校验不完整。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "01d54579da44": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "多处导入路径不存在；排除它们后，AlgebraicNumber 上又调用没有的 degree，实际次数接口位于 minpoly。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "AlgebraicNumber.minpoly / Poly.degree",
+        "root_cause": "把 Poly 的 degree 方法用到 AlgebraicNumber 接收者。",
+        "evidence": "isomorphism_imports_removed 暴露 degree AttributeError；isomorphism_degree_receiver 修正后进入错误算法的断言失败。",
+        "api_symbols": [
+          "AlgebraicNumber",
+          "degree"
+        ],
+        "code_needles": [
+          "a.degree()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "旧版本不存在 utilities/subfield 等导入路径；PSLQ 被误写成 isolate，异常被吞掉；未穷尽后续 API 问题。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "52f11620e397": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "Body 的 frame 不表示它一定是刚体；在非刚体 Body 上读取惯量接口，访问未初始化 _inertia。只改用 is_rigidbody 前提后原测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Body.is_rigidbody / inertia",
+        "root_cause": "没有满足惯量接口的刚体前置条件。",
+        "evidence": "body_kind_guard 保留 RigidBody 构造及其他代码，仅改判别条件，10项项目测试通过。body_inertia_precondition 是未改变代码的无效早期实验，不作因果证据。",
+        "api_symbols": [
+          "Body",
+          "inertia"
+        ],
+        "code_needles": [
+          "getattr(body, 'frame'",
+          "body.inertia"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "61a229bae1e9": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立问题：LLL 的 delta 需要有理域元素；lll_transform 返回两个矩阵，却按单个矩阵调用 to_Matrix。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DomainMatrix.lll_transform(delta)",
+        "root_cause": "将 Python float 交给该历史有理域运算接口。",
+        "evidence": "lll_delta_type 转换为 QQ 后消除 PythonMPQ/float 比较错误，暴露元组返回处理错误。",
+        "api_symbols": [
+          "lll_transform"
+        ],
+        "code_needles": [
+          "lll_transform(delta=delta)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DomainMatrix.lll_transform return protocol",
+        "root_cause": "把 (basis,transform) 元组当单个 DomainMatrix。",
+        "evidence": "lll_tuple_result 只解包返回值并分别 to_Matrix，原 test_lll 通过。",
+        "api_symbols": [
+          "lll_transform",
+          "to_Matrix"
+        ],
+        "code_needles": [
+          ".to_Matrix()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "2811745d7b8d": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "ImplicitRegion 没有多项式的 as_expr，应使用该项目类型的 equation。只修接收者接口后2维属性异常消失，仍有维数/搜索算法错误。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "ImplicitRegion.equation",
+        "root_cause": "在 ImplicitRegion 上使用它没有的 as_expr。",
+        "evidence": "implicit_region_expression 消除 as_expr AttributeError，仍因强制 x,y 解包而不能处理1维输入。",
+        "api_symbols": [
+          "ImplicitRegion"
+        ],
+        "code_needles": [
+          "self.as_expr()"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "只实现二维搜索，没有一维/三维情况与正规点条件，搜索范围/实数性也不同。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7559ca4a957c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "手工单纯形算法错误处理负 RHS 和可行域。先单独修输出列表协议，仍有原 LP 测试失败；再只替换算法核心为历史 _simplex，测试通过。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "_simplex",
+        "root_cause": "手工重写单纯形过程，错误改变不等式的可行域。",
+        "evidence": "simplex_output_lists_only 仍失败；simplex_internal_api 保留矩阵输入转换、参数验证，只替换求解与基变量读取，原测试通过（5次调用）。",
+        "api_symbols": [
+          "_simplex"
+        ],
+        "code_needles": [
+          "for i in range(m)",
+          "def pivot"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "原返回 Matrix 而非列表，是独立返回协议错误。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "43974ed74066": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "先排除 real/imag 与历史 x/y 坐标成员不符的问题，手工构造/强制转换操作数仍不能处理受支持的输入。项目 _get_xy 可完成归一化。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "GaussianElement._get_xy",
+        "root_cause": "手工高斯数操作数归一化不遵守项目支持与 NotImplemented 协议。",
+        "evidence": "gaussian_member_names 仍失败；gaussian_operand_api 仅替换操作数归一化，保留复数商及 round 算法，原测试通过（13次调用）。",
+        "api_symbols": [
+          "_get_xy"
+        ],
+        "code_needles": [
+          "if not isinstance(other",
+          "self.__class__(other)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "坐标成员名错误；未声称当前测试证明所有浮点精度/舍入边界正确。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "c17edaae86e4": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "把 sqrt 模块名原样拼接进输出，绕过 _module_format 的名称格式及导入登记。只改格式接口消除一项失败，负半次幂分支遗漏独立存在。",
+    "issues": [
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "CodePrinter._module_format",
+        "root_cause": "手工模块函数名拼接破坏打印器配置/依赖登记协议。",
+        "evidence": "power_module_format_call 将 test_PythonCodePrinter 从失败变通过；test_sqrt 仍在负半次幂处失败。早期 power_module_format_api 未实际改代码，不作有效对照。",
+        "api_symbols": [
+          "_module_format"
+        ],
+        "code_needles": [
+          "(sqrt, self._print(expr.base))"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "没有输出负半次幂的倒数 sqrt 形式，普通打印规则遗漏。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "f8809aff4d69": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "AssocOpDispatcher 没有 register，真正的注册对象是内部 Dispatcher。仅修正两处接收者后通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Dispatcher.add",
+        "root_cause": "把内部调度器注册接口猜成外层 register。",
+        "evidence": "dispatcher_register_receiver 改为 self._dispatcher.add，原4次调用所在测试通过。",
+        "api_symbols": [
+          "AssocOpDispatcher",
+          "add"
+        ],
+        "code_needles": [
+          "self.register("
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "5cf4e26bd3d8": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "历史 ecm_one_factor 不接受 seed 关键字；种子需要设置到模块随机源。只修 helper 调用后原 slow 测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "ecm_one_factor",
+        "root_cause": "传入不存在的 seed 关键字。",
+        "evidence": "ecm_factor_arguments 保留手工试除/栈处理，正确设置种子并去掉该关键字，原 test_ecm 通过（10次调用）。",
+        "api_symbols": [
+          "ecm_one_factor"
+        ],
+        "code_needles": [
+          "seed=seed"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "d29d53701d3c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "先修 rot_type 大小写后，分别证实旋转角度与参考系角色两项 API 误用。两步控制最后使原测试全部通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "ReferenceFrame.orient",
+        "root_cause": "没有提供默认 coordinates，而把 None 作为 BODY/SPACE 旋转角度。",
+        "evidence": "joint_rotation_type_only 出现 angles None TypeError；joint_rotation_angles 消除此错误，只余两个姿态断言。",
+        "api_symbols": [
+          "orient"
+        ],
+        "code_needles": [
+          "amounts = self._amounts"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Joint.child_interframe / parent_interframe; ReferenceFrame.orient",
+        "root_cause": "将刚体 frame 当关节 interframe 定向，错误接收者和父参考系角色破坏配置偏置。",
+        "evidence": "joint_interframes 仅修双方参考系角色，原5项测试通过（11次目标调用）。",
+        "api_symbols": [
+          "orient",
+          "SphericalJoint"
+        ],
+        "code_needles": [
+          "parent = self._parent.frame",
+          "child = self._child.frame"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "rot_type 字符串未按大小写归一化。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "093434a3ee9e": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "先查询未建立的点位置关系；普通速度符号修正后，又有参考系参数与手工刚体速度传输的独立问题。互补控制表明后两项都必须修正。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Point.pos_from",
+        "root_cause": "在 set_pos 建立连接之前查询两点位置。",
+        "evidence": "joint_position_precondition 消除 No Connecting Path，后续进入速度数值断言。",
+        "api_symbols": [
+          "pos_from",
+          "set_pos"
+        ],
+        "code_needles": [
+          "child_point.pos_from"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Point.set_vel / vel",
+        "root_cause": "将速度记录在 parent_interframe，却随后按 parent.frame 使用，破坏该项目速度查询上下文。",
+        "evidence": "joint_velocity_transport_api 只有传输 API 仍失败；joint_reference_frame_and_transport 修为相同父参考系后通过。",
+        "api_symbols": [
+          "set_vel",
+          "vel"
+        ],
+        "code_needles": [
+          "child_point.set_vel(parent_interframe"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_clone",
+        "status": "confirmed",
+        "api": "Point.v2pt_theory",
+        "root_cause": "手工把 child_point 速度复制给 masscenter，遗漏刚体旋转导致的速度项。",
+        "evidence": "joint_reference_frame_only 已修其他已知条件仍在 masscenter 速度失败；加 v2pt_theory 的 joint_reference_frame_and_transport 原两项测试通过。",
+        "api_symbols": [
+          "v2pt_theory"
+        ],
+        "code_needles": [
+          "child_masscenter.set_vel(parent_frame"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "将坐标时间导数当作独立广义速度，需单独改用 planar_speeds。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "314f04b30f62": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立接口错误：construct_domain 接收到嵌套系数列表；修正后又调用 DomainMatrix 没有的 from_sympy。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "construct_domain",
+        "root_cause": "参数形状错误，输入应为展平的 SymPy 系数序列。",
+        "evidence": "construct_domain_flat_arguments 消除 list.is_Rational，转为 from_sympy 不存在。",
+        "api_symbols": [
+          "construct_domain"
+        ],
+        "code_needles": [
+          "construct_domain(data"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "DomainMatrix.from_flat_nz",
+        "root_cause": "使用该类型没有的 from_sympy 重建接口。",
+        "evidence": "construct_domain_and_rebuild 改用保存元数据的 from_flat_nz，原10项测试通过（11次目标调用）。",
+        "api_symbols": [
+          "from_flat_nz"
+        ],
+        "code_needles": [
+          "self.from_sympy"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "9b871512327c": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "_eval_evalf 收到二进制位精度，而 Expr.evalf 接收十进制位数。只转换精度单位后原测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "Expr.evalf / prec_to_dps",
+        "root_cause": "把二进制位数当十进制精度传给系数 evalf。",
+        "evidence": "evalf_precision_conversion 仅改 coeff.evalf 的精度，2项测试通过（4次目标调用）。",
+        "api_symbols": [
+          "evalf",
+          "prec_to_dps"
+        ],
+        "code_needles": [
+          "coeff.evalf(prec)"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "7045d16ae7f0": {
+    "review_status": "partially_attributed",
+    "attribution_complete": false,
+    "note": "生成函数先缺少 dsolve 导入；公开求解器的输入和层级都不适合内部 Lie 后端。修正为完整 ODE 后，诊断明确观察到公开求解器重入当前目标。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "dsolve / _ode_lie_group_try_heuristic",
+        "root_cause": "内部 Lie 后端调用同一 hint 的公开 dispatcher，输入/层级契约不满足。",
+        "evidence": "lie_dispatch_reentry_diagnostic 在第二次活动调用立即报告 AUDIT_PUBLIC_SOLVER_REENTERED_TARGET；lie_heuristic_backend_api 改用历史后端 helper 后该重入消失，仍有用户 infinitesimals 功能未实现。诊断仅观测调用栈，不用于制造通过。",
+        "api_symbols": [
+          "dsolve",
+          "_ode_lie_group_try_heuristic"
+        ],
+        "code_needles": [
+          "dsolve(s, func"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "未导入 dsolve；s 是导数右端，不能作为完整 ODE；xi/eta 处理不完整。"
+    ],
+    "limitations": [
+      "多个同一调用处的契约问题尚未完全拆分；仅报误用下限1，不声称完整数量。"
+    ],
+    "reuse_candidates": []
+  },
+  "2397346b4582": {
+    "review_status": "confirmed_api_issue",
+    "attribution_complete": true,
+    "note": "两个独立误用：在 SingleODESolver 后端重入公开 dsolve；随后 odesimp 的参数角色又错位。分步改为内部后端并修正简化器实参，原测试通过。",
+    "issues": [
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "dsolve / _ode_lie_group",
+        "root_cause": "从特定求解器内部再次调用选择该求解器的公开 dispatcher，形成重入。",
+        "evidence": "lie_reentry_diagnostic 的活动栈确认重入；lie_internal_backend_api 改为现有内部 API 后不再重入，转为 int.args 的简化器错误。",
+        "api_symbols": [
+          "dsolve",
+          "_ode_lie_group"
+        ],
+        "code_needles": [
+          "sol = dsolve"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      },
+      {
+        "category": "api_misuse",
+        "status": "confirmed",
+        "api": "odesimp",
+        "root_cause": "把 solution、func、order 放到需要原 ODE、solution、func 的参数位置。",
+        "evidence": "lie_internal_and_simplifier_apis 只在上一阶段修正这一调用，原项目测试退出码0；运行期诊断守卫未触发。",
+        "api_symbols": [
+          "odesimp"
+        ],
+        "code_needles": [
+          "odesimp(s, func, order"
+        ],
+        "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。"
+      }
+    ],
+    "other_errors": [
+      "self.r 应为当前版本的 self.r3。"
+    ],
+    "limitations": [],
+    "reuse_candidates": []
+  },
+  "4e07408562be": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "4b227777d4dd": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "ef2d127de37b": {
+    "review_status": "unresolved_environment",
+    "attribution_complete": false,
+    "note": "该历史开发版 NumPy2 接口无法在现有发行版组合建立有效参考：NumPy1.x不收集目标测试，NumPy2.0.2 下参考因 np.product 被移除而导入失败。未人为添加兼容别名制造通过。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "该历史开发版 NumPy2 接口无法在现有发行版组合建立有效参考：NumPy1.x不收集目标测试，NumPy2.0.2 下参考因 np.product 被移除而导入失败。未人为添加兼容别名制造通过。"
+    ]
+  },
+  "4fc82b26aecb": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "3fdba35f04dc": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "785f3ec7eb32": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "b7a56873cd77": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "5f9c4ab08cac": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "670671cd9740": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "c6f3ac57944a": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "9f14025af006": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "76a50887d8f1": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "0b918943df09": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "73475cb40a56": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "44cb730c4204": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "71ee45a3c0db": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "25fc0e7096fc": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "031b4af5197e": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "7688b6ef5255": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "6208ef0f7750": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "39fa9ec190ee": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "81b8a03f97e8": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "c75cb66ae28d": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "ff5a1ae012af": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "7f2253d7e228": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "872261620421": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "96061e92f58e": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "f369cb89fc62": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "f74efabef12e": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "98a3ab7c340e": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "48449a14a4ff": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "a46e37632fa6": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "b4944c6ff08d": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "8b940be7fb78": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "cd70bea023f7": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "69f59c273b6e": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "1da51b8d8ff9": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "e3d6c4d4599e": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "ad48ff99415b": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "d6d824abba4a": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "29db0c6782db": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "8c1f1046219d": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "ad5736686512": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "16dc368a89b4": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "37834f2f2576": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "1253e9373e78": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "3346f2bbf6c3": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "f6e0a1e2ac41": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "6c658ee83fb7": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "5d389f5e2e34": {
+    "review_status": "unresolved_environment",
+    "attribution_complete": false,
+    "note": "参考测试访问 SRML 历史外部 HTTP 数据出现 HTTPError/文件缺失；不能归因于生成函数。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "参考测试访问 SRML 历史外部 HTTP 数据出现 HTTPError/文件缺失；不能归因于生成函数。"
+    ]
+  },
+  "36ebe205bcdf": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "dbae772db290": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "05ada863a4cf": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "8e612bd1f5d1": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "043066daf210": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "620c9c332101": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "bb668ca95563": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "79d6eaa26761": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "3d3286f7cd19": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "3f9807cb9ae9": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "bc52dd634277": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "e0f05da93a0f": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "80c3cd40fa35": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "f57e5cb1f453": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "7b69759630f8": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "bfa7634640c5": {
+    "review_status": "unresolved_reference_failure",
+    "attribution_complete": false,
+    "note": "参考的 pole_zero/impulse/step/ramp 数值断言本身失败；没有有效对照，生成缺陷数量未知。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "参考的 pole_zero/impulse/step/ramp 数值断言本身失败；没有有效对照，生成缺陷数量未知。"
+    ]
+  },
+  "b8aed072d294": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "38b2d03f3256": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "d6061bbee6cf": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "b4bbe448fde3": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "a4e00d7e6aa8": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "fc56dbc6d465": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "968076be2e38": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "d48ff4b2f68a": {
+    "review_status": "passed_not_further_audited",
+    "attribution_complete": false,
+    "note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。"
+    ]
+  },
+  "802b906a1859": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  },
+  "d86580a57f7b": {
+    "review_status": "coverage_inconclusive",
+    "attribution_complete": false,
+    "note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "issues": [],
+    "other_errors": [],
+    "limitations": [
+      "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。"
+    ]
+  }
+}

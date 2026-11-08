@@ -1,0 +1,180 @@
+{
+  "instance_id": "6affdae3b3c1",
+  "generation_line": 90,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "dd6062afdf86ac113ac53d7a493710f5c79b8935",
+  "function_name": "def complete_irradiance(solar_zenith,ghi=None,dhi=None,dni=None,dni_clear=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "DataFrame 强制使用 solar_zenith.index，破坏期望的时间索引频率元数据；只去掉显式 index 参数后原项目测试全部通过。手写 DNI 作为复用候选但不是这次已观察失败的原因。"
+    }
+  ],
+  "review_note": "DataFrame 强制使用 solar_zenith.index，破坏期望的时间索引频率元数据；只去掉显式 index 参数后原项目测试全部通过。手写 DNI 作为复用候选但不是这次已观察失败的原因。",
+  "limitations": [],
+  "execution_evidence": "instances/6affdae3b3c1/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.284,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_gold.log",
+      "target_calls": 5,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "11 passed, 6 warnings in 2.06s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.353,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_complete_irradiance - AssertionEr..."
+      ],
+      "test_summary_lines": [
+        "1 failed, 10 passed, 6 warnings in 2.10s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "dataframe_index_only": {
+      "returncode": 0,
+      "seconds": 5.05,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_launch_dataframe_index_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_launch_dataframe_index_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_dataframe_index_only.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_negative_horizon"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_poa_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_kt_kt_prime_factor"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearsky_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index_zenith_independent"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_complete_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "11 passed, 7 warnings in 2.35s"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [
+    {
+      "api": "pvlib.irradiance.dni",
+      "reason": "只移除 DataFrame 构造的强制 index 即通过，当前失败无须替换 DNI 算法。"
+    }
+  ],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6affdae3b3c1/batch_meta.json"
+  }
+}

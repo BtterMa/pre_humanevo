@@ -1,0 +1,46 @@
+--- reference
++++ generated
+@@ -7,23 +7,29 @@
+     current_depth: int = 1,
+ ) -> bool:
+     """Return `True` if a `BaseExceptionGroup` contains a matching exception."""
+-    if (target_depth is not None) and (current_depth > target_depth):
+-        # already descended past the target depth
+-        return False
+     for exc in exc_group.exceptions:
+         if isinstance(exc, BaseExceptionGroup):
+-            if self._group_contains(
+-                exc, expected_exception, match, target_depth, current_depth + 1
+-            ):
+-                return True
+-        if (target_depth is not None) and (current_depth != target_depth):
+-            # not at the target depth, no match
++            if target_depth is None or current_depth < target_depth:
++                if self._group_contains(
++                    exc,
++                    expected_exception,
++                    match,
++                    target_depth=target_depth,
++                    current_depth=current_depth + 1,
++                ):
++                    return True
+             continue
++
++        if target_depth is not None and current_depth != target_depth:
++            continue
++
+         if not isinstance(exc, expected_exception):
+             continue
+-        if match is not None:
+-            value = self._stringify_exception(exc)
+-            if not re.search(match, value):
+-                continue
+-        return True
++
++        if match is None:
++            return True
++
++        if self._check_match(exc, match):
++            return True
++
+     return False

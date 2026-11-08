@@ -1,0 +1,39 @@
+--- reference
++++ generated
+@@ -1,19 +1,22 @@
+ def code_role(name: str, rawtext: str, text: str, lineno: int,
+               inliner: docutils.parsers.rst.states.Inliner,
+-              options: Dict = {}, content: List[str] = []
+-              ) -> Tuple[List[Node], List[system_message]]:
+-    options = options.copy()
+-    docutils.parsers.rst.roles.set_classes(options)
+-    language = options.get('language', '')
+-    classes = ['code']
++              options: Dict = {}, content: List[str] = []) -> Tuple[List[Node], List[system_message]]:
++    options = options or {}
++    classes = options.get('classes', [])
++
++    language = None
++    code = text
++
++    if ':' in text:
++        maybe_lang, maybe_code = text.split(':', 1)
++        if maybe_lang.strip():
++            language = maybe_lang.strip()
++            code = maybe_code.lstrip()
++
+     if language:
+-        classes.append('highlight')
+-    if 'classes' in options:
+-        classes.extend(options['classes'])
+-
+-    if language and language not in classes:
+-        classes.append(language)
+-
+-    node = nodes.literal(rawtext, text, classes=classes, language=language)
++        node = nodes.literal(rawtext, code, classes=['code', language] + classes)
++        node['language'] = language
++    else:
++        node = nodes.literal(rawtext, code, classes=['code'] + classes)
+ 
+     return [node], []

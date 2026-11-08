@@ -1,0 +1,56 @@
+{
+  "instance_id": "0f8ef3377b30",
+  "code": "def schlick(aoi):\n    \"\"\"Determine incidence angle modifier (IAM) for direct irradiance\n    using the Schlick approximation to the Fresnel equations.\n\n    Parameters\n    ----------\n    aoi : numeric\n        The angle of incidence (AOI) between the module normal vector and\n        the sun-beam vector. Angles of nan will result in nan. [degrees]\n\n    Returns\n    -------\n    iam : numeric\n        The incident angle modifier.\n    \"\"\"\n    iam = 1 - (1 - cosd(aoi))**5\n    iam = np.where(np.abs(aoi) >= 90, 0, iam)\n    return iam",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def schlick(aoi)\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations.\\n\\n\\nParameters:\\n\\naoi : numeric\\n    The angle of incidence (AOI) between the module normal vector and the sun-beam vector. Angles of nan will result in nan. [degrees]\\n\\nReturns:\\n\\niam : numeric\\n    The incident angle modifier.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n"
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "0f8ef3377b30_317",
+      "score": 0.3200409412384033,
+      "matched_api_need": "def schlick(aoi)\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations.\\n\\n\\nParameters:\\n\\naoi : numeric\\n    The angle of incidence (AOI) between the module normal vector and the sun-beam vector. Angles of nan will result in nan. [degrees]\\n\\nReturns:\\n\\niam : numeric\\n    The incident angle modifier.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Inverse Sine returning an angle in degrees\n\nParameters\n----------\nnumber : float\n    Input number\n\nReturns\n-------\nresult : float\n    arcsin result",
+      "signature": "def asind(number)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 2,
+      "source_code": "def asind(number):\n    \"\"\"\n    Inverse Sine returning an angle in degrees\n\n    Parameters\n    ----------\n    number : float\n        Input number\n\n    Returns\n    -------\n    result : float\n        arcsin result\n    \"\"\"\n\n    res = np.degrees(np.arcsin(number))\n    return res"
+    },
+    {
+      "api_id": "0f8ef3377b30_315",
+      "score": 0.309123694896698,
+      "matched_api_need": "def schlick(aoi)\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations.\\n\\n\\nParameters:\\n\\naoi : numeric\\n    The angle of incidence (AOI) between the module normal vector and the sun-beam vector. Angles of nan will result in nan. [degrees]\\n\\nReturns:\\n\\niam : numeric\\n    The incident angle modifier.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Sine with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Sin of the angle",
+      "signature": "def sind(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 13,
+      "source_code": "def sind(angle):\n    \"\"\"\n    Sine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Sin of the angle\n    \"\"\"\n\n    res = np.sin(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "0f8ef3377b30_314",
+      "score": 0.2718479335308075,
+      "matched_api_need": "def schlick(aoi)\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations.\\n\\n\\nParameters:\\n\\naoi : numeric\\n    The angle of incidence (AOI) between the module normal vector and the sun-beam vector. Angles of nan will result in nan. [degrees]\\n\\nReturns:\\n\\niam : numeric\\n    The incident angle modifier.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Cosine with angle input in degrees\n\nParameters\n----------\nangle : float or array-like\n    Angle in degrees\n\nReturns\n-------\nresult : float or array-like\n    Cosine of the angle",
+      "signature": "def cosd(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 21,
+      "source_code": "def cosd(angle):\n    \"\"\"\n    Cosine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float or array-like\n        Angle in degrees\n\n    Returns\n    -------\n    result : float or array-like\n        Cosine of the angle\n    \"\"\"\n\n    res = np.cos(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "0f8ef3377b30_316",
+      "score": 0.2684173583984375,
+      "matched_api_need": "def schlick(aoi)\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine incidence angle modifier (IAM) for direct irradiance using the Schlick approximation to the Fresnel equations.\\n\\n\\nParameters:\\n\\naoi : numeric\\n    The angle of incidence (AOI) between the module normal vector and the sun-beam vector. Angles of nan will result in nan. [degrees]\\n\\nReturns:\\n\\niam : numeric\\n    The incident angle modifier.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Tan with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Tan of the angle",
+      "signature": "def tand(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 5,
+      "source_code": "def tand(angle):\n    \"\"\"\n    Tan with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Tan of the angle\n    \"\"\"\n\n    res = np.tan(np.radians(angle))\n    return res"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "f6e0a1e2ac41",
+  "code": "def _bind_to_schema(self, field_name, schema):\n    super(Tuple, self)._bind_to_schema(field_name, schema)\n    new_tuple_fields = []\n    for field in self.tuple_fields:\n        new_field = copy.deepcopy(field)\n        new_field.parent = self\n        new_field.name = field_name\n        new_tuple_fields.append(new_field)\n    self.tuple_fields = new_tuple_fields",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "f6e0a1e2ac41_285",
+      "score": 0.5981855392456055,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mapping._bind_to_schema(self, field_name, schema)` binds a mapping field to a schema by first delegating to the parent implementation, then, if present, deep-copying its `value_container` and `key_container` so they become independent instances attached to this mapping. Each copied container has its `parent` set to the mapping and its `name` updated to `field_name`. The method performs in-place state updates and returns nothing; it only acts when the corresponding container attributes are non-null.",
+      "signature": "Mapping._bind_to_schema(self, field_name, schema)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 5,
+      "source_code": "def _bind_to_schema(self, field_name, schema):\n        super(Mapping, self)._bind_to_schema(field_name, schema)\n        if self.value_container:\n            self.value_container = copy.deepcopy(self.value_container)\n            self.value_container.parent = self\n            self.value_container.name = field_name\n        if self.key_container:\n            self.key_container = copy.deepcopy(self.key_container)\n            self.key_container.parent = self\n            self.key_container.name = field_name"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_320",
+      "score": 0.3998146653175354,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC.parent` is a class-level attribute that defaults to `None`, representing that a field has no parent object associated yet. It takes no inputs and performs no computation; it simply stores a reference slot that can later be assigned (typically by surrounding schema/model machinery) to indicate ownership or nesting. By default, reading it yields `None`, and the only side effect is when other code mutates this attribute to attach parent context.",
+      "signature": "FieldABC.parent",
+      "package": "marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "parent = None"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_124",
+      "score": 0.38257166743278503,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.store_error(messages, field_name=SCHEMA, index=None)` normalizes and accumulates validation errors into `self.errors` by merging new data with existing errors via `merge_errors`. Its purpose is to store either field-level or schema-level errors: if `field_name` is not `SCHEMA` or `messages` is not a dict, it wraps the input as `{field_name: messages}`; if `field_name` is `SCHEMA` and `messages` is already a dict, it treats it as top-level schema error mappings and merges directly. When `index` is provided (e.g., collection item position), it further nests the payload as `{index: ...}` before merging. It returns no value and mutates `self.errors`; key constraints are the special handling of the `SCHEMA` sentinel and dict vs non-dict `messages` determining nesting behavior.",
+      "signature": "ErrorStore.store_error(self, messages, field_name = SCHEMA, index = None)",
+      "package": "marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/error_store.py",
+      "frequency": 3,
+      "source_code": "def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n            messages = {index: messages}\n        self.errors = merge_errors(self.errors, messages)"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_172",
+      "score": 0.31592756509780884,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Nested.__init__` configures a nested-schema field by accepting the target `nested` schema/reference plus optional `default`, `exclude`, `only`, and extra keyword options; its main purpose is to set up selection/filtering and nesting behavior for later serialization/deserialization. It validates that `only` (when provided) and `exclude` (when provided) are collections (e.g., list/tuple of field names), raising `StringNotCollectionError` if a non-collection such as a plain string is passed; then it stores `nested`, `only`, `exclude`, extracts `many` (default `False`) and `unknown` from `kwargs`, initializes an internal cached schema slot `__schema` to `None`, and finally delegates to the parent field initializer via `super(...).__init__(default=default, **kwargs)`.",
+      "signature": "Nested.__init__(self, nested, default = missing_, exclude = tuple(), only = None, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, nested, default=missing_, exclude=tuple(), only=None, **kwargs):\n        # Raise error if only or exclude is passed as string, not list of strings\n        if only is not None and not is_collection(only):\n            raise StringNotCollectionError('\"only\" should be a list of strings.')\n        if exclude is not None and not is_collection(exclude):\n            raise StringNotCollectionError('\"exclude\" should be a list of strings.')\n        self.nested = nested\n        self.only = only\n        self.exclude = exclude\n        self.many = kwargs.get('many', False)\n        self.unknown = kwargs.get('unknown')\n        self.__schema = None  # Cached Schema instance\n        super(Nested, self).__init__(default=default, **kwargs)"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_133",
+      "score": 0.31161701679229736,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.normalized_messages(self)` standardizes validation error content into a dictionary keyed by field name: if the error is schema-level (`self.field_name == SCHEMA`) and `self.messages` is already a `dict`, it returns that dictionary unchanged; otherwise it wraps the current messages as `{self.field_name: self.messages}`. Its purpose is to provide a consistent mapping format for downstream error handling, with no side effects and a key constraint that only schema-level dict messages bypass wrapping.",
+      "signature": "ValidationError.normalized_messages(self)",
+      "package": "marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/exceptions.py",
+      "frequency": 2,
+      "source_code": "def normalized_messages(self):\n        if self.field_name == SCHEMA and isinstance(self.messages, dict):\n            return self.messages\n        return {self.field_name: self.messages}"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_132",
+      "score": 0.29405540227890015,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `ValidationError` to represent schema or field validation failures, storing the error message(s), the failing field name (defaulting to `SCHEMA`), the original input data, any partially valid data, and any extra keyword metadata. `message` may be a string or a sequence of messages; strings are wrapped into a one-item `messages` list. It also forwards the original `message` to `MarshmallowError.__init__`.",
+      "signature": "ValidationError.__init__(self, message, field_name = SCHEMA, data = None, valid_data = None, **kwargs)",
+      "package": "marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/exceptions.py",
+      "frequency": 44,
+      "source_code": "def __init__(self, message, field_name=SCHEMA, data=None, valid_data=None, **kwargs):\n        self.messages = [message] if isinstance(message, basestring) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        MarshmallowError.__init__(self, message)"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_284",
+      "score": 0.2897579073905945,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `Mapping` field/container, optionally configuring separate field definitions for map keys and values. It accepts `keys` and `values` as either a marshmallow `FieldABC` subclass or instance (or `None`), plus additional keyword arguments passed to the parent initializer. It stores resolved field instances in `self.key_container` and `self.value_container`; if either argument cannot be resolved to a valid field, it raises `ValueError` with a message indicating the argument must be a subclass or instance of `marshmallow.base.FieldABC`. If `keys` or `values` is omitted, the corresponding container is set to `None`.",
+      "signature": "Mapping.__init__(self, keys = None, values = None, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 7,
+      "source_code": "def __init__(self, keys=None, values=None, **kwargs):\n        super(Mapping, self).__init__(**kwargs)\n        if keys is None:\n            self.key_container = None\n        else:\n            try:\n                self.key_container = resolve_field_instance(keys)\n            except FieldInstanceResolutionError:\n                raise ValueError(\n                    '\"keys\" must be a subclass or instance of '\n                    'marshmallow.base.FieldABC.',\n                )\n\n        if values is None:\n            self.value_container = None\n        else:\n            try:\n                self.value_container = resolve_field_instance(values)\n            except FieldInstanceResolutionError:\n                raise ValueError(\n                    '\"values\" must be a subclass or instance of '\n                    'marshmallow.base.FieldABC.',\n                )"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_533",
+      "score": 0.21536785364151,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Resolves a field “instance” from either a field class or an already-created field object. If given a class, it must be a subclass of `FieldABC`, in which case the function instantiates and returns it; if given an object, it must already be an instance of `FieldABC`, in which case it is returned unchanged. Any input that is neither a valid `FieldABC` subclass nor a `FieldABC` instance raises `FieldInstanceResolutionError`.",
+      "signature": "def resolve_field_instance(cls_or_instance)",
+      "package": "marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "def resolve_field_instance(cls_or_instance):\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_498",
+      "score": 0.2054188847541809,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if ``obj`` is a collection type, e.g list, tuple, queryset.",
+      "signature": "def is_collection(obj)",
+      "package": "marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/utils.py",
+      "frequency": 10,
+      "source_code": "def is_collection(obj):\n    \"\"\"Return True if ``obj`` is a collection type, e.g list, tuple, queryset.\"\"\"\n    return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)"
+    },
+    {
+      "api_id": "f6e0a1e2ac41_286",
+      "score": 0.19655051827430725,
+      "matched_api_need": "def _bind_to_schema(self, field_name, schema)\n\\\"\\\"\\\"Bind the tuple fields to a schema by copying and updating their parent and name attributes.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Bind the tuple field to a schema.\\n\\n:param str field_name: The name of the field.\\n:param Schema schema: The schema to bind to.\\n\\nRaises: None\\n\\nReturns: None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mapping._serialize(self, value, attr, obj, **kwargs)` serializes a mapping-like field value for output, optionally transforming keys and/or values through configured container fields: it returns `None` unchanged, and if neither `key_container` nor `value_container` is set, it returns the input `value` as-is; otherwise it requires `value` to be a mapping (`_Mapping`) and calls `self.fail('invalid')` if not. Keys are either copied directly or serialized via `key_container._serialize(k, None, None, **kwargs)`, then a new instance of `self.mapping_type()` is populated: values are copied directly when `value_container` is absent, or serialized via `value_container._serialize(v, None, None, **kwargs)` when present. The method’s side effect is only constructing and returning this new mapping, with behavior constrained by container presence and mapping-type validation.",
+      "signature": "Mapping._serialize(self, value, attr, obj, **kwargs)",
+      "package": "marshmallow.fields",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/marshmallow/fields.py",
+      "frequency": 2,
+      "source_code": "def _serialize(self, value, attr, obj, **kwargs):\n        if value is None:\n            return None\n        if not self.value_container and not self.key_container:\n            return value\n        if not isinstance(value, _Mapping):\n            self.fail('invalid')\n\n        # Serialize keys\n        if self.key_container is None:\n            keys = {k: k for k in value.keys()}\n        else:\n            keys = {\n                k: self.key_container._serialize(k, None, None, **kwargs)\n                for k in value.keys()\n            }\n\n        # Serialize values\n        result = self.mapping_type()\n        if self.value_container is None:\n            for k, v in iteritems(value):\n                if k in keys:\n                    result[keys[k]] = v\n        else:\n            for k, v in iteritems(value):\n                result[keys[k]] = self.value_container._serialize(v, None, None, **kwargs)\n\n        return result"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+diff --git a/sympy/codegen/tests/test_pynodes.py b/sympy/codegen/tests/test_pynodes.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/codegen/tests/test_pynodes.py
+@@ -0,0 +1,13 @@
++from sympy.core.symbol import symbols
++from sympy.codegen.pynodes import List
++
++
++def test_List():
++    l = List(2, 3, 4)
++    assert l == List(2, 3, 4)
++    assert str(l) == "[2, 3, 4]"
++    x, y, z = symbols('x y z')
++    l = List(x**2,y**3,z**4)
++    # contrary to python's built-in list, we can call e.g. "replace" on List.
++    m = l.replace(lambda arg: arg.is_Pow and arg.exp>2, lambda p: p.base-p.exp)
++    assert m == [x**2, y-3, z-4]
+diff --git a/sympy/codegen/tests/test_rewriting.py b/sympy/codegen/tests/test_rewriting.py
+--- a/sympy/codegen/tests/test_rewriting.py
++++ b/sympy/codegen/tests/test_rewriting.py
+@@ -1,5 +1,5 @@
+ import tempfile
+-from sympy import log, exp, cos, S, Symbol, Pow, sin, MatrixSymbol, sinc, pi
++from sympy import Abs, log, exp, cos, S, Symbol, Pow, sin, MatrixSymbol, sinc, pi
+ from sympy.assumptions import assuming, Q
+ from sympy.external import import_module
+ from sympy.printing.codeprinter import ccode
+@@ -270,11 +270,15 @@ def test_create_expand_pow_optimization():
+     assert cc(x**4 - x**2) == '-(x*x) + x*x*x*x'
+     i = Symbol('i', integer=True)
+     assert cc(x**i - x**2) == 'pow(x, i) - (x*x)'
++    y = Symbol('y', real=True)
++    assert cc(Abs(exp(y**4))) == "exp(y*y*y*y)"
++
+     # gh issue 20753
+     cc2 = lambda x: ccode(optimize(x, [create_expand_pow_optimization(
+         4, base_req=lambda b: b.is_Function)]))
+     assert cc2(x**3 + sin(x)**3) == "pow(x, 3) + sin(x)*sin(x)*sin(x)"
+ 
++
+ def test_matsolve():
+     n = Symbol('n', integer=True)
+     A = MatrixSymbol('A', n, n)
+diff --git a/sympy/core/tests/test_args.py b/sympy/core/tests/test_args.py
+--- a/sympy/core/tests/test_args.py
++++ b/sympy/core/tests/test_args.py
+@@ -465,6 +465,11 @@ def test_sympy__codegen__numpy_nodes__logaddexp2():
+     assert _test_args(logaddexp2(x, y))
+ 
+ 
++def test_sympy__codegen__pynodes__List():
++    from sympy.codegen.pynodes import List
++    assert _test_args(List(1, 2, 3))
++
++
+ def test_sympy__codegen__scipy_nodes__cosm1():
+     from sympy.codegen.scipy_nodes import cosm1
+     assert _test_args(cosm1(x))
+diff --git a/sympy/printing/tests/test_c.py b/sympy/printing/tests/test_c.py
+--- a/sympy/printing/tests/test_c.py
++++ b/sympy/printing/tests/test_c.py
+@@ -847,3 +847,13 @@ def test_ccode_UnevaluatedExpr():
+     assert ccode(UnevaluatedExpr(y + x) + z) == "z + (x + y)"  # gh-21955
+     w = symbols('w')
+     assert ccode(UnevaluatedExpr(y + x) + UnevaluatedExpr(z + w)) == "(w + z) + (x + y)"
++
++    p, q, r = symbols("p q r", real=True)
++    q_r = UnevaluatedExpr(q + r)
++    expr = abs(exp(p+q_r))
++    assert ccode(expr) == "exp(p + (q + r))"
++
++
++def test_ccode_array_like_containers():
++    assert ccode([2,3,4]) == "{2, 3, 4}"
++    assert ccode((2,3,4)) == "{2, 3, 4}"
+diff --git a/sympy/printing/tests/test_fortran.py b/sympy/printing/tests/test_fortran.py
+--- a/sympy/printing/tests/test_fortran.py
++++ b/sympy/printing/tests/test_fortran.py
+@@ -8,6 +8,7 @@
+ from sympy.codegen.ast import Declaration, Variable, float32, float64, \
+         value_const, real, bool_, While, FunctionPrototype, FunctionDefinition, \
+         integer, Return
++from sympy.core.expr import UnevaluatedExpr
+ from sympy.core.relational import Relational
+ from sympy.logic.boolalg import And, Or, Not, Equivalent, Xor
+ from sympy.matrices import Matrix, MatrixSymbol
+@@ -17,6 +18,18 @@
+ from sympy.testing.pytest import raises, warns_deprecated_sympy
+ 
+ 
++def test_UnevaluatedExpr():
++    p, q, r = symbols("p q r", real=True)
++    q_r = UnevaluatedExpr(q + r)
++    expr = abs(exp(p+q_r))
++    assert fcode(expr, source_format="free") == "exp(p + (q + r))"
++    x, y, z = symbols("x y z")
++    y_z = UnevaluatedExpr(y + z)
++    expr2 = abs(exp(x+y_z))
++    assert fcode(expr2, human=False)[2].lstrip() == "exp(re(x) + re(y + z))"
++    assert fcode(expr2, user_functions={"re": "realpart"}).lstrip() == "exp(realpart(x) + realpart(y + z))"
++
++
+ def test_printmethod():
+     x = symbols('x')
+ 
+diff --git a/sympy/printing/tests/test_pycode.py b/sympy/printing/tests/test_pycode.py
+--- a/sympy/printing/tests/test_pycode.py
++++ b/sympy/printing/tests/test_pycode.py
+@@ -23,6 +23,7 @@
+ x, y, z = symbols('x y z')
+ p = IndexedBase("p")
+ 
++
+ def test_PythonCodePrinter():
+     prntr = PythonCodePrinter()
+ 
+@@ -54,6 +55,9 @@ def test_PythonCodePrinter():
+     assert prntr.doprint(p[0, 1]) == 'p[0, 1]'
+     assert prntr.doprint(KroneckerDelta(x,y)) == '(1 if x == y else 0)'
+ 
++    assert prntr.doprint((2,3)) == "(2, 3)"
++    assert prntr.doprint([2,3]) == "[2, 3]"
++
+ 
+ def test_PythonCodePrinter_standard():
+     import sys
+@@ -169,6 +173,7 @@ def test_pycode_reserved_words():
+     py_str = pycode(s1 + s2)
+     assert py_str in ('else_ + if_', 'if_ + else_')
+ 
++
+ def test_issue_20762():
+     antlr4 = import_module("antlr4")
+     if not antlr4:
+diff --git a/sympy/utilities/tests/test_lambdify.py b/sympy/utilities/tests/test_lambdify.py
+--- a/sympy/utilities/tests/test_lambdify.py
++++ b/sympy/utilities/tests/test_lambdify.py
+@@ -11,6 +11,7 @@
+     DotProduct, Eq, Dummy, sinc, erf, erfc, factorial, gamma, loggamma,
+     digamma, RisingFactorial, besselj, bessely, besseli, besselk, S, beta,
+     betainc, betainc_regularized, fresnelc, fresnels)
++from sympy.core.expr import UnevaluatedExpr
+ from sympy.codegen.cfunctions import expm1, log1p, exp2, log2, log10, hypot
+ from sympy.codegen.numpy_nodes import logaddexp, logaddexp2
+ from sympy.codegen.scipy_nodes import cosm1
+@@ -104,6 +105,14 @@ def test_own_module():
+     f = lambdify(x, sin(x), math)
+     assert f(0) == 0.0
+ 
++    p, q, r = symbols("p q r", real=True)
++    ae = abs(exp(p+UnevaluatedExpr(q+r)))
++    f = lambdify([p, q, r], [ae, ae], modules=math)
++    results = f(1.0, 1e18, -1e18)
++    refvals = [math.exp(1.0)]*2
++    for res, ref in zip(results, refvals):
++        assert abs((res-ref)/ref) < 1e-15
++
+ 
+ def test_bad_args():
+     # no vargs given

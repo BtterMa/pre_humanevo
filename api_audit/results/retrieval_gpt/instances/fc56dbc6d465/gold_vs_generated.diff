@@ -1,0 +1,41 @@
+--- reference
++++ generated
+@@ -1,22 +1,19 @@
+ def vector_integrate(field, *region):
+-    """
+-    Compute the integral of a vector/scalar field
+-    over a a region or a set of parameters.
++    """Compute the integral of a vector/scalar field over a region or a set of parameters."""
++    from sympy import Integral
++    try:
++        from sympy.vector import ParametricRegion
++    except Exception:
++        ParametricRegion = None
+ 
+-    Examples:
+-    =========
+-    >>> from sympy.vector import CoordSys3D, ParametricRegion, vector_integrate
+-    >>> from sympy.abc import t
+-    >>> C = CoordSys3D('C')
++    if len(region) == 1 and ParametricRegion is not None and isinstance(region[0], ParametricRegion):
++        reg = region[0]
++        if hasattr(reg, "parameter_space"):
++            return Integral(field, *reg.parameter_space)
++        if hasattr(reg, "parameters") and hasattr(reg, "limits"):
++            return Integral(field, *(zip(reg.parameters, reg.limits)))
++        if hasattr(reg, "parameters"):
++            return Integral(field, *reg.parameters)
++        return Integral(field, *region)
+ 
+-    >>> region = ParametricRegion((t, t**2), (t, 1, 5))
+-    >>> vector_integrate(C.x*C.i, region)
+-    12
+-
+-    >>> vector_integrate(C.x**2*C.z, C.x)
+-    C.x**3*C.z/3
+-    """
+-    if len(region) == 1:
+-        if isinstance(region[0], ParametricRegion):
+-            return ParametricIntegral(field, region[0])
+-    return integrate(field, *region)
++    return Integral(field, *region)

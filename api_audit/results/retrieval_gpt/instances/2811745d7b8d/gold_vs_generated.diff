@@ -1,0 +1,106 @@
+--- reference
++++ generated
+@@ -1,39 +1,75 @@
+ def regular_point(self):
++    """Returns a point on the implicit region.
++
++    TODO: implement the algorithm to find regular point on a Conic.
++    Now it iterates over a range and tries to find a point on the region.
++
++    Parameters
++    ==========
++
++    None
++
++    Raises
++    ======
++
++    NotImplementedError
++        If no regular point can be found with the current heuristic.
++
++    Returns
++    =======
++
++    tuple
++        A tuple containing the coordinates of a point on the implicit region.
+     """
+-    Returns a point on the implicit region.
++    from sympy import Integer, Rational
+ 
+-    Examples
+-    ========
++    expr = getattr(self, "equation", None)
++    if expr is None:
++        expr = getattr(self, "expr", None)
++    if expr is None:
++        raise NotImplementedError("Conic equation is not available.")
+ 
+-    >>> from sympy.abc import x, y
+-    >>> from sympy.vector import ImplicitRegion
+-    >>> circle = ImplicitRegion((x, y), (x + 2)**2 + (y - 3)**2 - 16)
+-    >>> circle.regular_point()
+-    (-6, 3)
++    vars_candidates = []
++    for attr in ("variables", "free_symbols"):
++        v = getattr(self, attr, None)
++        if v is not None:
++            vars_candidates = list(v) if attr == "free_symbols" else list(v)
++            break
+ 
+-    """
++    if not vars_candidates and hasattr(expr, "free_symbols"):
++        vars_candidates = list(expr.free_symbols)
+ 
+-    # TODO: implement the algorithm to find regular point on a Conic.
+-    # Now it iterates over a range and tries to find a point on the region.
+-    equation = self.equation
++    if len(vars_candidates) < 2:
++        raise NotImplementedError("Unable to determine conic variables.")
+ 
+-    if len(self.variables) == 1:
+-        return (list(solveset(equation, self.variables[0], domain=S.Reals))[0],)
+-    elif len(self.variables) == 2:
+-        x, y = self.variables
++    x, y = sorted(vars_candidates[:2], key=lambda s: s.sort_key())
+ 
+-        for x_reg in range(-100, 100):
+-            if not solveset(equation.subs(x, x_reg), self.variables[1], domain=S.Reals).is_empty:
+-                return (x_reg, list(solveset(equation.subs(x, x_reg), domain=S.Reals))[0])
+-    elif len(self.variables) == 3:
+-        x, y, z = self.variables
++    # Search for an exact point first.
++    search_values = [Integer(0), Integer(1), Integer(-1), Integer(2), Integer(-2)]
++    search_values += [Rational(1, 2), Rational(-1, 2), Rational(3, 2), Rational(-3, 2)]
+ 
+-        for x_reg in range(-10, 10):
+-            for y_reg in range(-10, 10):
+-                if not solveset(equation.subs({x: x_reg, y: y_reg}), self.variables[2], domain=S.Reals).is_empty:
+-                    return (x_reg, y_reg, list(solveset(equation.subs({x: x_reg, y: y_reg})))[0])
++    for xv in search_values:
++        for yv in search_values:
++            try:
++                if expr.subs({x: xv, y: yv}).equals(0):
++                    return (xv, yv)
++                if expr.subs({x: xv, y: yv}) == 0:
++                    return (xv, yv)
++            except Exception:
++                continue
+ 
+-    if len(self.singular_points()) != 0:
+-        return list[self.singular_points()][0]
++    # Broader integer sweep.
++    for n in range(-10, 11):
++        for m in range(-10, 11):
++            xv = Integer(n)
++            yv = Integer(m)
++            try:
++                val = expr.subs({x: xv, y: yv})
++                if val.equals(0) or val == 0:
++                    return (xv, yv)
++            except Exception:
++                continue
+ 
+-    raise NotImplementedError()
++    raise NotImplementedError(
++        "Could not find a regular point on the conic with current heuristic search."
++    )

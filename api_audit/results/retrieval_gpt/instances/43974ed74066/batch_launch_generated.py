@@ -1,0 +1,16 @@
+import sys, json, atexit, os
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/src')
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733')
+sys.path.insert(1, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/tests')
+counts={"target_calls":0}
+def profile(frame,event,arg):
+    if event=="call" and frame.f_code.co_name=='__divmod__' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py' and 117<=frame.f_code.co_firstlineno<=141: counts["target_calls"]+=1
+def save():
+    sys.setprofile(None)
+    from pathlib import Path
+    Path('/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/43974ed74066/batch_generated_coverage.json').write_text(json.dumps(counts))
+atexit.register(save)
+sys.setprofile(profile)
+import sympy
+result=sympy.test(*['sympy/polys/domains/tests/test_domains.py'], subprocess=False, verbose=True, kw=['test_gaussian_domains'])
+sys.exit(0 if result else 1)

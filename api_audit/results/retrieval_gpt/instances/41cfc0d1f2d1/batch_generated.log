@@ -1,0 +1,176 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django'
+Importing application force_insert_update
+Found 8 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, force_insert_update, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table force_insert_update_counter
+    Creating table force_insert_update_inheritedcounter
+    Creating table force_insert_update_subcounter
+    Creating table force_insert_update_subsubcounter
+    Creating table force_insert_update_withcustompk
+    Creating table force_insert_update_othersubcounter
+    Creating table force_insert_update_diamondsubsubcounter
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_force_insert_not_bool_or_tuple (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_bool_or_tuple) ... ok
+test_force_insert_not_model (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model) ... FAIL
+test_force_insert_not_base (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base) ... ERROR
+test_force_insert_false (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_false) ... ok
+test_force_insert_parent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent) ... ERROR
+test_force_insert_with_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent) ... ERROR
+test_force_insert_with_existing_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent) ... ERROR
+test_force_insert_diamond_mti (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti) ... ERROR
+
+======================================================================
+ERROR: test_force_insert_not_base (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: NOT NULL constraint failed: force_insert_update_counter.value
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 102, in test_force_insert_not_base
+    Counter().save(force_insert=(SubCounter,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 902, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 1059, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 1100, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/query.py", line 1816, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: NOT NULL constraint failed: force_insert_update_counter.value
+
+======================================================================
+ERROR: test_force_insert_parent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 130, in test_force_insert_parent
+    SubCounter(pk=2, value=1).save(force_insert=(Counter,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 898, in save_base
+    force_insert = self._validate_force_insert(force_insert)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 850, in _validate_force_insert
+    raise TypeError(
+TypeError: Invalid force_insert member. It must be a base of the provided class.
+
+======================================================================
+ERROR: test_force_insert_with_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 139, in test_force_insert_with_grandparent
+    SubSubCounter(pk=2, value=1).save(force_insert=(models.Model,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 898, in save_base
+    force_insert = self._validate_force_insert(force_insert)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 850, in _validate_force_insert
+    raise TypeError(
+TypeError: Invalid force_insert member. It must be a base of the provided class.
+
+======================================================================
+ERROR: test_force_insert_with_existing_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 154, in test_force_insert_with_existing_grandparent
+    SubSubCounter(pk=grandparent.pk, value=1).save(force_insert=(SubCounter,))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 898, in save_base
+    force_insert = self._validate_force_insert(force_insert)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 850, in _validate_force_insert
+    raise TypeError(
+TypeError: Invalid force_insert member. It must be a base of the provided class.
+
+======================================================================
+ERROR: test_force_insert_diamond_mti (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 163, in test_force_insert_diamond_mti
+    DiamondSubSubCounter(pk=1, value=1).save(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 898, in save_base
+    force_insert = self._validate_force_insert(force_insert)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/db/models/base.py", line 850, in _validate_force_insert
+    raise TypeError(
+TypeError: Invalid force_insert member. It must be a base of the provided class.
+
+======================================================================
+FAIL: test_force_insert_not_model (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model)
+----------------------------------------------------------------------
+TypeError: Invalid force_insert member. It must be a base of the provided class.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/tests/force_insert_update/tests.py", line 92, in test_force_insert_not_model
+    with self.assertRaisesMessage(TypeError, msg), transaction.atomic():
+  File "/usr/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django/test/testcases.py", line 741, in _assert_raises_or_warns_cm
+    self.assertIn(expected_message, str(getattr(cm, cm_attr)))
+AssertionError: "Invalid force_insert member. <class 'object'> must be a model subclass." not found in 'Invalid force_insert member. It must be a base of the provided class.'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+FAILED (failures=1, errors=5)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

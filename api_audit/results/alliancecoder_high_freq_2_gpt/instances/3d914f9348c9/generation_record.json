@@ -1,0 +1,122 @@
+{
+  "instance_id": "3d914f9348c9",
+  "code": "def __getattr__(name):\n    if name != \"utc\":\n        raise AttributeError(f\"module {__name__!r} has no attribute {name!r}\")\n    warnings.warn(\n        \"The 'utc' attribute is deprecated. Use datetime.timezone.utc instead.\",\n        RemovedInDjango50Warning,\n        stacklevel=2,\n    )\n    return datetime.timezone.utc",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "3d914f9348c9_1258",
+      "score": 0.40329545736312866,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.datetime.\n\nThis function supports time zone offsets. When the input contains one,\nthe output uses a timezone with a fixed offset from UTC.\n\nRaise ValueError if the input is well formatted but not a valid datetime.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_datetime(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_datetime(value):\n    \"\"\"Parse a string and return a datetime.datetime.\n\n    This function supports time zone offsets. When the input contains one,\n    the output uses a timezone with a fixed offset from UTC.\n\n    Raise ValueError if the input is well formatted but not a valid datetime.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.datetime.fromisoformat(value)\n    except ValueError:\n        if match := datetime_re.match(value):\n            kw = match.groupdict()\n            kw[\"microsecond\"] = kw[\"microsecond\"] and kw[\"microsecond\"].ljust(6, \"0\")\n            tzinfo = kw.pop(\"tzinfo\")\n            if tzinfo == \"Z\":\n                tzinfo = datetime.timezone.utc\n            elif tzinfo is not None:\n                offset_mins = int(tzinfo[-2:]) if len(tzinfo) > 3 else 0\n                offset = 60 * int(tzinfo[1:3]) + offset_mins\n                if tzinfo[0] == \"-\":\n                    offset = -offset\n                tzinfo = get_fixed_timezone(offset)\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.datetime(**kw, tzinfo=tzinfo)"
+    },
+    {
+      "api_id": "3d914f9348c9_7879",
+      "score": 0.3963521718978882,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.from_datetime(cls, dt)` is a class-level factory that converts a standard datetime-like object into an `Oracle_datetime` instance by copying its calendar and time components exactly. It expects `dt` to provide `year`, `month`, `day`, `hour`, `minute`, `second`, and `microsecond` attributes, and returns a new `Oracle_datetime` constructed with those seven positional values in order; it performs no validation, timezone handling, or transformation, so any incompatibility or invalid field values will surface from attribute access or the `Oracle_datetime` constructor.",
+      "signature": "Oracle_datetime.from_datetime(cls, dt)",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/oracle/utils.py",
+      "frequency": 3,
+      "source_code": "def from_datetime(cls, dt):\n        return Oracle_datetime(\n            dt.year,\n            dt.month,\n            dt.day,\n            dt.hour,\n            dt.minute,\n            dt.second,\n            dt.microsecond,\n        )"
+    },
+    {
+      "api_id": "3d914f9348c9_1257",
+      "score": 0.3302282691001892,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.time.\n\nThis function doesn't support time zone offsets.\n\nRaise ValueError if the input is well formatted but not a valid time.\nReturn None if the input isn't well formatted, in particular if it\ncontains an offset.",
+      "signature": "def parse_time(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_time(value):\n    \"\"\"Parse a string and return a datetime.time.\n\n    This function doesn't support time zone offsets.\n\n    Raise ValueError if the input is well formatted but not a valid time.\n    Return None if the input isn't well formatted, in particular if it\n    contains an offset.\n    \"\"\"\n    try:\n        # The fromisoformat() method takes time zone info into account and\n        # returns a time with a tzinfo component, if possible. However, there\n        # are no circumstances where aware datetime.time objects make sense, so\n        # remove the time zone offset.\n        return datetime.time.fromisoformat(value).replace(tzinfo=None)\n    except ValueError:\n        if match := time_re.match(value):\n            kw = match.groupdict()\n            kw[\"microsecond\"] = kw[\"microsecond\"] and kw[\"microsecond\"].ljust(6, \"0\")\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.time(**kw)"
+    },
+    {
+      "api_id": "3d914f9348c9_9117",
+      "score": 0.32938629388809204,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This migration defines a single schema operation that alters the `action_time` field on the `logentry` model: it remains a `DateTimeField` labeled “action time,” is made non-editable (`editable=False`), and is given a callable default of `timezone.now` so new records automatically receive the current timestamp when created. The operation’s effect is a database/model field definition update only, with no custom runtime logic beyond the default timestamp assignment constraint.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.admin.migrations.0002_logentry_remove_auto_add",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/admin/migrations/0002_logentry_remove_auto_add.py",
+      "frequency": 3,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"logentry\",\n            name=\"action_time\",\n            field=models.DateTimeField(\n                verbose_name=\"action time\",\n                default=timezone.now,\n                editable=False,\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "3d914f9348c9_3319",
+      "score": 0.3231707215309143,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DateTimeField.prepare_value(self, value)` normalizes a field value before further form handling by converting timezone-aware `datetime.datetime` inputs into the current active timezone via `to_current_timezone`; for any non-`datetime` input, it returns the value unchanged. Its purpose is display/preparation consistency for datetime form values, with no visible side effects beyond producing the possibly converted value, and it only applies timezone conversion when the input is specifically a `datetime.datetime` instance.",
+      "signature": "DateTimeField.prepare_value(self, value)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/forms/fields.py",
+      "frequency": 6,
+      "source_code": "def prepare_value(self, value):\n        if isinstance(value, datetime.datetime):\n            value = to_current_timezone(value)\n        return value"
+    },
+    {
+      "api_id": "3d914f9348c9_6747",
+      "score": 0.30962932109832764,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split a time zone name into a 3-tuple of (name, sign, offset).",
+      "signature": "def split_tzname_delta(tzname)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/utils.py",
+      "frequency": 3,
+      "source_code": "def split_tzname_delta(tzname):\n    \"\"\"\n    Split a time zone name into a 3-tuple of (name, sign, offset).\n    \"\"\"\n    for sign in [\"+\", \"-\"]:\n        if sign in tzname:\n            name, offset = tzname.rsplit(sign, 1)\n            if offset and parse_time(offset):\n                return name, sign, offset\n    return tzname, None, None"
+    },
+    {
+      "api_id": "3d914f9348c9_1021",
+      "score": 0.30932295322418213,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Raises a `TypeError` when the `cached_property` descriptor is used without first being bound to a class via `__set_name__()`. It takes the instance argument but ignores it, produces no return value, and has no side effects beyond throwing the error with the message that `__set_name__()` must be called first.",
+      "signature": "cached_property.func(instance)",
+      "package": "django.utils.functional",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/functional.py",
+      "frequency": 2,
+      "source_code": "def func(instance):\n        raise TypeError(\n            \"Cannot use cached_property instance without calling \"\n            \"__set_name__() on it.\"\n        )"
+    },
+    {
+      "api_id": "3d914f9348c9_551",
+      "score": 0.3070414960384369,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Context.render_context` is an attribute on `Context` that holds a `RenderContext` instance, intended to provide rendering-related state or utilities for operations that need contextual rendering behavior. It takes no direct inputs (it is initialized eagerly as `RenderContext()`), produces no return value by itself, and its main side effect is that every `Context` object gets a ready-to-use render context object. The visible constraint is that it is always instantiated with the default `RenderContext` constructor at assignment time, so behavior depends on `RenderContext`’s defaults unless later modified.",
+      "signature": "Context.render_context",
+      "package": "django.template.context",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/template/context.py",
+      "frequency": 3,
+      "source_code": "self.render_context = RenderContext()"
+    },
+    {
+      "api_id": "3d914f9348c9_9058",
+      "score": 0.28473806381225586,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AutocompleteJsonView.admin_site` is a class-level attribute that stores the admin-site context associated with the autocomplete JSON view; in this definition it is initialized to `None`, indicating no bound admin site by default. It takes no inputs and produces no direct output, but serves as mutable configuration/state that other view logic may read to access admin registration, permissions, or URLs. The key constraint is that consumers should handle the `None` default unless another part of the system assigns a concrete admin-site instance before use.",
+      "signature": "AutocompleteJsonView.admin_site",
+      "package": "django.contrib.admin.views.autocomplete",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/admin/views/autocomplete.py",
+      "frequency": 2,
+      "source_code": "admin_site = None"
+    },
+    {
+      "api_id": "3d914f9348c9_553",
+      "score": 0.282508909702301,
+      "matched_api_need": "def __getattr__(name)\n\\\"\\\"\\\"Raise an AttributeError if the accessed attribute is not 'utc', and issue a deprecation warning if 'utc' is accessed, recommending the usage of datetime.timezone.utc instead. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Raise an AttributeError for any attribute other than 'utc', while also issuing a deprecation warning for accessing 'utc'.\\n\\n\\nParameters:\\n\\nname : str\\n    The name of the attribute being accessed.\\n\\n\\nRaises:\\n\\nAttributeError\\n    If the accessed attribute is not 'utc'.\\n\\n\\nReturns:\\n\\ndatetime.timezone\\n    The UTC timezone.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a template rendering `Context` by configuring rendering behavior flags (`autoescape`, `use_l10n`, and `use_tz`), setting default metadata (`template_name` to `\"unknown\"` and `template` to `None` until bound to the original template), and creating a fresh `RenderContext` for per-render state; it then delegates to the parent context/dict initializer with `dict_` (optional initial key-value data). The constructor’s side effects are instance attribute initialization and parent-state setup, with defaults of `autoescape=True` and localization/timezone options left unspecified (`None`) unless provided.",
+      "signature": "Context.__init__(self, dict_ = None, autoescape = True, use_l10n = None, use_tz = None)",
+      "package": "django.template.context",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/template/context.py",
+      "frequency": 9,
+      "source_code": "def __init__(self, dict_=None, autoescape=True, use_l10n=None, use_tz=None):\n        self.autoescape = autoescape\n        self.use_l10n = use_l10n\n        self.use_tz = use_tz\n        self.template_name = \"unknown\"\n        self.render_context = RenderContext()\n        # Set to the original template -- as opposed to extended or included\n        # templates -- during rendering, see bind_template.\n        self.template = None\n        super().__init__(dict_)"
+    }
+  ]
+}

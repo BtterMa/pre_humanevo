@@ -1,0 +1,412 @@
+{
+  "instance_id": "d80eae6e96d1",
+  "generation_line": 176,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+  "function_name": "def visit_NamedExpr(self, name: namedExpr) -> Tuple[namedExpr, str]",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 11,
+  "generated_target_calls": 11,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "把 NamedExpr.target 传给应保留赋值求值的重写辅助接口，漏掉海象表达式本身的执行。",
+      "api": "AssertionRewriter.helper / display",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "只将两处辅助调用参数由 name.target 改为 name，所有同范围11项项目测试通过；见 named_expression_node_only。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/generated.py",
+          "line": 5,
+          "text": "    inlocs = ast.Compare(ast.Str(name.target.id), [ast.In()], [locs])"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/generated.py",
+          "line": 6,
+          "text": "    dorepr = self.helper(\"_should_repr_global_name\", name.target)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/generated.py",
+          "line": 8,
+          "text": "    expr = ast.IfExp(test, self.display(name.target), ast.Str(name.target.id))"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/contract_evidence.json",
+      "failed_tests": [
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator_reverse",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_no_variable_name_conflict",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_true_assertion_and_changes_variable_value",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_fail_assertion",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_composite",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_compare_boolean_fails",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_none_fails",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_value_changes_cleared_after_each_test"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "把 NamedExpr.target 传给应保留赋值求值的重写辅助接口，漏掉海象表达式本身的执行。",
+  "limitations": [],
+  "execution_evidence": "instances/d80eae6e96d1/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.923,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_gold.log",
+      "selection": [
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_dont_rewrite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator_reverse"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_no_variable_name_conflict"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_true_assertion_and_changes_variable_value"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_fail_assertion"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_composite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_compare_boolean_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_none_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_value_changes_cleared_after_each_test"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "observed_failure_mentions": [
+        "FAILED test_assertion_walrus_no_variable_name_conflict.py::test_walrus_conversion_no_conflict",
+        "FAILED test_assertion_walrus_operator_fail_assertion.py::test_walrus_conversion_fails",
+        "FAILED test_assertion_walrus_operator_compare_boolean_fails.py::test_walrus_operator_change_boolean_value",
+        "FAILED test_assertion_walrus_operator_boolean_none_fails.py::test_walrus_operator_change_boolean_value"
+      ],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.01s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 2 passed in 0.01s ===============================",
+        "11 passed, 98 deselected in 1.28s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 4.767,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_generated.log",
+      "selection": [
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_dont_rewrite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator_reverse"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_no_variable_name_conflict"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_true_assertion_and_changes_variable_value"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_fail_assertion"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_composite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_compare_boolean_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_none_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_value_changes_cleared_after_each_test"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "observed_failure_mentions": [
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator_reverse",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_no_variable_name_conflict",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_true_assertion_and_changes_variable_value",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_fail_assertion",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_composite",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_compare_boolean_fails",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_none_fails",
+        "FAILED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_value_changes_cleared_after_each_test"
+      ],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.01s ===============================",
+        "10 failed, 1 passed, 98 deselected in 4.34s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "named_expression_node_only": {
+      "returncode": 0,
+      "seconds": 1.408,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_launch_named_expression_node_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_launch_named_expression_node_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_named_expression_node_only.log",
+      "selection": [
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_dont_rewrite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_inline_walrus_operator_reverse"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_no_variable_name_conflict"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_true_assertion_and_changes_variable_value"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_fail_assertion"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_composite"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_compare_boolean_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_boolean_none_fails"
+          ]
+        ],
+        [
+          "testing/test_assertrewrite.py",
+          [
+            "TestIssue10743",
+            "test_assertion_walrus_operator_value_changes_cleared_after_each_test"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "observed_failure_mentions": [
+        "FAILED test_assertion_walrus_no_variable_name_conflict.py::test_walrus_conversion_no_conflict",
+        "FAILED test_assertion_walrus_operator_fail_assertion.py::test_walrus_conversion_fails",
+        "FAILED test_assertion_walrus_operator_compare_boolean_fails.py::test_walrus_operator_change_boolean_value",
+        "FAILED test_assertion_walrus_operator_boolean_none_fails.py::test_walrus_operator_change_boolean_value"
+      ],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 2 passed in 0.01s ===============================",
+        "11 passed, 98 deselected in 1.01s"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d80eae6e96d1/batch_meta.json"
+  }
+}

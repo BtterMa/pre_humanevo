@@ -1,0 +1,22 @@
+{
+  "base_commit": "cafe7266ee69f7e017ddbc0d440084ace559b04b",
+  "commit_sha": "f333e3513e8bdf5ffeb6eeb63021c230082e6f95",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "generated_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b/django/db/models/fields/generated.py",
+          "relative_path": "django/db/models/fields/generated.py",
+          "line": 51,
+          "qualified_name": "GeneratedField.generated_sql",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def generated_sql(self, connection):\n        return self._resolved_expression.as_sql(\n            compiler=connection.ops.compiler(\"SQLCompiler\")(\n                self._query, connection=connection, using=None\n            ),\n            connection=connection,\n        )\n"
+        }
+      ]
+    }
+  ]
+}

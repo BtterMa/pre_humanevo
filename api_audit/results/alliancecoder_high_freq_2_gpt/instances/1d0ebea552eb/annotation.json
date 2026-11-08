@@ -1,0 +1,495 @@
+{
+  "instance_id": "1d0ebea552eb",
+  "generation_line": 134,
+  "repo": "sympy/sympy",
+  "base_commit": "2d700c4b3c0871a26741456787b0555eed9d5546",
+  "function_name": "def _print_Pow(self, expr, **kwargs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 50,
+  "generated_target_calls": 11,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "Maple 幂语法用 ** 而非 ^，又引用未定义 rational；根号/矩阵幂格式不符。_print/parenthesize 调用形态合法，属于目标语言格式及名称错误。"
+  ],
+  "limitations": [],
+  "review_note": "Maple 幂语法用 ** 而非 ^，又引用未定义 rational；根号/矩阵幂格式不符。_print/parenthesize 调用形态合法，属于目标语言格式及名称错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.29,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820204180769997_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820204180769997_gold/test.log",
+      "selection": [
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Integer"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Rational"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Relational"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Function"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Pow"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_basic_ops"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_1_over_x_and_sqrt"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_mix_number_mult_symbols"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_mix_number_pow_symbols"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_imag"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_constants"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_constants_other"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_boolean"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Matrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_SparseMatrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_vector_entries_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Matrices_entries_not_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_MatrixSymbol"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_special_matrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_containers"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_noninline"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_assign_to"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_assign_to_more"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_1x1"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_elements"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_boolean"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_sparse"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_not_supported"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_MatrixElement_printing"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_piecewise"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_piecewise_times_const"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_derivatives"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_specfun"
+          ]
+        ]
+      ],
+      "target_calls": 50,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820204180769997_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 34 passed, in 0.26 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.127,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820206474813408_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820206474813408_generated/test.log",
+      "selection": [
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Integer"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Rational"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Relational"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Function"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Pow"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_basic_ops"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_1_over_x_and_sqrt"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_mix_number_mult_symbols"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_mix_number_pow_symbols"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_imag"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_constants"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_constants_other"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_boolean"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Matrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_SparseMatrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_vector_entries_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_Matrices_entries_not_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_MatrixSymbol"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_special_matrices"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_containers"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_noninline"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_assign_to"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_assign_to_more"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_1x1"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_matrix_elements"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_boolean"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_sparse"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_not_supported"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_MatrixElement_printing"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_hadamard"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_piecewise"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_piecewise_times_const"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_maple_derivatives"
+          ]
+        ],
+        [
+          "sympy/printing/tests/test_maple.py",
+          [
+            "test_specfun"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820206474813408_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/printing/tests/test_maple.py:test_Function",
+        "sympy/printing/tests/test_maple.py:test_Pow",
+        "sympy/printing/tests/test_maple.py:test_1_over_x_and_sqrt",
+        "sympy/printing/tests/test_maple.py:test_mix_number_pow_symbols",
+        "sympy/printing/tests/test_maple.py:test_MatrixSymbol",
+        "sympy/printing/tests/test_maple.py:test_containers",
+        "sympy/printing/tests/test_maple.py:test_maple_matrix_elements",
+        "sympy/printing/tests/test_maple.py:test_maple_piecewise",
+        "sympy/printing/tests/test_maple.py:test_maple_piecewise_times_const"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 25 passed, 9 failed, in 0.26 seconds ============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_meta.json"
+  }
+}

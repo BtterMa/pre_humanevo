@@ -1,0 +1,17 @@
+--- reference
++++ generated
+@@ -4,8 +4,9 @@
+         try:
+             return pytz.timezone(tzname)
+         except pytz.UnknownTimeZoneError:
+-            raise UnknownTimezoneException
+-    try:
+-        return zoneinfo.ZoneInfo(tzname)
+-    except zoneinfo.ZoneInfoNotFoundError:
+-        raise UnknownTimezoneException
++            raise UnknownTimezoneException(tzname)
++    else:
++        try:
++            return zoneinfo.ZoneInfo(tzname)
++        except zoneinfo.ZoneInfoNotFoundError:
++            raise UnknownTimezoneException(tzname)

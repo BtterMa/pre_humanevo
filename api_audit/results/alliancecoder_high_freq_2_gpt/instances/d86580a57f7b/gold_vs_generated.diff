@@ -1,0 +1,16 @@
+--- reference
++++ generated
+@@ -1,7 +1,7 @@
+ def _apply_attr(self, attrname):
+-    lhs, rhs = self.rel.args
+-    if self.side in ("both", "lhs"):
+-        lhs = getattr(lhs, attrname)
+-    if self.side in ("both", "rhs"):
+-        rhs = getattr(rhs, attrname)
+-    return self.rel.func(lhs, rhs)
++    """Apply a given attribute to the left-hand side and/or right-hand side of a relation, returning the updated relation."""
++    if self.side == "lhs":
++        return self.rel.func(getattr(self.rel.lhs, attrname), self.rel.rhs)
++    if self.side == "rhs":
++        return self.rel.func(self.rel.lhs, getattr(self.rel.rhs, attrname))
++    return self.rel.func(getattr(self.rel.lhs, attrname), getattr(self.rel.rhs, attrname))

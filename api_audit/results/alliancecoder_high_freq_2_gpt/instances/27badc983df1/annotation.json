@@ -1,0 +1,638 @@
+{
+  "instance_id": "27badc983df1",
+  "generation_line": 178,
+  "repo": "sympy/sympy",
+  "base_commit": "d5d8c1428494774f4b80847c89db21c6bc3bc748",
+  "function_name": "def doit(self,deep: bool = True,evaluate : bool = True,**hints: Any,) -> Expr",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 20,
+  "generated_target_calls": 20,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把 Derivative 的 doit 实现放到肌腱力长度函数，访问不存在 expr/variable_count；没有展开实际公式。整体功能和对象结构假设错误。"
+  ],
+  "limitations": [],
+  "review_note": "把 Derivative 的 doit 实现放到肌腱力长度函数，访问不存在 expr/variable_count；没有展开实际公式。整体功能和对象结构假设错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 6.07,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820375353580046_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_source/sympy-d5d8c1428494774f4b80847c89db21c6bc3bc748",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820375353580046_gold/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__CharacteristicCurveFunction"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__TendonForceLengthDeGroote2016"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__TendonForceLengthInverseDeGroote2016"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_class"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_instance"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_doit"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_doit_evaluate_false"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_with_default_constants"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_l_T_tilde"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c0"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c1"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c2"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c3"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_inverse"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_function_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_expression_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_derivative_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify_numpy"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify_jax"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_class"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_instance"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_doit"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_doit_evaluate_false"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_with_default_constants"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_fl_T"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c0"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c1"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c2"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c3"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_inverse"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_function_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_expression_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_derivative_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify_numpy"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify_jax"
+          ]
+        ]
+      ],
+      "target_calls": 20,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820375353580046_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "64 passed, 3 skipped, 985 deselected in 3.71s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 7.848,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820381427448694_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_source/sympy-d5d8c1428494774f4b80847c89db21c6bc3bc748",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820381427448694_generated/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__CharacteristicCurveFunction"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__TendonForceLengthDeGroote2016"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__physics___biomechanics__characteristic__TendonForceLengthInverseDeGroote2016"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_class"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_instance"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_doit"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_doit_evaluate_false"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_with_default_constants"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_l_T_tilde"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c0"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c1"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c2"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_differentiate_wrt_c3"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_inverse"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_function_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_expression_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_derivative_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify_numpy"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthDeGroote2016",
+            "test_lambdify_jax"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_class"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_instance"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_doit"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_doit_evaluate_false"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_with_default_constants"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_fl_T"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c0"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c1"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c2"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_differentiate_wrt_c3"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_inverse"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_function_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_expression_print_latex"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_derivative_print_code"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify_numpy"
+          ]
+        ],
+        [
+          "sympy/physics/_biomechanics/tests/test_characteristic.py",
+          [
+            "TestTendonForceLengthInverseDeGroote2016",
+            "test_lambdify_jax"
+          ]
+        ]
+      ],
+      "target_calls": 20,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/runs/1792820381427448694_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_doit",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_doit_evaluate_false",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_expression_print_latex",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[C89CodePrinter--0.25 + 0.20000000000000001*exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[C99CodePrinter--0.25 + 0.20000000000000001*exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[C11CodePrinter--0.25 + 0.20000000000000001*exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[CXX98CodePrinter--0.25 + 0.20000000000000001*exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[CXX11CodePrinter--0.25 + 0.20000000000000001*std::exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[CXX17CodePrinter--0.25 + 0.20000000000000001*std::exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[FCodePrinter-      -0.25d0 + 0.2d0*exp(33.93669377311689d0*(l_T_tilde - 0.995d0))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[OctaveCodePrinter--0.25 + 0.2*exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[PythonCodePrinter--0.25 + 0.2*math.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[NumPyPrinter--0.25 + 0.2*numpy.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[SciPyPrinter--0.25 + 0.2*numpy.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[CuPyPrinter--0.25 + 0.2*cupy.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[JaxPrinter--0.25 + 0.2*jax.numpy.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[MpmathPrinter-mpmath.mpf((1, 1, -2, 1)) + mpmath.mpf((0, 3602879701896397, -54, 52))*mpmath.exp(mpmath.mpf((0, 9552330089424741, -48, 54))*(l_T_tilde + mpmath.mpf((1, 8962163258467287, -53, 53))))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_print_code[LambdaPrinter--0.25 + 0.2*math.exp(33.93669377311689*(l_T_tilde - 0.995))]",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_lambdify",
+        "FAILED sympy/physics/_biomechanics/tests/test_characteristic.py::TestTendonForceLengthDeGroote2016::test_lambdify_numpy"
+      ],
+      "test_summary_lines": [
+        "20 failed, 44 passed, 3 skipped, 985 deselected in 5.18s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/27badc983df1/batch_meta.json"
+  }
+}

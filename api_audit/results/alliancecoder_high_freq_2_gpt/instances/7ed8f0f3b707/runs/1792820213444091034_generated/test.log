@@ -1,0 +1,30 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/runs/1792820213444091034_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52/sympy/solvers/diophantine.py:3188: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+random seed:        91901071
+hash randomization: off
+
+sympy/vector/tests/test_coordsysrect.py[1] 
+test_lame_coefficients E                                                  [FAIL]
+
+
+________________________________________________________________________________
+________ sympy/vector/tests/test_coordsysrect.py:test_lame_coefficients ________
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52/sympy/vector/tests/test_coordsysrect.py", line 299, in test_lame_coefficients
+    a._set_lame_coefficient_mapping('spherical')
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7ed8f0f3b707/batch_source/sympy-d59a18d14483d70d6e968529d1aa9e72f4ef5a52/sympy/vector/coordsysrect.py", line 184, in _set_lame_coefficient_mapping
+    return (1, self._r, self._r * sin(self._theta))
+AttributeError: 'CoordSysCartesian' object has no attribute '_r'
+
+=========== tests finished: 0 passed, 1 exceptions, in 0.10 seconds ============
+DO *NOT* COMMIT!

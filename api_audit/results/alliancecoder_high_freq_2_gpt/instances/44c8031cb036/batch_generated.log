@@ -1,0 +1,99 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf
+test_static_file_response (asgi.tests.ASGITest) ... ERROR
+test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler) ... ERROR
+test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler) ... ERROR
+
+======================================================================
+ERROR: test_static_file_response (asgi.tests.ASGITest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/testing.py", line 74, in receive_output
+    return await self.output_queue.get()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/asyncio/queues.py", line 166, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/testing.py", line 74, in receive_output
+    return await self.output_queue.get()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/timeout.py", line 71, in __aexit__
+    self._do_exit(exc_type)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/timeout.py", line 108, in _do_exit
+    raise asyncio.TimeoutError
+asyncio.exceptions.TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 277, in __call__
+    return call_result.result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 353, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/test/utils.py", line 374, in inner
+    return await func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/test/utils.py", line 374, in inner
+    return await func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/tests/asgi/tests.py", line 110, in test_static_file_response
+    response_start = await communicator.receive_output()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/testing.py", line 78, in receive_output
+    self.future.result()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/handlers.py", line 96, in __call__
+    return await super().__call__(scope, receive, send)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/core/handlers/asgi.py", line 161, in __call__
+    response = await self.get_response_async(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/handlers.py", line 59, in get_response_async
+    response = await self.serve_async(request)
+AttributeError: 'ASGIStaticFilesHandler' object has no attribute 'serve_async'
+
+======================================================================
+ERROR: test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 277, in __call__
+    return call_result.result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 353, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/tests/staticfiles_tests/test_handlers.py", line 14, in test_get_async_response
+    response = await handler.get_response_async(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/handlers.py", line 59, in get_response_async
+    response = await self.serve_async(request)
+AttributeError: 'ASGIStaticFilesHandler' object has no attribute 'serve_async'
+
+======================================================================
+ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 277, in __call__
+    return call_result.result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/asgiref/sync.py", line 353, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/tests/staticfiles_tests/test_handlers.py", line 21, in test_get_async_response_not_found
+    response = await handler.get_response_async(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/handlers.py", line 59, in get_response_async
+    response = await self.serve_async(request)
+AttributeError: 'ASGIStaticFilesHandler' object has no attribute 'serve_async'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.029s
+
+FAILED (errors=3)
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django'
+Importing application asgi
+Importing application staticfiles_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).

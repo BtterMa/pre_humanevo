@@ -1,0 +1,83 @@
+{
+  "instance_id": "8df66f64b574",
+  "generation_line": 127,
+  "repo": "sympy/sympy",
+  "base_commit": "5794faca9bb071c6075cd43bb91fcabcfc67a677",
+  "function_name": "def _set_linear_velocity(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 2,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "未建立 child_point 到 parent_point 的位置关系，后续 pos_from 找不到连接路径。属于运动学初始化遗漏。"
+    }
+  ],
+  "review_note": "未建立 child_point 到 parent_point 的位置关系，后续 pos_from 找不到连接路径。属于运动学初始化遗漏。",
+  "limitations": [],
+  "execution_evidence": "instances/8df66f64b574/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.081,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8df66f64b574/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_gold.log",
+      "target_calls": 2,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 1.29 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.917,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8df66f64b574/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_weld_joint"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 1.10 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8df66f64b574/batch_meta.json"
+  }
+}

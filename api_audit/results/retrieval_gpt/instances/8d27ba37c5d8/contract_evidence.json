@@ -1,0 +1,34 @@
+{
+  "base_commit": "398783521383e7f0d9897da679e8c12061024f30",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "UnformattedWarning",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/warning_types.py",
+          "relative_path": "src/_pytest/warning_types.py",
+          "line": 120,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class UnformattedWarning(Generic[_W]):\n    \"\"\"A warning meant to be formatted during runtime.\n\n    This is used to hold warnings that need to format their message at runtime,\n    as opposed to a direct message.\n    \"\"\"\n\n    category = attr.ib(type=Type[\"_W\"])\n    template = attr.ib(type=str)\n\n    def format(self, **kwargs: Any) -> _W:\n        \"\"\"Return an instance of the warning category, formatted with given kwargs.\"\"\"\n        return self.category(self.template.format(**kwargs))"
+        }
+      ]
+    },
+    {
+      "symbol": "KEYWORD_MSG_ARG",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30/src/_pytest/deprecated.py",
+          "relative_path": "src/_pytest/deprecated.py",
+          "line": 109,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "KEYWORD_MSG_ARG = UnformattedWarning(\n    PytestDeprecationWarning,\n    \"pytest.{func}(msg=...) is now deprecated, use pytest.{func}(reason=...) instead\",\n)\n\n# You want to make some `__init__` or function \"private\".\n#\n#   def my_private_function(some, args):\n#       ...\n#\n# Do this:\n#\n#   def my_private_function(some, args, *, _ispytest: bool = False):\n#       check_ispytest(_ispytest)\n#       ...\n#\n# Change all internal/allowed calls to\n#\n#   my_private_function(some, args, _ispytest=True)\n#\n# All other calls will get the default _ispytest=False and trigger\n# the warning (possibly error in the future).\n\n\ndef check_ispytest(ispytest: bool) -> None:\n    if not ispytest:\n        warn(PRIVATE, stacklevel=3)"
+        }
+      ]
+    }
+  ]
+}

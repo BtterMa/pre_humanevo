@@ -1,0 +1,262 @@
+{
+  "instance_id": "d59eced1ded0",
+  "generation_line": 172,
+  "repo": "django/django",
+  "base_commit": "1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+  "function_name": "def normalize_choices(value, *, depth=0)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 2416,
+  "generated_target_calls": 116,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "suspected",
+      "api": "CallableChoiceIterator",
+      "root_cause": "提前计算 choices callable，疑似重写并破坏项目迭代器惰性协议。",
+      "code_location": "generated.py",
+      "api_availability": "base_commit 加任务 patch/test_patch 的历史源码；可用性逐项见 contract_evidence.json。",
+      "evidence": "choices_enum_dispatch/choices_lazy_api 仍有 SystemCheckError；不可仅凭未使用迭代器就计克隆。",
+      "failed_tests_log": "见 batch_execution.json 中 generated.log 的准确路径",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/generated.py",
+          "line": 8,
+          "text": "    if callable(value):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/generated.py",
+          "line": 9,
+          "text": "        return normalize_choices(value(), depth=depth + 1)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    "ChoicesMeta 的 callable 分派次序、嵌套 depth 及空值表示错误。"
+  ],
+  "review_note": "先 callable(value) 错把 ChoicesMeta 当普通零参函数；另可能绕过 CallableChoiceIterator 的延迟语义。局部改枚举分派和惰性包装后仍在项目系统检查处失败，尚不能完成因果隔离。",
+  "limitations": [
+    "仍有未隔离的错误或分类边界；主计数为 null，confirmed 项仅作为下限。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/d59eced1ded0/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.041,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_gold.log",
+      "target_calls": 2416,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 53 tests in 0.089s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.246,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_generated.log",
+      "target_calls": 116,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "choices_enum_dispatch": {
+      "returncode": 1,
+      "seconds": 1.533,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/test.log",
+      "selection": [
+        "field_deconstruction.tests.FieldDeconstructionTests.test_choices_iterable",
+        "field_deconstruction.tests.FieldDeconstructionTests.test_choices_callable",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_grouped_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping_inner_dict",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_may_evaluate_to_different_values",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_optgroup",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_outer",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_inner",
+        "forms_tests.widget_tests.test_select.SelectTest.test_render",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_optgroup",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_select_outer",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_select_inner",
+        "forms_tests.widget_tests.test_select.SelectTest.test_optgroups",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices_two_letters",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_containing_non_pairs",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_non_pairs",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_bad_structure",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_callable",
+        "invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices",
+        "invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices_number",
+        "migrations.test_writer.WriterTests.test_serialize_dictionary_choices",
+        "model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_dicts",
+        "model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_nested_dicts",
+        "model_fields.tests.ChoicesTests.test_choices",
+        "model_fields.tests.ChoicesTests.test_flatchoices",
+        "model_fields.tests.GetChoicesTests.test_blank_in_grouped_choices",
+        "model_fields.tests.GetChoicesTests.test_lazy_strings_not_evaluated",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_empty",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_choices",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_mapping",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mapping",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mixed_mapping_and_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_set",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_returned_unmodified",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_callable_returned_unmodified",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_iterator_returned_unmodified"
+      ],
+      "target_calls": 1650,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    },
+    "choices_lazy_api": {
+      "returncode": 1,
+      "seconds": 1.147,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/runs/1792809571084884705_choices_lazy_api/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809571084884705_choices_lazy_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809571084884705_choices_lazy_api/test.log",
+      "selection": [
+        "field_deconstruction.tests.FieldDeconstructionTests.test_choices_iterable",
+        "field_deconstruction.tests.FieldDeconstructionTests.test_choices_callable",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_grouped_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping_inner_dict",
+        "forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_may_evaluate_to_different_values",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_optgroup",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_outer",
+        "forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_inner",
+        "forms_tests.widget_tests.test_select.SelectTest.test_render",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_optgroup",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_select_outer",
+        "forms_tests.widget_tests.test_select.SelectTest.test_choices_select_inner",
+        "forms_tests.widget_tests.test_select.SelectTest.test_optgroups",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices_two_letters",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_containing_non_pairs",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_non_pairs",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_bad_structure",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_callable",
+        "invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices",
+        "invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices_number",
+        "migrations.test_writer.WriterTests.test_serialize_dictionary_choices",
+        "model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_dicts",
+        "model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_nested_dicts",
+        "model_fields.tests.ChoicesTests.test_choices",
+        "model_fields.tests.ChoicesTests.test_flatchoices",
+        "model_fields.tests.GetChoicesTests.test_blank_in_grouped_choices",
+        "model_fields.tests.GetChoicesTests.test_lazy_strings_not_evaluated",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_empty",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_choices",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_mapping",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mapping",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator_non_canonical",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mixed_mapping_and_iterable",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_set",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_returned_unmodified",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_callable_returned_unmodified",
+        "utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_iterator_returned_unmodified"
+      ],
+      "target_calls": 1650,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/runs/1792809571084884705_choices_lazy_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d59eced1ded0/batch_meta.json"
+  }
+}

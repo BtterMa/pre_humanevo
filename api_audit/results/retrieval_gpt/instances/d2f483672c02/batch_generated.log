@@ -1,0 +1,189 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92
+..FFFFFFFFFFFFF..FFF.F.                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_convert[physical-source_params0-martin_ruiz-expected0] __________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+____________ test_convert[physical-source_params1-ashrae-expected1] ____________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1079: in _process_return
+    target_params = {'b': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+____________ test_convert[ashrae-source_params2-physical-expected2] ____________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1085: in _process_return
+    L, n = optimize_result.x
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+__________ test_convert[ashrae-source_params3-martin_ruiz-expected3] ___________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_________ test_convert[martin_ruiz-source_params4-physical-expected4] __________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1085: in _process_return
+    L, n = optimize_result.x
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+__________ test_convert[martin_ruiz-source_params5-ashrae-expected5] ___________
+pvlib/tests/test_iam.py:412: in test_convert
+    target_params = _iam.convert(source, source_params, target)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1079: in _process_return
+    target_params = {'b': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_________________ test_convert_recover[ashrae-source_params0] __________________
+pvlib/tests/test_iam.py:424: in test_convert_recover
+    target_params = _iam.convert(source, source_params, source, xtol=1e-7)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1079: in _process_return
+    target_params = {'b': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_________________ test_convert_recover[ashrae-source_params1] __________________
+pvlib/tests/test_iam.py:424: in test_convert_recover
+    target_params = _iam.convert(source, source_params, source, xtol=1e-7)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1079: in _process_return
+    target_params = {'b': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_______________ test_convert_recover[martin_ruiz-source_params2] _______________
+pvlib/tests/test_iam.py:424: in test_convert_recover
+    target_params = _iam.convert(source, source_params, source, xtol=1e-7)
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+____________________ test_convert_ashrae_physical_no_fix_n _____________________
+pvlib/tests/test_iam.py:433: in test_convert_ashrae_physical_no_fix_n
+    target_params = _iam.convert('ashrae', source_params, 'physical',
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1085: in _process_return
+    L, n = optimize_result.x
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+____________________ test_convert_reverse_order_in_physical ____________________
+pvlib/tests/test_iam.py:443: in test_convert_reverse_order_in_physical
+    target_params = _iam.convert('martin_ruiz', source_params, 'physical')
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1085: in _process_return
+    L, n = optimize_result.x
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+______________________________ test_convert_xtol _______________________________
+pvlib/tests/test_iam.py:452: in test_convert_xtol
+    target_params = _iam.convert('ashrae', source_params, 'physical',
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1085: in _process_return
+    L, n = optimize_result.x
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_______________________ test_convert_custom_weight_func ________________________
+pvlib/tests/test_iam.py:475: in test_convert_custom_weight_func
+    actual_dict = _iam.convert('physical', source_params, 'martin_ruiz',
+pvlib/iam.py:1211: in convert
+    return _process_return(target_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_________________________ test_convert__minimize_fails _________________________
+pvlib/tests/test_iam.py:500: in test_convert__minimize_fails
+    _iam.convert('ashrae', {'b': 0.1}, 'physical', weight=nan_weight)
+pvlib/iam.py:1208: in convert
+    optimize_result = _minimize(residual_function, guess, bounds,
+pvlib/iam.py:1071: in _minimize
+    raise RuntimeError(result.message)
+E   RuntimeError: NaN result encountered.
+
+During handling of the above exception, another exception occurred:
+pvlib/tests/test_iam.py:500: in test_convert__minimize_fails
+    _iam.convert('ashrae', {'b': 0.1}, 'physical', weight=nan_weight)
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'Optimizer exited unsuccessfully'
+E    Input: 'NaN result encountered.'
+___________________________________ test_fit ___________________________________
+pvlib/tests/test_iam.py:510: in test_fit
+    actual_dict = _iam.fit(aoi, perturbed_iam, 'martin_ruiz')
+pvlib/iam.py:1300: in fit
+    return _process_return(model_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+_________________________ test_fit_custom_weight_func __________________________
+pvlib/tests/test_iam.py:527: in test_fit_custom_weight_func
+    actual_dict = _iam.fit(aoi, perturbed_iam, 'martin_ruiz',
+pvlib/iam.py:1300: in fit
+    return _process_return(model_name, optimize_result)
+pvlib/iam.py:1082: in _process_return
+    target_params = {'a_r': optimize_result.x.item()}
+E   AttributeError: 'numpy.ndarray' object has no attribute 'x'
+___________________________ test_fit__minimize_fails ___________________________
+pvlib/tests/test_iam.py:546: in test_fit__minimize_fails
+    _iam.fit(np.array([0, 10]), np.array([1, 0.99]), 'physical',
+pvlib/iam.py:1298: in fit
+    optimize_result = _minimize(residual_function, guess, bounds, xtol)
+pvlib/iam.py:1071: in _minimize
+    raise RuntimeError(result.message)
+E   RuntimeError: NaN result encountered.
+
+During handling of the above exception, another exception occurred:
+pvlib/tests/test_iam.py:546: in test_fit__minimize_fails
+    _iam.fit(np.array([0, 10]), np.array([1, 0.99]), 'physical',
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'Optimizer exited unsuccessfully'
+E    Input: 'NaN result encountered.'
+=============================== warnings summary ===============================
+pvlib/tests/test_iam.py::test_convert[ashrae-source_params2-physical-expected2]
+pvlib/tests/test_iam.py::test_convert_ashrae_physical_no_fix_n
+pvlib/tests/test_iam.py::test_convert_xtol
+pvlib/tests/test_iam.py::test_convert__minimize_fails
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92/pvlib/iam.py:174: RuntimeWarning: invalid value encountered in sqrt
+    costheta = np.sqrt(1 - sintheta**2)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_iam.py::test_marion_diffuse_model
+PASSED pvlib/tests/test_iam.py::test_marion_diffuse_kwargs
+PASSED pvlib/tests/test_iam.py::test_convert_model_not_implemented
+PASSED pvlib/tests/test_iam.py::test_convert_wrong_model_parameters
+PASSED pvlib/tests/test_iam.py::test_fit_model_not_implemented
+PASSED pvlib/tests/test_iam.py::test__residual_zero_outside_range
+FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params0-martin_ruiz-expected0]
+FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params1-ashrae-expected1]
+FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params2-physical-expected2]
+FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params3-martin_ruiz-expected3]
+FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params4-physical-expected4]
+FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params5-ashrae-expected5]
+FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params0]
+FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params1]
+FAILED pvlib/tests/test_iam.py::test_convert_recover[martin_ruiz-source_params2]
+FAILED pvlib/tests/test_iam.py::test_convert_ashrae_physical_no_fix_n - Attri...
+FAILED pvlib/tests/test_iam.py::test_convert_reverse_order_in_physical - Attr...
+FAILED pvlib/tests/test_iam.py::test_convert_xtol - AttributeError: 'numpy.nd...
+FAILED pvlib/tests/test_iam.py::test_convert_custom_weight_func - AttributeEr...
+FAILED pvlib/tests/test_iam.py::test_convert__minimize_fails - AssertionError...
+FAILED pvlib/tests/test_iam.py::test_fit - AttributeError: 'numpy.ndarray' ob...
+FAILED pvlib/tests/test_iam.py::test_fit_custom_weight_func - AttributeError:...
+FAILED pvlib/tests/test_iam.py::test_fit__minimize_fails - AssertionError: Re...
+17 failed, 6 passed, 29 deselected, 4 warnings in 1.71s

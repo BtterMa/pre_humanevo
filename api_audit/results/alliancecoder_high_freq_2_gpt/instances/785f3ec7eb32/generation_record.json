@@ -1,0 +1,67 @@
+{
+  "instance_id": "785f3ec7eb32",
+  "code": "def get(self, key, default=None, /):\n    \"\"\"Return the value for key if key is in the columns, else default.\"\"\"\n    return self[key] if key in self._table.columns else default",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "785f3ec7eb32_4559",
+      "score": 0.24634993076324463,
+      "matched_api_need": "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a *read-only* copy of the row values in the form of np.void or\nnp.ma.mvoid objects.  This corresponds to the object types returned for\nrow indexing of a pure numpy structured array or masked array. This\nmethod is slow and its use is discouraged when possible.\n\nReturns\n-------\nvoid_row : ``numpy.void`` or ``numpy.ma.mvoid``\n    Copy of row values.\n    ``numpy.void`` if unmasked, ``numpy.ma.mvoid`` else.",
+      "signature": "Row.as_void(self)",
+      "package": "astropy.table.row",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/table/row.py",
+      "frequency": 3,
+      "source_code": "def as_void(self):\n        \"\"\"\n        Returns a *read-only* copy of the row values in the form of np.void or\n        np.ma.mvoid objects.  This corresponds to the object types returned for\n        row indexing of a pure numpy structured array or masked array. This\n        method is slow and its use is discouraged when possible.\n\n        Returns\n        -------\n        void_row : ``numpy.void`` or ``numpy.ma.mvoid``\n            Copy of row values.\n            ``numpy.void`` if unmasked, ``numpy.ma.mvoid`` else.\n        \"\"\"\n        index = self._index\n        cols = self._table.columns.values()\n        vals = tuple(np.asarray(col)[index] for col in cols)\n        if self._table.masked:\n            mask = tuple(\n                col.mask[index] if hasattr(col, \"mask\") else False for col in cols\n            )\n            void_row = np.ma.array([vals], mask=[mask], dtype=self.dtype)[0]\n        else:\n            void_row = np.array([vals], dtype=self.dtype)[0]\n        return void_row"
+    },
+    {
+      "api_id": "785f3ec7eb32_4544",
+      "score": 0.17686490714550018,
+      "matched_api_need": "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Row._table` stores a reference to the table object associated with a row, set directly from the constructor/initializer input (`table`) via assignment (`self._table = table`). Its purpose is to let row instances retain linkage to their parent table for later access or operations; it takes one implicit input (`table`) and produces no direct return value, with the side effect of mutating the row instance state. No validation, transformation, or constraints are visible in this snippet.",
+      "signature": "Row._table",
+      "package": "astropy.table.row",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/table/row.py",
+      "frequency": 12,
+      "source_code": "self._table = table"
+    },
+    {
+      "api_id": "785f3ec7eb32_4543",
+      "score": 0.15546171367168427,
+      "matched_api_need": "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Row._index` stores a row position normalized to the valid range by assigning `index % n`, so its purpose is to convert any provided index (including large or negative values) into a wrap-around offset within bounds. The key inputs are `index` (requested position) and `n` (range size), and the output/side effect is updating the instance field `self._index` to an integer in `[0, n-1]` under normal modulo semantics; an important constraint is that `n` must be nonzero (and effectively positive for meaningful indexing), otherwise modulo will raise an error or produce invalid behavior.",
+      "signature": "Row._index",
+      "package": "astropy.table.row",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/table/row.py",
+      "frequency": 4,
+      "source_code": "self._index = index % n"
+    },
+    {
+      "api_id": "785f3ec7eb32_4564",
+      "score": 0.13523170351982117,
+      "matched_api_need": "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Display row as a single-line table but with appropriate header line.",
+      "signature": "Row._base_repr_(self, html = False)",
+      "package": "astropy.table.row",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/table/row.py",
+      "frequency": 2,
+      "source_code": "def _base_repr_(self, html=False):\n        \"\"\"\n        Display row as a single-line table but with appropriate header line.\n        \"\"\"\n        index = self.index if (self.index >= 0) else self.index + len(self._table)\n        table = self._table[index : index + 1]\n        descr_vals = [self.__class__.__name__, f\"index={self.index}\"]\n        if table.masked:\n            descr_vals.append(\"masked=True\")\n\n        return table._base_repr_(\n            html, descr_vals, max_width=-1, tableid=f\"table{id(self._table)}\"\n        )"
+    },
+    {
+      "api_id": "785f3ec7eb32_4475",
+      "score": 0.10223360359668732,
+      "matched_api_need": "def get(self, key, default=None, /)\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the value for key if key is in the columns, else default.\\n\\n\\nParameters:\\nkey : `str`, positional-only\\nThe name of the column to look for.\\ndefault : `object`, optional, positional-only\\nThe value to return if the ``key`` is not among the columns.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n`object`\\nThe value in the ``key`` column of the row if present, ``default`` otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Check that ``names`` is a tuple or list of strings.",
+      "signature": "Table._is_list_or_tuple_of_str(names)",
+      "package": "astropy.table.table",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__6.0/astropy/table/table.py",
+      "frequency": 2,
+      "source_code": "def _is_list_or_tuple_of_str(names):\n        \"\"\"Check that ``names`` is a tuple or list of strings.\"\"\"\n        return (\n            isinstance(names, (tuple, list))\n            and names\n            and all(isinstance(x, str) for x in names)\n        )"
+    }
+  ]
+}

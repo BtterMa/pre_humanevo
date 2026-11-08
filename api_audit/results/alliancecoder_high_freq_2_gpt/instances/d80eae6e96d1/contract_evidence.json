@@ -1,0 +1,22 @@
+{
+  "base_commit": "d5dda84ef346b83e0b634a92e00c62a8a10e0061",
+  "commit_sha": "948f5e83eaaf491211e18cf5dbcb8594d20ed1e2",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_should_repr_global_name",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061/src/_pytest/assertion/rewrite.py",
+          "relative_path": "src/_pytest/assertion/rewrite.py",
+          "line": 456,
+          "qualified_name": "_should_repr_global_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def _should_repr_global_name(obj: object) -> bool:\n    if callable(obj):\n        return False\n\n    try:\n        return not hasattr(obj, \"__name__\")\n    except Exception:\n        return True\n\n"
+        }
+      ]
+    }
+  ]
+}

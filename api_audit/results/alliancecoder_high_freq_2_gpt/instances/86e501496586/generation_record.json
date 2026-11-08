@@ -1,0 +1,122 @@
+{
+  "instance_id": "86e501496586",
+  "code": "def get_refs(self):\n    refs = set()\n    for expr in self.expressions:\n        refs.update(expr.get_refs())\n    return refs",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "86e501496586_4505",
+      "score": 0.36782610416412354,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Arguments:\n * name: the name of the field this expression references",
+      "signature": "F.__init__(self, name)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 12,
+      "source_code": "def __init__(self, name):\n        \"\"\"\n        Arguments:\n         * name: the name of the field this expression references\n        \"\"\"\n        self.name = name"
+    },
+    {
+      "api_id": "86e501496586_4563",
+      "score": 0.36551398038864136,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.get_source_expressions(self)` returns the expression nodes that act as this reference’s input dependencies, specifically a one-item list containing `self.source`. It takes no arguments beyond the instance, performs no mutation or external side effects, and always produces a list structure (even when there is only a single source), so callers can treat it uniformly with APIs that may return multiple source expressions.",
+      "signature": "Ref.get_source_expressions(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 7,
+      "source_code": "def get_source_expressions(self):\n        return [self.source]"
+    },
+    {
+      "api_id": "86e501496586_4015",
+      "score": 0.33648428320884705,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.contains_expressions(self)` is a small predicate method used to report whether a `UniqueConstraint` currently includes any expression-based components: it checks the instance’s `expressions` attribute and returns `True` if it is non-empty/truthy, otherwise `False`. It takes no arguments beyond `self`, has no side effects, and its behavior depends entirely on Python truthiness of `self.expressions` (e.g., empty list/tuple/None yields `False`).",
+      "signature": "UniqueConstraint.contains_expressions(self)",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 5,
+      "source_code": "def contains_expressions(self):\n        return bool(self.expressions)"
+    },
+    {
+      "api_id": "86e501496586_6473",
+      "score": 0.3236522674560547,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Generator of (model_state, name, field, reference) referencing\nprovided context.\n\nIf field_tuple is provided only references to this particular field of\nmodel_tuple will be generated.",
+      "signature": "def get_references(state, model_tuple, field_tuple = ())",
+      "package": "django.db.migrations.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/migrations/utils.py",
+      "frequency": 2,
+      "source_code": "def get_references(state, model_tuple, field_tuple=()):\n    \"\"\"\n    Generator of (model_state, name, field, reference) referencing\n    provided context.\n\n    If field_tuple is provided only references to this particular field of\n    model_tuple will be generated.\n    \"\"\"\n    for state_model_tuple, model_state in state.models.items():\n        for name, field in model_state.fields.items():\n            reference = field_references(\n                state_model_tuple, field, model_tuple, *field_tuple\n            )\n            if reference:\n                yield model_state, name, field, reference"
+    },
+    {
+      "api_id": "86e501496586_5337",
+      "score": 0.31800055503845215,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_group_by_cols(wrapper=None)` determines which expressions should be used in a SQL `GROUP BY` for a query: it first gathers `external_cols` via `self.get_external_cols()`, and if any of those columns are marked `possibly_multivalued`, it returns a single-item list containing `wrapper` (if provided) or `self` to avoid grouping on external references directly (important when the query/expression is aliased, such as through `values()`); otherwise it returns the full list of external columns.",
+      "signature": "Query.get_group_by_cols(self, wrapper = None)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, wrapper=None):\n        # If wrapper is referenced by an alias for an explicit GROUP BY through\n        # values() a reference to this expression and not the self must be\n        # returned to ensure external column references are not grouped against\n        # as well.\n        external_cols = self.get_external_cols()\n        if any(col.possibly_multivalued for col in external_cols):\n            return [wrapper or self]\n        return external_cols"
+    },
+    {
+      "api_id": "86e501496586_5081",
+      "score": 0.310287743806839,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a shallow copy of the node’s current `children` list as its source expressions. It takes no arguments besides `self`, produces a new list containing the same child expressions in order, and has no side effects on the original `children` collection.",
+      "signature": "WhereNode.get_source_expressions(self)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/where.py",
+      "frequency": 3,
+      "source_code": "def get_source_expressions(self):\n        return self.children[:]"
+    },
+    {
+      "api_id": "86e501496586_4039",
+      "score": 0.30511796474456787,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Do a database query to check if the expressions of the Q instance\nmatches against the expressions.",
+      "signature": "Q.check(self, against, using = DEFAULT_DB_ALIAS)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/query_utils.py",
+      "frequency": 8,
+      "source_code": "def check(self, against, using=DEFAULT_DB_ALIAS):\n        \"\"\"\n        Do a database query to check if the expressions of the Q instance\n        matches against the expressions.\n        \"\"\"\n        # Avoid circular imports.\n        from django.db.models import BooleanField, Value\n        from django.db.models.functions import Coalesce\n        from django.db.models.sql import Query\n        from django.db.models.sql.constants import SINGLE\n\n        query = Query(None)\n        for name, value in against.items():\n            if not hasattr(value, \"resolve_expression\"):\n                value = Value(value)\n            query.add_annotation(value, name, select=False)\n        query.add_annotation(Value(1), \"_check\")\n        # This will raise a FieldError if a field is missing in \"against\".\n        if connections[using].features.supports_comparing_boolean_expr:\n            query.add_q(Q(Coalesce(self, True, output_field=BooleanField())))\n        else:\n            query.add_q(self)\n        compiler = query.get_compiler(using=using)\n        try:\n            return compiler.execute_sql(SINGLE) is not None\n        except DatabaseError as e:\n            logger.warning(\"Got a database error calling check() on %r: %s\", self, e)\n            return True"
+    },
+    {
+      "api_id": "86e501496586_4532",
+      "score": 0.3034617006778717,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.get_source_expressions(self)` is a simple accessor that returns the function object's current `source_expressions` collection as-is, likely representing the child/source expression nodes used to build the function expression tree. It takes no arguments beyond `self`, performs no computation, mutation, validation, or side effects, and its output is exactly whatever is stored in `self.source_expressions` (including any existing ordering, type, or mutability constraints defined elsewhere).",
+      "signature": "Func.get_source_expressions(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def get_source_expressions(self):\n        return self.source_expressions"
+    },
+    {
+      "api_id": "86e501496586_4533",
+      "score": 0.300700843334198,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.set_source_expressions(self, exprs)` is a simple mutator that updates a function-like object's internal expression list by assigning the provided `exprs` directly to `self.source_expressions`. Its purpose is to replace the current source expressions (typically child/argument expressions used later for query/expression construction), it takes one input (`exprs`, expected to be an iterable/collection of expressions by convention), returns no value, and has the side effect of in-place state mutation with no validation, transformation, or type checking.",
+      "signature": "Func.set_source_expressions(self, exprs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 10,
+      "source_code": "def set_source_expressions(self, exprs):\n        self.source_expressions = exprs"
+    },
+    {
+      "api_id": "86e501496586_4523",
+      "score": 0.2931182384490967,
+      "matched_api_need": "def get_refs(self)\n\\\"\\\"\\\"Get all the references used in the expressions.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Retrieve the set of references used in the expression.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nset\\n    A set containing references used in the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.source_expressions` stores the normalized list/tuple of expression arguments passed to a `Func` instance by running the raw `*expressions` through `_parse_expressions`, so its purpose is to capture the function’s child expression nodes in parsed form for later SQL/query construction. Its key input is the variadic `expressions` provided at initialization or assignment time, and its output is the parsed expression collection assigned to the instance attribute `source_expressions`. The visible side effect is mutation of object state (`self.source_expressions`), and an important constraint is that all values must be acceptable to `_parse_expressions` (which enforces whatever expression coercion/validation rules that method defines).",
+      "signature": "Func.source_expressions",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "self.source_expressions = self._parse_expressions(*expressions)"
+    }
+  ]
+}

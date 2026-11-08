@@ -1,0 +1,80 @@
+diff --git a/django/contrib/gis/db/backends/base/features.py b/django/contrib/gis/db/backends/base/features.py
+--- a/django/contrib/gis/db/backends/base/features.py
++++ b/django/contrib/gis/db/backends/base/features.py
+@@ -26,6 +26,8 @@ class BaseSpatialFeatures(object):
+     supports_real_shape_operations = True
+     # Can geometry fields be null?
+     supports_null_geometries = True
++    # Are empty geometries supported?
++    supports_empty_geometries = False
+     # Can the the function be applied on geodetic coordinate systems?
+     supports_distance_geodetic = True
+     supports_length_geodetic = True
+diff --git a/django/contrib/gis/db/backends/postgis/features.py b/django/contrib/gis/db/backends/postgis/features.py
+--- a/django/contrib/gis/db/backends/postgis/features.py
++++ b/django/contrib/gis/db/backends/postgis/features.py
+@@ -8,3 +8,4 @@ class DatabaseFeatures(BaseSpatialFeatures, Psycopg2DatabaseFeatures):
+     supports_3d_functions = True
+     supports_left_right_lookups = True
+     supports_raster = True
++    supports_empty_geometries = True
+diff --git a/django/contrib/gis/db/models/fields.py b/django/contrib/gis/db/models/fields.py
+--- a/django/contrib/gis/db/models/fields.py
++++ b/django/contrib/gis/db/models/fields.py
+@@ -177,10 +177,10 @@ def get_db_prep_save(self, value, connection):
+         """
+         Prepare the value for saving in the database.
+         """
+-        if not value:
+-            return None
+-        else:
++        if isinstance(value, Geometry) or value:
+             return connection.ops.Adapter(self.get_prep_value(value))
++        else:
++            return None
+ 
+     def get_raster_prep_value(self, value, is_candidate):
+         """
+diff --git a/django/contrib/gis/geos/prototypes/io.py b/django/contrib/gis/geos/prototypes/io.py
+--- a/django/contrib/gis/geos/prototypes/io.py
++++ b/django/contrib/gis/geos/prototypes/io.py
+@@ -226,13 +226,37 @@ def __init__(self, dim=2):
+         super(WKBWriter, self).__init__()
+         self.outdim = dim
+ 
++    def _handle_empty_point(self, geom):
++        from django.contrib.gis.geos import Point
++        if isinstance(geom, Point) and geom.empty:
++            if self.srid:
++                # PostGIS uses POINT(NaN NaN) for WKB representation of empty
++                # points. Use it for EWKB as it's a PostGIS specific format.
++                # https://trac.osgeo.org/postgis/ticket/3181
++                geom = Point(float('NaN'), float('NaN'), srid=geom.srid)
++            else:
++                raise ValueError('Empty point is not representable in WKB.')
++        return geom
++
+     def write(self, geom):
+         "Returns the WKB representation of the given geometry."
+-        return six.memoryview(wkb_writer_write(self.ptr, geom.ptr, byref(c_size_t())))
++        from django.contrib.gis.geos import Polygon
++        geom = self._handle_empty_point(geom)
++        wkb = wkb_writer_write(self.ptr, geom.ptr, byref(c_size_t()))
++        if isinstance(geom, Polygon) and geom.empty:
++            # Fix GEOS output for empty polygon.
++            # See https://trac.osgeo.org/geos/ticket/680.
++            wkb = wkb[:-8] + b'\0' * 4
++        return six.memoryview(wkb)
+ 
+     def write_hex(self, geom):
+         "Returns the HEXEWKB representation of the given geometry."
+-        return wkb_writer_write_hex(self.ptr, geom.ptr, byref(c_size_t()))
++        from django.contrib.gis.geos.polygon import Polygon
++        geom = self._handle_empty_point(geom)
++        wkb = wkb_writer_write_hex(self.ptr, geom.ptr, byref(c_size_t()))
++        if isinstance(geom, Polygon) and geom.empty:
++            wkb = wkb[:-16] + b'0' * 8
++        return wkb
+ 
+     # ### WKBWriter Properties ###
+ 

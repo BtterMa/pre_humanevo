@@ -1,0 +1,91 @@
+--- reference
++++ generated
+@@ -1,50 +1,48 @@
+ def ddm_irref(a):
+-    """a  <--  rref(a)"""
+-    # a is (m x n)
++    """Transforms a matrix into reduced row-echelon form (rref).
++
++    Perform row reduction to echelon form (rref) on a given matrix.
++
++    Parameters:
++    a : list
++        The matrix to be row-reduced to echelon form.
++
++    Returns:
++    list
++        A list of pivot columns after row reduction.
++    """
+     m = len(a)
+-    if not m:
+-        return []
+-    n = len(a[0])
++    n = len(a[0]) if m else 0
++    pivots = []
++    r = 0
+ 
+-    i = 0
+-    pivots = []
++    for c in range(n):
++        pivot = None
++        for i in range(r, m):
++            if a[i][c] != 0:
++                pivot = i
++                break
++        if pivot is None:
++            continue
+ 
+-    for j in range(n):
+-        # pivot
+-        aij = a[i][j]
++        if pivot != r:
++            a[r], a[pivot] = a[pivot], a[r]
+ 
+-        # zero-pivot
+-        if not aij:
+-            for ip in range(i+1, m):
+-                aij = a[ip][j]
+-                # row-swap
+-                if aij:
+-                    a[i], a[ip] = a[ip], a[i]
+-                    break
+-            else:
+-                # next column
+-                continue
++        pv = a[r][c]
++        if pv != 1:
++            inv = 1 / pv
++            for j in range(c, n):
++                a[r][j] *= inv
+ 
+-        # normalise row
+-        ai = a[i]
+-        for l in range(j, n):
+-            ai[l] /= aij # ai[j] = one
++        for i in range(m):
++            if i != r and a[i][c] != 0:
++                factor = a[i][c]
++                for j in range(c, n):
++                    a[i][j] -= factor * a[r][j]
+ 
+-        # eliminate above and below to the right
+-        for k, ak in enumerate(a):
+-            if k == i or not ak[j]:
+-                continue
+-            akj = ak[j]
+-            ak[j] -= akj # ak[j] = zero
+-            for l in range(j+1, n):
+-                ak[l] -= akj * ai[l]
+-
+-        # next row
+-        pivots.append(j)
+-        i += 1
+-
+-        # no more rows?
+-        if i >= m:
++        pivots.append(c)
++        r += 1
++        if r == m:
+             break
+ 
+     return pivots

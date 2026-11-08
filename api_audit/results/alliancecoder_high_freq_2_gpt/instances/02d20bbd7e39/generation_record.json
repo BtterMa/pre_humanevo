@@ -1,0 +1,122 @@
+{
+  "instance_id": "02d20bbd7e39",
+  "code": "def Migration(cls):\n    \"\"\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\"\"\"\n    from django.db import migrations\n\n    class Migration(migrations.Migration):\n        initial = True\n\n        def __new__(cls_, *args, **kwargs):\n            return cls\n\n        app = 'migrations'\n        name = 'Migration'\n        applied = None\n\n        class Meta:\n            app_label = 'migrations'\n            db_table = 'django_migrations'\n\n    return Migration",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "02d20bbd7e39_1787",
+      "score": 0.43925946950912476,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Apps.__init__(installed_apps=())` initializes an application registry object that tracks app configs, imported models, readiness state, and deferred model callbacks, and optionally populates the registry immediately from a provided installed-app list. It accepts `installed_apps` as an iterable of app entries (or `None` only for the one-time master registry bootstrap case), raises `RuntimeError` if `None` is passed after the global registry already exists, and sets up internal mutable state including `all_models` (a persistent label→model mapping that is never reset), `app_configs`, a stack for temporary config switching, readiness flags/events, a re-entrant lock and loading flag for thread-safe population, and a pending-operations queue keyed by `(app_label, modelname)`; if `installed_apps` is not `None`, it triggers `populate(installed_apps)` as a side effect.",
+      "signature": "Apps.__init__(self, installed_apps = ())",
+      "package": "django.apps.registry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/apps/registry.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, installed_apps=()):\n        # installed_apps is set to None when creating the master registry\n        # because it cannot be populated at that point. Other registries must\n        # provide a list of installed apps and are populated immediately.\n        if installed_apps is None and hasattr(sys.modules[__name__], 'apps'):\n            raise RuntimeError(\"You must supply an installed_apps argument.\")\n\n        # Mapping of app labels => model names => model classes. Every time a\n        # model is imported, ModelBase.__new__ calls apps.register_model which\n        # creates an entry in all_models. All imported models are registered,\n        # regardless of whether they're defined in an installed application\n        # and whether the registry has been populated. Since it isn't possible\n        # to reimport a module safely (it could reexecute initialization code)\n        # all_models is never overridden or reset.\n        self.all_models = defaultdict(OrderedDict)\n\n        # Mapping of labels to AppConfig instances for installed apps.\n        self.app_configs = OrderedDict()\n\n        # Stack of app_configs. Used to store the current state in\n        # set_available_apps and set_installed_apps.\n        self.stored_app_configs = []\n\n        # Whether the registry is populated.\n        self.apps_ready = self.models_ready = self.ready = False\n        # For the autoreloader.\n        self.ready_event = threading.Event()\n\n        # Lock for thread-safe population.\n        self._lock = threading.RLock()\n        self.loading = False\n\n        # Maps (\"app_label\", \"modelname\") tuples to lists of functions to be\n        # called when the corresponding model is ready. Used by this class's\n        # `lazy_model_operation()` and `do_pending_operations()` methods.\n        self._pending_operations = defaultdict(list)\n\n        # Populate apps and models, unless it's the master registry.\n        if installed_apps is not None:\n            self.populate(installed_apps)"
+    },
+    {
+      "api_id": "02d20bbd7e39_8277",
+      "score": 0.40202754735946655,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares the migration ordering requirements for this Django migration: it must run after the swappable user model migration (`settings.AUTH_USER_MODEL`, resolved via `migrations.swappable_dependency`) and after the first migration in Django’s `contenttypes` app (`('__first__')`). It takes no runtime inputs itself (it is static class metadata) and produces no direct output, but it affects migration planning/execution by enforcing these prerequisites, ensuring required auth/contenttypes tables and relations exist before this migration is applied.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.admin.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/admin/migrations/0001_initial.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        migrations.swappable_dependency(settings.AUTH_USER_MODEL),\n        ('contenttypes', '__first__'),\n    ]"
+    },
+    {
+      "api_id": "02d20bbd7e39_9848",
+      "score": 0.39348936080932617,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `sites` app’s initial migration (`0001_initial`), establishing migration ordering across apps. It takes no runtime inputs (it is a static class attribute), produces no direct return value, and has the side effect of forcing the migration framework to apply prerequisite schema/state changes from `sites` before this migration executes; the key constraint is that the referenced app label and migration name must exist and remain valid.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.redirects.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/redirects/migrations/0001_initial.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        ('sites', '0001_initial'),\n    ]"
+    },
+    {
+      "api_id": "02d20bbd7e39_4914",
+      "score": 0.391134113073349,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Schedule `function` to be called once `model` and all `related_models`\nhave been imported and registered with the app registry. `function` will\nbe called with the newly-loaded model classes as its positional arguments,\nplus any optional keyword arguments.\n\nThe `model` argument must be a model class. Each subsequent positional\nargument is another model, or a reference to another model - see\n`resolve_relation()` for the various forms these may take. Any relative\nreferences will be resolved relative to `model`.\n\nThis is a convenience wrapper for `Apps.lazy_model_operation` - the app\nregistry model used is the one found in `model._meta.apps`.",
+      "signature": "def lazy_related_operation(function, model, *related_models, **kwargs)",
+      "package": "django.db.models.fields.related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/fields/related.py",
+      "frequency": 2,
+      "source_code": "def lazy_related_operation(function, model, *related_models, **kwargs):\n    \"\"\"\n    Schedule `function` to be called once `model` and all `related_models`\n    have been imported and registered with the app registry. `function` will\n    be called with the newly-loaded model classes as its positional arguments,\n    plus any optional keyword arguments.\n\n    The `model` argument must be a model class. Each subsequent positional\n    argument is another model, or a reference to another model - see\n    `resolve_relation()` for the various forms these may take. Any relative\n    references will be resolved relative to `model`.\n\n    This is a convenience wrapper for `Apps.lazy_model_operation` - the app\n    registry model used is the one found in `model._meta.apps`.\n    \"\"\"\n    models = [model] + [resolve_relation(model, rel) for rel in related_models]\n    model_keys = (make_model_tuple(m) for m in models)\n    apps = model._meta.apps\n    return apps.lazy_model_operation(partial(function, **kwargs), *model_keys)"
+    },
+    {
+      "api_id": "02d20bbd7e39_8793",
+      "score": 0.3756452202796936,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after Django’s `auth` app migration `0007_alter_validators_add_error_messages`, ensuring migration ordering and schema/state consistency across apps. It takes no runtime inputs (it is a static class attribute), produces no direct return value, and its side effect is to enforce dependency resolution in Django’s migration planner; a key constraint is that the referenced app label and migration name must exist and remain correct for migration graph integrity.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0008_alter_user_username_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/auth/migrations/0008_alter_user_username_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        ('auth', '0007_alter_validators_add_error_messages'),\n    ]"
+    },
+    {
+      "api_id": "02d20bbd7e39_5757",
+      "score": 0.3709637224674225,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` represents the migration’s declared prerequisite migrations, and this assignment initializes the instance value by copying the class-level `dependencies` iterable into a new list (`list(self.__class__.dependencies)`). Its purpose is to give each migration instance its own mutable dependency list while preserving the class-declared defaults; input is the class attribute `dependencies`, output is an instance attribute `self.dependencies`, and the key side effect/constraint is shallow-copy semantics (container is new, elements are shared), so later instance-level list edits do not mutate the class-level list.",
+      "signature": "Migration.dependencies",
+      "package": "django.db.migrations.migration",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/migration.py",
+      "frequency": 4,
+      "source_code": "self.dependencies = list(self.__class__.dependencies)"
+    },
+    {
+      "api_id": "02d20bbd7e39_8791",
+      "score": 0.366946280002594,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite ordering: it depends on the `auth` app’s migration `0002_alter_permission_name_max_length`, so Django must apply that migration first. Its effective input is the static tuple list of `(app_label, migration_name)` references, and its output/side effect is migration graph linkage/enforced execution order rather than returned data. A key constraint is that the referenced app and migration name must exist and be correctly spelled, or migration planning/execution will fail.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0003_alter_user_email_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/auth/migrations/0003_alter_user_email_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        ('auth', '0002_alter_permission_name_max_length'),\n    ]"
+    },
+    {
+      "api_id": "02d20bbd7e39_2632",
+      "score": 0.3616405427455902,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `Options` metadata object for a Django model, taking a single `table` argument and storing it as `db_table` while setting fixed model metadata fields: `app_label` to `django_cache`, `model_name` to `cacheentry`, human-readable names to `cache entry`/`cache entries`, `object_name` to `CacheEntry`, and flags for model behavior (`abstract=False`, `managed=True`, `proxy=False`, `swapped=False`). It has no return value and no side effects beyond populating these instance attributes.",
+      "signature": "Options.__init__(self, table)",
+      "package": "django.core.cache.backends.db",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/core/cache/backends/db.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table):\n        self.db_table = table\n        self.app_label = 'django_cache'\n        self.model_name = 'cacheentry'\n        self.verbose_name = 'cache entry'\n        self.verbose_name_plural = 'cache entries'\n        self.object_name = 'CacheEntry'\n        self.abstract = False\n        self.managed = True\n        self.proxy = False\n        self.swapped = False"
+    },
+    {
+      "api_id": "02d20bbd7e39_8275",
+      "score": 0.3531349301338196,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can only run after the `admin` app’s migration `0002_logentry_remove_auto_add` has been applied, establishing migration ordering rather than runtime logic. Its key input is a static list of `(app_label, migration_name)` tuples, and its effect is to enforce schema/history dependency resolution in Django’s migration system; there is no direct return value, but Django uses it to build the migration graph and prevent applying this migration out of sequence.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.admin.migrations.0003_logentry_add_action_flag_choices",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/admin/migrations/0003_logentry_add_action_flag_choices.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        ('admin', '0002_logentry_remove_auto_add'),\n    ]"
+    },
+    {
+      "api_id": "02d20bbd7e39_8801",
+      "score": 0.35161086916923523,
+      "matched_api_need": "def Migration(cls)\n\\\"\\\"\\\"Lazy load to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Lazy load the Migration class to avoid AppRegistryNotReady if installed apps import MigrationRecorder.\\n\\n\\nParameters:\\n\\ncls : class\\n    The Migration class.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nclass\\n    The Migration class with attributes 'app', 'name', and 'applied', and a Meta class specifying app label and db table.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can run only after the `auth` app’s migration `0009_alter_user_last_name_max_length` has been applied, establishing migration ordering rather than runtime logic. Its key input is the static list of `(app_label, migration_name)` tuples, and its effect is on Django’s migration graph: it enforces sequencing and prevents this migration from being applied before the specified dependency; there is no direct return value or other side effect beyond migration planning.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0010_alter_group_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/auth/migrations/0010_alter_group_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        ('auth', '0009_alter_user_last_name_max_length'),\n    ]"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "base_commit": "fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "register_instance_lookup",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py",
+          "relative_path": "django/db/models/query_utils.py",
+          "line": 272,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def register_instance_lookup(self, lookup, lookup_name=None):\n        if lookup_name is None:\n            lookup_name = lookup.lookup_name\n        if \"instance_lookups\" not in self.__dict__:\n            self.instance_lookups = {}\n        self.instance_lookups[lookup_name] = lookup\n        return lookup\n"
+        }
+      ]
+    },
+    {
+      "symbol": "register_lookup",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py",
+          "relative_path": "django/db/models/query_utils.py",
+          "line": 280,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    register_lookup = class_or_instance_method(\n        register_class_lookup, register_instance_lookup\n    )\n    register_class_lookup = classmethod(register_class_lookup)\n\n    def _unregister_class_lookup(cls, lookup, lookup_name=None):\n        \"\"\"\n        Remove given lookup from cls lookups. For use in tests only as it's\n        not thread-safe.\n        \"\"\"\n        if lookup_name is None:\n            lookup_name = lookup.lookup_name\n        del cls.class_lookups[lookup_name]\n        cls._clear_cached_class_lookups()\n\n    def _unregister_instance_lookup(self, lookup, lookup_name=None):\n        \"\"\"\n        Remove given lookup from instance lookups. For use in tests only as\n        it's not thread-safe.\n        \"\"\"\n        if lookup_name is None:\n            lookup_name = lookup.lookup_name\n        del self.instance_lookups[lookup_name]\n\n    _unregister_lookup = class_or_instance_method(\n        _unregister_class_lookup, _unregister_instance_lookup\n    )\n    _unregister_class_lookup = classmethod(_unregister_class_lookup)\n\n\ndef select_related_descend(field, restricted, requested, select_mask, reverse=False):\n    \"\"\"\n    Return True if this field should be used to descend deeper for\n    select_related() purposes. Used by both the query construction code\n    (compiler.get_related_selections()) and the model instance creation code\n    (compiler.klass_info).\n\n    Arguments:\n     * field - the field to be checked\n     * restricted - a boolean field, indicating if the field list has been\n       manually restricted using a requested clause)\n     * requested - The select_related() dictionary.\n     * select_mask - the dictionary of selected fields.\n     * reverse - boolean, True if we are checking a reverse select related\n    \"\"\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py",
+          "relative_path": "django/test/utils.py",
+          "line": 990,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def register_lookup(field, *lookups, lookup_name=None):\n    \"\"\"\n    Context manager to temporarily register lookups on a model field using\n    lookup_name (or the lookup's lookup_name if not provided).\n    \"\"\"\n    try:\n        for lookup in lookups:\n            field.register_lookup(lookup, lookup_name)\n        yield\n    finally:\n        for lookup in lookups:\n            field._unregister_lookup(lookup, lookup_name)"
+        }
+      ]
+    }
+  ]
+}

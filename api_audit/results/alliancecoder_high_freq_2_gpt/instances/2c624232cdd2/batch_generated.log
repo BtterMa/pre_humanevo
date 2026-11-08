@@ -1,0 +1,335 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c624232cdd2/runs/1792819905841643937_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2c624232cdd2/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 88 from C header, got 96 from PyObject
+Internet access disabled
+.FF..FF.......FF.....FF.......FF...FFFFFF..FFFFFF                        [100%]
+=================================== FAILURES ===================================
+____________ TestAngles.test_earthlocation_geocentric_distribution _____________
+astropy/uncertainty/tests/test_containers.py:85: in test_earthlocation_geocentric_distribution
+    assert_array_equal(np.median(eloc.x, axis=1), deloc.x.pdf_median())
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 2.
+E   Max relative difference: 1.
+E    x: Quantity([ 4., 13., 22.], unit='km')
+E    y: Quantity([ 2., 11., 20.], unit='km')
+_____________ TestAngles.test_earthlocation_geodetic_distribution ______________
+astropy/uncertainty/tests/test_containers.py:92: in test_earthlocation_geodetic_distribution
+    deloc = EarthLocation.from_geodetic(lon=self.dq, lat=self.dq, height=hq)
+astropy/coordinates/earth.py:327: in from_geodetic
+    self = xyz.view(cls._location_dtype, cls).reshape(geodetic.shape)
+astropy/uncertainty/core.py:565: in view
+    raise ValueError(
+E   ValueError: <class 'astropy.uncertainty.core.QuantityDistribution'> can only be viewed with a dtype with itemsize {self.strides[-1]} or {self.dtype.itemsize}
+_______________________ test_distr_view_different_dtype1 _______________________
+astropy/uncertainty/tests/test_distribution.py:463: in test_distr_view_different_dtype1
+    assert_array_equal(r.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 4 / 6 (66.7%)
+E   Max absolute difference: 4.
+E   Max relative difference: 1.
+E    x: array([[0., 2., 3.],
+E          [2., 3., 0.]])
+E    y: array([[0., 3., 0.],
+E          [2., 0., 4.]])
+_______________________ test_distr_view_different_dtype2 _______________________
+astropy/uncertainty/tests/test_distribution.py:479: in test_distr_view_different_dtype2
+    assert_array_equal(uint8.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 8 / 16 (50%)
+E   Max absolute difference: 5
+E   Max relative difference: 0.83333333
+E    x: array([[[ 4,  3],
+E           [ 3,  2],
+E           [ 2,  1],...
+E    y: array([[[ 4,  8],
+E           [ 3,  7],
+E           [ 2,  6],...
+_______________ TestGetSetItemAdvancedIndex.test_setitem[item0] ________________
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+_______________ TestGetSetItemAdvancedIndex.test_setitem[item1] ________________
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+_____ TestQuantityDistributionGetSetItemAdvancedIndex.test_setitem[item0] ______
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+_____ TestQuantityDistributionGetSetItemAdvancedIndex.test_setitem[item1] ______
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+_______________ TestStructuredAdvancedIndex.test_setitem[item0] ________________
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+_______________ TestStructuredAdvancedIndex.test_setitem[item1] ________________
+astropy/uncertainty/tests/test_distribution.py:594: in test_setitem
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+__________________ TestStructuredDistribution.test_getitem[a] __________________
+astropy/uncertainty/tests/test_distribution.py:664: in test_getitem
+    assert_array_equal(d_i.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 48 / 60 (80%)
+E   Max absolute difference: 36.
+E   Max relative difference: 0.9
+E    x: array([[[  0.,   1.,   2.,   3.,   4.],
+E           [ 50.,  51.,  52.,  53.,  54.],
+E           [100., 101., 102., 103., 104.],...
+E    y: array([[[  0.,  10.,  20.,  30.,  40.],
+E           [ 50.,  60.,  70.,  80.,  90.],
+E           [100., 110., 120., 130., 140.],...
+__________________ TestStructuredDistribution.test_getitem[b] __________________
+astropy/uncertainty/tests/test_distribution.py:664: in test_getitem
+    assert_array_equal(d_i.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 192 / 240 (80%)
+E   Max absolute difference: 31.
+E   Max relative difference: 0.87096774
+E    x: array([[[[[  1.,   2.,   3.,   4.,  10.],
+E             [  2.,   3.,   4.,  10.,  11.]],
+E   ...
+E    y: array([[[[[  1.,  11.,  21.,  31.,  41.],
+E             [  2.,  12.,  22.,  32.,  42.]],
+E   ...
+____________ TestStructuredDistribution.test_setitem_index_slice[1] ____________
+astropy/uncertainty/tests/test_distribution.py:671: in test_setitem_index_slice
+    d[item] = value
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+__________ TestStructuredDistribution.test_setitem_index_slice[item1] __________
+astropy/uncertainty/tests/test_distribution.py:671: in test_setitem_index_slice
+    d[item] = value
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+_______________ TestStructuredDistribution.test_setitem_field[a] _______________
+astropy/uncertainty/tests/test_distribution.py:680: in test_setitem_field
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+_______________ TestStructuredDistribution.test_setitem_field[b] _______________
+astropy/uncertainty/tests/test_distribution.py:680: in test_setitem_field
+    d[item] = 0.0
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+______________ TestStructuredQuantityDistribution.test_getitem[a] ______________
+astropy/uncertainty/tests/test_distribution.py:664: in test_getitem
+    assert_array_equal(d_i.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 48 / 60 (80%)
+E   Max absolute difference: 36.
+E   Max relative difference: 0.9
+E    x: Quantity([[[  0.,   1.,   2.,   3.,   4.],
+E              [ 50.,  51.,  52.,  53.,  54.],
+E              [100., 101., 102., 103., 104.],...
+E    y: Quantity([[[  0.,  10.,  20.,  30.,  40.],
+E              [ 50.,  60.,  70.,  80.,  90.],
+E              [100., 110., 120., 130., 140.],...
+______________ TestStructuredQuantityDistribution.test_getitem[b] ______________
+astropy/uncertainty/tests/test_distribution.py:664: in test_getitem
+    assert_array_equal(d_i.distribution, expected)
+/usr/lib/python3.11/contextlib.py:81: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 192 / 240 (80%)
+E   Max absolute difference: 31.
+E   Max relative difference: 0.87096774
+E    x: Quantity([[[[[  1.,   2.,   3.,   4.,  10.],
+E                [  2.,   3.,   4.,  10.,  11.]],
+E   ...
+E    y: Quantity([[[[[  1.,  11.,  21.,  31.,  41.],
+E                [  2.,  12.,  22.,  32.,  42.]],
+E   ...
+________ TestStructuredQuantityDistribution.test_setitem_index_slice[1] ________
+astropy/uncertainty/tests/test_distribution.py:671: in test_setitem_index_slice
+    d[item] = value
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+______ TestStructuredQuantityDistribution.test_setitem_index_slice[item1] ______
+astropy/uncertainty/tests/test_distribution.py:671: in test_setitem_index_slice
+    d[item] = value
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 40 bytes, cannot override to smaller itemsize of 0
+___________ TestStructuredQuantityDistribution.test_setitem_field[a] ___________
+astropy/uncertainty/tests/test_distribution.py:680: in test_setitem_field
+    d[item] = 0.0
+astropy/units/quantity.py:1317: in __setitem__
+    self[i][...] = value
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+___________ TestStructuredQuantityDistribution.test_setitem_field[b] ___________
+astropy/uncertainty/tests/test_distribution.py:680: in test_setitem_field
+    d[item] = 0.0
+astropy/units/quantity.py:1317: in __setitem__
+    self[i][...] = value
+astropy/units/quantity.py:1325: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+astropy/uncertainty/core.py:622: in __setitem__
+    value = Distribution(value[..., np.newaxis])
+astropy/uncertainty/core.py:80: in __new__
+    new_dtype = cls._get_distribution_dtype(
+astropy/uncertainty/core.py:165: in _get_distribution_dtype
+    samples_dtype = np.dtype(
+E   ValueError: NumPy dtype descriptor requires 8 bytes, cannot override to smaller itemsize of 0
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/coordinates/tests/test_earth.py::TestInput::test_invalid_input
+PASSED astropy/uncertainty/tests/test_distribution.py::test_init_scalar
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_angle_view_as_quantity
+PASSED astropy/uncertainty/tests/test_distribution.py::test_distr_cannot_view_new_dtype
+PASSED astropy/uncertainty/tests/test_distribution.py::TestSetItemWithSelection::test_setitem
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistributionInit::test_init_via_structured_samples
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistributionInit::test_init_via_structured_distribution
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setup
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem_bad[item0]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_getitem_bad[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_init
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[-2]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[item1]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[-2]
+PASSED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[item1]
+FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geocentric_distribution
+FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geodetic_distribution
+FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype1
+FAILED astropy/uncertainty/tests/test_distribution.py::test_distr_view_different_dtype2
+FAILED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setitem[item0]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestGetSetItemAdvancedIndex::test_setitem[item1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setitem[item0]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestQuantityDistributionGetSetItemAdvancedIndex::test_setitem[item1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setitem[item0]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredAdvancedIndex::test_setitem[item1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[a]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_getitem[b]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_index_slice[1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_index_slice[item1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_field[a]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredDistribution::test_setitem_field[b]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[a]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_getitem[b]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_index_slice[1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_index_slice[item1]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_field[a]
+FAILED astropy/uncertainty/tests/test_distribution.py::TestStructuredQuantityDistribution::test_setitem_field[b]
+22 failed, 27 passed, 86 deselected in 2.18s

@@ -1,0 +1,54 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/runs/1792808766914305334_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71
+Creating test database for alias 'default' ('test_he_aea92132c4cb')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django'
+Importing application postgres_tests
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/runs/1792808766914305334_generated/launch.py", line 18, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 563, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 309, in django_tests
+    failures = test_runner.run_tests(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/test/runner.py", line 684, in run_tests
+    old_config = self.setup_databases(aliases=databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/test/runner.py", line 604, in setup_databases
+    return _setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/test/utils.py", line 169, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/creation.py", line 67, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/core/management/__init__.py", line 160, in call_command
+    return command.execute(*args, **defaults)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/core/management/base.py", line 369, in execute
+    output = self.handle(*args, **options)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/core/management/base.py", line 83, in wrapped
+    res = handle_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/core/management/commands/migrate.py", line 202, in handle
+    self.sync_apps(connection, executor.loader.unmigrated_apps)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/core/management/commands/migrate.py", line 336, in sync_apps
+    editor.create_model(model)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py", line 315, in create_model
+    self.deferred_sql.extend(self._model_indexes_sql(model))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py", line 981, in _model_indexes_sql
+    output.extend(self._field_indexes_sql(model, field))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/postgresql/schema.py", line 36, in _field_indexes_sql
+    output = super()._field_indexes_sql(model, field)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py", line 997, in _field_indexes_sql
+    output.append(self._create_index_sql(model, [field]))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/postgresql/schema.py", line 222, in _create_index_sql
+    return Statement(
+NameError: name 'Statement' is not defined

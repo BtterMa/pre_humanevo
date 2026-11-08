@@ -1,0 +1,183 @@
+diff --git a/tests/test_deserialization.py b/tests/test_deserialization.py
+--- a/tests/test_deserialization.py
++++ b/tests/test_deserialization.py
+@@ -51,6 +51,10 @@ def test_list_field_deserialize_none_to_empty_list(self):
+         field = fields.List(fields.String(allow_none=True), allow_none=True)
+         assert field.deserialize(None) is None
+ 
++    def test_tuple_field_deserialize_none_to_none(self):
++        field = fields.Tuple([fields.String()], allow_none=True)
++        assert field.deserialize(None) is None
++
+ 
+ class TestFieldDeserialization:
+ 
+@@ -839,6 +843,63 @@ def test_list_field_deserialize_value_that_is_not_a_list(self, value):
+             field.deserialize(value)
+         assert excinfo.value.args[0] == 'Not a valid list.'
+ 
++    def test_datetime_int_tuple_field_deserialization(self):
++        dtime = dt.datetime.now()
++        data = dtime.isoformat(), 42
++        field = fields.Tuple([fields.DateTime(), fields.Integer()])
++        result = field.deserialize(data)
++
++        assert isinstance(result, tuple)
++        assert len(result) == 2
++        for val, type_, true_val in zip(result, (dt.datetime, int), (dtime, 42)):
++            assert isinstance(val, type_)
++            assert val == true_val
++
++    def test_tuple_field_deserialize_invalid_item(self):
++        field = fields.Tuple([fields.DateTime])
++        with pytest.raises(ValidationError) as excinfo:
++            field.deserialize(['badvalue'])
++        assert excinfo.value.args[0] == {0: ['Not a valid datetime.']}
++
++        field = fields.Tuple([fields.Str(), fields.Integer()])
++        with pytest.raises(ValidationError) as excinfo:
++            field.deserialize(['good', 'bad'])
++        assert excinfo.value.args[0] == {1: ['Not a valid integer.']}
++
++    def test_tuple_field_deserialize_multiple_invalid_items(self):
++        validator = validate.Range(10, 20, error='Value {input} not in range')
++        field = fields.Tuple([
++            fields.Int(validate=validator),
++            fields.Int(validate=validator),
++            fields.Int(validate=validator),
++        ])
++
++        with pytest.raises(ValidationError) as excinfo:
++            field.deserialize([10, 5, 25])
++        assert len(excinfo.value.args[0]) == 2
++        assert excinfo.value.args[0][1] == ['Value 5 not in range']
++        assert excinfo.value.args[0][2] == ['Value 25 not in range']
++
++    @pytest.mark.parametrize(
++        'value',
++        [
++            'notalist',
++            42,
++            {},
++        ],
++    )
++    def test_tuple_field_deserialize_value_that_is_not_a_collection(self, value):
++        field = fields.Tuple([fields.Str()])
++        with pytest.raises(ValidationError) as excinfo:
++            field.deserialize(value)
++        assert excinfo.value.args[0] == 'Not a valid tuple.'
++
++    def test_tuple_field_deserialize_invalid_length(self):
++        field = fields.Tuple([fields.Str(), fields.Str()])
++        with pytest.raises(ValidationError) as excinfo:
++            field.deserialize([42])
++        assert excinfo.value.args[0] == 'Length must be 2.'
++
+     def test_constant_field_deserialization(self):
+         field = fields.Constant('something')
+         assert field.deserialize('whatever') == 'something'
+diff --git a/tests/test_fields.py b/tests/test_fields.py
+--- a/tests/test_fields.py
++++ b/tests/test_fields.py
+@@ -97,6 +97,7 @@ class TestParentAndName:
+     class MySchema(Schema):
+         foo = fields.Field()
+         bar = fields.List(fields.Str())
++        baz = fields.Tuple([fields.Str(), fields.Int()])
+ 
+     @pytest.fixture()
+     def schema(self):
+@@ -123,6 +124,11 @@ def test_list_field_inner_parent_and_name(self, schema):
+         assert schema.fields['bar'].container.parent == schema.fields['bar']
+         assert schema.fields['bar'].container.name == 'bar'
+ 
++    def test_tuple_field_inner_parent_and_name(self, schema):
++        for container in schema.fields['baz'].tuple_fields:
++            assert container.parent == schema.fields['baz']
++            assert container.name == 'baz'
++
+     def test_simple_field_root(self, schema):
+         assert schema.fields['foo'].root == schema
+         assert schema.fields['bar'].root == schema
+@@ -130,6 +136,10 @@ def test_simple_field_root(self, schema):
+     def test_list_field_inner_root(self, schema):
+         assert schema.fields['bar'].container.root == schema
+ 
++    def test_tuple_field_inner_root(self, schema):
++        for container in schema.fields['baz'].tuple_fields:
++            assert container.root == schema
++
+     def test_list_root_inheritance(self, schema):
+         class OtherSchema(TestParentAndName.MySchema):
+             pass
+diff --git a/tests/test_serialization.py b/tests/test_serialization.py
+--- a/tests/test_serialization.py
++++ b/tests/test_serialization.py
+@@ -23,6 +23,10 @@ class IntegerList:
+     def __init__(self, ints):
+         self.ints = ints
+ 
++class DateTimeIntegerTuple:
++    def __init__(self, dtime_int):
++        self.dtime_int = dtime_int
++
+ class TestFieldSerialization:
+ 
+     @pytest.fixture
+@@ -804,8 +808,54 @@ class ASchema(Schema):
+         with pytest.raises(ValueError) as excinfo:
+             fields.List(ASchema)
+         expected_msg = (
+-            'The type of the list elements must be a subclass '
+-            'of marshmallow.base.FieldABC'
++            'The list elements must be a subclass or instance of '
++            'marshmallow.base.FieldABC'
++        )
++        assert expected_msg in str(excinfo)
++
++    def test_datetime_integer_tuple_field(self):
++        obj = DateTimeIntegerTuple((dt.datetime.utcnow(), 42))
++        field = fields.Tuple([fields.DateTime, fields.Integer])
++        result = field.serialize('dtime_int', obj)
++        assert type(result[0]) == str
++        assert type(result[1]) == int
++
++    @pytest.mark.parametrize(
++        'obj',
++        [
++            DateTimeIntegerTuple(('invaliddate', 42)),
++            DateTimeIntegerTuple((dt.datetime.utcnow(), 'invalidint')),
++            DateTimeIntegerTuple(('invaliddate', 'invalidint')),
++        ],
++    )
++    def test_tuple_field_with_error(self, obj):
++        field = fields.Tuple([fields.DateTime, fields.Integer])
++        with pytest.raises(ValidationError):
++            field.serialize('dtime_int', obj)
++
++    def test_tuple_field_serialize_none_returns_none(self):
++        obj = DateTimeIntegerTuple(None)
++        field = fields.Tuple([fields.DateTime, fields.Integer])
++        assert field.serialize('dtime_int', obj) is None
++
++    def test_tuple_field_respect_inner_attribute(self):
++        now = dt.datetime.now()
++        obj = DateTimeIntegerTuple((now, 42))
++        field = fields.Tuple([fields.Int(attribute='day'), fields.Integer])
++        assert field.serialize('dtime_int', obj) == (now.day, 42)
++
++    def test_bad_tuple_field(self):
++        class ASchema(Schema):
++            id = fields.Int()
++        with pytest.raises(ValueError):
++            fields.Tuple(['string'])
++        with pytest.raises(ValueError):
++            fields.Tuple(fields.String)
++        with pytest.raises(ValueError) as excinfo:
++            fields.Tuple([ASchema])
++        expected_msg = (
++            'Elements of "tuple_fields" must be subclasses or '
++            'instances of marshmallow.base.FieldABC.'
+         )
+         assert expected_msg in str(excinfo)
+ 

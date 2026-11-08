@@ -1,0 +1,22 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "round_two",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/dac53c17c250/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py",
+          "relative_path": "sympy/polys/numberfields/basis.py",
+          "line": 95,
+          "qualified_name": "round_two",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def round_two(T, radicals=None):\n    r\"\"\"\n    Zassenhaus's \"Round 2\" algorithm.\n\n    Explanation\n    ===========\n\n    Carry out Zassenhaus's \"Round 2\" algorithm on a monic irreducible\n    polynomial *T* over :ref:`ZZ`. This computes an integral basis and the\n    discriminant for the field $K = \\mathbb{Q}[x]/(T(x))$.\n\n    Ordinarily this function need not be called directly, as one can instead\n    access the :py:meth:`~.AlgebraicField.maximal_order`,\n    :py:meth:`~.AlgebraicField.integral_basis`, and\n    :py:meth:`~.AlgebraicField.discriminant` methods of an\n    :py:class:`~.AlgebraicField`.\n\n    Examples\n    ========\n\n    Working through an AlgebraicField:\n\n    >>> from sympy import Poly, QQ\n    >>> from sympy.abc import x, theta\n    >>> T = Poly(x ** 3 + x ** 2 - 2 * x + 8)\n    >>> K = QQ.algebraic_field((T, theta))\n    >>> print(K.maximal_order())\n    Submodule[[2, 0, 0], [0, 2, 0], [0, 1, 1]]/2\n    >>> print(K.discriminant())\n    -503\n    >>> print([K.to_sympy(a) for a in K.integral_basis()])\n    [1, theta, theta**2/2 + theta/2]\n\n    Calling directly:\n\n    >>> from sympy import Poly\n    >>> from sympy.abc import x\n    >>> from sympy.polys.numberfields.basis import round_two\n    >>> T = Poly(x ** 3 + x ** 2 - 2 * x + 8)\n    >>> print(round_two(T))\n    (Submodule[[2, 0, 0], [0, 2, 0], [0, 1, 1]]/2, -503)\n\n    The nilradicals mod $p$ that are sometimes computed during the Round Two\n    algorithm may be useful in further calculations. Pass a dictionary under\n    `radicals` to receive these:"
+        }
+      ]
+    }
+  ]
+}

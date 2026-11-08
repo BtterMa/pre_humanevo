@@ -1,0 +1,270 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/runs/1792820243688564271_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        99966387
+hash randomization: off
+
+sympy/matrices/tests/test_normalforms.py[1] 
+test_hermite_normal ok                                                      [OK]
+
+sympy/polys/matrices/tests/test_domainmatrix.py[1] 
+test_DomainMatrix_convert_to ok                                             [OK]
+
+sympy/polys/matrices/tests/test_normalforms.py[1] 
+test_hermite_normal ok                                                      [OK]
+
+sympy/polys/numberfields/tests/test_basis.py[1] 
+test_round_two E                                                          [FAIL]
+
+sympy/polys/numberfields/tests/test_modules.py[52] 
+test_to_col ok
+test_Module_NotImplemented ok
+test_Module_ancestors ok
+test_Module_compat_col ok
+test_Module_call ok
+test_Module_starts_with_unity ok
+test_Module_basis_elements ok
+test_Module_zero ok
+test_Module_one ok
+test_Module_element_from_rational ok
+test_Module_submodule_from_gens ok
+test_Module_submodule_from_matrix ok
+test_Module_whole_submodule ok
+test_PowerBasis_repr ok
+test_PowerBasis_eq ok
+test_PowerBasis_mult_tab ok
+test_PowerBasis_represent ok
+test_PowerBasis_element_from_poly ok
+test_Submodule_repr ok
+test_Submodule_reduced ok
+test_Submodule_discard_before ok
+test_Submodule_QQ_matrix ok
+test_Submodule_represent ok
+test_Submodule_is_compat_submodule ok
+test_Submodule_eq ok
+test_Submodule_add ok
+test_Submodule_mul ok
+test_is_HNF ok
+test_make_mod_elt ok
+test_ModuleElement_repr ok
+test_ModuleElement_reduced ok
+test_ModuleElement_reduced_mod_p ok
+test_ModuleElement_from_int_list ok
+test_ModuleElement_len ok
+test_ModuleElement_column ok
+test_ModuleElement_QQ_col ok
+test_ModuleElement_to_ancestors ok
+test_ModuleElement_compatibility ok
+test_ModuleElement_eq ok
+test_ModuleElement_equiv ok
+test_ModuleElement_add ok
+test_ModuleElement_mul ok
+test_ModuleElement_div ok
+test_ModuleElement_pow ok
+test_ModuleElement_mod ok
+test_PowerBasisElement_polys ok
+test_PowerBasisElement_norm ok
+test_PowerBasisElement_inverse ok
+test_ModuleHomomorphism_matrix ok
+test_ModuleHomomorphism_kernel ok
+test_EndomorphismRing_represent ok
+test_find_min_poly ok                                                       [OK]
+
+sympy/polys/numberfields/tests/test_primes.py[15] 
+test_check_formal_conditions_for_maximal_order ok
+test_two_elt_rep E
+test_valuation_at_prime_ideal E
+test_decomp_1 E
+test_decomp_2 E
+test_decomp_3 ok
+test_decomp_4 E
+test_decomp_5 E
+test_decomp_6 E
+test_decomp_7 E
+test_decomp_8 E
+test_PrimeIdeal_eq E
+test_PrimeIdeal_add E
+test_pretty_printing E
+test_PrimeIdeal_reduce_poly E                                             [FAIL]
+
+sympy/polys/numberfields/tests/test_utilities.py[6] 
+test_AlgIntPowers_01 ok
+test_AlgIntPowers_02 ok
+test_coeff_search ok
+test_extract_fundamental_discriminant ok
+test_supplement_a_subspace_1 ok
+test_supplement_a_subspace_2 ok                                             [OK]
+
+
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_basis.py:test_round_two __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_basis.py", line 62, in test_round_two
+    B = K.maximal_order().QQ_matrix
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 429, in maximal_order
+    self._do_round_two()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 409, in _do_round_two
+    ZK, dK = round_two(self.ext.minpoly, radicals=self._nilradicals_mod_p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+________ sympy/polys/numberfields/tests/test_primes.py:test_two_elt_rep ________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 36, in test_two_elt_rep
+    ZK, dK = round_two(T)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_ sympy/polys/numberfields/tests/test_primes.py:test_valuation_at_prime_ideal __
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 58, in test_valuation_at_prime_ideal
+    ZK, dK = round_two(T)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_1 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 74, in test_decomp_1
+    P = prime_decomp(7, T)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py", line 744, in prime_decomp
+    ZK, dK = round_two(T, radicals=radicals)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_2 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 92, in test_decomp_2
+    P = prime_decomp(p, T)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py", line 744, in prime_decomp
+    ZK, dK = round_two(T, radicals=radicals)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_4 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 115, in test_decomp_4
+    ZK, dK = round_two(T, radicals=rad)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_5 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 135, in test_decomp_5
+    ZK, dK = round_two(T, radicals=rad)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_6 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 155, in test_decomp_6
+    ZK, dK = round_two(T, radicals=rad)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_7 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 168, in test_decomp_7
+    P = K.primes_above(p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 461, in primes_above
+    ZK = self.maximal_order()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 429, in maximal_order
+    self._do_round_two()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 409, in _do_round_two
+    ZK, dK = round_two(self.ext.minpoly, radicals=self._nilradicals_mod_p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_________ sympy/polys/numberfields/tests/test_primes.py:test_decomp_8 __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 210, in test_decomp_8
+    ZK, dK = round_two(T, radicals=rad)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+_______ sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_eq _______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 227, in test_PrimeIdeal_eq
+    P0 = prime_decomp(5, T)[0]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py", line 744, in prime_decomp
+    ZK, dK = round_two(T, radicals=radicals)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+______ sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_add _______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 235, in test_PrimeIdeal_add
+    P0 = prime_decomp(7, T)[0]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py", line 744, in prime_decomp
+    ZK, dK = round_two(T, radicals=radicals)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+______ sympy/polys/numberfields/tests/test_primes.py:test_pretty_printing ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 245, in test_pretty_printing
+    ZK, dK = round_two(T, radicals=rad)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+________________________________________________________________________________
+__ sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_reduce_poly ___
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/tests/test_primes.py", line 256, in test_PrimeIdeal_reduce_poly
+    P = k.primes_above(11)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 461, in primes_above
+    ZK = self.maximal_order()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 429, in maximal_order
+    self._do_round_two()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/domains/algebraicfield.py", line 409, in _do_round_two
+    ZK, dK = round_two(self.ext.minpoly, radicals=self._nilradicals_mod_p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 211, in round_two
+    U_bar, m = _apply_Dedekind_criterion(T, p)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/basis.py", line 16, in _apply_Dedekind_criterion
+    f = T.mod
+AttributeError: 'Poly' object has no attribute 'mod'
+
+========== tests finished: 63 passed, 14 exceptions, in 0.94 seconds ===========
+DO *NOT* COMMIT!

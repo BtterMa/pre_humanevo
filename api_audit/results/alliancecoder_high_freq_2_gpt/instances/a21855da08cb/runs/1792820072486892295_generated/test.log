@@ -1,0 +1,90 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/runs/1792820072486892295_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8
+Creating test database for alias 'default' ('test_he_a21855da08cb')...
+test_invalid_condition (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_invalid_index_type (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_invalid_expressions (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_empty_expressions (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_repr (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_eq (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_deconstruct (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_deconstruct_index_type (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_deconstruct_condition (postgres_tests.test_constraints.ExclusionConstraintTests) ... ok
+test_range_overlaps_custom (postgres_tests.test_constraints.ExclusionConstraintTests) ... ERROR
+test_range_overlaps (postgres_tests.test_constraints.ExclusionConstraintTests) ... ERROR
+test_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests) ... ERROR
+
+======================================================================
+ERROR: test_range_overlaps_custom (postgres_tests.test_constraints.ExclusionConstraintTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/tests/postgres_tests/test_constraints.py", line 302, in test_range_overlaps_custom
+    self._test_range_overlaps(constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/tests/postgres_tests/test_constraints.py", line 230, in _test_range_overlaps
+    editor.add_constraint(HotelReservation, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/backends/base/schema.py", line 348, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 65, in create_sql
+    constraint=self.constraint_sql(model, schema_editor),
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 57, in constraint_sql
+    fields = [model._meta.get_field(field_name) for field_name in self.fields]
+AttributeError: 'ExclusionConstraint' object has no attribute 'fields'
+
+======================================================================
+ERROR: test_range_overlaps (postgres_tests.test_constraints.ExclusionConstraintTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/tests/postgres_tests/test_constraints.py", line 313, in test_range_overlaps
+    self._test_range_overlaps(constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/tests/postgres_tests/test_constraints.py", line 230, in _test_range_overlaps
+    editor.add_constraint(HotelReservation, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/backends/base/schema.py", line 348, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 65, in create_sql
+    constraint=self.constraint_sql(model, schema_editor),
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 57, in constraint_sql
+    fields = [model._meta.get_field(field_name) for field_name in self.fields]
+AttributeError: 'ExclusionConstraint' object has no attribute 'fields'
+
+======================================================================
+ERROR: test_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/tests/postgres_tests/test_constraints.py", line 323, in test_range_adjacent
+    editor.add_constraint(RangesModel, constraint)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/backends/base/schema.py", line 348, in add_constraint
+    sql = constraint.create_sql(model, self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 65, in create_sql
+    constraint=self.constraint_sql(model, schema_editor),
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py", line 57, in constraint_sql
+    fields = [model._meta.get_field(field_name) for field_name in self.fields]
+AttributeError: 'ExclusionConstraint' object has no attribute 'fields'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.040s
+
+FAILED (errors=3)
+Destroying test database for alias 'default' ('test_he_a21855da08cb')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a21855da08cb/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django'
+Importing application postgres_tests
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).

@@ -1,0 +1,122 @@
+{
+  "instance_id": "7a61b53701be",
+  "code": "def database_backwards(self, app_label, schema_editor, from_state, to_state):\n    if not schema_editor.connection.features.can_rollback_ddl and schema_editor.connection.in_atomic_block:\n        raise NotSupportedError(\n            \"The database backend does not support schema changes inside a transaction.\"\n        )\n    from_model = from_state.apps.get_model(app_label, self.model_name)\n    if self.index:\n        schema_editor.remove_index(from_model, self.index)\n    else:\n        schema_editor.remove_index(\n            from_model,\n            self.model._meta.get_index_by_name(self.name),\n        )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7a61b53701be_6084",
+      "score": 0.329296350479126,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if there is a chance this operation references the given\nmodel name (as a string), with an optional app label for accuracy.\n\nUsed for optimization. If in doubt, return True;\nreturning a false positive will merely make the optimizer a little\nless efficient, while returning a false negative may result in an\nunusable optimized migration.",
+      "signature": "Operation.references_model(self, name, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/base.py",
+      "frequency": 2,
+      "source_code": "def references_model(self, name, app_label=None):\n        \"\"\"\n        Return True if there is a chance this operation references the given\n        model name (as a string), with an optional app label for accuracy.\n\n        Used for optimization. If in doubt, return True;\n        returning a false positive will merely make the optimizer a little\n        less efficient, while returning a false negative may result in an\n        unusable optimized migration.\n        \"\"\"\n        return True"
+    },
+    {
+      "api_id": "7a61b53701be_3584",
+      "score": 0.2882509231567383,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.__init__` constructs a database index definition by accepting keyword-only `fields`, `name`, `db_tablespace`, `opclasses`, and `condition`, validating that `fields`/`opclasses` are lists or tuples, that at least one field is provided, that `condition` is either `None` or a `Q` object, and that `opclasses` or `condition` can only be used when an explicit `name` is given; it also enforces equal lengths for `fields` and `opclasses` when opclasses are supplied, otherwise raising `ValueError` with specific messages. On success it stores `fields` as a list, derives `fields_orders` by interpreting field names prefixed with `-` as descending (`('field', 'DESC')`) and others as ascending (`('field', '')`), and sets `name` (defaulting to empty string), `db_tablespace`, `opclasses`, and `condition` on the instance.",
+      "signature": "Index.__init__(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/indexes.py",
+      "frequency": 7,
+      "source_code": "def __init__(self, *, fields=(), name=None, db_tablespace=None, opclasses=(), condition=None):\n        if opclasses and not name:\n            raise ValueError('An index must be named to use opclasses.')\n        if not isinstance(condition, (type(None), Q)):\n            raise ValueError('Index.condition must be a Q instance.')\n        if condition and not name:\n            raise ValueError('An index must be named to use condition.')\n        if not isinstance(fields, (list, tuple)):\n            raise ValueError('Index.fields must be a list or tuple.')\n        if not isinstance(opclasses, (list, tuple)):\n            raise ValueError('Index.opclasses must be a list or tuple.')\n        if opclasses and len(fields) != len(opclasses):\n            raise ValueError('Index.fields and Index.opclasses must have the same number of elements.')\n        if not fields:\n            raise ValueError('At least one field is required to define an index.')\n        self.fields = list(fields)\n        # A list of 2-tuple with the field name and ordering ('' or 'DESC').\n        self.fields_orders = [\n            (field_name[1:], 'DESC') if field_name.startswith('-') else (field_name, '')\n            for field_name in self.fields\n        ]\n        self.name = name or ''\n        self.db_tablespace = db_tablespace\n        self.opclasses = opclasses\n        self.condition = condition"
+    },
+    {
+      "api_id": "7a61b53701be_6087",
+      "score": 0.28387945890426636,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return either a list of operations the actual operation should be\nreplaced with or a boolean that indicates whether or not the specified\noperation can be optimized across.",
+      "signature": "Operation.reduce(self, operation, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/base.py",
+      "frequency": 4,
+      "source_code": "def reduce(self, operation, app_label=None):\n        \"\"\"\n        Return either a list of operations the actual operation should be\n        replaced with or a boolean that indicates whether or not the specified\n        operation can be optimized across.\n        \"\"\"\n        if self.elidable:\n            return [operation]\n        elif operation.elidable:\n            return [self]\n        return False"
+    },
+    {
+      "api_id": "7a61b53701be_3515",
+      "score": 0.2691681981086731,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 18,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "7a61b53701be_6035",
+      "score": 0.25129878520965576,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldOperation.references_model(name, app_label=None)` reports whether this field-related migration operation depends on a given model: it lowercases the provided model `name`, returns `True` immediately if it matches the operation’s own target model name (`self.model_name_lower`), otherwise—if `self.field` exists—delegates to `field_references_model(self.field, ModelTuple(app_label, name_lower))` to detect references inside the field definition, and returns `False` if no field is present or no match is found; it is a pure boolean check with no side effects, and matching is case-insensitive for model names while `app_label` is optional context for cross-app resolution.",
+      "signature": "FieldOperation.references_model(self, name, app_label = None)",
+      "package": "django.db.migrations.operations.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/fields.py",
+      "frequency": 2,
+      "source_code": "def references_model(self, name, app_label=None):\n        name_lower = name.lower()\n        if name_lower == self.model_name_lower:\n            return True\n        if self.field:\n            return field_references_model(self.field, ModelTuple(app_label, name_lower))\n        return False"
+    },
+    {
+      "api_id": "7a61b53701be_4897",
+      "score": 0.24428832530975342,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the field name and direction for an order specification. For\nexample, '-foo' is returned as ('foo', 'DESC').\n\nThe 'default' param is used to indicate which way no prefix (or a '+'\nprefix) should sort. The '-' prefix always sorts the opposite way.",
+      "signature": "def get_order_dir(field, default = 'ASC')",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def get_order_dir(field, default='ASC'):\n    \"\"\"\n    Return the field name and direction for an order specification. For\n    example, '-foo' is returned as ('foo', 'DESC').\n\n    The 'default' param is used to indicate which way no prefix (or a '+'\n    prefix) should sort. The '-' prefix always sorts the opposite way.\n    \"\"\"\n    dirn = ORDER_DIR[default]\n    if field[0] == '-':\n        return field[1:], dirn[1]\n    return field, dirn[0]"
+    },
+    {
+      "api_id": "7a61b53701be_3588",
+      "score": 0.22558531165122986,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.deconstruct()` serializes an index instance into a migration-friendly descriptor by returning a 3-tuple of `(import_path, args, kwargs)`. It builds the class path from the instance’s module and class name, then normalizes it by replacing `django.db.models.indexes` with `django.db.models` for stable import references. The returned positional args are always empty, while keyword args always include `fields` and `name`, and conditionally include `db_tablespace` (only if not `None`), `opclasses` (only if truthy/non-empty), and `condition` (only if truthy). The method has no side effects and is constrained to reflecting only these known index attributes in the serialized output.",
+      "signature": "Index.deconstruct(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/indexes.py",
+      "frequency": 6,
+      "source_code": "def deconstruct(self):\n        path = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)\n        path = path.replace('django.db.models.indexes', 'django.db.models')\n        kwargs = {'fields': self.fields, 'name': self.name}\n        if self.db_tablespace is not None:\n            kwargs['db_tablespace'] = self.db_tablespace\n        if self.opclasses:\n            kwargs['opclasses'] = self.opclasses\n        if self.condition:\n            kwargs['condition'] = self.condition\n        return (path, (), kwargs)"
+    },
+    {
+      "api_id": "7a61b53701be_10914",
+      "score": 0.22070683538913727,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`GeometryField.srid` stores the spatial reference identifier (SRID) for a geometry field, representing which coordinate reference system the field’s geometries use. Its key input is the `srid` value provided at initialization or assignment, and its effect is simply setting that value on the instance (`self.srid = srid`) with no transformation, validation, or additional side effects visible here. This implies the caller is responsible for supplying a valid SRID and any consistency checks elsewhere in the codebase.",
+      "signature": "GeometryField.srid",
+      "package": "django.contrib.gis.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/forms/fields.py",
+      "frequency": 5,
+      "source_code": "self.srid = srid"
+    },
+    {
+      "api_id": "7a61b53701be_4841",
+      "score": 0.2200910896062851,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return an alias for the 'join', either reusing an existing alias for\nthat join or creating a new one. 'join' is either a\nsql.datastructures.BaseTable or Join.\n\nThe 'reuse' parameter can be either None which means all joins are\nreusable, or it can be a set containing the aliases that can be reused.\n\nThe 'reuse_with_filtered_relation' parameter is used when computing\nFilteredRelation instances.\n\nA join is always created as LOUTER if the lhs alias is LOUTER to make\nsure chains like t1 LOUTER t2 INNER t3 aren't generated. All new\njoins are created as LOUTER if the join is nullable.",
+      "signature": "Query.join(self, join, reuse = None, reuse_with_filtered_relation = False)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def join(self, join, reuse=None, reuse_with_filtered_relation=False):\n        \"\"\"\n        Return an alias for the 'join', either reusing an existing alias for\n        that join or creating a new one. 'join' is either a\n        sql.datastructures.BaseTable or Join.\n\n        The 'reuse' parameter can be either None which means all joins are\n        reusable, or it can be a set containing the aliases that can be reused.\n\n        The 'reuse_with_filtered_relation' parameter is used when computing\n        FilteredRelation instances.\n\n        A join is always created as LOUTER if the lhs alias is LOUTER to make\n        sure chains like t1 LOUTER t2 INNER t3 aren't generated. All new\n        joins are created as LOUTER if the join is nullable.\n        \"\"\"\n        if reuse_with_filtered_relation and reuse:\n            reuse_aliases = [\n                a for a, j in self.alias_map.items()\n                if a in reuse and j.equals(join, with_filtered_relation=False)\n            ]\n        else:\n            reuse_aliases = [\n                a for a, j in self.alias_map.items()\n                if (reuse is None or a in reuse) and j == join\n            ]\n        if reuse_aliases:\n            if join.table_alias in reuse_aliases:\n                reuse_alias = join.table_alias\n            else:\n                # Reuse the most recent alias of the joined table\n                # (a many-to-many relation may be joined multiple times).\n                reuse_alias = reuse_aliases[-1]\n            self.ref_alias(reuse_alias)\n            return reuse_alias\n\n        # No reuse is possible, so we need a new alias.\n        alias, _ = self.table_alias(join.table_name, create=True, filtered_relation=join.filtered_relation)\n        if join.join_type:\n            if self.alias_map[join.parent_alias].join_type == LOUTER or join.nullable:\n                join_type = LOUTER\n            else:\n                join_type = INNER\n            join.join_type = join_type\n        join.table_alias = alias\n        self.alias_map[alias] = join\n        return alias"
+    },
+    {
+      "api_id": "7a61b53701be_4241",
+      "score": 0.21341463923454285,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction. Add an index to the model schema during a database migration in the backward direction.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database schema changes for the backward migration.\\n\\n\\nParameters:\\n\\napp_label : str\\n    The label of the application containing the model.\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\nfrom_state : ProjectState\\n    The state before the migration.\\nto_state : ProjectState\\n    The state after the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.asc(self)` configures an `OrderBy` instance to sort in ascending order by setting its internal `descending` flag to `False`. It takes no arguments beyond `self`, returns no value, and mutates object state in place; the main constraint is that the instance must expose a writable `descending` attribute.",
+      "signature": "OrderBy.asc(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def asc(self):\n        self.descending = False"
+    }
+  ]
+}

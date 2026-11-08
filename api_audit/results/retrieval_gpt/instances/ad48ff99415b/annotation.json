@@ -1,0 +1,131 @@
+{
+  "instance_id": "ad48ff99415b",
+  "generation_line": 147,
+  "repo": "django/django",
+  "base_commit": "68ef274bc505cd44f305c03cbf84cf08826200a8",
+  "function_name": "def _check_db_comment(self, databases=None, **kwargs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 150,
+  "generated_target_calls": 150,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "遗漏 db_comment 是否为空、路由/required_db_features 判断，警告ID、文本和对象也错误；Warning 构造本身合法，归为验证逻辑错误。"
+    }
+  ],
+  "review_note": "遗漏 db_comment 是否为空、路由/required_db_features 判断，警告ID、文本和对象也错误；Warning 构造本身合法，归为验证逻辑错误。",
+  "limitations": [],
+  "execution_evidence": "instances/ad48ff99415b/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.778,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ad48ff99415b/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ad48ff99415b/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_gold.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 150,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.059s",
+        "OK (skipped=10)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.478,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ad48ff99415b/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ad48ff99415b/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_generated.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 150,
+      "observed_failure_mentions": [
+        "FAIL: test_db_table_comment (invalid_models_tests.test_models.DbTableCommentTests)",
+        "FAIL: test_db_table_comment_required_db_features (invalid_models_tests.test_models.DbTableCommentTests)",
+        "FAIL: test_db_comment (invalid_models_tests.test_ordinary_fields.DbCommentTests)",
+        "FAIL: test_db_comment_required_db_features (invalid_models_tests.test_ordinary_fields.DbCommentTests)",
+        "FAILED (failures=4, skipped=10)"
+      ],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.076s",
+        "FAILED (failures=4, skipped=10)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ad48ff99415b/batch_meta.json"
+  }
+}

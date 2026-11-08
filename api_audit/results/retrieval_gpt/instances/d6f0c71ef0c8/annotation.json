@@ -1,0 +1,169 @@
+{
+  "instance_id": "d6f0c71ef0c8",
+  "generation_line": 175,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "739408b958f8e5a24de81e17e4cc2d4f34d93991",
+  "function_name": "def _force_enable_logging(self, level: Union[int, str], logger_obj: logging.Logger) -> int",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 16,
+  "generated_target_calls": 15,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "直接改写标准库 logging.manager.disable 没有处理缓存与正确禁用级别；属于标准库接口/日志逻辑问题，超出项目内API误用范围。"
+    }
+  ],
+  "review_note": "直接改写标准库 logging.manager.disable 没有处理缓存与正确禁用级别；属于标准库接口/日志逻辑问题，超出项目内API误用范围。",
+  "limitations": [],
+  "execution_evidence": "instances/d6f0c71ef0c8/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.043,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d6f0c71ef0c8/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_gold.log",
+      "selection": [
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_disabled_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_with_statement_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_force_enable_logging_level_string"
+          ]
+        ]
+      ],
+      "target_calls": 16,
+      "observed_failure_mentions": [
+        "FAILED test_change_level_undo.py::test1 - assert 0",
+        "FAILED test_change_level_undo.py::test2 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test1 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test2 - assert 0"
+      ],
+      "test_summary_lines": [
+        "============================== 2 failed in 0.05s ===============================",
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 3 passed in 0.02s ===============================",
+        "12 passed, 14 deselected in 0.40s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.933,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d6f0c71ef0c8/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_generated.log",
+      "selection": [
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_disabled_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_with_statement_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_force_enable_logging_level_string"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "observed_failure_mentions": [
+        "FAILED test_change_level_undo.py::test1 - assert 0",
+        "FAILED test_change_level_undo.py::test2 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test1 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test2 - assert 0",
+        "FAILED testing/logging/test_fixture.py::test_with_statement_logging_disabled",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[CRITICAL-40]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[ERROR-30]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[WARNING-20]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[INFO-10]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[DEBUG-0]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[NOTSET-0]",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[NOTVALIDLEVEL-0]"
+      ],
+      "test_summary_lines": [
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 3 passed in 0.02s ===============================",
+        "8 failed, 4 passed, 14 deselected in 0.47s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d6f0c71ef0c8/batch_meta.json"
+  }
+}

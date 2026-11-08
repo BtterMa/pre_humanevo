@@ -1,0 +1,45 @@
+{
+  "instance_id": "d59eced1ded0",
+  "code": "def normalize_choices(value, *, depth=0):\n    from collections.abc import Callable, Iterable, Iterator, Mapping\n\n    try:\n        from django.db.models.enums import ChoicesType\n    except Exception:  # pragma: no cover\n        ChoicesType = ()\n    try:\n        from django.utils.choices import ChoiceIterator\n    except Exception:  # pragma: no cover\n        ChoiceIterator = ()\n    try:\n        from django.forms.widgets import ChoiceIteratorValue\n    except Exception:  # pragma: no cover\n        ChoiceIteratorValue = ()\n\n    if value is None:\n        return []\n\n    if isinstance(value, ChoiceIterator):\n        value = list(value)\n\n    if isinstance(value, ChoicesType):\n        return list(value.choices)\n\n    if callable(value) and not isinstance(value, (str, bytes, bytearray)):\n        value = value()\n\n    if isinstance(value, Mapping):\n        value = value.items()\n\n    if isinstance(value, ChoiceIteratorValue):\n        return value\n\n    if isinstance(value, (str, bytes, bytearray)):\n        return value\n\n    if isinstance(value, Iterator):\n        value = list(value)\n\n    if isinstance(value, Iterable):\n        normalized = []\n        for choice in value:\n            if isinstance(choice, (str, bytes, bytearray)):\n                normalized.append(choice)\n                continue\n            if isinstance(choice, Mapping):\n                normalized.append((choice, choice))\n                continue\n            try:\n                a, b = choice\n            except Exception:\n                normalized.append(choice)\n            else:\n                if isinstance(b, Iterable) and not isinstance(b, (str, bytes, bytearray)):\n                    normalized.append((a, normalize_choices(b, depth=depth + 1)))\n                else:\n                    normalized.append((a, b))\n        return normalized\n\n    return value",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def normalize_choices(value, *, depth=0)\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets. It handles various input types including ChoiceIterator, ChoicesMeta, Mapping, Iterator, Iterable, Callable, and other types, recursively converting them to a list of 2-tuples. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets.\\n\\n\\nParameters:\\n\\nvalue : Any\\n    The value to normalize.\\n*, depth : int, default 0\\n    The depth of recursion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nAny\\n    The normalized choices value.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d59eced1ded0_46",
+      "score": 0.2486492097377777,
+      "matched_api_need": "def normalize_choices(value, *, depth=0)\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets. It handles various input types including ChoiceIterator, ChoicesMeta, Mapping, Iterator, Iterable, Callable, and other types, recursively converting them to a list of 2-tuples. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets.\\n\\n\\nParameters:\\n\\nvalue : Any\\n    The value to normalize.\\n*, depth : int, default 0\\n    The depth of recursion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nAny\\n    The normalized choices value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`get_resolver(urlconf=None)` returns the URL resolver object for a given URL configuration, defaulting to `settings.ROOT_URLCONF` when no `urlconf` is provided. Its main purpose is to fetch the resolver used for URL matching/routing, and it delegates actual creation/lookup to `_get_cached_resolver(urlconf)`, implying cached reuse of resolvers for the same config. Input is an optional URLconf identifier/module; output is the corresponding resolver instance, with no direct side effects beyond potential cache access/population in the underlying helper.",
+      "signature": "def get_resolver(urlconf = None)",
+      "package": "django.urls.resolvers",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/urls/resolvers.py",
+      "frequency": 2,
+      "source_code": "def get_resolver(urlconf=None):\n    if urlconf is None:\n        urlconf = settings.ROOT_URLCONF\n    return _get_cached_resolver(urlconf)"
+    },
+    {
+      "api_id": "d59eced1ded0_1876",
+      "score": 0.2164023071527481,
+      "matched_api_need": "def normalize_choices(value, *, depth=0)\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets. It handles various input types including ChoiceIterator, ChoicesMeta, Mapping, Iterator, Iterable, Callable, and other types, recursively converting them to a list of 2-tuples. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets.\\n\\n\\nParameters:\\n\\nvalue : Any\\n    The value to normalize.\\n*, depth : int, default 0\\n    The depth of recursion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nAny\\n    The normalized choices value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ImproperlyConfigured` is a custom exception type (subclassing Python’s `Exception`) used to signal that Django has been set up incorrectly or is in an invalid configuration state. It takes the standard exception inputs (typically an optional message) and produces no return value, with the side effect of interrupting normal control flow when raised. It contains no extra fields or methods beyond its docstring, so its behavior is identical to a normal exception except for the semantic meaning conveyed by its specific type.",
+      "signature": "ImproperlyConfigured pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "class ImproperlyConfigured(Exception):\n    \"\"\"Django is somehow improperly configured\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "d59eced1ded0_23",
+      "score": 0.14237532019615173,
+      "matched_api_need": "def normalize_choices(value, *, depth=0)\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets. It handles various input types including ChoiceIterator, ChoicesMeta, Mapping, Iterator, Iterable, Callable, and other types, recursively converting them to a list of 2-tuples. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Normalize choices values consistently for fields and widgets.\\n\\n\\nParameters:\\n\\nvalue : Any\\n    The value to normalize.\\n*, depth : int, default 0\\n    The depth of recursion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nAny\\n    The normalized choices value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the root URLconf to use for the current thread if it has been\nchanged from the default one.",
+      "signature": "def get_urlconf(default = None)",
+      "package": "django.urls.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/urls/base.py",
+      "frequency": 2,
+      "source_code": "def get_urlconf(default=None):\n    \"\"\"\n    Return the root URLconf to use for the current thread if it has been\n    changed from the default one.\n    \"\"\"\n    return getattr(_urlconfs, \"value\", default)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "base_commit": "da4929882a0492492549f8dd5a67f262df1ff142",
+  "commit_sha": "c07994e2d8f4932880c3e856b3c52765a269f02d",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_module_format",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c17edaae86e4/batch_source/sympy-da4929882a0492492549f8dd5a67f262df1ff142/sympy/printing/pycode.py",
+          "relative_path": "sympy/printing/pycode.py",
+          "line": 124,
+          "qualified_name": "AbstractPythonCodePrinter._module_format",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _module_format(self, fqn, register=True):\n        parts = fqn.split('.')\n        if register and len(parts) > 1:\n            self.module_imports['.'.join(parts[:-1])].add(parts[-1])\n\n        if self._settings['fully_qualified_modules']:\n            return fqn\n        else:\n            return fqn.split('(')[0].split('[')[0].split('.')[-1]\n"
+        }
+      ]
+    }
+  ]
+}

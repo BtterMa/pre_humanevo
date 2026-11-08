@@ -1,0 +1,821 @@
+{
+  "instance_id": "9400f1b21cb5",
+  "generation_line": 18,
+  "repo": "astropy/astropy",
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "function_name": "def _parse_format(cosmo: Any, format: _FormatType, /,) -> Cosmology",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 303,
+  "generated_target_calls": 140,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Cosmology.from_format",
+      "root_cause": "将内部包装对象当作可注册格式对象交给转换接口。",
+      "evidence": "unwrap_argument_only 消除包装器错误；unwrap_and_validation 原测试通过，303次调用。",
+      "api_symbols": [
+        "from_format",
+        "_CosmologyWrapper"
+      ],
+      "code_needles": [
+        "Cosmology.from_format"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/generated.py",
+          "line": 18,
+          "text": "    return Cosmology.from_format(cosmo, format=format)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/contract_evidence.json",
+      "failed_tests": [
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819928566472528_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/controls.json",
+      "experiments": [
+        {
+          "stage": "unwrap_argument_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/unwrap_argument_only.py",
+          "returncode": 1,
+          "target_calls": 160,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820051087462415_unwrap_argument_only/test.log",
+          "failures": [
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]",
+            "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "unwrap_and_validation",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/unwrap_and_validation.py",
+          "returncode": 0,
+          "target_calls": 303,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820054824296875_unwrap_and_validation/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "format 对 False_/True_、已有 Cosmology 的合法格式及异常类/文案处理错误。"
+  ],
+  "limitations": [],
+  "review_note": "把私有 _CosmologyWrapper 直接传给 Cosmology.from_format；仅解包后相应 columns/len 错误消失。再修正布尔格式和错误消息即通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.664,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819925899101415_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819925899101415_gold/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_shortcut"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_wrong_format"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_noncosmology_cant_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_formats_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent_format_specify"
+          ]
+        ]
+      ],
+      "target_calls": 303,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819925899101415_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "50 passed, 29 deselected, 10 xfailed in 1.42s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.03,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819928566472528_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819928566472528_generated/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_shortcut"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_wrong_format"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_noncosmology_cant_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_formats_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent_format_specify"
+          ]
+        ]
+      ],
+      "target_calls": 140,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792819928566472528_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]"
+      ],
+      "test_summary_lines": [
+        "25 failed, 25 passed, 29 deselected, 10 xfailed in 1.69s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "unwrap_argument_only": {
+      "returncode": 1,
+      "seconds": 6.2,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820051087462415_unwrap_argument_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820051087462415_unwrap_argument_only/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_shortcut"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_wrong_format"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_noncosmology_cant_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_formats_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent_format_specify"
+          ]
+        ]
+      ],
+      "target_calls": 160,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820051087462415_unwrap_argument_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]",
+        "FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]"
+      ],
+      "test_summary_lines": [
+        "17 failed, 33 passed, 29 deselected, 10 xfailed in 1.75s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/unwrap_argument_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "unwrap_and_validation": {
+      "returncode": 0,
+      "seconds": 2.389,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820054824296875_unwrap_and_validation/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820054824296875_unwrap_and_validation/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_shortcut"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_wrong_format"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_error_noncosmology_cant_convert"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_format_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_parse_format",
+            "test_parse_formats_vectorized"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_equal",
+            "test_cosmology_equal_equivalent_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_simple"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_too_many_cosmo"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_error"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_auto"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_format_specify"
+          ]
+        ],
+        [
+          "astropy/cosmology/funcs/tests/test_comparison.py",
+          [
+            "Test_cosmology_not_equal",
+            "test_cosmology_not_equal_equivalent_format_specify"
+          ]
+        ]
+      ],
+      "target_calls": 303,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/runs/1792820054824296875_unwrap_and_validation/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "50 passed, 29 deselected, 10 xfailed in 1.14s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/unwrap_and_validation.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9400f1b21cb5/batch_meta.json"
+  }
+}

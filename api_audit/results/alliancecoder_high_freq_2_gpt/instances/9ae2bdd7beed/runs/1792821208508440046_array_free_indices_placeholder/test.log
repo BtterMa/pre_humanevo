@@ -1,0 +1,34 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821208508440046_array_free_indices_placeholder/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        48994161
+hash randomization: off
+
+sympy/tensor/array/expressions/tests/test_array_expressions.py[1] 
+test_array_symbol_and_element ok                                            [OK]
+
+sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py[1] 
+test_convert_array_to_indexed_main E                                      [FAIL]
+
+sympy/tensor/array/expressions/tests/test_convert_index_to_array.py[1] 
+test_arrayexpr_convert_array_element_to_array_expression ok                 [OK]
+
+
+________________________________________________________________________________
+ sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py:test_convert_array_to_indexed_main 
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py", line 16, in test_convert_array_to_indexed_main
+    assert convert_array_to_indexed(A, [i, j, k]) == A[i, j, k]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/conv_array_to_indexed.py", line 12, in convert_array_to_indexed
+    return _ConvertArrayToIndexed().do_convert(expr, indices)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/conv_array_to_indexed.py", line 63, in do_convert
+    return self._get_tensor_element(expr, indices)
+AttributeError: '_ConvertArrayToIndexed' object has no attribute '_get_tensor_element'
+
+=========== tests finished: 2 passed, 1 exceptions, in 0.43 seconds ============
+DO *NOT* COMMIT!

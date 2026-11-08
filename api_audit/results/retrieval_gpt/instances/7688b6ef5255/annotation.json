@@ -1,0 +1,153 @@
+{
+  "instance_id": "7688b6ef5255",
+  "generation_line": 103,
+  "repo": "django/django",
+  "base_commit": "f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+  "function_name": "def get_group_by_cols(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 2,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "root_cause": "手工把 OrderBy 包装节点当作分组列，替代节点自身的分组列投影接口，生成含 DESC 的非法 GROUP BY。",
+      "api": "OrderBy.get_group_by_cols",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "仅替换列表推导中的列提取方式为 expr.get_group_by_cols()，相同13项项目测试通过；见 group_columns_api_only。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/generated.py",
+          "line": 1,
+          "text": "def get_group_by_cols(self):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/generated.py",
+          "line": 3,
+          "text": "    return [expr for expr in self.get_source_expressions() if expr is not None]"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+        "FAILED (errors=1, skipped=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "手工把 OrderBy 包装节点当作分组列，替代节点自身的分组列投影接口，生成含 DESC 的非法 GROUP BY。",
+  "limitations": [],
+  "execution_evidence": "instances/7688b6ef5255/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.61,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_gold.log",
+      "target_calls": 2,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.073s",
+        "OK (skipped=1)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.951,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+        "FAILED (errors=1, skipped=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.061s",
+        "FAILED (errors=1, skipped=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "group_columns_api_only": {
+      "returncode": 0,
+      "seconds": 2.045,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_launch_group_columns_api_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_launch_group_columns_api_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_group_columns_api_only.log",
+      "selection": [
+        "expressions_window.tests.WindowFunctionTests.test_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_annotation",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_expression",
+        "expressions_window.tests.WindowFunctionTests.test_filter_column_ref_rhs",
+        "expressions_window.tests.WindowFunctionTests.test_filter_values",
+        "expressions_window.tests.WindowFunctionTests.test_filter_alias",
+        "expressions_window.tests.WindowFunctionTests.test_filter_select_related",
+        "expressions_window.tests.WindowFunctionTests.test_exclude",
+        "expressions_window.tests.WindowFunctionTests.test_heterogeneous_filter",
+        "expressions_window.tests.WindowFunctionTests.test_limited_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_count",
+        "expressions_window.tests.WindowFunctionTests.test_distinct_window_function",
+        "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+      ],
+      "target_calls": 2,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.121s",
+        "OK (skipped=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7688b6ef5255/batch_meta.json"
+  }
+}

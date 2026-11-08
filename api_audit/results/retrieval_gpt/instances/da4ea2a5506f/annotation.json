@@ -1,0 +1,91 @@
+{
+  "instance_id": "da4ea2a5506f",
+  "generation_line": 178,
+  "repo": "django/django",
+  "base_commit": "27aa7035f57f0db30b6632e4274e18b430906799",
+  "function_name": "async def _async_generator(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 0,
+  "generated_target_calls": 0,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "读取不存在的 self.generator，并用会把 StopIteration 传入 Future 的分块方式；尚无已确认的项目内API调用错误。"
+    }
+  ],
+  "review_note": "读取不存在的 self.generator，并用会把 StopIteration 传入 Future 的分块方式；尚无已确认的项目内API调用错误。",
+  "limitations": [],
+  "execution_evidence": "instances/da4ea2a5506f/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.23,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/da4ea2a5506f/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_gold.log",
+      "target_calls": 0,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 23 tests in 0.124s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.55,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/da4ea2a5506f/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_generated.log",
+      "target_calls": 0,
+      "observed_failure_mentions": [
+        "ERROR: test_async_iteration (async_queryset.tests.AsyncQuerySetTest)",
+        "ERROR: test_aiterator (async_queryset.tests.AsyncQuerySetTest)",
+        "ERROR: test_acount_cached_result (async_queryset.tests.AsyncQuerySetTest)",
+        "ERROR: test_abulk_update (async_queryset.tests.AsyncQuerySetTest)",
+        "ERROR: test_aupdate (async_queryset.tests.AsyncQuerySetTest)",
+        "ERROR: test_adelete (async_queryset.tests.AsyncQuerySetTest)",
+        "FAILED (errors=6)"
+      ],
+      "test_summary_lines": [
+        "Ran 23 tests in 0.121s",
+        "FAILED (errors=6)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/da4ea2a5506f/batch_meta.json"
+  }
+}

@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        73636440
+hash randomization: off
+
+sympy/core/tests/test_args.py[1] 
+test_sympy__matrices__expressions__companion__CompanionMatrix ok            [OK]
+
+sympy/matrices/expressions/tests/test_companion.py[4] 
+test_creation ok
+test_shape ok
+test_entry ok
+test_as_explicit E                                                        [FAIL]
+
+sympy/matrices/tests/test_commonmatrix.py[2] 
+test_shape ok
+test_companion ok                                                           [OK]
+
+
+________________________________________________________________________________
+_____ sympy/matrices/expressions/tests/test_companion.py:test_as_explicit ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/expressions/tests/test_companion.py", line 43, in test_as_explicit
+    assert CompanionMatrix(Poly([1, c0], x)).as_explicit() == \
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/expressions/companion.py", line 56, in as_explicit
+    return ImmutableDenseMatrix.companion(self.args[0])
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/common.py", line 1147, in companion
+    M[i, n - 1] = -coeffs[n - i]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/immutable.py", line 78, in __setitem__
+    raise TypeError("Cannot set values of {}".format(self.__class__))
+TypeError: Cannot set values of <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>
+
+=========== tests finished: 6 passed, 1 exceptions, in 0.74 seconds ============
+DO *NOT* COMMIT!

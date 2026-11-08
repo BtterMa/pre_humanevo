@@ -1,0 +1,123 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/29db0c6782db/runs/1792820141718237673_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/29db0c6782db/batch_source/django-7132d17de1399345a38858c20221850bdef43d0e/django'
+Importing application timezones
+Importing application admin_widgets
+Importing application migrations
+Importing application settings_tests
+Importing application utils_tests
+Importing application db_functions
+Found 50 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_widgets, auth, contenttypes, messages, migrations, sessions, settings_tests, staticfiles, timezones, utils_tests
+  Apply all migrations: admin, db_functions, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table timezones_event
+    Creating table timezones_maybeevent
+    Creating table timezones_session
+    Creating table timezones_sessionevent
+    Creating table timezones_timestamp
+    Creating table timezones_alldayevent
+    Creating table timezones_dailyevent
+    Creating table admin_widgets_member
+    Creating table admin_widgets_artist
+    Creating table admin_widgets_band
+    Creating table admin_widgets_unsafelimitchoicesto
+    Creating table admin_widgets_album
+    Creating table admin_widgets_releaseevent
+    Creating table admin_widgets_videostream
+    Creating table admin_widgets_inventory
+    Creating table admin_widgets_event
+    Creating table admin_widgets_car
+    Creating table admin_widgets_cartire
+    Creating table admin_widgets_honeycomb
+    Creating table admin_widgets_bee
+    Creating table admin_widgets_individual
+    Creating table admin_widgets_company
+    Creating table admin_widgets_advisor
+    Creating table admin_widgets_student
+    Creating table admin_widgets_school
+    Creating table admin_widgets_profile
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table utils_tests_category
+    Creating table utils_tests_categoryinfo
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying db_functions.0001_setup_extensions... OK
+  Applying db_functions.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+test_extract_year_exact_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests)
+Extract year uses a BETWEEN filter to compare the year to allow indexes ... ok
+test_extract_year_greaterthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_year_lessthan_lookup (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_duration (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... skipped "Database doesn't support feature(s): has_native_duration_field"
+test_extract_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_iso_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_iso_year_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_month_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_day_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_week_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_quarter_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_quarter_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_week_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_weekday_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_iso_weekday_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_hour_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_minute_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_second_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_year_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_quarter_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_month_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_week_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_date_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_time_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_time_comparison (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_day_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_hour_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_minute_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_second_func (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_trunc_subquery_with_parameters (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_outerref (db_functions.datetime.test_extract_trunc.DateFunctionTests) ... ok
+test_extract_func_with_timezone (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests) ... ok
+test_extract_func_explicit_timezone_priority (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests) ... ok
+test_trunc_timezone_applied_before_truncation (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests) ... ok
+test_trunc_func_with_timezone (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)
+If the truncated datetime transitions to a different offset (daylight ... ok
+test_connection_timezone (timezones.tests.NewDatabaseTests) ... ok
+test_date_time_picker_shortcuts (admin_widgets.tests.DateTimePickerShortcutsSeleniumTests)
+date/time/datetime picker shortcuts work in the current time zone. ... skipped 'No browsers specified.'
+test_serialize_datetime (migrations.test_writer.WriterTests) ... ok
+test_use_deprecated_pytz_deprecation (settings_tests.tests.SettingsTests) ... ok
+test_localtime_filters_with_iana (timezones.tests.TemplateTests)
+Test the |localtime, |utc, and |timezone filters with iana zones. ... ok
+test_timezone_templatetag_invalid_argument (timezones.tests.TemplateTests) ... ok
+test_is_django_module (utils_tests.test_autoreload.TestUtilities) ... ok
+test_is_django_path (utils_tests.test_autoreload.TestUtilities) ... ok
+test_default_timezone_is_zoneinfo (utils_tests.test_timezone.TimezoneTests) ... ok
+test_setting_allows_fallback_to_pytz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware2 (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_is_dst_deprecation_warning (utils_tests.test_timezone.TimezoneTests) ... ok
+test_get_timezone_name (utils_tests.test_timezone.TimezoneTests)
+The _get_timezone_name() helper must return the offset for fixed offset ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.272s
+
+OK (skipped=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

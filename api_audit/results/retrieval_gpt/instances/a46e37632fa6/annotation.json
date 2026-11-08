@@ -1,0 +1,92 @@
+{
+  "instance_id": "a46e37632fa6",
+  "generation_line": 141,
+  "repo": "django/django",
+  "base_commit": "33eecfa7405ea997669f8edb61c596c3f295c793",
+  "function_name": "def clear_restricted_objects_from_set(self, model, objs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 37,
+  "generated_target_calls": 18,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "将 model->field->set 的限制记录当成一层集合处理，错误修改字典结构；当前错误为容器布局理解错误，未确认项目方法调用误用。"
+    }
+  ],
+  "review_note": "将 model->field->set 的限制记录当成一层集合处理，错误修改字典结构；当前错误为容器布局理解错误，未确认项目方法调用误用。",
+  "limitations": [],
+  "execution_evidence": "instances/a46e37632fa6/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 7.118,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a46e37632fa6/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a46e37632fa6/batch_source/django-33eecfa7405ea997669f8edb61c596c3f295c793",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_source/django-33eecfa7405ea997669f8edb61c596c3f295c793",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_gold.log",
+      "target_calls": 37,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 7 tests in 3.122s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 5.153,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a46e37632fa6/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a46e37632fa6/batch_source/django-33eecfa7405ea997669f8edb61c596c3f295c793",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_source/django-33eecfa7405ea997669f8edb61c596c3f295c793",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_generated.log",
+      "target_calls": 18,
+      "observed_failure_mentions": [
+        "ERROR: test_restricted (admin_views.tests.AdminViewDeletedObjectsTest)",
+        "ERROR: test_post_delete_restricted (admin_views.tests.AdminViewDeletedObjectsTest)",
+        "ERROR: test_restrict (delete.tests.OnDeleteTests)",
+        "ERROR: test_restrict_path_cascade_indirect (delete.tests.OnDeleteTests)",
+        "ERROR: test_restrict_path_cascade_direct (delete.tests.OnDeleteTests)",
+        "ERROR: test_restrict_path_cascade_indirect_diamond (delete.tests.OnDeleteTests)",
+        "ERROR: test_restrict_gfk_no_fast_delete (delete.tests.OnDeleteTests)",
+        "FAILED (errors=7)"
+      ],
+      "test_summary_lines": [
+        "Ran 7 tests in 2.337s",
+        "FAILED (errors=7)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a46e37632fa6/batch_meta.json"
+  }
+}

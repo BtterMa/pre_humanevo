@@ -1,0 +1,226 @@
+{
+  "base_commit": "594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+  "commit_sha": "9bbf97bcdb488bb11aebb5bd405549fbec6852cd",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "quote_name",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/postgresql/operations.py",
+          "relative_path": "django/db/backends/postgresql/operations.py",
+          "line": 200,
+          "qualified_name": "DatabaseOperations.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        if name.startswith('\"') and name.endswith('\"'):\n            return name  # Quoting once is enough.\n        return '\"%s\"' % name\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/mysql/operations.py",
+          "relative_path": "django/db/backends/mysql/operations.py",
+          "line": 183,
+          "qualified_name": "DatabaseOperations.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        if name.startswith(\"`\") and name.endswith(\"`\"):\n            return name  # Quoting once is enough.\n        return \"`%s`\" % name\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/oracle/operations.py",
+          "relative_path": "django/db/backends/oracle/operations.py",
+          "line": 368,
+          "qualified_name": "DatabaseOperations.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        # SQL92 requires delimited (quoted) names to be case-sensitive.  When\n        # not quoted, Oracle has case-insensitive behavior for identifiers, but\n        # always defaults to uppercase.\n        # We simplify things by making Oracle identifiers always uppercase.\n        if not name.startswith('\"') and not name.endswith('\"'):\n            name = '\"%s\"' % truncate_name(name, self.max_name_length())\n        # Oracle puts the query text into a (query % args) construct, so % signs\n        # in names need to be escaped. The '%%' will be collapsed back to '%' at\n        # that stage so we aren't really making the name longer here.\n        name = name.replace(\"%\", \"%%\")\n        return name.upper()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/sqlite3/operations.py",
+          "relative_path": "django/db/backends/sqlite3/operations.py",
+          "line": 187,
+          "qualified_name": "DatabaseOperations.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        if name.startswith('\"') and name.endswith('\"'):\n            return name  # Quoting once is enough.\n        return '\"%s\"' % name\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/core/cache/backends/db.py",
+          "relative_path": "django/core/cache/backends/db.py",
+          "line": 64,
+          "qualified_name": "quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        quote_name = connection.ops.quote_name\n        table = quote_name(self._table)\n\n        with connection.cursor() as cursor:\n            cursor.execute(\n                \"SELECT %s, %s, %s FROM %s WHERE %s IN (%s)\"\n                % (\n                    quote_name(\"cache_key\"),\n                    quote_name(\"value\"),\n                    quote_name(\"expires\"),\n                    table,\n                    quote_name(\"cache_key\"),\n                    \", \".join([\"%s\"] * len(key_map)),\n                ),\n                list(key_map),\n            )\n            rows = cursor.fetchall()\n\n        result = {}\n        expired_keys = []\n        expression = models.Expression(output_field=models.DateTimeField())\n        converters = connection.ops.get_db_converters(\n            expression\n        ) + expression.get_db_converters(connection)\n        for key, value, expires in rows:\n            for converter in converters:\n                expires = converter(expires, expression, connection)\n            if expires < tz_now():\n                expired_keys.append(key)\n            else:\n                value = connection.ops.process_clob(value)\n                value = pickle.loads(base64.b64decode(value.encode()))\n                result[key_map.get(key)] = value\n        self._base_delete_many(expired_keys)\n        return result\n\n    def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):\n        key = self.make_and_validate_key(key, version=version)\n        self._base_set(\"set\", key, value, timeout)\n\n    def add(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):\n        key = self.make_and_validate_key(key, version=version)\n        return self._base_set(\"add\", key, value, timeout)\n\n    def touch(self, key, timeout=DEFAULT_TIMEOUT, version=None):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/core/cache/backends/db.py",
+          "relative_path": "django/core/cache/backends/db.py",
+          "line": 116,
+          "qualified_name": "quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        quote_name = connection.ops.quote_name\n        table = quote_name(self._table)\n\n        with connection.cursor() as cursor:\n            cursor.execute(\"SELECT COUNT(*) FROM %s\" % table)\n            num = cursor.fetchone()[0]\n            now = tz_now()\n            now = now.replace(microsecond=0)\n            if timeout is None:\n                exp = datetime.max\n            else:\n                tz = timezone.utc if settings.USE_TZ else None\n                exp = datetime.fromtimestamp(timeout, tz=tz)\n            exp = exp.replace(microsecond=0)\n            if num > self._max_entries:\n                self._cull(db, cursor, now, num)\n            pickled = pickle.dumps(value, self.pickle_protocol)\n            # The DB column is expecting a string, so make sure the value is a\n            # string, not bytes. Refs #19274.\n            b64encoded = base64.b64encode(pickled).decode(\"latin1\")\n            try:\n                # Note: typecasting for datetimes is needed by some 3rd party\n                # database backends. All core backends work without typecasting,\n                # so be careful about changes here - test suite will NOT pick\n                # regressions.\n                with transaction.atomic(using=db):\n                    cursor.execute(\n                        \"SELECT %s, %s FROM %s WHERE %s = %%s\"\n                        % (\n                            quote_name(\"cache_key\"),\n                            quote_name(\"expires\"),\n                            table,\n                            quote_name(\"cache_key\"),\n                        ),\n                        [key],\n                    )\n                    result = cursor.fetchone()\n\n                    if result:\n                        current_expires = result[1]\n                        expression = models.Expression(\n                            output_field=models.DateTimeField()\n                        )\n                        for converter in connection.ops.get_db_converters(\n                            expression"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/core/cache/backends/db.py",
+          "relative_path": "django/core/cache/backends/db.py",
+          "line": 219,
+          "qualified_name": "quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        quote_name = connection.ops.quote_name\n        table = quote_name(self._table)\n\n        with connection.cursor() as cursor:\n            cursor.execute(\n                \"DELETE FROM %s WHERE %s IN (%s)\"\n                % (\n                    table,\n                    quote_name(\"cache_key\"),\n                    \", \".join([\"%s\"] * len(keys)),\n                ),\n                keys,\n            )\n            return bool(cursor.rowcount)\n\n    def has_key(self, key, version=None):\n        key = self.make_and_validate_key(key, version=version)\n\n        db = router.db_for_read(self.cache_model_class)\n        connection = connections[db]\n        quote_name = connection.ops.quote_name\n\n        now = tz_now().replace(microsecond=0, tzinfo=None)\n\n        with connection.cursor() as cursor:\n            cursor.execute(\n                \"SELECT %s FROM %s WHERE %s = %%s and %s > %%s\"\n                % (\n                    quote_name(\"cache_key\"),\n                    quote_name(self._table),\n                    quote_name(\"cache_key\"),\n                    quote_name(\"expires\"),\n                ),\n                [key, connection.ops.adapt_datetimefield_value(now)],\n            )\n            return cursor.fetchone() is not None\n\n    def _cull(self, db, cursor, now, num):\n        if self._cull_frequency == 0:\n            self.clear()\n        else:\n            connection = connections[db]\n            table = connection.ops.quote_name(self._table)\n            cursor.execute(\n                \"DELETE FROM %s WHERE %s < %%s\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/core/cache/backends/db.py",
+          "relative_path": "django/core/cache/backends/db.py",
+          "line": 239,
+          "qualified_name": "quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        quote_name = connection.ops.quote_name\n\n        now = tz_now().replace(microsecond=0, tzinfo=None)\n\n        with connection.cursor() as cursor:\n            cursor.execute(\n                \"SELECT %s FROM %s WHERE %s = %%s and %s > %%s\"\n                % (\n                    quote_name(\"cache_key\"),\n                    quote_name(self._table),\n                    quote_name(\"cache_key\"),\n                    quote_name(\"expires\"),\n                ),\n                [key, connection.ops.adapt_datetimefield_value(now)],\n            )\n            return cursor.fetchone() is not None\n\n    def _cull(self, db, cursor, now, num):\n        if self._cull_frequency == 0:\n            self.clear()\n        else:\n            connection = connections[db]\n            table = connection.ops.quote_name(self._table)\n            cursor.execute(\n                \"DELETE FROM %s WHERE %s < %%s\"\n                % (\n                    table,\n                    connection.ops.quote_name(\"expires\"),\n                ),\n                [connection.ops.adapt_datetimefield_value(now)],\n            )\n            deleted_count = cursor.rowcount\n            remaining_num = num - deleted_count\n            if remaining_num > self._max_entries:\n                cull_num = remaining_num // self._cull_frequency\n                cursor.execute(\n                    connection.ops.cache_key_culling_sql() % table, [cull_num]\n                )\n                last_cache_key = cursor.fetchone()\n                if last_cache_key:\n                    cursor.execute(\n                        \"DELETE FROM %s WHERE %s < %%s\"\n                        % (\n                            table,\n                            connection.ops.quote_name(\"cache_key\"),"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/dummy/base.py",
+          "relative_path": "django/db/backends/dummy/base.py",
+          "line": 32,
+          "qualified_name": "quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    quote_name = complain\n\n\nclass DatabaseClient(BaseDatabaseClient):\n    runshell = complain\n\n\nclass DatabaseCreation(BaseDatabaseCreation):\n    create_test_db = ignore\n    destroy_test_db = ignore\n\n\nclass DatabaseIntrospection(BaseDatabaseIntrospection):\n    get_table_list = complain\n    get_table_description = complain\n    get_relations = complain\n    get_indexes = complain\n\n\nclass DatabaseWrapper(BaseDatabaseWrapper):\n    operators = {}\n    # Override the base class implementations with null\n    # implementations. Anything that tries to actually\n    # do something raises complain; anything that tries\n    # to rollback or undo something raises ignore.\n    _cursor = complain\n    ensure_connection = complain\n    _commit = complain\n    _rollback = ignore\n    _close = ignore\n    _savepoint = ignore\n    _savepoint_commit = complain\n    _savepoint_rollback = ignore\n    _set_autocommit = complain\n    # Classes instantiated in __init__().\n    client_class = DatabaseClient\n    creation_class = DatabaseCreation\n    features_class = DummyDatabaseFeatures\n    introspection_class = DatabaseIntrospection\n    ops_class = DatabaseOperations\n\n    def is_usable(self):\n        return True"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 203,
+          "qualified_name": "BaseDatabaseSchemaEditor.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        return self.connection.ops.quote_name(name)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/base/operations.py",
+          "relative_path": "django/db/backends/base/operations.py",
+          "line": 374,
+          "qualified_name": "BaseDatabaseOperations.quote_name",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def quote_name(self, name):\n        \"\"\"\n        Return a quoted version of the given table, index, or column name. Do\n        not quote the given name if it's already been quoted.\n        \"\"\"\n        raise NotImplementedError(\n            \"subclasses of BaseDatabaseOperations may require a quote_name() method\"\n        )\n"
+        }
+      ]
+    },
+    {
+      "symbol": "db_type",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/fields/__init__.py",
+          "relative_path": "django/db/models/fields/__init__.py",
+          "line": 801,
+          "qualified_name": "Field.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        \"\"\"\n        Return the database column data type for this field, for the provided\n        connection.\n        \"\"\"\n        # The default implementation of this method looks at the\n        # backend-specific data_types dictionary, looking up the field by its\n        # \"internal type\".\n        #\n        # A Field class can implement the get_internal_type() method to specify\n        # which *preexisting* Django Field class it's most similar to -- i.e.,\n        # a custom field might be represented by a TEXT column type, which is\n        # the same as the TextField Django field type, which means the custom\n        # field's get_internal_type() returns 'TextField'.\n        #\n        # But the limitation of the get_internal_type() / data_types approach\n        # is that it cannot handle database column types that aren't already\n        # mapped to one of the built-in Django field types. In this case, you\n        # can implement db_type() instead of get_internal_type() to specify\n        # exactly which wacky database column type you want to use.\n        data = self.db_type_parameters(connection)\n        try:\n            column_type = connection.data_types[self.get_internal_type()]\n        except KeyError:\n            return None\n        else:\n            # column_type is either a single-parameter function or a string.\n            if callable(column_type):\n                return column_type(data)\n            return column_type % data\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 216,
+          "qualified_name": "db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        db_type = self.lhs.output_field.db_type(connection=connection)\n        lhs_sql = connection.ops.field_cast_sql(db_type, field_internal_type) % lhs_sql\n        lhs_sql = (\n            connection.ops.lookup_cast(self.lookup_name, field_internal_type) % lhs_sql\n        )\n        return lhs_sql, list(params)\n\n    def as_sql(self, compiler, connection):\n        lhs_sql, params = self.process_lhs(compiler, connection)\n        rhs_sql, rhs_params = self.process_rhs(compiler, connection)\n        params.extend(rhs_params)\n        rhs_sql = self.get_rhs_op(connection, rhs_sql)\n        return \"%s %s\" % (lhs_sql, rhs_sql), params\n\n    def get_rhs_op(self, connection, rhs):\n        return connection.operators[self.lookup_name] % rhs\n\n\nclass FieldGetDbPrepValueMixin:\n    \"\"\"\n    Some lookups require Field.get_db_prep_value() to be called on their\n    inputs.\n    \"\"\"\n\n    get_db_prep_lookup_value_is_iterable = False\n\n    def get_db_prep_lookup(self, value, connection):\n        # For relational fields, use the 'target_field' attribute of the\n        # output_field.\n        field = getattr(self.lhs.output_field, \"target_field\", None)\n        get_db_prep_value = (\n            getattr(field, \"get_db_prep_value\", None)\n            or self.lhs.output_field.get_db_prep_value\n        )\n        return (\n            \"%s\",\n            [get_db_prep_value(v, connection, prepared=True) for v in value]\n            if self.get_db_prep_lookup_value_is_iterable\n            else [get_db_prep_value(value, connection, prepared=True)],\n        )\n\n\nclass FieldGetDbPrepValueIterableMixin(FieldGetDbPrepValueMixin):\n    \"\"\"\n    Some lookups require Field.get_db_prep_value() to be called on each value"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/contrib/gis/geoip2/base.py",
+          "relative_path": "django/contrib/gis/geoip2/base.py",
+          "line": 103,
+          "qualified_name": "db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            db_type = reader.metadata().database_type\n\n            if \"City\" in db_type:\n                # GeoLite City database detected.\n                self._city = reader\n                self._city_file = path\n            elif \"Country\" in db_type:\n                # GeoIP Country database detected.\n                self._country = reader\n                self._country_file = path\n            else:\n                raise GeoIP2Exception(\n                    \"Unable to recognize database edition: %s\" % db_type\n                )\n        else:\n            raise GeoIP2Exception(\"GeoIP path must be a valid file or directory.\")\n\n    @property\n    def _reader(self):\n        return self._country or self._city\n\n    @property\n    def _country_or_city(self):\n        if self._country:\n            return self._country.country\n        else:\n            return self._city.city\n\n    def __del__(self):\n        # Cleanup any GeoIP file handles lying around.\n        if self._reader:\n            self._reader.close()\n\n    def __repr__(self):\n        meta = self._reader.metadata()\n        version = \"[v%s.%s]\" % (\n            meta.binary_format_major_version,\n            meta.binary_format_minor_version,\n        )\n        return (\n            '<%(cls)s %(version)s _country_file=\"%(country)s\", _city_file=\"%(city)s\">'\n            % {\n                \"cls\": self.__class__.__name__,\n                \"version\": version,\n                \"country\": self._country_file,"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/contrib/postgres/search.py",
+          "relative_path": "django/contrib/postgres/search.py",
+          "line": 33,
+          "qualified_name": "SearchVectorField.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        return \"tsvector\"\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/contrib/postgres/search.py",
+          "relative_path": "django/contrib/postgres/search.py",
+          "line": 38,
+          "qualified_name": "SearchQueryField.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        return \"tsquery\"\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/contrib/postgres/search.py",
+          "relative_path": "django/contrib/postgres/search.py",
+          "line": 43,
+          "qualified_name": "_Float4Field.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        return \"float4\"\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/mysql/schema.py",
+          "relative_path": "django/db/backends/mysql/schema.py",
+          "line": 70,
+          "qualified_name": "db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        db_type = field.db_type(self.connection)\n        return (\n            db_type is not None\n            and db_type.lower() in self.connection._limited_data_types\n        )\n\n    def skip_default(self, field):\n        if not self._supports_limited_data_type_defaults:\n            return self._is_limited_data_type(field)\n        return False\n\n    def skip_default_on_alter(self, field):\n        if self._is_limited_data_type(field) and not self.connection.mysql_is_mariadb:\n            # MySQL doesn't support defaults for BLOB and TEXT in the\n            # ALTER COLUMN statement.\n            return True\n        return False\n\n    @property\n    def _supports_limited_data_type_defaults(self):\n        # MariaDB and MySQL >= 8.0.13 support defaults for BLOB and TEXT.\n        if self.connection.mysql_is_mariadb:\n            return True\n        return self.connection.mysql_version >= (8, 0, 13)\n\n    def _column_default_sql(self, field):\n        if (\n            not self.connection.mysql_is_mariadb\n            and self._supports_limited_data_type_defaults\n            and self._is_limited_data_type(field)\n        ):\n            # MySQL supports defaults for BLOB and TEXT columns only if the\n            # default value is written as an expression i.e. in parentheses.\n            return \"(%s)\"\n        return super()._column_default_sql(field)\n\n    def add_field(self, model, field):\n        super().add_field(model, field)\n\n        # Simulate the effect of a one-off default.\n        # field.default may be unhashable, so a set isn't used for \"in\" check.\n        if self.skip_default(field) and field.default not in (None, NOT_PROVIDED):\n            effective_default = self.effective_default(field)\n            self.execute(\n                \"UPDATE %(table)s SET %(column)s = %%s\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/fields/related.py",
+          "relative_path": "django/db/models/fields/related.py",
+          "line": 343,
+          "qualified_name": "RelatedField.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        # By default related field will not have a column as it relates to\n        # columns from another table.\n        return None\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/fields/related.py",
+          "relative_path": "django/db/models/fields/related.py",
+          "line": 1182,
+          "qualified_name": "ForeignKey.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        return self.target_field.rel_db_type(connection=connection)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/fields/related.py",
+          "relative_path": "django/db/models/fields/related.py",
+          "line": 1999,
+          "qualified_name": "ManyToManyField.db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def db_type(self, connection):\n        # A ManyToManyField is not represented by a single column,\n        # so return None.\n        return None\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/backends/oracle/schema.py",
+          "relative_path": "django/db/backends/oracle/schema.py",
+          "line": 205,
+          "qualified_name": "db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        db_type = field.db_type(self.connection)\n        if (\n            db_type is not None\n            and db_type.lower() in self.connection._limited_data_types\n        ):\n            return False\n        return create_index\n\n    def _is_identity_column(self, table_name, column_name):\n        with self.connection.cursor() as cursor:\n            cursor.execute(\n                \"\"\"\n                SELECT\n                    CASE WHEN identity_column = 'YES' THEN 1 ELSE 0 END\n                FROM user_tab_cols\n                WHERE table_name = %s AND\n                      column_name = %s\n                \"\"\",\n                [self.normalize_name(table_name), self.normalize_name(column_name)],\n            )\n            row = cursor.fetchone()\n            return row[0] if row else False\n\n    def _drop_identity(self, table_name, column_name):\n        self.execute(\n            \"ALTER TABLE %(table)s MODIFY %(column)s DROP IDENTITY\"\n            % {\n                \"table\": self.quote_name(table_name),\n                \"column\": self.quote_name(column_name),\n            }\n        )\n\n    def _get_default_collation(self, table_name):\n        with self.connection.cursor() as cursor:\n            cursor.execute(\n                \"\"\"\n                SELECT default_collation FROM user_tables WHERE table_name = %s\n                \"\"\",\n                [self.normalize_name(table_name)],\n            )\n            return cursor.fetchone()[0]\n\n    def _collate_sql(self, collation, old_collation=None, table_name=None):\n        if collation is None and old_collation is not None:\n            collation = self._get_default_collation(table_name)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3/django/db/models/fields/__init__.py",
+          "relative_path": "django/db/models/fields/__init__.py",
+          "line": 842,
+          "qualified_name": "db_type",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        db_type = connection.ops.cast_data_types.get(self.get_internal_type())\n        if db_type:\n            return db_type % self.db_type_parameters(connection)\n        return self.db_type(connection)\n\n    def db_parameters(self, connection):\n        \"\"\"\n        Extension of db_type(), providing a range of different return values\n        (type, checks). This will look at db_type(), allowing custom model\n        fields to override it.\n        \"\"\"\n        type_string = self.db_type(connection)\n        check_string = self.db_check(connection)\n        return {\n            \"type\": type_string,\n            \"check\": check_string,\n        }\n\n    def db_type_suffix(self, connection):\n        return connection.data_types_suffix.get(self.get_internal_type())\n\n    def get_db_converters(self, connection):\n        if hasattr(self, \"from_db_value\"):\n            return [self.from_db_value]\n        return []\n\n    @property\n    def unique(self):\n        return self._unique or self.primary_key\n\n    @property\n    def db_tablespace(self):\n        return self._db_tablespace or settings.DEFAULT_INDEX_TABLESPACE\n\n    @property\n    def db_returning(self):\n        \"\"\"\n        Private API intended only to be used by Django itself. Currently only\n        the PostgreSQL backend supports returning multiple fields on a model.\n        \"\"\"\n        return False\n\n    def set_attributes_from_name(self, name):\n        self.name = self.name or name\n        self.attname, self.column = self.get_attname_column()"
+        }
+      ]
+    }
+  ]
+}

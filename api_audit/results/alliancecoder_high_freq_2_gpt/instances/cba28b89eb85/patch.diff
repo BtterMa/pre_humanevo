@@ -1,0 +1,80 @@
+diff --git a/sympy/codegen/numpy_nodes.py b/sympy/codegen/numpy_nodes.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/codegen/numpy_nodes.py
+@@ -0,0 +1,43 @@
++from sympy.core.function import Add, ArgumentIndexError, Function
++from sympy.core.singleton import S
++from sympy.functions.elementary.exponential import exp, log
++from sympy.utilities import default_sort_key
++
++
++def _logaddexp(x1, x2, *, evaluate=True):
++    return log(Add(exp(x1, evaluate=evaluate), exp(x2, evaluate=evaluate), evaluate=evaluate))
++
++
++class logaddexp(Function):
++    """ Logarithm of the sum of exponentiations of the inputs.
++
++    Helper class for use with e.g. numpy.logaddexp
++    See: https://docs.scipy.org/doc/numpy-1.15.0/reference/generated/numpy.logaddexp.html
++    """
++    nargs = 2
++
++    def __new__(cls, *args):
++        return Function.__new__(cls, *sorted(args, key=default_sort_key))
++
++    def fdiff(self, argindex=1):
++        """
++        Returns the first derivative of this function.
++        """
++        if argindex == 1:
++            wrt, other = self.args
++        elif argindex == 2:
++            other, wrt = self.args
++        else:
++            raise ArgumentIndexError(self, argindex)
++        return S.One/(S.One + exp(other-wrt))
++
++    def _eval_rewrite_as_log(self, x1, x2, **kwargs):
++        return _logaddexp(x1, x2)
++
++    def _eval_simplify(self, *args, **kwargs):
++        a, b = map(lambda x: x.simplify(**kwargs), self.args)
++        candidate = _logaddexp(a, b)
++        if candidate != _logaddexp(a, b, evaluate=False):
++            return candidate
++        else:
++            return logaddexp(a, b)
+diff --git a/sympy/codegen/rewriting.py b/sympy/codegen/rewriting.py
+--- a/sympy/codegen/rewriting.py
++++ b/sympy/codegen/rewriting.py
+@@ -36,6 +36,7 @@
+ from sympy.codegen.cfunctions import log1p, log2, exp2, expm1
+ from sympy.codegen.matrix_nodes import MatrixSolve
+ from sympy.core.expr import UnevaluatedExpr
++from sympy.codegen.numpy_nodes import logaddexp
+ from sympy.core.mul import Mul
+ from sympy.matrices.expressions.matexpr import MatrixSymbol
+ from sympy.utilities.iterables import sift
+@@ -250,5 +251,9 @@ def _matinv_transform(expr):
+ matinv_opt = ReplaceOptim(_matinv_predicate, _matinv_transform)
+ 
+ 
++logaddexp_opt = ReplaceOptim(log(exp(_v)+exp(_w)), logaddexp(_v, _w))
++
+ # Collections of optimizations:
+ optims_c99 = (expm1_opt, log1p_opt, exp2_opt, log2_opt, log2const_opt)
++
++optims_numpy = (logaddexp_opt,)
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -593,6 +593,7 @@ def _print_Pow(self, expr, rational=False):
+     'atanh': 'arctanh',
+     'exp2': 'exp2',
+     'sign': 'sign',
++    'logaddexp': 'logaddexp',
+ })
+ _known_constants_numpy = {
+     'Exp1': 'e',

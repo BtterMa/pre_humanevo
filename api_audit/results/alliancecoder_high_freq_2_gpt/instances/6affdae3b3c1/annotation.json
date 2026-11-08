@@ -1,0 +1,388 @@
+{
+  "instance_id": "6affdae3b3c1",
+  "generation_line": 108,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "dd6062afdf86ac113ac53d7a493710f5c79b8935",
+  "function_name": "def complete_irradiance(solar_zenith,ghi=None,dhi=None,dni=None,dni_clear=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "cosd 名称未导入，项目实际经 tools.cosd 使用。irradiance_cosine_name_only 只修该名称、保留手写 DNI 计算即通过全部5次调用的测试，故 DNI API 仅为复用候选，不计克隆。"
+  ],
+  "limitations": [],
+  "review_note": "cosd 名称未导入，项目实际经 tools.cosd 使用。irradiance_cosine_name_only 只修该名称、保留手写 DNI 计算即通过全部5次调用的测试，故 DNI API 仅为复用候选，不计克隆。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 4.55,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820167697998538_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820167697998538_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_negative_horizon"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_poa_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_kt_kt_prime_factor"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearsky_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index_zenith_independent"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_complete_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820167697998538_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 101 deselected, 7 warnings in 1.75s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.602,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820172277308830_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820172277308830_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_negative_horizon"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_poa_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_kt_kt_prime_factor"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearsky_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index_zenith_independent"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_complete_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792820172277308830_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_complete_irradiance - NameError: ..."
+      ],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "irradiance_cosine_name_only": {
+      "returncode": 0,
+      "seconds": 3.407,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821190728761641_irradiance_cosine_name_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821190728761641_irradiance_cosine_name_only/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_negative_horizon"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_poa_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_kt_kt_prime_factor"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearsky_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index_zenith_independent"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_complete_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821190728761641_irradiance_cosine_name_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 101 deselected, 7 warnings in 1.90s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/irradiance_cosine_name_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "irradiance_dni_api": {
+      "returncode": 0,
+      "seconds": 2.907,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821194191679785_irradiance_dni_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_source/pvlib-python-dd6062afdf86ac113ac53d7a493710f5c79b8935",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821194191679785_irradiance_dni_api/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_negative_horizon"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_poa_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_kt_kt_prime_factor"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearsky_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_clearness_index_zenith_independent"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_complete_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/runs/1792821194191679785_irradiance_dni_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 101 deselected, 7 warnings in 1.68s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/irradiance_dni_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6affdae3b3c1/batch_meta.json"
+  }
+}

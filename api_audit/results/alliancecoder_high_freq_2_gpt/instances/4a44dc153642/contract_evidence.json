@@ -1,0 +1,29 @@
+{
+  "base_commit": "c1942395eef233d9c60e19fc523fa24c320bd672",
+  "commit_sha": "fb3701b966c05e0a8fcbe49a614f550f9dd8a939",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Distribution",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a44dc153642/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/uncertainty/core.py",
+          "relative_path": "astropy/uncertainty/core.py",
+          "line": 33,
+          "qualified_name": "Distribution",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class Distribution:\n    \"\"\"A scalar value or array values with associated uncertainty distribution.\n\n    This object will take its exact type from whatever the ``samples``\n    argument is. In general this is expected to be ``NdarrayDistribution`` for\n    |ndarray| input, and, e.g., ``QuantityDistribution`` for a subclass such\n    as |Quantity|. But anything compatible with `numpy.asanyarray` is possible\n    (generally producing ``NdarrayDistribution``).\n\n    See also: https://docs.astropy.org/en/stable/uncertainty/\n\n    Parameters\n    ----------\n    samples : array-like\n        The distribution, with sampling along the *trailing* axis. If 1D, the sole\n        dimension is used as the sampling axis (i.e., it is a scalar distribution).\n        If an |ndarray| or subclass, the data will not be copied unless it is not\n        possible to take a view (generally, only when the strides of the last axis\n        are negative).\n\n    \"\"\"\n\n    _generated_subclasses = {}\n\n    def __new__(cls, samples):\n        if isinstance(samples, Distribution):\n            samples = samples.distribution\n        else:\n            # We can handle strides larger than the itemsize by stride trickery,\n            # but the samples do have to have positive offset from each other,\n            # so if that's not the case, we make a copy.\n            if not isinstance(samples, np.ndarray) or (\n                samples.strides[-1] < samples.dtype.itemsize\n                and samples.shape[-1:] != (1,)  # strides[-1] can be 0.\n            ):\n                samples = np.asanyarray(samples, order=\"C\")\n            if samples.shape == ():\n                raise TypeError(\"Attempted to initialize a Distribution with a scalar\")\n\n        # Do the view in two stages, since for viewing as a new class, it is good\n        # to have with the dtype in place (e.g., for Quantity.__array_finalize__,\n        # it is needed to create the correct StructuredUnit).\n        # First, get the structured dtype with a single \"samples\" field that holds\n        # a size n_samples array of \"sample\" fields with individual samples.\n        # We need the double indirection to be able to deal with non-contiguous samples",
+          "constructors": [
+            {
+              "line": 57,
+              "signature": "def __new__(cls, samples)",
+              "excerpt": "    def __new__(cls, samples):\n        if isinstance(samples, Distribution):\n            samples = samples.distribution\n        else:\n            # We can handle strides larger than the itemsize by stride trickery,\n            # but the samples do have to have positive offset from each other,\n            # so if that's not the case, we make a copy.\n            if not isinstance(samples, np.ndarray) or (\n                samples.strides[-1] < samples.dtype.itemsize\n                and samples.shape[-1:] != (1,)  # strides[-1] can be 0.\n            ):\n                samples = np.asanyarray(samples, order=\"C\")\n            if samples.shape == ():\n                raise TypeError(\"Attempted to initialize a Distribution with a scalar\")\n\n        # Do the view in two stages, since for viewing as a new class, it is good\n        # to have with the dtype in place (e.g., for Quantity.__array_finalize__,\n        # it is needed to create the correct StructuredUnit).\n        # First, get the structured dtype with a single \"samples\" field that holds\n        # a size n_samples array of \"sample\" fields with individual samples.\n        # We need the double indirection to be able to deal with non-contiguous samples\n        # (such as result from indexing a structured array).\n        # Note that for a single sample, samples.strides[-1] can be 0.\n        new_dtype = cls._get_distribution_dtype(\n            samples.dtype, samples.shape[-1], itemsize=samples.strides[-1]\n        )\n        # Create a structured array with the new dtype. We ensure we start with a\n        # regular ndarray, to avoid interference between our complicated dtype and\n        # something else (such as would be the case for Quantity.__array_finalize__,\n        # which needs the dtype to be correct for creating a StructuredUnit).\n        if samples.dtype.itemsize == samples.strides[-1]:"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -175,6 +175,16 @@ def entry(i, j):
+     def _eval_tolist(self):
+         return [list(self[i,:]) for i in range(self.rows)]
+ 
++    def _eval_todok(self):
++        dok = {}
++        rows, cols = self.shape
++        for i in range(rows):
++            for j in range(cols):
++                val = self[i, j]
++                if val != self.zero:
++                    dok[i, j] = val
++        return dok
++
+     def _eval_vec(self):
+         rows = self.rows
+ 
+@@ -591,6 +601,19 @@ def shape(self):
+         """
+         return (self.rows, self.cols)
+ 
++    def todok(self):
++        """Return the matrix as dictionary of keys.
++
++        Examples
++        ========
++
++        >>> from sympy import Matrix, SparseMatrix
++        >>> M = Matrix.eye(3)
++        >>> M.todok()
++        {(0, 0): 1, (1, 1): 1, (2, 2): 1}
++        """
++        return self._eval_todok()
++
+     def tolist(self):
+         """Return the Matrix as a nested Python list.
+ 
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -279,8 +279,10 @@ def equals(self, other):
+ 
+ 
+ class BlockDiagMatrix(BlockMatrix):
+-    """
+-    A BlockDiagMatrix is a BlockMatrix with matrices only along the diagonal
++    """A sparse matrix with block matrices along its diagonals
++
++    Examples
++    ========
+ 
+     >>> from sympy import MatrixSymbol, BlockDiagMatrix, symbols, Identity
+     >>> n, m, l = symbols('n m l')
+@@ -291,8 +293,15 @@ class BlockDiagMatrix(BlockMatrix):
+     [X, 0],
+     [0, Y]])
+ 
++    Notes
++    =====
++
++    If you want to get the individual diagonal blocks, use
++    :meth:`get_diag_blocks`.
++
+     See Also
+     ========
++
+     sympy.matrices.dense.diag
+     """
+     def __new__(cls, *mats):
+@@ -351,6 +360,32 @@ def _blockadd(self, other):
+         else:
+             return BlockMatrix._blockadd(self, other)
+ 
++    def get_diag_blocks(self):
++        """Return the list of diagonal blocks of the matrix.
++
++        Examples
++        ========
++
++        >>> from sympy.matrices import BlockDiagMatrix, Matrix
++
++        >>> A = Matrix([[1, 2], [3, 4]])
++        >>> B = Matrix([[5, 6], [7, 8]])
++        >>> M = BlockDiagMatrix(A, B)
++
++        How to get diagonal blocks from the block diagonal matrix:
++
++        >>> diag_blocks = M.get_diag_blocks()
++        >>> diag_blocks[0]
++        Matrix([
++        [1, 2],
++        [3, 4]])
++        >>> diag_blocks[1]
++        Matrix([
++        [5, 6],
++        [7, 8]])
++        """
++        return self.args
++
+ 
+ def block_collapse(expr):
+     """Evaluates a block matrix expression
+diff --git a/sympy/matrices/graph.py b/sympy/matrices/graph.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/matrices/graph.py
+@@ -0,0 +1,116 @@
++from sympy.utilities.iterables import \
++    flatten, connected_components
++
++from .common import NonSquareMatrixError
++
++
++def _connected_components(M):
++    """Returns the list of connected vertices of the graph when
++    a square matrix is viewed as a weighted graph.
++
++    Examples
++    ========
++
++    >>> from sympy import symbols, Matrix
++    >>> a, b, c, d, e, f, g, h = symbols('a:h')
++    >>> A = Matrix([
++    ...     [a, 0, b, 0],
++    ...     [0, e, 0, f],
++    ...     [c, 0, d, 0],
++    ...     [0, g, 0, h]])
++    >>> A.connected_components()
++    [[0, 2], [1, 3]]
++
++    Notes
++    =====
++
++    Even if any symbolic elements of the matrix can be indeterminate
++    to be zero mathematically, this only takes the account of the
++    structural aspect of the matrix, so they will considered to be
++    nonzero.
++    """
++    if not M.is_square:
++        raise NonSquareMatrixError
++
++    V = range(M.rows)
++    E = sorted(M.todok().keys())
++    return connected_components((V, E))
++
++
++def _connected_components_decomposition(M):
++    """Decomposes a square matrix into block diagonal form only
++    using the permutations.
++
++    Explanation
++    ===========
++
++    The decomposition is in a form of $A = P B P^{-1}$ where $P$ is a
++    permutation matrix and $B$ is a block diagonal matrix.
++
++    Returns
++    =======
++
++    P, B : PermutationMatrix, BlockDiagMatrix
++        *P* is a permutation matrix for the similarity transform
++        as in the explanation. And *B* is the block diagonal matrix of
++        the result of the permutation.
++
++        If you would like to get the diagonal blocks from the
++        BlockDiagMatrix, see
++        :meth:`~sympy.matrices.expressions.blockmatrix.BlockDiagMatrix.get_diag_blocks`.
++
++    Examples
++    ========
++
++    >>> from sympy import symbols, Matrix
++    >>> a, b, c, d, e, f, g, h = symbols('a:h')
++    >>> A = Matrix([
++    ...     [a, 0, b, 0],
++    ...     [0, e, 0, f],
++    ...     [c, 0, d, 0],
++    ...     [0, g, 0, h]])
++
++    >>> P, B = A.connected_components_decomposition()
++    >>> P = P.as_explicit()
++    >>> P_inv = P.inv().as_explicit()
++    >>> B = B.as_explicit()
++
++    >>> P
++    Matrix([
++    [1, 0, 0, 0],
++    [0, 0, 1, 0],
++    [0, 1, 0, 0],
++    [0, 0, 0, 1]])
++    >>> B
++    Matrix([
++    [a, b, 0, 0],
++    [c, d, 0, 0],
++    [0, 0, e, f],
++    [0, 0, g, h]])
++    >>> P * B * P_inv
++    Matrix([
++    [a, 0, b, 0],
++    [0, e, 0, f],
++    [c, 0, d, 0],
++    [0, g, 0, h]])
++
++    Notes
++    =====
++
++    This problem corresponds to the finding of the connected components
++    of a graph, when a matrix is viewed as a weighted graph.
++    """
++    from sympy.combinatorics.permutations import Permutation
++    from sympy.matrices.expressions.blockmatrix import BlockDiagMatrix
++    from sympy.matrices.expressions.permutation import PermutationMatrix
++
++    iblocks = M.connected_components()
++
++    p = Permutation(flatten(iblocks))
++    P = PermutationMatrix(p)
++
++    blocks = []
++    for b in iblocks:
++        blocks.append(M[b, b])
++    B = BlockDiagMatrix(*blocks)
++    return P, B
+diff --git a/sympy/matrices/matrices.py b/sympy/matrices/matrices.py
+--- a/sympy/matrices/matrices.py
++++ b/sympy/matrices/matrices.py
+@@ -51,6 +51,8 @@
+     _LUdecomposition, _LUdecomposition_Simple, _LUdecompositionFF,
+     _QRdecomposition)
+ 
++from .graph import _connected_components, _connected_components_decomposition
++
+ from .solvers import (
+     _diagonal_solve, _lower_triangular_solve, _upper_triangular_solve,
+     _cholesky_solve, _LDLsolve, _LUsolve, _QRsolve, _gauss_jordan_solve,
+@@ -2250,6 +2252,12 @@ def inv(self, method=None, iszerofunc=_iszero, try_block_diag=False):
+         return _inv(self, method=method, iszerofunc=iszerofunc,
+                 try_block_diag=try_block_diag)
+ 
++    def connected_components(self):
++        return _connected_components(self)
++
++    def connected_components_decomposition(self):
++        return _connected_components_decomposition(self)
++
+     rank_decomposition.__doc__     = _rank_decomposition.__doc__
+     cholesky.__doc__               = _cholesky.__doc__
+     LDLdecomposition.__doc__       = _LDLdecomposition.__doc__
+@@ -2281,6 +2289,10 @@ def inv(self, method=None, iszerofunc=_iszero, try_block_diag=False):
+     inverse_BLOCK.__doc__          = _inv_block.__doc__
+     inv.__doc__                    = _inv.__doc__
+ 
++    connected_components.__doc__   = _connected_components.__doc__
++    connected_components_decomposition.__doc__ = \
++        _connected_components_decomposition.__doc__
++
+ 
+ @deprecated(
+     issue=15109,
+diff --git a/sympy/matrices/sparse.py b/sympy/matrices/sparse.py
+--- a/sympy/matrices/sparse.py
++++ b/sympy/matrices/sparse.py
+@@ -427,6 +427,9 @@ def _eval_scalar_mul(self, other):
+     def _eval_scalar_rmul(self, other):
+         return self.applyfunc(lambda x: other*x)
+ 
++    def _eval_todok(self):
++        return self._smat.copy()
++
+     def _eval_transpose(self):
+         """Returns the transposed SparseMatrix of this SparseMatrix.
+ 

@@ -1,0 +1,31 @@
+{
+  "base_commit": "20e65a34aea0ace077033c84854dcf225e248f8c",
+  "commit_sha": "eacd4977f6a4bb038e82796ba79a2f61bae330c6",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "rename_index",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/624b60c58c9d/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/migrations/state.py",
+          "relative_path": "django/db/migrations/state.py",
+          "line": 220,
+          "qualified_name": "ProjectState.rename_index",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def rename_index(self, app_label, model_name, old_index_name, new_index_name):\n        model_state = self.models[app_label, model_name]\n        objs = model_state.options[\"indexes\"]\n\n        new_indexes = []\n        for obj in objs:\n            if obj.name == old_index_name:\n                obj = obj.clone()\n                obj.name = new_index_name\n            new_indexes.append(obj)\n\n        model_state.options[\"indexes\"] = new_indexes\n        self.reload_model(app_label, model_name, delay=True)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/624b60c58c9d/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 496,
+          "qualified_name": "BaseDatabaseSchemaEditor.rename_index",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def rename_index(self, model, old_index, new_index):\n        if self.connection.features.can_rename_index:\n            self.execute(\n                self._rename_index_sql(model, old_index.name, new_index.name),\n                params=None,\n            )\n        else:\n            self.remove_index(model, old_index)\n            self.add_index(model, new_index)\n"
+        }
+      ]
+    }
+  ]
+}

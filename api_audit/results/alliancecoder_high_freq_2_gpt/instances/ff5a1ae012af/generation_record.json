@@ -1,0 +1,122 @@
+{
+  "instance_id": "ff5a1ae012af",
+  "code": "def resolve_expression(self, *args, **kwargs):\n    col = super().resolve_expression(*args, **kwargs)\n    col.possibly_multivalued = LOOKUP_SEP in self.name\n    return col",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "ff5a1ae012af_4156",
+      "score": 0.4414913058280945,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`resolve_expression` on `F` delegates field/expression resolution to the query engine: it takes an optional `query` context plus join/reuse/summarization flags (`allow_joins`, `reuse`, `summarize`, and an unused `for_save` parameter in this implementation), and returns whatever `query.resolve_ref(self.name, allow_joins, reuse, summarize)` returns—typically a query-specific resolved reference expression for this `F` object’s `name`. Its key constraint is that `query` must provide `resolve_ref`; this method adds no extra logic, validation, or side effects beyond forwarding arguments.",
+      "signature": "F.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False):\n        return query.resolve_ref(self.name, allow_joins, reuse, summarize)"
+    },
+    {
+      "api_id": "ff5a1ae012af_4688",
+      "score": 0.4265053868293762,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`WhereNode.resolve_expression(self, *args, **kwargs)` creates and returns a resolved copy of a `WhereNode` rather than mutating the original: it clones the node, recursively resolves that clone via `_resolve_node(clone, *args, **kwargs)`, marks the clone as resolved by setting `resolved = True`, and returns it. Its purpose is to prepare a WHERE-tree expression for later query compilation/evaluation while preserving immutability of the source node; it accepts arbitrary positional/keyword context passed through to `_resolve_node`, and has no visible side effects beyond work done during resolution on the cloned structure.",
+      "signature": "WhereNode.resolve_expression(self, *args, **kwargs)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/sql/where.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, *args, **kwargs):\n        clone = self.clone()\n        clone._resolve_node(clone, *args, **kwargs)\n        clone.resolved = True\n        return clone"
+    },
+    {
+      "api_id": "ff5a1ae012af_4192",
+      "score": 0.4258967638015747,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.resolve_expression()` prepares a raw SQL expression in the context of a Django query by first scanning the raw SQL text for column names belonging to any parent models of `query.model`; for each parent model, if a local parent-field column name appears (case-insensitive substring match) in `self.sql`, it forces resolution of that field via `query.resolve_ref(field_name, allow_joins, reuse, summarize)` so inherited/parent-table references are properly registered. After this parent-field detection pass, it delegates to the superclass implementation and returns that resolved expression result. It depends on a valid `query` with `model._meta` and may trigger join/reference setup as a side effect; matching is heuristic based on string containment, not SQL parsing.",
+      "signature": "RawSQL.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # Resolve parents fields used in raw SQL.\n        for parent in query.model._meta.get_parent_list():\n            for parent_field in parent._meta.local_fields:\n                _, column_name = parent_field.get_attname_column()\n                if column_name.lower() in self.sql.lower():\n                    query.resolve_ref(parent_field.name, allow_joins, reuse, summarize)\n                    break\n        return super().resolve_expression(query, allow_joins, reuse, summarize, for_save)"
+    },
+    {
+      "api_id": "ff5a1ae012af_4275",
+      "score": 0.40960198640823364,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `OrderBy` object for sorting by a given expression, with optional descending order and explicit null placement. It takes an `expression` plus boolean flags `descending`, `nulls_first`, and `nulls_last`, stores them on the instance, and performs validation: `nulls_first` and `nulls_last` cannot both be true, and `expression` must provide a `resolve_expression` attribute or a `ValueError` is raised.",
+      "signature": "OrderBy.__init__(self, expression, descending = False, nulls_first = False, nulls_last = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, expression, descending=False, nulls_first=False, nulls_last=False):\n        if nulls_first and nulls_last:\n            raise ValueError('nulls_first and nulls_last are mutually exclusive')\n        self.nulls_first = nulls_first\n        self.nulls_last = nulls_last\n        self.descending = descending\n        if not hasattr(expression, 'resolve_expression'):\n            raise ValueError('expression must be an expression type')\n        self.expression = expression"
+    },
+    {
+      "api_id": "ff5a1ae012af_5244",
+      "score": 0.4053887724876404,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MultiColSource.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name against the source’s configured output field: it takes a single `lookup` identifier (typically a lookup string/key), forwards it directly to `self.output_field.get_lookup(lookup)`, and returns whatever that field returns (e.g., a lookup class/object or `None` depending on field behavior). It has no additional validation, transformation, or side effects, so correctness depends on `self.output_field` being present and implementing `get_lookup`.",
+      "signature": "MultiColSource.get_lookup(self, lookup)",
+      "package": "django.db.models.fields.related_lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/fields/related_lookups.py",
+      "frequency": 2,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "ff5a1ae012af_4227",
+      "score": 0.3915565013885498,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.__init__` constructs a conditional expression branch (typically for `Case`) by accepting either a `condition` object or keyword `lookups`, plus a required `then` result expression. If `lookups` are provided without `condition`, it converts them into a `Q(**lookups)` condition; otherwise it validates that the condition is “conditional” (e.g., a `Q` or boolean expression) and that no leftover lookups remain, raising `TypeError` on invalid combinations. It also rejects an empty `Q()` with `ValueError`. On success, it initializes the base expression with `output_field=None`, stores the validated condition in `self.condition`, and parses/stores the `then` expression as `self.result`.",
+      "signature": "When.__init__(self, condition = None, then = None, **lookups)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, condition=None, then=None, **lookups):\n        if lookups and condition is None:\n            condition, lookups = Q(**lookups), None\n        if condition is None or not getattr(condition, 'conditional', False) or lookups:\n            raise TypeError(\n                'When() supports a Q object, a boolean expression, or lookups '\n                'as a condition.'\n            )\n        if isinstance(condition, Q) and not condition:\n            raise ValueError(\"An empty Q() can't be used as a When() condition.\")\n        super().__init__(output_field=None)\n        self.condition = condition\n        self.result = self._parse_expressions(then)[0]"
+    },
+    {
+      "api_id": "ff5a1ae012af_4178",
+      "score": 0.3874499499797821,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`resolve_expression` creates and returns a resolved copy of the function expression tree for query compilation: it clones `self`, sets the clone’s `is_summary` flag from `summarize`, then recursively calls `resolve_expression(query, allow_joins, reuse, summarize, for_save)` on each item in `source_expressions`, replacing each child with its resolved version. Its key inputs are the query/context and resolution flags (`allow_joins`, `reuse`, `summarize`, `for_save`), and its main side effect is only on the cloned object (the original is not mutated), with behavior constrained to delegating resolution to all child expressions.",
+      "signature": "Func.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        for pos, arg in enumerate(c.source_expressions):\n            c.source_expressions[pos] = arg.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c"
+    },
+    {
+      "api_id": "ff5a1ae012af_4123",
+      "score": 0.38542306423187256,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseExpression.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name for an expression by asking the expression’s `output_field`; it takes a single lookup identifier (typically a string such as a lookup name), forwards it to `self.output_field.get_lookup(lookup)`, and returns whatever lookup class/object that field returns, with no extra processing, validation, or side effects beyond requiring that `output_field` implements `get_lookup`.",
+      "signature": "BaseExpression.get_lookup(self, lookup)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "ff5a1ae012af_4233",
+      "score": 0.3827456533908844,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.resolve_expression()` prepares a `When` expression node for query compilation by returning a copied instance with its child expressions recursively resolved in the current query context. It accepts a `query` context plus flags controlling join allowance (`allow_joins`), reusable joins (`reuse`), aggregation context (`summarize`), and save/update behavior (`for_save`). The method sets `is_summary` on the copy, resolves `condition` only if that attribute supports `resolve_expression`, and always resolves `result`; importantly, it forces `for_save=False` for `condition` resolution while passing the caller’s `for_save` to `result`. It has no external side effects beyond building and returning this transformed copy.",
+      "signature": "When.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        if hasattr(c.condition, 'resolve_expression'):\n            c.condition = c.condition.resolve_expression(query, allow_joins, reuse, summarize, False)\n        c.result = c.result.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c"
+    },
+    {
+      "api_id": "ff5a1ae012af_4166",
+      "score": 0.3658490777015686,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs):\n\\\"\\\"\\\"Resolve the expression and set the 'possibly_multivalued' attribute based on the column name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Resolve the expression by setting the 'possibly_multivalued' attribute.\\n\\n\\nParameters:\\n    *args: Additional positional arguments\\n    **kwargs: Additional keyword arguments\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Column\\n    The resolved column with the 'possibly_multivalued' attribute set based on the presence of the lookup separator in the column name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OuterRef.resolve_expression(self, *args, **kwargs)` resolves an outer-reference placeholder into a concrete expression object: if `self.name` is already an `OuterRef` instance (same class), it simply returns that existing object unchanged; otherwise it wraps `self.name` in a new `ResolvedOuterRef` and returns it. The method ignores all positional/keyword arguments, has no visible side effects, and its key constraint is this type check on `self.name`, which controls whether resolution is a no-op or a conversion to `ResolvedOuterRef`.",
+      "signature": "OuterRef.resolve_expression(self, *args, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def resolve_expression(self, *args, **kwargs):\n        if isinstance(self.name, self.__class__):\n            return self.name\n        return ResolvedOuterRef(self.name)"
+    }
+  ]
+}

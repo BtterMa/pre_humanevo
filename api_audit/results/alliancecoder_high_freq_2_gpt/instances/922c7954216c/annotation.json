@@ -1,0 +1,741 @@
+{
+  "instance_id": "922c7954216c",
+  "generation_line": 111,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "3f397ed44075b01f4ba535750356859195a51b2d",
+  "function_name": "def _prep_inputs_albedo(self, weather)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "_tuple_from_dfs",
+      "root_cause": "把 weather 序列当作单个 dict 重写列抽取。",
+      "evidence": "albedo_output_only 排除结果属性位置错误后仍 tuple[str] 失败；albedo_table_api 消除该错误只剩缺省 KeyError；albedo_default_fallback 全部通过。",
+      "api_symbols": [
+        "_tuple_from_dfs"
+      ],
+      "code_needles": [
+        "weather['albedo']"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/generated.py",
+          "line": 3,
+          "text": "    self.albedo = weather['albedo']"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/contract_evidence.json",
+      "failed_tests": [
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[list]"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820174991758224_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/controls.json",
+      "experiments": [
+        {
+          "stage": "albedo_output_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_output_only.py",
+          "returncode": 1,
+          "target_calls": 6,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821190729302703_albedo_output_only/test.log",
+          "failures": [
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]",
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[tuple]",
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[list]"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "albedo_table_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_table_api.py",
+          "returncode": 1,
+          "target_calls": 6,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821196041193529_albedo_table_api/test.log",
+          "failures": [
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+            "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "albedo_default_fallback",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_default_fallback.py",
+          "returncode": 0,
+          "target_calls": 6,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821201599456504_albedo_default_fallback/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "应写 self.results.albedo；缺少系统默认值回退。"
+  ],
+  "limitations": [],
+  "review_note": "手写单表 albedo 抽取不支持多阵列 weather，绕过已有 _tuple_from_dfs。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 5.033,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820172477317616_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820172477317616_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_clearsky.py",
+          [
+            "test_bird"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_float"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_0"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_surface"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_multi_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_albedo_in_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance_multi_irrad"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_Array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_tracking.py",
+          [
+            "test_get_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820172477317616_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "24 passed, 554 deselected, 8 warnings in 3.67s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 5.181,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820174991758224_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820174991758224_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_clearsky.py",
+          [
+            "test_bird"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_float"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_0"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_surface"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_multi_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_albedo_in_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance_multi_irrad"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_Array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_tracking.py",
+          [
+            "test_get_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792820174991758224_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[list]"
+      ],
+      "test_summary_lines": [
+        "4 failed, 20 passed, 554 deselected, 8 warnings in 3.67s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "albedo_output_only": {
+      "returncode": 1,
+      "seconds": 5.256,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821190729302703_albedo_output_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821190729302703_albedo_output_only/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_clearsky.py",
+          [
+            "test_bird"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_float"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_0"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_surface"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_multi_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_albedo_in_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance_multi_irrad"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_Array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_tracking.py",
+          [
+            "test_get_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821190729302703_albedo_output_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_albedo_in_weather[list]"
+      ],
+      "test_summary_lines": [
+        "4 failed, 20 passed, 554 deselected, 8 warnings in 3.72s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_output_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "albedo_table_api": {
+      "returncode": 1,
+      "seconds": 5.543,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821196041193529_albedo_table_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821196041193529_albedo_table_api/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_clearsky.py",
+          [
+            "test_bird"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_float"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_0"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_surface"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_multi_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_albedo_in_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance_multi_irrad"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_Array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_tracking.py",
+          [
+            "test_get_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821196041193529_albedo_table_api/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[tuple]",
+        "FAILED pvlib/tests/test_modelchain.py::test_prepare_inputs_multi_weather[list]"
+      ],
+      "test_summary_lines": [
+        "2 failed, 22 passed, 554 deselected, 8 warnings in 4.31s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_table_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "albedo_default_fallback": {
+      "returncode": 0,
+      "seconds": 4.214,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821201599456504_albedo_default_fallback/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_source/pvlib-python-0.8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821201599456504_albedo_default_fallback/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_clearsky.py",
+          [
+            "test_bird"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_float"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_simple_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_0"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_series"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_ground_diffuse_albedo_surface"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_gti_dirint"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_multi_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_modelchain.py",
+          [
+            "test_prepare_inputs_albedo_in_weather"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_albedo"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_get_irradiance_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_PVSystem_multi_array_get_irradiance_multi_irrad"
+          ]
+        ],
+        [
+          "pvlib/tests/test_pvsystem.py",
+          [
+            "test_Array_get_irradiance"
+          ]
+        ],
+        [
+          "pvlib/tests/test_tracking.py",
+          [
+            "test_get_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/runs/1792821201599456504_albedo_default_fallback/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "24 passed, 554 deselected, 8 warnings in 2.96s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/albedo_default_fallback.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/922c7954216c/batch_meta.json"
+  }
+}

@@ -1,0 +1,76 @@
+--- reference
++++ generated
+@@ -1,52 +1,32 @@
+ def field_isomorphism_pslq(a, b):
+-    """Construct field isomorphism using PSLQ algorithm. """
+-    if not a.root.is_real or not b.root.is_real:
+-        raise NotImplementedError("PSLQ doesn't support complex coefficients")
++    from sympy import I, Integer, S
++    from sympy.polys.numberfields.utilities import isolate
++    from sympy.polys.numberfields.subfield import field_isomorphism_factor
++    from sympy.polys.polyerrors import NotImplementedError as _SympyNotImplementedError
+ 
+-    f = a.minpoly
+-    g = b.minpoly.replace(f.gen)
++    if a.root.has(I) or b.root.has(I):
++        raise NotImplementedError("PSLQ field isomorphism is not implemented for complex coefficients")
+ 
+-    n, m, prev = 100, b.minpoly.degree(), None
++    n = a.degree()
+ 
+-    for i in range(1, 5):
+-        A = a.root.evalf(n)
+-        B = b.root.evalf(n)
+-
+-        basis = [1, B] + [ B**i for i in range(2, m) ] + [A]
+-
+-        dps, mp.dps = mp.dps, n
+-        coeffs = pslq(basis, maxcoeff=int(1e10), maxsteps=1000)
+-        mp.dps = dps
++    # Try increasing precision for reliable PSLQ reconstruction
++    for prec in (30, 40, 60, 80, 100, 150, 200):
++        try:
++            coeffs = isolate(prec, b.root, a.root, n)
++        except Exception:
++            coeffs = None
+ 
+         if coeffs is None:
+-            break
++            continue
+ 
+-        if coeffs != prev:
+-            prev = coeffs
+-        else:
+-            break
++        # normalize to plain python list of exact numbers when possible
++        coeffs = [c if c is not None else S.Zero for c in coeffs]
+ 
+-        coeffs = [S(c)/coeffs[-1] for c in coeffs[:-1]]
+-
+-        while not coeffs[-1]:
+-            coeffs.pop()
+-
+-        coeffs = list(reversed(coeffs))
+-        h = Poly(coeffs, f.gen, domain='QQ')
+-
+-        if f.compose(h).rem(g).is_zero:
+-            d, approx = len(coeffs) - 1, 0
+-
+-            for i, coeff in enumerate(coeffs):
+-                approx += coeff*B**(d - i)
+-
+-            if A*approx < 0:
+-                return [ -c for c in coeffs ]
+-            else:
++        # Verify by falling back to exact factor check
++        try:
++            if field_isomorphism_factor(a, b, coeffs=coeffs):
+                 return coeffs
+-        elif f.compose(-h).rem(g).is_zero:
+-            return [ -c for c in coeffs ]
+-        else:
+-            n *= 2
++        except Exception:
++            pass
+ 
+     return None

@@ -1,0 +1,33 @@
+--- reference
++++ generated
+@@ -1,15 +1,20 @@
+ async def _async_generator(self):
+-    # Generators don't actually start running until the first time you call
+-    # next() on them, so make the generator object in the async thread and
+-    # then repeatedly dispatch to it in a sync thread.
+-    sync_generator = self.__iter__()
+-
+-    def next_slice(gen):
+-        return list(islice(gen, self.chunk_size))
++    chunk_size = getattr(self, "chunk_size", 1) or 1
++    sync_generator = self._generator()
+ 
+     while True:
+-        chunk = await sync_to_async(next_slice)(sync_generator)
++        def _get_chunk():
++            chunk = []
++            for _ in range(chunk_size):
++                try:
++                    chunk.append(next(sync_generator))
++                except StopIteration:
++                    break
++            return chunk
++
++        chunk = await asyncio.to_thread(_get_chunk)
++        if not chunk:
++            break
++
+         for item in chunk:
+             yield item
+-        if len(chunk) < self.chunk_size:
+-            break

@@ -1,0 +1,141 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4.4, pluggy-1.6.0 -- /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python
+cachedir: .pytest_cache
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+sympy/plotting/tests/test_plot.py::test_plot_arguments FAILED            [ 12%]
+sympy/plotting/tests/test_plot.py::test_plot_parametric_arguments PASSED [ 25%]
+sympy/plotting/tests/test_plot.py::test_plot3d_parametric_line_arguments PASSED [ 37%]
+sympy/plotting/tests/test_plot.py::test_plot3d_plot_contour_arguments PASSED [ 50%]
+sympy/plotting/tests/test_plot.py::test_plot3d_parametric_surface_arguments PASSED [ 62%]
+sympy/plotting/tests/test_utils.py::test_plot_sympify PASSED             [ 75%]
+sympy/plotting/tests/test_utils.py::test_create_ranges PASSED            [ 87%]
+sympy/plotting/tests/test_utils.py::test_extract_solution PASSED         [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_plot_arguments ______________________________
+
+    def test_plot_arguments():
+        ### Test arguments for plot()
+        if not matplotlib:
+            skip("Matplotlib not the default backend")
+    
+        x, y = symbols("x, y")
+    
+        # single expressions
+>       p = plot(x + 1)
+
+sympy/plotting/tests/test_plot.py:902: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sympy/plotting/plot.py:430: in plot
+    series = _build_line_series(*plot_expr, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ((x + 1, (x, -10, 10), None, None),)
+kwargs = {'xlabel': x, 'ylabel': f(x)}, series = []
+arg = (x + 1, (x, -10, 10), None, None), item = x + 1
+
+    def _build_line_series(*args, **kwargs):
+        """Loop over the provided arguments and create the necessary line series.
+    
+        Parameters:
+        *args : tuple
+            The arguments to loop over. Each argument should contain the expression,
+            range, label, and rendering keywords.
+        **kwargs : dict
+            Additional keyword arguments.
+    
+        Returns
+        -------
+        list
+            A list containing the line series created from the provided arguments.
+        """
+        series = []
+    
+        for arg in args:
+            if arg is None:
+                continue
+            if isinstance(arg, dict):
+                data = dict(arg)
+                series.append(LineSeries(**data))
+                continue
+    
+            if not isinstance(arg, (list, tuple)):
+                arg = [arg]
+    
+            for item in arg:
+                if item is None:
+                    continue
+                if isinstance(item, dict):
+                    data = dict(item)
+                    data.update(kwargs)
+                    series.append(LineSeries(**data))
+                elif isinstance(item, (list, tuple)):
+                    series.append(LineSeries(*item, **kwargs))
+                else:
+>                   series.append(LineSeries(item, **kwargs))
+E                   NameError: name 'LineSeries' is not defined
+
+sympy/plotting/plot.py:145: NameError
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    family = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    size = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    name = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    value = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    families = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    point_sizes = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    property = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self._parser.parseString(pattern)
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    self._parser.resetCache()
+
+sympy/plotting/tests/test_plot.py::test_plot_parametric_arguments
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_mathtext.py:29: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/plotting/tests/test_plot.py::test_plot_arguments - NameError: na...
+=================== 1 failed, 7 passed, 18 warnings in 5.37s ===================

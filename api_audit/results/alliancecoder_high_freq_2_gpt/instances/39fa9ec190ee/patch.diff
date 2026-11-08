@@ -1,0 +1,26 @@
+diff --git a/django/db/backends/mysql/operations.py b/django/db/backends/mysql/operations.py
+--- a/django/db/backends/mysql/operations.py
++++ b/django/db/backends/mysql/operations.py
+@@ -2,6 +2,7 @@
+ 
+ from django.conf import settings
+ from django.db.backends.base.operations import BaseDatabaseOperations
++from django.db.models import Exists, ExpressionWrapper, Lookup
+ from django.utils import timezone
+ from django.utils.encoding import force_str
+ 
+@@ -378,3 +379,14 @@ def lookup_cast(self, lookup_type, internal_type=None):
+             ):
+                 lookup = 'JSON_UNQUOTE(%s)'
+         return lookup
++
++    def conditional_expression_supported_in_where_clause(self, expression):
++        # MySQL ignores indexes with boolean fields unless they're compared
++        # directly to a boolean value.
++        if isinstance(expression, (Exists, Lookup)):
++            return True
++        if isinstance(expression, ExpressionWrapper) and expression.conditional:
++            return self.conditional_expression_supported_in_where_clause(expression.expression)
++        if getattr(expression, 'conditional', False):
++            return False
++        return super().conditional_expression_supported_in_where_clause(expression)

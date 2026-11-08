@@ -1,0 +1,50 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_launch_group_columns_api_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7688b6ef5255/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django'
+Importing application expressions_window
+Found 13 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, expressions_window, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table expressions_window_classification
+    Creating table expressions_window_employee
+    Creating table expressions_window_pastemployeedepartment
+    Creating table expressions_window_detail
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_filter (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_values (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_alias (expressions_window.tests.WindowFunctionTests) ... ok
+test_filter_select_related (expressions_window.tests.WindowFunctionTests) ... ok
+test_exclude (expressions_window.tests.WindowFunctionTests) ... ok
+test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests) ... ok
+test_limited_filter (expressions_window.tests.WindowFunctionTests)
+A query filtering against a window function have its limit applied ... ok
+test_filter_count (expressions_window.tests.WindowFunctionTests) ... ok
+test_distinct_window_function (expressions_window.tests.WindowFunctionTests)
+Window functions are not aggregates, and hence a query to filter out ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_invalid_filter (expressions_window.tests.NonQueryWindowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.121s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

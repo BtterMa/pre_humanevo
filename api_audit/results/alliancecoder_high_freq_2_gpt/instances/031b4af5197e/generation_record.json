@@ -1,0 +1,122 @@
+{
+  "instance_id": "031b4af5197e",
+  "code": "def check_database_version_supported(self):\n    \"\"\"\n    Raise an error if the database version isn't supported by this version of Django.\n    \"\"\"\n    if (\n        self.features.minimum_database_version is not None\n        and self.get_database_version() < self.features.minimum_database_version\n    ):\n        db_version = \".\".join(str(x) for x in self.get_database_version())\n        min_db_version = \".\".join(str(x) for x in self.features.minimum_database_version)\n        raise NotSupportedError(\n            \"%s %s or later is required (found %s).\" % (\n                self.display_name,\n                min_db_version,\n                db_version,\n            )\n        )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "031b4af5197e_3775",
+      "score": 0.4347500205039978,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/utils.py",
+      "frequency": 24,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "031b4af5197e_6819",
+      "score": 0.3625338077545166,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Connect to the database. Assume that the connection is closed.",
+      "signature": "BaseDatabaseWrapper.connect(self)",
+      "package": "django.db.backends.base.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/base/base.py",
+      "frequency": 4,
+      "source_code": "def connect(self):\n        \"\"\"Connect to the database. Assume that the connection is closed.\"\"\"\n        # Check for invalid configurations.\n        self.check_settings()\n        # In case the previous connection was closed while in an atomic block\n        self.in_atomic_block = False\n        self.savepoint_ids = []\n        self.atomic_blocks = []\n        self.needs_rollback = False\n        # Reset parameters defining when to close/health-check the connection.\n        self.health_check_enabled = self.settings_dict[\"CONN_HEALTH_CHECKS\"]\n        max_age = self.settings_dict[\"CONN_MAX_AGE\"]\n        self.close_at = None if max_age is None else time.monotonic() + max_age\n        self.closed_in_transaction = False\n        self.errors_occurred = False\n        # New connections are healthy.\n        self.health_check_done = True\n        # Establish the connection\n        conn_params = self.get_connection_params()\n        self.connection = self.get_new_connection(conn_params)\n        self.set_autocommit(self.settings_dict[\"AUTOCOMMIT\"])\n        self.init_connection_state()\n        connection_created.send(sender=self.__class__, connection=self)\n\n        self.run_on_commit = []"
+    },
+    {
+      "api_id": "031b4af5197e_623",
+      "score": 0.34129706025123596,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the first DjangoTemplates backend that's configured, or raise\nImproperlyConfigured if none are configured.\n\nThis is required for preserving historical APIs that rely on a\nglobally available, implicitly configured engine such as:\n\n>>> from django.template import Context, Template\n>>> template = Template(\"Hello {{ name }}!\")\n>>> context = Context({'name': \"world\"})\n>>> template.render(context)\n'Hello world!'",
+      "signature": "Engine.get_default()",
+      "package": "django.template.engine",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/template/engine.py",
+      "frequency": 3,
+      "source_code": "def get_default():\n        \"\"\"\n        Return the first DjangoTemplates backend that's configured, or raise\n        ImproperlyConfigured if none are configured.\n\n        This is required for preserving historical APIs that rely on a\n        globally available, implicitly configured engine such as:\n\n        >>> from django.template import Context, Template\n        >>> template = Template(\"Hello {{ name }}!\")\n        >>> context = Context({'name': \"world\"})\n        >>> template.render(context)\n        'Hello world!'\n        \"\"\"\n        # Since Engine is imported in django.template and since\n        # DjangoTemplates is a wrapper around this Engine class,\n        # local imports are required to avoid import loops.\n        from django.template import engines\n        from django.template.backends.django import DjangoTemplates\n\n        for engine in engines.all():\n            if isinstance(engine, DjangoTemplates):\n                return engine.engine\n        raise ImproperlyConfigured(\"No DjangoTemplates backend is configured.\")"
+    },
+    {
+      "api_id": "031b4af5197e_3772",
+      "score": 0.33802133798599243,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IntegrityError` is a custom exception type used to signal database integrity violations, defined as a subclass of `DatabaseError` with no additional fields or methods. Its purpose is to let callers catch and distinguish integrity-related failures (such as constraint violations) from other database errors via exception type matching. It takes the standard exception constructor inputs inherited from its base class, produces no return value, and has no side effects beyond normal exception propagation.",
+      "signature": "IntegrityError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/utils.py",
+      "frequency": 8,
+      "source_code": "class IntegrityError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "031b4af5197e_6326",
+      "score": 0.30838775634765625,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the named migration or raise NodeNotFoundError.",
+      "signature": "MigrationLoader.get_migration(self, app_label, name_prefix)",
+      "package": "django.db.migrations.loader",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/migrations/loader.py",
+      "frequency": 2,
+      "source_code": "def get_migration(self, app_label, name_prefix):\n        \"\"\"Return the named migration or raise NodeNotFoundError.\"\"\"\n        return self.graph.nodes[app_label, name_prefix]"
+    },
+    {
+      "api_id": "031b4af5197e_1256",
+      "score": 0.3056287169456482,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.date.\n\nRaise ValueError if the input is well formatted but not a valid date.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_date(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/dateparse.py",
+      "frequency": 3,
+      "source_code": "def parse_date(value):\n    \"\"\"Parse a string and return a datetime.date.\n\n    Raise ValueError if the input is well formatted but not a valid date.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.date.fromisoformat(value)\n    except ValueError:\n        if match := date_re.match(value):\n            kw = {k: int(v) for k, v in match.groupdict().items()}\n            return datetime.date(**kw)"
+    },
+    {
+      "api_id": "031b4af5197e_6830",
+      "score": 0.3028174340724945,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Close the connection to the database.",
+      "signature": "BaseDatabaseWrapper.close(self)",
+      "package": "django.db.backends.base.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/base/base.py",
+      "frequency": 3,
+      "source_code": "def close(self):\n        \"\"\"Close the connection to the database.\"\"\"\n        self.validate_thread_sharing()\n        self.run_on_commit = []\n\n        # Don't call validate_no_atomic_block() to avoid making it difficult\n        # to get rid of a connection in an invalid state. The next connect()\n        # will reset the transaction state anyway.\n        if self.closed_in_transaction or self.connection is None:\n            return\n        try:\n            self._close()\n        finally:\n            if self.in_atomic_block:\n                self.closed_in_transaction = True\n                self.needs_rollback = True\n            else:\n                self.connection = None"
+    },
+    {
+      "api_id": "031b4af5197e_1015",
+      "score": 0.2941851317882538,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`get_docs_version(version=None)` computes the documentation version label from a Django-style version tuple by first normalizing the input with `get_complete_version`; if no argument is given, it uses the project’s current version. It returns `\"dev\"` for any non-final release (when the tuple’s stage element at index 3 is not `\"final\"`), otherwise it returns a `\"major.minor\"` string built from the first two tuple elements (e.g., `\"4.2\"`). It has no side effects and assumes `get_complete_version` returns an indexable tuple with at least four elements in the expected format.",
+      "signature": "def get_docs_version(version = None)",
+      "package": "django.utils.version",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/version.py",
+      "frequency": 2,
+      "source_code": "def get_docs_version(version=None):\n    version = get_complete_version(version)\n    if version[3] != \"final\":\n        return \"dev\"\n    else:\n        return \"%d.%d\" % version[:2]"
+    },
+    {
+      "api_id": "031b4af5197e_1865",
+      "score": 0.289278507232666,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ViewDoesNotExist` is a custom exception class used to signal that a requested view could not be found. It has no custom constructor or methods, takes no inputs beyond the standard exception behavior, produces no return value, and has no side effects; it is simply raised by code that needs to report a missing view condition.",
+      "signature": "ViewDoesNotExist pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "class ViewDoesNotExist(Exception):\n    \"\"\"The requested view does not exist\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "031b4af5197e_6817",
+      "score": 0.28758203983306885,
+      "matched_api_need": "def check_database_version_supported(self)\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Raise an error if the database version isn't supported by this version of Django.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the database version is below the minimum required version for Django.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initialize the database connection settings.",
+      "signature": "BaseDatabaseWrapper.init_connection_state(self)",
+      "package": "django.db.backends.base.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/backends/base/base.py",
+      "frequency": 3,
+      "source_code": "def init_connection_state(self):\n        \"\"\"Initialize the database connection settings.\"\"\"\n        global RAN_DB_VERSION_CHECK\n        if self.alias not in RAN_DB_VERSION_CHECK:\n            self.check_database_version_supported()\n            RAN_DB_VERSION_CHECK.add(self.alias)"
+    }
+  ]
+}

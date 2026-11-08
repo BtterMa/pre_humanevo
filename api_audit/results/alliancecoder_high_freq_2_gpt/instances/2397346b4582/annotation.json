@@ -1,0 +1,294 @@
+{
+  "instance_id": "2397346b4582",
+  "generation_line": 169,
+  "repo": "sympy/sympy",
+  "base_commit": "319769964c4f3fa3839b90f5764709736717e2cd",
+  "function_name": "def _get_general_solution(self, *, simplify_flag: bool = True)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "dsolve / _ode_lie_group",
+      "root_cause": "从特定求解器内部再次调用选择该求解器的公开 dispatcher，形成重入。",
+      "evidence": "lie_reentry_diagnostic 的活动栈确认重入；lie_internal_backend_api 改为现有内部 API 后不再重入，转为 int.args 的简化器错误。",
+      "api_symbols": [
+        "dsolve",
+        "_ode_lie_group"
+      ],
+      "code_needles": [
+        "sol = dsolve"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/generated.py",
+          "line": 35,
+          "text": "    sol = dsolve(eq, func, hint='lie_group', **kwargs)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/contract_evidence.json",
+      "failed_tests": [
+        "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/controls.json",
+      "experiments": [
+        {
+          "stage": "lie_reentry_diagnostic",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_reentry_diagnostic.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822426429466014_lie_reentry_diagnostic/test.log",
+          "failures": [
+            "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "lie_internal_backend_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_internal_backend_api.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822430694105048_lie_internal_backend_api/test.log",
+          "failures": [
+            "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "odesimp",
+      "root_cause": "把 solution、func、order 放到需要原 ODE、solution、func 的参数位置。",
+      "evidence": "lie_internal_and_simplifier_apis 只在上一阶段修正这一调用，原项目测试退出码0；运行期诊断守卫未触发。",
+      "api_symbols": [
+        "odesimp"
+      ],
+      "code_needles": [
+        "odesimp(s, func, order"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/generated.py",
+          "line": 46,
+          "text": "        desols = [odesimp(s, func, order, hint='lie_group') for s in desols]"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/contract_evidence.json",
+      "failed_tests": [
+        "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/controls.json",
+      "experiments": [
+        {
+          "stage": "lie_internal_and_simplifier_apis",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_internal_and_simplifier_apis.py",
+          "returncode": 0,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822547152873529_lie_internal_and_simplifier_apis/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "self.r 应为当前版本的 self.r3。"
+  ],
+  "limitations": [],
+  "review_note": "两个独立误用：在 SingleODESolver 后端重入公开 dsolve；随后 odesimp 的参数角色又错位。分步改为内部后端并修正简化器实参，原测试通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 38.698,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820308025469232_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820308025469232_gold/test.log",
+      "selection": [],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820308025469232_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "== tests finished: 6 passed, 1 skipped, 2 expected to fail, in 36.85 seconds ==="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 35.31,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/test.log",
+      "selection": [],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+      ],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "lie_match_attribute": {
+      "returncode": 124,
+      "seconds": 120.007,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821834624639948_lie_match_attribute/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821834624639948_lie_match_attribute/test.log",
+      "selection": [],
+      "target_calls": null,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821834624639948_lie_match_attribute/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_match_attribute.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "lie_public_solver_reentry": {
+      "returncode": 124,
+      "seconds": 120.009,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821944656214182_lie_public_solver_reentry/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821944656214182_lie_public_solver_reentry/test.log",
+      "selection": [],
+      "target_calls": null,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792821944656214182_lie_public_solver_reentry/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_public_solver_reentry.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "lie_reentry_diagnostic": {
+      "returncode": 1,
+      "seconds": 4.213,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822426429466014_lie_reentry_diagnostic/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822426429466014_lie_reentry_diagnostic/test.log",
+      "selection": [
+        [
+          "sympy/solvers/ode/tests/test_lie_group.py",
+          [
+            "test_user_infinitesimals"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822426429466014_lie_reentry_diagnostic/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 2.70 seconds ============"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_reentry_diagnostic.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": true
+    },
+    "lie_internal_backend_api": {
+      "returncode": 1,
+      "seconds": 4.968,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822430694105048_lie_internal_backend_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822430694105048_lie_internal_backend_api/test.log",
+      "selection": [
+        [
+          "sympy/solvers/ode/tests/test_lie_group.py",
+          [
+            "test_user_infinitesimals"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822430694105048_lie_internal_backend_api/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 3.60 seconds ============"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_internal_backend_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": true
+    },
+    "lie_internal_and_simplifier_apis": {
+      "returncode": 0,
+      "seconds": 34.21,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822547152873529_lie_internal_and_simplifier_apis/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822547152873529_lie_internal_and_simplifier_apis/test.log",
+      "selection": [],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792822547152873529_lie_internal_and_simplifier_apis/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "== tests finished: 6 passed, 1 skipped, 2 expected to fail, in 32.52 seconds ==="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/lie_internal_and_simplifier_apis.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_meta.json"
+  }
+}

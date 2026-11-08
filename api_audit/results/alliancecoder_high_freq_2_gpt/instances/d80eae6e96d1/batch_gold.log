@@ -1,0 +1,180 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d80eae6e96d1/runs/1792820181155379996_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d80eae6e96d1/batch_source/pytest-d5dda84ef346b83e0b634a92e00c62a8a10e0061
+...........                                                              [100%]
+==================================== PASSES ====================================
+________________ TestIssue10743.test_assertion_walrus_operator _________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator0
+collected 1 item
+
+test_assertion_walrus_operator.py .                                      [100%]
+
+============================== 1 passed in 0.01s ===============================
+__________ TestIssue10743.test_assertion_walrus_operator_dont_rewrite __________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_dont_rewrite0
+collected 1 item
+
+test_assertion_walrus_operator_dont_rewrite.py .                         [100%]
+
+============================== 1 passed in 0.01s ===============================
+_____________ TestIssue10743.test_assertion_inline_walrus_operator _____________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_inline_walrus_operator0
+collected 1 item
+
+test_assertion_inline_walrus_operator.py .                               [100%]
+
+============================== 1 passed in 0.01s ===============================
+_________ TestIssue10743.test_assertion_inline_walrus_operator_reverse _________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_inline_walrus_operator_reverse0
+collected 1 item
+
+test_assertion_inline_walrus_operator_reverse.py .                       [100%]
+
+============================== 1 passed in 0.01s ===============================
+________ TestIssue10743.test_assertion_walrus_no_variable_name_conflict ________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_no_variable_name_conflict0
+collected 1 item
+
+test_assertion_walrus_no_variable_name_conflict.py F                     [100%]
+
+=================================== FAILURES ===================================
+______________________ test_walrus_conversion_no_conflict ______________________
+
+    def test_walrus_conversion_no_conflict():
+        a = "Hello"
+>       assert a == (b := a.lower())
+E       AssertionError: assert 'Hello' == 'hello'
+E         - hello
+E         ? ^
+E         + Hello
+E         ? ^
+
+test_assertion_walrus_no_variable_name_conflict.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED test_assertion_walrus_no_variable_name_conflict.py::test_walrus_conversion_no_conflict
+============================== 1 failed in 0.04s ===============================
+_ TestIssue10743.test_assertion_walrus_operator_true_assertion_and_changes_variable_value _
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_true_assertion_and_changes_variable_value0
+collected 1 item
+
+test_assertion_walrus_operator_true_assertion_and_changes_variable_value.py . [100%]
+
+============================== 1 passed in 0.01s ===============================
+_________ TestIssue10743.test_assertion_walrus_operator_fail_assertion _________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_fail_assertion0
+collected 1 item
+
+test_assertion_walrus_operator_fail_assertion.py F                       [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_walrus_conversion_fails _________________________
+
+    def test_walrus_conversion_fails():
+        a = "Hello"
+>       assert a == (a := a.lower())
+E       AssertionError: assert 'Hello' == 'hello'
+E         - hello
+E         ? ^
+E         + Hello
+E         ? ^
+
+test_assertion_walrus_operator_fail_assertion.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED test_assertion_walrus_operator_fail_assertion.py::test_walrus_conversion_fails
+============================== 1 failed in 0.01s ===============================
+_______ TestIssue10743.test_assertion_walrus_operator_boolean_composite ________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_boolean_composite0
+collected 1 item
+
+test_assertion_walrus_operator_boolean_composite.py .                    [100%]
+
+============================== 1 passed in 0.01s ===============================
+_____ TestIssue10743.test_assertion_walrus_operator_compare_boolean_fails ______
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_compare_boolean_fails0
+collected 1 item
+
+test_assertion_walrus_operator_compare_boolean_fails.py F                [100%]
+
+=================================== FAILURES ===================================
+__________________ test_walrus_operator_change_boolean_value ___________________
+
+    def test_walrus_operator_change_boolean_value():
+        a = True
+>       assert not (a and ((a := False) is False))
+E       assert not (True and False is False)
+
+test_assertion_walrus_operator_compare_boolean_fails.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED test_assertion_walrus_operator_compare_boolean_fails.py::test_walrus_operator_change_boolean_value
+============================== 1 failed in 0.01s ===============================
+_______ TestIssue10743.test_assertion_walrus_operator_boolean_none_fails _______
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_boolean_none_fails0
+collected 1 item
+
+test_assertion_walrus_operator_boolean_none_fails.py F                   [100%]
+
+=================================== FAILURES ===================================
+__________________ test_walrus_operator_change_boolean_value ___________________
+
+    def test_walrus_operator_change_boolean_value():
+        a = True
+>       assert not (a and ((a := None) is None))
+E       assert not (True and None is None)
+
+test_assertion_walrus_operator_boolean_none_fails.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED test_assertion_walrus_operator_boolean_none_fails.py::test_walrus_operator_change_boolean_value
+============================== 1 failed in 0.01s ===============================
+_ TestIssue10743.test_assertion_walrus_operator_value_changes_cleared_after_each_test _
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-4/test_assertion_walrus_operator_value_changes_cleared_after_each_test0
+collected 2 items
+
+test_assertion_walrus_operator_value_changes_cleared_after_each_test.py . [ 50%]
+.                                                                        [100%]
+
+============================== 2 passed in 0.04s ===============================
+=========================== short test summary info ============================
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_dont_rewrite
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_inline_walrus_operator_reverse
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_no_variable_name_conflict
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_true_assertion_and_changes_variable_value
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_fail_assertion
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_composite
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_compare_boolean_fails
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_boolean_none_fails
+PASSED testing/test_assertrewrite.py::TestIssue10743::test_assertion_walrus_operator_value_changes_cleared_after_each_test
+11 passed, 98 deselected in 1.23s

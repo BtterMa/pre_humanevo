@@ -1,0 +1,98 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5ef6fdf32513/batch_source/django-19ce1d493ae7cbc1e704d338077b1f5f5e5769c9/django'
+Importing application invalid_models_tests
+Importing application migrations
+Importing application postgres_tests
+Importing application schema
+Importing application constraints
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_eq_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_field_or_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_and_fields_mutually_exclusive (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_name (constraints.tests.UniqueConstraintTests) ... ok
+test_func_unique_constraint (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_expression_custom_lookup (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_missing_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_missing_field_nested (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_m2m_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_non_local_field (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_func_unique_constraint_pointing_to_fk (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_opclass_func (postgres_tests.test_constraints.SchemaTests) ... skipped 'PostgreSQL specific tests'
+test_contains_expressions (constraints.tests.BaseConstraintTests) ... ok
+test_add_func_unique_constraint (migrations.test_operations.OperationTests) ... ok
+test_remove_func_unique_constraint (migrations.test_operations.OperationTests) ... ok
+test_func_unique_constraint (schema.tests.SchemaTests) ... ok
+test_composite_func_unique_constraint (schema.tests.SchemaTests) ... ok
+test_unique_constraint_field_and_expression (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_partial (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_covering (schema.tests.SchemaTests) ... skipped "Database doesn't support feature(s): supports_expression_indexes, supports_covering_indexes"
+test_func_unique_constraint_lookups (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_collate (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_unsupported (schema.tests.SchemaTests) ... skipped 'Database has feature(s) supports_expression_indexes'
+test_func_unique_constraint_nonexistent_field (schema.tests.SchemaTests) ... ok
+test_func_unique_constraint_nondeterministic (schema.tests.SchemaTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.323s
+
+OK (skipped=3)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...

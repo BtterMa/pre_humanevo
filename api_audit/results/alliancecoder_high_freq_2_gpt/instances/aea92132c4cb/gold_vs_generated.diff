@@ -1,0 +1,35 @@
+--- reference
++++ generated
+@@ -3,8 +3,28 @@
+     db_tablespace=None, col_suffixes=(), sql=None, opclasses=(),
+     condition=None, concurrently=False,
+ ):
+-    sql = self.sql_create_index if not concurrently else self.sql_create_index_concurrently
+-    return super()._create_index_sql(
+-        model, fields, name=name, suffix=suffix, using=using, db_tablespace=db_tablespace,
+-        col_suffixes=col_suffixes, sql=sql, opclasses=opclasses, condition=condition,
++    fields = list(fields)
++    if name is None:
++        name = self._create_index_name(model._meta.db_table, [field.column for field in fields], suffix=suffix)
++    if sql is None:
++        sql = self.sql_create_index
++
++    columns = [field.column for field in fields]
++    if col_suffixes:
++        columns = ['%s%s' % (col, (' ' + suffix if suffix else '')) for col, suffix in zip(columns, col_suffixes)]
++
++    tablespace_sql = self._get_index_tablespace_sql(model, fields, db_tablespace=db_tablespace)
++    if condition:
++        condition_sql = ' WHERE ' + self._index_condition_sql(condition)
++    else:
++        condition_sql = ''
++
++    return Statement(
++        sql,
++        table=Table(model._meta.db_table, self.quote_name),
++        name=self.quote_name(name),
++        using=' USING %s' % using if using else '',
++        columns=self._index_columns(table=model._meta.db_table, columns=columns, col_suffixes=(), opclasses=opclasses),
++        extra=tablespace_sql + condition_sql,
++        concurrently=' CONCURRENTLY' if concurrently else '',
+     )

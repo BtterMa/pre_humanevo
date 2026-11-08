@@ -1,0 +1,122 @@
+{
+  "instance_id": "4e07408562be",
+  "code": "def _convert_to_variance(self):\n    \"\"\"Converts an uncertainty to a different uncertainty type.\"\"\"\n    unit = None if self.unit is None else self.unit**2\n    return VarianceUncertainty(self.array**2, unit=unit)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "4e07408562be_2470",
+      "score": 0.5256178379058838,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`True` : `StdDevUncertainty` allows to propagate correlated                     uncertainties.\n\n``correlation`` must be given, this class does not implement computing\nit by itself.",
+      "signature": "StdDevUncertainty.supports_correlated(self)",
+      "package": "astropy.nddata.nduncertainty",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/nddata/nduncertainty.py",
+      "frequency": 3,
+      "source_code": "def supports_correlated(self):\n        \"\"\"`True` : `StdDevUncertainty` allows to propagate correlated \\\n                    uncertainties.\n\n        ``correlation`` must be given, this class does not implement computing\n        it by itself.\n        \"\"\"\n        return True"
+    },
+    {
+      "api_id": "4e07408562be_2441",
+      "score": 0.5145882368087769,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`numpy.ndarray` : the uncertainty's value.",
+      "signature": "NDUncertainty.array(self)",
+      "package": "astropy.nddata.nduncertainty",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/nddata/nduncertainty.py",
+      "frequency": 4,
+      "source_code": "def array(self):\n        \"\"\"`numpy.ndarray` : the uncertainty's value.\n        \"\"\"\n        return self._array"
+    },
+    {
+      "api_id": "4e07408562be_2437",
+      "score": 0.44438180327415466,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NDUncertainty.__init__(array=None, copy=True, unit=None)` constructs an uncertainty container from raw data, another `NDUncertainty`, or an Astropy `Quantity`, normalizing stored data into `self.array` plus an internal unit (`self._unit`) and resetting linkage (`self.parent_nddata = None`). If `array` is an `NDUncertainty`, it requires matching `uncertainty_type` (else raises `IncompatibleUncertaintiesException`), inherits that object’s unit unless an explicit `unit` is provided (explicit unit wins, with an info log), and unwraps to the underlying `.array`; if `array` is a `Quantity`, it similarly prefers an explicit conflicting `unit` (with info log) or else adopts `array.unit`, then stores `array.value`. Any non-`None` unit is converted via `Unit(unit)`. With `copy=True` (default), both array and unit inputs are deep-copied before assignment; otherwise references are kept.",
+      "signature": "NDUncertainty.__init__(self, array = None, copy = True, unit = None)",
+      "package": "astropy.nddata.nduncertainty",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/nddata/nduncertainty.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, array=None, copy=True, unit=None):\n        if isinstance(array, NDUncertainty):\n            # Given an NDUncertainty class or subclass check that the type\n            # is the same.\n            if array.uncertainty_type != self.uncertainty_type:\n                raise IncompatibleUncertaintiesException\n            # Check if two units are given and take the explicit one then.\n            if (unit is not None and unit != array._unit):\n                # TODO : Clarify it (see NDData.init for same problem)?\n                log.info(\"overwriting Uncertainty's current \"\n                         \"unit with specified unit.\")\n            elif array._unit is not None:\n                unit = array.unit\n            array = array.array\n\n        elif isinstance(array, Quantity):\n            # Check if two units are given and take the explicit one then.\n            if (unit is not None and array.unit is not None and\n                    unit != array.unit):\n                log.info(\"overwriting Quantity's current \"\n                         \"unit with specified unit.\")\n            elif array.unit is not None:\n                unit = array.unit\n            array = array.value\n\n        if unit is None:\n            self._unit = None\n        else:\n            self._unit = Unit(unit)\n\n        if copy:\n            array = deepcopy(array)\n            unit = deepcopy(unit)\n\n        self.array = array\n        self.parent_nddata = None  # no associated NDData - until it is set!"
+    },
+    {
+      "api_id": "4e07408562be_2434",
+      "score": 0.3575918674468994,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NDUncertainty.array` is a simple attribute setter/holder that stores the provided `array` object on the uncertainty instance (`self.array = array`), serving as the internal data container for uncertainty values. Its key input is the `array` argument, and its effect is state mutation on the instance rather than returning a computed value. No validation, transformation, or shape/type constraints are enforced in this code snippet, so whatever is passed is stored as-is.",
+      "signature": "NDUncertainty.array",
+      "package": "astropy.nddata.nduncertainty",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/nddata/nduncertainty.py",
+      "frequency": 4,
+      "source_code": "self.array = array"
+    },
+    {
+      "api_id": "4e07408562be_2442",
+      "score": 0.35472095012664795,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NDUncertainty.array(self, value)` is a simple setter that stores an uncertainty payload on the instance by assigning to `self._array`; if `value` is a Python `list` or a NumPy `ndarray`, it is first normalized with `np.array(value, subok=False, copy=False)` (attempting no copy and forcing a base `ndarray` rather than subclasses), while any other type is stored unchanged. Its purpose is lightweight input normalization before internal storage, with no validation of shape, dtype, or semantic correctness and no side effects beyond updating `self._array`.",
+      "signature": "NDUncertainty.array(self, value)",
+      "package": "astropy.nddata.nduncertainty",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/nddata/nduncertainty.py",
+      "frequency": 4,
+      "source_code": "def array(self, value):\n        if isinstance(value, (list, np.ndarray)):\n            value = np.array(value, subok=False, copy=False)\n        self._array = value"
+    },
+    {
+      "api_id": "4e07408562be_4201",
+      "score": 0.3357661962509155,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The unit associated with this column.  May be a string or a\n`astropy.units.UnitBase` instance.\n\nSetting the ``unit`` property does not change the values of the\ndata.  To perform a unit conversion, use ``convert_unit_to``.",
+      "signature": "BaseColumn.unit(self)",
+      "package": "astropy.table.column",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/table/column.py",
+      "frequency": 2,
+      "source_code": "def unit(self):\n        \"\"\"\n        The unit associated with this column.  May be a string or a\n        `astropy.units.UnitBase` instance.\n\n        Setting the ``unit`` property does not change the values of the\n        data.  To perform a unit conversion, use ``convert_unit_to``.\n        \"\"\"\n        return self._unit"
+    },
+    {
+      "api_id": "4e07408562be_1540",
+      "score": 0.31674420833587646,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Converts a `TimeFromEpoch` instance into its numeric value relative to its epoch, using the parent `Time` object only when the epoch scale differs from the instance’s own scale. Inputs are an optional `parent` time and passthrough `**kwargs`; if `parent` is missing when a scale conversion is needed, it raises `ValueError`, and if the parent lacks the required epoch-scale attribute it raises `ScaleValueError`. The method computes the offset from the stored epoch using Julian date parts (`jd1`, `jd2`) and an exactly representable unit factor, then delegates to the base `to_value` and returns the converted value.",
+      "signature": "TimeFromEpoch.to_value(self, parent = None, **kwargs)",
+      "package": "astropy.time.formats",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/time/formats.py",
+      "frequency": 6,
+      "source_code": "def to_value(self, parent=None, **kwargs):\n        # Make sure that scale is the same as epoch scale so we can just\n        # subtract the epoch and convert\n        if self.scale != self.epoch_scale:\n            if parent is None:\n                raise ValueError('cannot compute value without parent Time object')\n            try:\n                tm = getattr(parent, self.epoch_scale)\n            except Exception as err:\n                raise ScaleValueError(\"Cannot convert from '{}' epoch scale '{}'\"\n                                      \"to specified scale '{}', got error:\\n{}\"\n                                      .format(self.name, self.epoch_scale,\n                                              self.scale, err)) from err\n\n            jd1, jd2 = tm._time.jd1, tm._time.jd2\n        else:\n            jd1, jd2 = self.jd1, self.jd2\n\n        # This factor is guaranteed to be exactly representable, which\n        # means time_from_epoch1 is calculated exactly.\n        factor = 1. / self.unit\n        time_from_epoch1 = (jd1 - self.epoch.jd1) * factor\n        time_from_epoch2 = (jd2 - self.epoch.jd2) * factor\n\n        return super().to_value(jd1=time_from_epoch1, jd2=time_from_epoch2, **kwargs)"
+    },
+    {
+      "api_id": "4e07408562be_444",
+      "score": 0.3046224117279053,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UnitsError` is a custom exception type used to signal unit-related validation failures, specifically when required units are missing or invalid. It has no custom methods or fields and simply subclasses `ValueError`, so it is intended to be raised by code paths that parse, require, or verify units and caught where callers need to distinguish unit errors from other value errors.",
+      "signature": "UnitsError pass",
+      "package": "astropy.coordinates.errors",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/coordinates/errors.py",
+      "frequency": 21,
+      "source_code": "class UnitsError(ValueError):\n    \"\"\"\n    Raised if units are missing or invalid.\n    \"\"\""
+    },
+    {
+      "api_id": "4e07408562be_5510",
+      "score": 0.29604417085647583,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UnitTypeError` is a specialized exception class used to signal invalid unit *types* when assigning or setting units on objects that only permit specific physical dimensions (e.g., assigning a non-angular unit to an `Angle`). It serves as a semantic subtype of both `UnitsError` and Python’s `TypeError`, enabling callers to catch it either as a units-domain error or a general type mismatch. It takes standard exception inputs (typically an error message), has no side effects beyond raising, and is constrained to cases where the unit category is disallowed by a class rather than generic unit conversion/runtime failures.",
+      "signature": "UnitTypeError pass",
+      "package": "astropy.units.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/units/core.py",
+      "frequency": 8,
+      "source_code": "class UnitTypeError(UnitsError, TypeError):\n    \"\"\"\n    Used specifically for errors in setting to units not allowed by a class.\n\n    E.g., would be raised if the unit of an `~astropy.coordinates.Angle`\n    instances were set to a non-angular unit.\n    \"\"\""
+    },
+    {
+      "api_id": "4e07408562be_5509",
+      "score": 0.29183632135391235,
+      "matched_api_need": "def _convert_to_variance(self)\n\\\"\\\"\\\"Converts an uncertainty to a different uncertainty type.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Converts the uncertainty to a variance uncertainty type.\\n\\n\\nParameters:\\nNone\\n\\n\\nRaises:\\nNone\\nReturns:\\nVarianceUncertainty An instance of VarianceUncertainty containing the squared values of the original uncertainty array and unit.\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UnitConversionError` is a custom exception type used to signal failures in unit conversion or in interpreting one unit in terms of another; it serves as a semantic error marker rather than executable logic, takes the normal exception initialization inputs (e.g., an optional message), and produces no side effects beyond raising/propagating an error, while its dual inheritance from `UnitsError` and `ValueError` allows callers to catch it either as a unit-system-specific failure or as a generic invalid-value/conversion error.",
+      "signature": "UnitConversionError pass",
+      "package": "astropy.units.core",
+      "file_path": "HumanEvo/evaluation/testbed/astropy__astropy__5.1/astropy/units/core.py",
+      "frequency": 6,
+      "source_code": "class UnitConversionError(UnitsError, ValueError):\n    \"\"\"\n    Used specifically for errors related to converting between units or\n    interpreting units in terms of other units.\n    \"\"\""
+    }
+  ]
+}

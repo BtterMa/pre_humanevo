@@ -1,0 +1,73 @@
+--- reference
++++ generated
+@@ -1,5 +1,20 @@
+ def field_isomorphism_pslq(a, b):
+-    """Construct field isomorphism using PSLQ algorithm. """
++    """Construct field isomorphism using PSLQ algorithm.
++
++    Parameters:
++        a : object
++            An object containing a root attribute.
++        b : object
++            An object containing a root attribute.
++
++    Raises:
++        NotImplementedError
++            If either `a` or `b` has complex coefficients.
++
++    Returns:
++        list or None
++            A list of coefficients representing the field isomorphism if found; otherwise, None.
++    """
+     if not a.root.is_real or not b.root.is_real:
+         raise NotImplementedError("PSLQ doesn't support complex coefficients")
+ 
+@@ -8,11 +23,11 @@
+ 
+     n, m, prev = 100, b.minpoly.degree(), None
+ 
+-    for i in range(1, 5):
++    for _ in range(1, 5):
+         A = a.root.evalf(n)
+         B = b.root.evalf(n)
+ 
+-        basis = [1, B] + [ B**i for i in range(2, m) ] + [A]
++        basis = [1, B] + [B**i for i in range(2, m)] + [A]
+ 
+         dps, mp.dps = mp.dps, n
+         coeffs = pslq(basis, maxcoeff=int(1e10), maxsteps=1000)
+@@ -26,26 +41,25 @@
+         else:
+             break
+ 
+-        coeffs = [S(c)/coeffs[-1] for c in coeffs[:-1]]
++        coeffs = [S(c) / coeffs[-1] for c in coeffs[:-1]]
+ 
+-        while not coeffs[-1]:
++        while coeffs and not coeffs[-1]:
+             coeffs.pop()
+ 
+         coeffs = list(reversed(coeffs))
+-        h = Poly(coeffs, f.gen, domain='QQ')
++        h = Poly(coeffs, f.gen, domain="QQ")
+ 
+         if f.compose(h).rem(g).is_zero:
+             d, approx = len(coeffs) - 1, 0
+ 
+             for i, coeff in enumerate(coeffs):
+-                approx += coeff*B**(d - i)
++                approx += coeff * B ** (d - i)
+ 
+-            if A*approx < 0:
+-                return [ -c for c in coeffs ]
+-            else:
+-                return coeffs
++            if A * approx < 0:
++                return [-c for c in coeffs]
++            return coeffs
+         elif f.compose(-h).rem(g).is_zero:
+-            return [ -c for c in coeffs ]
++            return [-c for c in coeffs]
+         else:
+             n *= 2
+ 

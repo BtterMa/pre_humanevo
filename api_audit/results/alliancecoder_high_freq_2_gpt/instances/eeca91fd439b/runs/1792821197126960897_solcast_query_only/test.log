@@ -1,0 +1,63 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821197126960897_solcast_query_only/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9
+......FF......                                                           [100%]
+=================================== FAILURES ===================================
+_ test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True] _
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 0
+
+The above exception was the direct cause of the following exception:
+pvlib/tests/iotools/test_solcast.py:233: in test_get_solcast_historic
+    function(**params, map_variables=map_variables)[0],
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 0
+_ test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False] _
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 0
+
+The above exception was the direct cause of the following exception:
+pvlib/tests/iotools/test_solcast.py:242: in test_get_solcast_historic
+    function(**params, map_variables=map_variables)[0],
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 0
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/iotools/test_solcast.py::test__get_solcast[live/radiation_and_weather-params0-1234-json_response0]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_solcast2pvlib[in_df0-out_df0]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_forecast]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_live]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_tmy]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_historic]
+FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]
+FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]
+2 failed, 12 passed in 1.25s

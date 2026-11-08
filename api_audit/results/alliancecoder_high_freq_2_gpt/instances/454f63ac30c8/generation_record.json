@@ -1,0 +1,122 @@
+{
+  "instance_id": "454f63ac30c8",
+  "code": "def _resolve_output_field(self):\n    \"\"\"\n    Resolve the output field for the expression.\n\n\n    Parameters:\n        None\n\n\n    Raises:\n        None\n\n\n    Returns:\n        OutputField\n            The resolved output field for the expression.\n    \"\"\"\n    # This guess is mostly a bad idea, but there is quite a lot of code\n    # (especially 3rd party Func subclasses) that depend on it, we'd need a\n    # deprecation path to fix it.\n    sources_iter = (\n        source for source in self.get_source_fields() if source is not None\n    )\n    for output_field in sources_iter:\n        for source in sources_iter:\n            if not isinstance(output_field, source.__class__):\n                raise FieldError(\n                    'Expression contains mixed types: %s, %s. You must '\n                    'set output_field.'\n                    % (\n                        output_field.__class__.__name__,\n                        source.__class__.__name__,\n                    )\n                )\n        return output_field",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "454f63ac30c8_4263",
+      "score": 0.4166443645954132,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Arguments:\n * name: the name of the field this expression references",
+      "signature": "F.__init__(self, name)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, name):\n        \"\"\"\n        Arguments:\n         * name: the name of the field this expression references\n        \"\"\"\n        self.name = name"
+    },
+    {
+      "api_id": "454f63ac30c8_4294",
+      "score": 0.39875364303588867,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Arguments:\n * value: the value this expression represents. The value will be\n   added into the sql parameter list and properly quoted.\n\n * output_field: an instance of the model field type that this\n   expression will return, such as IntegerField() or CharField().",
+      "signature": "Value.__init__(self, value, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 27,
+      "source_code": "def __init__(self, value, output_field=None):\n        \"\"\"\n        Arguments:\n         * value: the value this expression represents. The value will be\n           added into the sql parameter list and properly quoted.\n\n         * output_field: an instance of the model field type that this\n           expression will return, such as IntegerField() or CharField().\n        \"\"\"\n        super().__init__(output_field=output_field)\n        self.value = value"
+    },
+    {
+      "api_id": "454f63ac30c8_4265",
+      "score": 0.38778382539749146,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`resolve_expression` on `F` delegates field/expression resolution to the query engine: it takes an optional `query` context plus join/reuse/summarization flags (`allow_joins`, `reuse`, `summarize`, and an unused `for_save` parameter in this implementation), and returns whatever `query.resolve_ref(self.name, allow_joins, reuse, summarize)` returns—typically a query-specific resolved reference expression for this `F` object’s `name`. Its key constraint is that `query` must provide `resolve_ref`; this method adds no extra logic, validation, or side effects beyond forwarding arguments.",
+      "signature": "F.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False):\n        return query.resolve_ref(self.name, allow_joins, reuse, summarize)"
+    },
+    {
+      "api_id": "454f63ac30c8_4284",
+      "score": 0.3556423485279083,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.__init__` initializes a function-expression object by accepting positional `*expressions`, an optional `output_field`, and arbitrary keyword `**extra` metadata; its main purpose is to validate and normalize expression arguments for later query compilation. If the class defines a fixed `arity`, it enforces an exact positional argument count and raises `TypeError` when the count differs. It then delegates to the parent initializer with `output_field`, parses the provided expressions via `_parse_expressions(...)` into `self.source_expressions`, and stores all extra keyword options unchanged in `self.extra` (no other return value, just object state setup).",
+      "signature": "Func.__init__(self, *expressions, **extra)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, *expressions, output_field=None, **extra):\n        if self.arity is not None and len(expressions) != self.arity:\n            raise TypeError(\n                \"'%s' takes exactly %s %s (%s given)\" % (\n                    self.__class__.__name__,\n                    self.arity,\n                    \"argument\" if self.arity == 1 else \"arguments\",\n                    len(expressions),\n                )\n            )\n        super().__init__(output_field=output_field)\n        self.source_expressions = self._parse_expressions(*expressions)\n        self.extra = extra"
+    },
+    {
+      "api_id": "454f63ac30c8_4747",
+      "score": 0.342031866312027,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `Cast` expression node by taking an input `expression` to be converted and an `output_field` that defines the target type/field metadata, then delegates directly to the parent initializer (`super().__init__`) with `expression` and `output_field=output_field`; it performs no additional validation or side effects itself beyond standard object construction inherited from the superclass.",
+      "signature": "Cast.__init__(self, expression, output_field)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/functions/comparison.py",
+      "frequency": 6,
+      "source_code": "def __init__(self, expression, output_field):\n        super().__init__(expression, output_field=output_field)"
+    },
+    {
+      "api_id": "454f63ac30c8_4388",
+      "score": 0.3331810235977173,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `OrderBy` object for sorting by a given expression, with optional descending order and explicit null placement. It takes an `expression` plus boolean flags `descending`, `nulls_first`, and `nulls_last`, stores them on the instance, and performs validation: `nulls_first` and `nulls_last` cannot both be true, and `expression` must provide a `resolve_expression` attribute or a `ValueError` is raised.",
+      "signature": "OrderBy.__init__(self, expression, descending = False, nulls_first = False, nulls_last = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, expression, descending=False, nulls_first=False, nulls_last=False):\n        if nulls_first and nulls_last:\n            raise ValueError('nulls_first and nulls_last are mutually exclusive')\n        self.nulls_first = nulls_first\n        self.nulls_last = nulls_last\n        self.descending = descending\n        if not hasattr(expression, 'resolve_expression'):\n            raise ValueError('expression must be an expression type')\n        self.expression = expression"
+    },
+    {
+      "api_id": "454f63ac30c8_11587",
+      "score": 0.32728904485702515,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Transform.__init__(expression, srid, **extra)` constructs a geometry transform function call by registering two positional expressions—the input geometry/expression and a validated `srid` parameter (coerced/checked via `_handle_param(..., int)`)—and then delegating to the parent initializer. Its main purpose is to define a spatial transform to a target SRID while ensuring type-safe SRID handling. If the caller does not provide `output_field` in `extra`, it automatically sets one to `GeometryField(srid=srid)`, so downstream query construction treats the result as geometry in the target coordinate system; any provided `output_field` overrides this default.",
+      "signature": "Transform.__init__(self, expression, srid, **extra)",
+      "package": "django.contrib.gis.db.models.functions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/contrib/gis/db/models/functions.py",
+      "frequency": 11,
+      "source_code": "def __init__(self, expression, srid, **extra):\n        expressions = [\n            expression,\n            self._handle_param(srid, 'srid', int),\n        ]\n        if 'output_field' not in extra:\n            extra['output_field'] = GeometryField(srid=srid)\n        super().__init__(*expressions, **extra)"
+    },
+    {
+      "api_id": "454f63ac30c8_4344",
+      "score": 0.32582396268844604,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.resolve_expression()` prepares a `When` expression node for query compilation by returning a copied instance with its child expressions recursively resolved in the current query context. It accepts a `query` context plus flags controlling join allowance (`allow_joins`), reusable joins (`reuse`), aggregation context (`summarize`), and save/update behavior (`for_save`). The method sets `is_summary` on the copy, resolves `condition` only if that attribute supports `resolve_expression`, and always resolves `result`; importantly, it forces `for_save=False` for `condition` resolution while passing the caller’s `for_save` to `result`. It has no external side effects beyond building and returning this transformed copy.",
+      "signature": "When.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        if hasattr(c.condition, 'resolve_expression'):\n            c.condition = c.condition.resolve_expression(query, allow_joins, reuse, summarize, False)\n        c.result = c.result.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c"
+    },
+    {
+      "api_id": "454f63ac30c8_4338",
+      "score": 0.31769102811813354,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.__init__` constructs a conditional branch expression (typically for CASE/WHEN logic) by accepting either a prebuilt conditional expression (`condition`), a `Q` object, or keyword lookup filters (`**lookups`) that are converted into a `Q`; if both a conditional `condition` and lookups are provided, they are combined into `Q(condition, **lookups)`. It validates that the final condition is present and marked `conditional`, rejects leftover lookups, and raises `TypeError` for unsupported condition forms; it also raises `ValueError` if given an empty `Q()` condition. On success it initializes the base expression with `output_field=None`, stores the validated condition in `self.condition`, and parses/stores the `then` expression as the result in `self.result`.",
+      "signature": "When.__init__(self, condition = None, then = None, **lookups)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, condition=None, then=None, **lookups):\n        if lookups:\n            if condition is None:\n                condition, lookups = Q(**lookups), None\n            elif getattr(condition, 'conditional', False):\n                condition, lookups = Q(condition, **lookups), None\n        if condition is None or not getattr(condition, 'conditional', False) or lookups:\n            raise TypeError(\n                'When() supports a Q object, a boolean expression, or lookups '\n                'as a condition.'\n            )\n        if isinstance(condition, Q) and not condition:\n            raise ValueError(\"An empty Q() can't be used as a When() condition.\")\n        super().__init__(output_field=None)\n        self.condition = condition\n        self.result = self._parse_expressions(then)[0]"
+    },
+    {
+      "api_id": "454f63ac30c8_4289",
+      "score": 0.31523919105529785,
+      "matched_api_need": "def _resolve_output_field(self)\n\\\"\\\"\\\"Resolve the output field of the expression.\\\"\\\"\\\"\n\\\"\\\"\\\"Resolve the output field for the expression.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    OutputField\\n        The resolved output field for the expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`resolve_expression` creates and returns a resolved copy of the function expression tree for query compilation: it clones `self`, sets the clone’s `is_summary` flag from `summarize`, then recursively calls `resolve_expression(query, allow_joins, reuse, summarize, for_save)` on each item in `source_expressions`, replacing each child with its resolved version. Its key inputs are the query/context and resolution flags (`allow_joins`, `reuse`, `summarize`, `for_save`), and its main side effect is only on the cloned object (the original is not mutated), with behavior constrained to delegating resolution to all child expressions.",
+      "signature": "Func.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 9,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        for pos, arg in enumerate(c.source_expressions):\n            c.source_expressions[pos] = arg.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c"
+    }
+  ]
+}

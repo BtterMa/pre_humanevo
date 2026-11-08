@@ -1,0 +1,11 @@
+--- reference
++++ generated
+@@ -1,5 +1,5 @@
+ def to_wsgi_name(cls, header):
+     header = header.replace("-", "_").upper()
+-    if header in cls.UNPREFIXED_HEADERS:
+-        return header
+-    return f"{cls.HTTP_PREFIX}{header}"
++    if header not in cls.UNPREFIXED_HEADERS and not header.startswith("HTTP_"):
++        header = "HTTP_" + header
++    return header

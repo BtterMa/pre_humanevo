@@ -1,0 +1,91 @@
+{
+  "instance_id": "8bcbb4c131df",
+  "generation_line": 175,
+  "repo": "sympy/sympy",
+  "base_commit": "a2beda4187ec0d1cbfda74a7bc1d090e86375d87",
+  "function_name": "def _print_FunctionMatrix(self, expr)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "NumPy 打印器应产生 numpy.fromfunction，生成实现却输出符号 FunctionMatrix 构造样式。_print 接口可用，输出表达式/目标语言逻辑错误。"
+  ],
+  "limitations": [],
+  "review_note": "NumPy 打印器应产生 numpy.fromfunction，生成实现却输出符号 FunctionMatrix 构造样式。_print 接口可用，输出表达式/目标语言逻辑错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.721,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820352301306599_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_source/sympy-a2beda4187ec0d1cbfda74a7bc1d090e86375d87",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820352301306599_gold/test.log",
+      "selection": [
+        [
+          "sympy/printing/tests/test_pycode.py",
+          [
+            "test_NumPyPrinter"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820352301306599_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 2 passed, in 0.24 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.851,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820351539314234_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_source/sympy-a2beda4187ec0d1cbfda74a7bc1d090e86375d87",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820351539314234_generated/test.log",
+      "selection": [
+        [
+          "sympy/printing/tests/test_pycode.py",
+          [
+            "test_NumPyPrinter"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/runs/1792820351539314234_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/printing/tests/test_pycode.py:test_NumPyPrinter"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 0.24 seconds =============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8bcbb4c131df/batch_meta.json"
+  }
+}

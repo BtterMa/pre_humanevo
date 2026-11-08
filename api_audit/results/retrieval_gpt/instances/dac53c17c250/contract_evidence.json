@@ -1,0 +1,20 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "prime_decomp",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dac53c17c250/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py",
+          "relative_path": "sympy/polys/numberfields/primes.py",
+          "line": 682,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def prime_decomp(p, T=None, ZK=None, dK=None, radical=None):\n    r\"\"\"\n    Compute the decomposition of rational prime *p* in a number field.\n\n    Explanation\n    ===========\n\n    Ordinarily this should be accessed through the\n    :py:meth:`~.AlgebraicField.primes_above` method of an\n    :py:class:`~.AlgebraicField`.\n\n    Examples\n    ========\n\n    >>> from sympy import Poly, QQ\n    >>> from sympy.abc import x, theta\n    >>> T = Poly(x ** 3 + x ** 2 - 2 * x + 8)\n    >>> K = QQ.algebraic_field((T, theta))\n    >>> print(K.primes_above(2))\n    [[ (2, x**2 + 1) e=1, f=1 ], [ (2, (x**2 + 3*x + 2)/2) e=1, f=1 ],\n     [ (2, (3*x**2 + 3*x)/2) e=1, f=1 ]]\n\n    Parameters\n    ==========\n\n    p : int\n        The rational prime whose decomposition is desired.\n\n    T : :py:class:`~.Poly`, optional\n        Monic irreducible polynomial defining the number field $K$ in which to\n        factor. NOTE: at least one of *T* or *ZK* must be provided.\n\n    ZK : :py:class:`~.Submodule`, optional\n        The maximal order for $K$, if already known.\n        NOTE: at least one of *T* or *ZK* must be provided.\n\n    dK : int, optional\n        The discriminant of the field $K$, if already known.\n\n    radical : :py:class:`~.Submodule`, optional\n        The nilradical mod *p* in the integers of $K$, if already known.\n\n    Returns\n    =======\n"
+        }
+      ]
+    }
+  ]
+}

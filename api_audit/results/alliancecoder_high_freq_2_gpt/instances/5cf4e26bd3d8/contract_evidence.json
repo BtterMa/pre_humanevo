@@ -1,0 +1,22 @@
+{
+  "base_commit": "61469dab5e6d864c4f5ad4735067ab86428e66ca",
+  "commit_sha": "bb1660f152d09ada84bfcc99780a86ed24a73061",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "ecm_one_factor",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca/sympy/ntheory/ecm.py",
+          "relative_path": "sympy/ntheory/ecm.py",
+          "line": 152,
+          "qualified_name": "ecm_one_factor",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):\n    \"\"\"Returns one factor of n using\n    Lenstra's 2 Stage Elliptic curve Factorization\n    with Suyama's Parameterization. Here Montgomery\n    arithmetic is used for fast computation of addition\n    and doubling of points in elliptic curve.\n\n    This ECM method considers elliptic curves in Montgomery\n    form (E : b*y**2*z = x**3 + a*x**2*z + x*z**2) and involves\n    elliptic curve operations (mod N), where the elements in\n    Z are reduced (mod N). Since N is not a prime, E over FF(N)\n    is not really an elliptic curve but we can still do point additions\n    and doubling as if FF(N) was a field.\n\n    Stage 1 : The basic algorithm involves taking a random point (P) on an\n    elliptic curve in FF(N). The compute k*P using Montgomery ladder algorithm.\n    Let q be an unknown factor of N. Then the order of the curve E, |E(FF(q))|,\n    might be a smooth number that divides k. Then we have k = l * |E(FF(q))|\n    for some l. For any point belonging to the curve E, |E(FF(q))|*P = O,\n    hence k*P = l*|E(FF(q))|*P. Thus kP.z_cord = 0 (mod q), and the unknownn\n    factor of N (q) can be recovered by taking gcd(kP.z_cord, N).\n\n    Stage 2 : This is a continuation of Stage 1 if k*P != O. The idea utilize\n    the fact that even if kP != 0, the value of k might miss just one large\n    prime divisor of |E(FF(q))|. In this case we only need to compute the\n    scalar multiplication by p to get p*k*P = O. Here a second bound B2\n    restrict the size of possible values of p.\n\n    Parameters:\n    ===========\n\n    n : Number to be Factored\n    B1 : Stage 1 Bound\n    B2 : Stage 2 Bound\n    max_curve : Maximum number of curves generated\n\n    References\n    ==========\n\n    .. [1]  Carl Pomerance and Richard Crandall \"Prime Numbers:\n        A Computational Perspective\" (2nd Ed.), page 344\n    \"\"\"\n    from sympy import gcd, mod_inverse, sqrt\n    n = as_int(n)\n    if B1 % 2 != 0 or B2 % 2 != 0:"
+        }
+      ]
+    }
+  ]
+}

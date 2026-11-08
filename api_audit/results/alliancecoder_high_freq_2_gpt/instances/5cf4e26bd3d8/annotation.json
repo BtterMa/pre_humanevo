@@ -1,0 +1,159 @@
+{
+  "instance_id": "5cf4e26bd3d8",
+  "generation_line": 184,
+  "repo": "sympy/sympy",
+  "base_commit": "61469dab5e6d864c4f5ad4735067ab86428e66ca",
+  "function_name": "def ecm(n, B1=10000, B2=100000, max_curve=200, seed=1234)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 15,
+  "generated_target_calls": 1,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "ecm_one_factor",
+      "root_cause": "传入不存在的 seed 关键字。",
+      "evidence": "ecm_factor_arguments 保留手工试除/栈处理，正确设置种子并去掉该关键字，原 test_ecm 通过（10次调用）。",
+      "api_symbols": [
+        "ecm_one_factor"
+      ],
+      "code_needles": [
+        "seed=seed"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/generated.py",
+          "line": 41,
+          "text": "        f = ecm_one_factor(m, B1=B1, B2=B2, max_curve=max_curve, seed=seed)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/contract_evidence.json",
+      "failed_tests": [
+        "sympy/ntheory/tests/test_ecm.py:test_ecm"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820401990577431_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/controls.json",
+      "experiments": [
+        {
+          "stage": "ecm_factor_arguments",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/ecm_factor_arguments.py",
+          "returncode": 0,
+          "target_calls": 10,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792821852186114653_ecm_factor_arguments/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "历史 ecm_one_factor 不接受 seed 关键字；种子需要设置到模块随机源。只修 helper 调用后原 slow 测试通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 14.83,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820387156331329_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820387156331329_gold/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820387156331329_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 13.19 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.464,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820401990577431_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820401990577431_generated/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792820401990577431_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/ntheory/tests/test_ecm.py:test_ecm"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 0.10 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "ecm_factor_arguments": {
+      "returncode": 0,
+      "seconds": 17.656,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792821852186114653_ecm_factor_arguments/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792821852186114653_ecm_factor_arguments/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/runs/1792821852186114653_ecm_factor_arguments/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 16.07 seconds =================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/ecm_factor_arguments.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5cf4e26bd3d8/batch_meta.json"
+  }
+}

@@ -1,0 +1,16 @@
+--- reference
++++ generated
+@@ -1,6 +1,8 @@
+ def clear_restricted_objects_from_set(self, model, objs):
+-    if model in self.restricted_objects:
+-        self.restricted_objects[model] = {
+-            field: items - objs
+-            for field, items in self.restricted_objects[model].items()
+-        }
++    if not objs:
++        return
++    model_restricted = self.restricted_objects.get(model)
++    if not model_restricted:
++        return
++    for related_model, instances in model_restricted.items():
++        instances.difference_update(objs)

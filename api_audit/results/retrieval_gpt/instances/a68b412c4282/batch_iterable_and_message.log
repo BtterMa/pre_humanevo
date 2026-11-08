@@ -1,0 +1,58 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a68b412c4282/batch_launch_iterable_and_message.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a68b412c4282/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django'
+Importing application async_queryset
+Found 23 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: async_queryset, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table async_queryset_relatedmodel
+    Creating table async_queryset_simplemodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_async_iteration (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aiterator (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aiterator_prefetch_related (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aiterator_invalid_chunk_size (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_acount (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_acount_cached_result (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aget (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_acreate (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aget_or_create (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aupdate_or_create (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_abulk_create (async_queryset.tests.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+test_abulk_update (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_ain_bulk (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_alatest (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aearliest (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_afirst (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_alast (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aaggregate (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aexists (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_acontains (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aupdate (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_adelete (async_queryset.tests.AsyncQuerySetTest) ... ok
+test_aexplain (async_queryset.tests.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.075s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

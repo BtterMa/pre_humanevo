@@ -1,0 +1,92 @@
+--- reference
++++ generated
+@@ -1,47 +1,47 @@
+ def ecm(n, B1=10000, B2=100000, max_curve=200, seed=1234):
+-    """Performs factorization using Lenstra's Elliptic curve method.
+-
+-    This function repeatedly calls `ecm_one_factor` to compute the factors
+-    of n. First all the small factors are taken out using trial division.
+-    Then `ecm_one_factor` is used to compute one factor at a time.
+-
+-    Parameters:
+-    ===========
+-
+-    n : Number to be Factored
+-    B1 : Stage 1 Bound
+-    B2 : Stage 2 Bound
+-    max_curve : Maximum number of curves generated
+-    seed : Initialize pseudorandom generator
+-
+-    Examples
+-    ========
+-
+-    >>> from sympy.ntheory import ecm
+-    >>> ecm(25645121643901801)
+-    {5394769, 4753701529}
+-    >>> ecm(9804659461513846513)
+-    {4641991, 2112166839943}
+-    """
+-    _factors = set()
+-    for prime in sieve.primerange(1, 100000):
+-        if n % prime == 0:
+-            _factors.add(prime)
+-            while(n % prime == 0):
+-                n //= prime
+-    random.seed(seed)
+-    while(n > 1):
+-        try:
+-            factor = ecm_one_factor(n, B1, B2, max_curve)
+-        except ValueError:
+-            raise ValueError("Increase the bounds")
+-        _factors.add(factor)
+-        n //= factor
++    n = int(n)
++    if n < 2:
++        return set()
+ 
+     factors = set()
+-    for factor in _factors:
+-        if isprime(factor):
+-            factors.add(factor)
++    stack = [abs(n)]
++
++    while stack:
++        m = stack.pop()
++        if m == 1:
+             continue
+-        factors |= ecm(factor)
++
++        # remove small factors first using trial division
++        for p in (2, 3, 5):
++            if m % p == 0:
++                factors.add(p)
++                while m % p == 0:
++                    m //= p
++        if m == 1:
++            continue
++
++        # continue trial division with 6k +/- 1
++        d = 7
++        step = 4
++        while d * d <= m and d <= B1:
++            if m % d == 0:
++                factors.add(d)
++                while m % d == 0:
++                    m //= d
++            d += step
++            step = 6 - step
++
++        if m == 1:
++            continue
++
++        if isprime(m):
++            factors.add(m)
++            continue
++
++        f = ecm_one_factor(m, B1=B1, B2=B2, max_curve=max_curve, seed=seed)
++        if f in (None, 1, m):
++            raise ValueError("Increase bounds")
++        stack.append(f)
++        stack.append(m // f)
++
+     return factors

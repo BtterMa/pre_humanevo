@@ -1,0 +1,121 @@
+{
+  "base_commit": "441103a04d1d167dc870eaaf90e3fba974f67c93",
+  "commit_sha": "667105877e6723c6985399803a364848891513cc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "check",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/db/models/base.py",
+          "relative_path": "django/db/models/base.py",
+          "line": 1524,
+          "qualified_name": "Model.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(cls, **kwargs):\n        errors = [\n            *cls._check_swappable(),\n            *cls._check_model(),\n            *cls._check_managers(**kwargs),\n        ]\n        if not cls._meta.swapped:\n            databases = kwargs.get(\"databases\") or []\n            errors += [\n                *cls._check_fields(**kwargs),\n                *cls._check_m2m_through_same_relationship(),\n                *cls._check_long_column_names(databases),\n            ]\n            clash_errors = (\n                *cls._check_id_field(),\n                *cls._check_field_name_clashes(),\n                *cls._check_model_name_db_lookup_clashes(),\n                *cls._check_property_name_related_field_accessor_clashes(),\n                *cls._check_single_primary_key(),\n            )\n            errors.extend(clash_errors)\n            # If there are field name clashes, hide consequent column name\n            # clashes.\n            if not clash_errors:\n                errors.extend(cls._check_column_name_clashes())\n            errors += [\n                *cls._check_index_together(),\n                *cls._check_unique_together(),\n                *cls._check_indexes(databases),\n                *cls._check_ordering(),\n                *cls._check_constraints(databases),\n                *cls._check_default_pk(),\n            ]\n\n        return errors\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/urls/resolvers.py",
+          "relative_path": "django/urls/resolvers.py",
+          "line": 211,
+          "qualified_name": "RegexPattern.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self):\n        warnings = []\n        warnings.extend(self._check_pattern_startswith_slash())\n        if not self._is_endpoint:\n            warnings.extend(self._check_include_trailing_dollar())\n        return warnings\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/urls/resolvers.py",
+          "relative_path": "django/urls/resolvers.py",
+          "line": 320,
+          "qualified_name": "RoutePattern.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self):\n        warnings = self._check_pattern_startswith_slash()\n        route = self._route\n        if \"(?P<\" in route or route.startswith(\"^\") or route.endswith(\"$\"):\n            warnings.append(\n                Warning(\n                    \"Your URL pattern {} has a route that contains '(?P<', begins \"\n                    \"with a '^', or ends with a '$'. This was likely an oversight \"\n                    \"when migrating to django.urls.path().\".format(self.describe()),\n                    id=\"2_0.W001\",\n                )\n            )\n        return warnings\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/urls/resolvers.py",
+          "relative_path": "django/urls/resolvers.py",
+          "line": 365,
+          "qualified_name": "LocalePrefixPattern.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self):\n        return []\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/urls/resolvers.py",
+          "relative_path": "django/urls/resolvers.py",
+          "line": 385,
+          "qualified_name": "URLPattern.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self):\n        warnings = self._check_pattern_name()\n        warnings.extend(self.pattern.check())\n        warnings.extend(self._check_callback())\n        return warnings\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/urls/resolvers.py",
+          "relative_path": "django/urls/resolvers.py",
+          "line": 492,
+          "qualified_name": "URLResolver.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self):\n        messages = []\n        for pattern in self.url_patterns:\n            messages.extend(check_resolver(pattern))\n        messages.extend(self._check_custom_error_handlers())\n        return messages or self.pattern.check()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/db/models/manager.py",
+          "relative_path": "django/db/models/manager.py",
+          "line": 78,
+          "qualified_name": "BaseManager.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self, **kwargs):\n        return []\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/contrib/admin/sites.py",
+          "relative_path": "django/contrib/admin/sites.py",
+          "line": 82,
+          "qualified_name": "AdminSite.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self, app_configs):\n        \"\"\"\n        Run the system checks on all ModelAdmins, except if they aren't\n        customized at all.\n        \"\"\"\n        if app_configs is None:\n            app_configs = apps.get_app_configs()\n        app_configs = set(app_configs)  # Speed up lookups below\n\n        errors = []\n        modeladmins = (\n            o for o in self._registry.values() if o.__class__ is not ModelAdmin\n        )\n        for modeladmin in modeladmins:\n            if modeladmin.model._meta.app_config in app_configs:\n                errors.extend(modeladmin.check())\n        return errors\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/contrib/admin/checks.py",
+          "relative_path": "django/contrib/admin/checks.py",
+          "line": 177,
+          "qualified_name": "BaseModelAdminChecks.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self, admin_obj, **kwargs):\n        return [\n            *self._check_autocomplete_fields(admin_obj),\n            *self._check_raw_id_fields(admin_obj),\n            *self._check_fields(admin_obj),\n            *self._check_fieldsets(admin_obj),\n            *self._check_exclude(admin_obj),\n            *self._check_form(admin_obj),\n            *self._check_filter_vertical(admin_obj),\n            *self._check_filter_horizontal(admin_obj),\n            *self._check_radio_fields(admin_obj),\n            *self._check_prepopulated_fields(admin_obj),\n            *self._check_view_on_site_url(admin_obj),\n            *self._check_ordering(admin_obj),\n            *self._check_readonly_fields(admin_obj),\n        ]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/contrib/admin/checks.py",
+          "relative_path": "django/contrib/admin/checks.py",
+          "line": 791,
+          "qualified_name": "ModelAdminChecks.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self, admin_obj, **kwargs):\n        return [\n            *super().check(admin_obj),\n            *self._check_save_as(admin_obj),\n            *self._check_save_on_top(admin_obj),\n            *self._check_inlines(admin_obj),\n            *self._check_list_display(admin_obj),\n            *self._check_list_display_links(admin_obj),\n            *self._check_list_filter(admin_obj),\n            *self._check_list_select_related(admin_obj),\n            *self._check_list_per_page(admin_obj),\n            *self._check_list_max_show_all(admin_obj),\n            *self._check_list_editable(admin_obj),\n            *self._check_search_fields(admin_obj),\n            *self._check_date_hierarchy(admin_obj),\n            *self._check_action_permission_methods(admin_obj),\n            *self._check_actions_uniqueness(admin_obj),\n        ]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/contrib/admin/checks.py",
+          "relative_path": "django/contrib/admin/checks.py",
+          "line": 1232,
+          "qualified_name": "InlineModelAdminChecks.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(self, inline_obj, **kwargs):\n        parent_model = inline_obj.parent_model\n        return [\n            *super().check(inline_obj),\n            *self._check_relation(inline_obj, parent_model),\n            *self._check_exclude_of_parent_model(inline_obj, parent_model),\n            *self._check_extra(inline_obj),\n            *self._check_max_num(inline_obj),\n            *self._check_min_num(inline_obj),\n            *self._check_formset(inline_obj),\n        ]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93/django/core/management/base.py",
+          "relative_path": "django/core/management/base.py",
+          "line": 460,
+          "qualified_name": "BaseCommand.check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def check(\n        self,\n        app_configs=None,\n        tags=None,\n        display_num_errors=False,\n        include_deployment_checks=False,\n        fail_level=checks.ERROR,\n        databases=None,"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "instance_id": "1da51b8d8ff9",
+  "generation_line": 86,
+  "repo": "django/django",
+  "base_commit": "fdc3d9dcaf87fb0a1350154561053faa331c3b69",
+  "function_name": "def process_request(self, request)",
+  "review_status": "passed_not_further_audited",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 14,
+  "generated_target_calls": 14,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.488,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820123254932226_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_source/django-fdc3d9dcaf87fb0a1350154561053faa331c3b69",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820123254932226_gold/test.log",
+      "selection": [
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_success",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_custom_to_field",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_does_not_exist",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_no_related_field",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_does_not_allowed",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_limit_choices_to",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_must_be_logged_in",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_has_view_or_change_permission_required",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_search_use_distinct",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_missing_search_fields",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_get_paginator",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_build_attrs",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_get_url",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_render_options",
+        "admin_widgets.tests.ForeignKeyRawIdWidgetTest.test_render"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820123254932226_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 15 tests in 1.190s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 3.458,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820126745324835_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_source/django-fdc3d9dcaf87fb0a1350154561053faa331c3b69",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820126745324835_generated/test.log",
+      "selection": [
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_success",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_custom_to_field",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_does_not_exist",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_no_related_field",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_field_does_not_allowed",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_limit_choices_to",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_must_be_logged_in",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_has_view_or_change_permission_required",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_search_use_distinct",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_missing_search_fields",
+        "admin_views.test_autocomplete_view.AutocompleteJsonViewTests.test_get_paginator",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_build_attrs",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_get_url",
+        "admin_widgets.test_autocomplete_widget.AutocompleteMixinTests.test_render_options",
+        "admin_widgets.tests.ForeignKeyRawIdWidgetTest.test_render"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/runs/1792820126745324835_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 15 tests in 1.186s",
+        "OK"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1da51b8d8ff9/batch_meta.json"
+  }
+}

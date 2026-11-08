@@ -1,0 +1,100 @@
+{
+  "instance_id": "4621c1d55fa4",
+  "generation_line": 57,
+  "repo": "sympy/sympy",
+  "base_commit": "2a4ce49fb5cc81c4529584318f008bf5b1652640",
+  "function_name": "def excenters(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "与历史测试断言的坐标行为不一致。"
+  ],
+  "review_note": "默认跳过 slow 的 test_polygon；启用原 slow 测试后参考通过、生成坐标断言失败。差异是旁心坐标表达式/侧边对应的历史行为，不是 Point 构造调用契约错误。参考公式括号本身可疑，不能以参考数学实现为绝对真理。",
+  "limitations": [
+    "本项仅确认测试行为差异；参考实现的公式优先级疑似存在历史问题，不据此断言生成公式在数学上必然更差。"
+  ],
+  "execution_evidence": "instances/4621c1d55fa4/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 48.706,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4621c1d55fa4/runs/1792810042437431303_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810042437431303_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4621c1d55fa4/batch_source/sympy-2a4ce49fb5cc81c4529584318f008bf5b1652640",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/batch_source/sympy-2a4ce49fb5cc81c4529584318f008bf5b1652640",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810042437431303_gold/test.log",
+      "selection": [
+        [
+          "sympy/geometry/tests/test_polygon.py",
+          [
+            "test_polygon"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810042437431303_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 47.18 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 47.567,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4621c1d55fa4/runs/1792810088571174307_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810088571174307_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4621c1d55fa4/batch_source/sympy-2a4ce49fb5cc81c4529584318f008bf5b1652640",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/batch_source/sympy-2a4ce49fb5cc81c4529584318f008bf5b1652640",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810088571174307_generated/test.log",
+      "selection": [
+        [
+          "sympy/geometry/tests/test_polygon.py",
+          [
+            "test_polygon"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/runs/1792810088571174307_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/geometry/tests/test_polygon.py:test_polygon"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 0 passed, 1 failed, in 46.32 seconds ============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4621c1d55fa4/batch_meta.json"
+  }
+}

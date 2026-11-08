@@ -1,0 +1,29 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Poly",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 95,
+          "qualified_name": "Poly",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Poly(Basic):\n    \"\"\"\n    Generic class for representing and operating on polynomial expressions.\n\n    See :ref:`polys-docs` for general documentation.\n\n    Poly is a subclass of Basic rather than Expr but instances can be\n    converted to Expr with the :py:meth:`~.Poly.as_expr` method.\n\n    Examples\n    ========\n\n    >>> from sympy import Poly\n    >>> from sympy.abc import x, y\n\n    Create a univariate polynomial:\n\n    >>> Poly(x*(x**2 + x - 1)**2)\n    Poly(x**5 + 2*x**4 - x**3 - 2*x**2 + x, x, domain='ZZ')\n\n    Create a univariate polynomial with specific domain:\n\n    >>> from sympy import sqrt\n    >>> Poly(x**2 + 2*x + sqrt(3), domain='R')\n    Poly(1.0*x**2 + 2.0*x + 1.73205080756888, x, domain='RR')\n\n    Create a multivariate polynomial:\n\n    >>> Poly(y*x**2 + x*y + 1)\n    Poly(x**2*y + x*y + 1, x, y, domain='ZZ')\n\n    Create a univariate polynomial, where y is a constant:\n\n    >>> Poly(y*x**2 + x*y + 1,x)\n    Poly(y*x**2 + y*x + 1, x, domain='ZZ[y]')\n\n    You can evaluate the above polynomial as a function of y:\n\n    >>> Poly(y*x**2 + x*y + 1,x).eval(2)\n    6*y + 1\n\n    See Also\n    ========\n\n    sympy.core.expr.Expr",
+          "constructors": [
+            {
+              "line": 149,
+              "signature": "def __new__(cls, rep, *gens, **args)",
+              "excerpt": "    def __new__(cls, rep, *gens, **args):\n        \"\"\"Create a new polynomial instance out of something useful. \"\"\"\n        opt = options.build_options(gens, args)\n\n        if 'order' in opt:\n            raise NotImplementedError(\"'order' keyword is not implemented yet\")\n\n        if isinstance(rep, (DMP, DMF, ANP, DomainElement)):\n            return cls._from_domain_element(rep, opt)\n        elif iterable(rep, exclude=str):\n            if isinstance(rep, dict):\n                return cls._from_dict(rep, opt)\n            else:\n                return cls._from_list(list(rep), opt)\n        else:\n            rep = sympify(rep)\n\n            if rep.is_Poly:\n                return cls._from_poly(rep, opt)\n            else:\n                return cls._from_expr(rep, opt)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

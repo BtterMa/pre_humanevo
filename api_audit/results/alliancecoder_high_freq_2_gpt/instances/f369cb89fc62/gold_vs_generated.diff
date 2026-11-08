@@ -1,0 +1,14 @@
+--- reference
++++ generated
+@@ -1,7 +1,8 @@
+ def _deferrable_constraint_sql(self, deferrable):
+     if deferrable is None:
+-        return ''
++        return ""
+     if deferrable == Deferrable.DEFERRED:
+-        return ' DEFERRABLE INITIALLY DEFERRED'
++        return " DEFERRABLE INITIALLY DEFERRED"
+     if deferrable == Deferrable.IMMEDIATE:
+-        return ' DEFERRABLE INITIALLY IMMEDIATE'
++        return " DEFERRABLE INITIALLY IMMEDIATE"
++    return ""

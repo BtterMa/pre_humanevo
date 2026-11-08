@@ -1,0 +1,326 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_launch_inner_compiler_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django'
+Importing application expressions_window
+Found 13 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, expressions_window, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table expressions_window_classification
+    Creating table expressions_window_employee
+    Creating table expressions_window_pastemployeedepartment
+    Creating table expressions_window_detail
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_filter (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) ... test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_filter_values (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_filter_alias (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_filter_select_related (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_exclude (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_limited_filter (expressions_window.tests.WindowFunctionTests)
+A query filtering against a window function have its limit applied ... ERROR
+test_filter_count (expressions_window.tests.WindowFunctionTests) ... ERROR
+test_distinct_window_function (expressions_window.tests.WindowFunctionTests)
+Window functions are not aggregates, and hence a query to filter out ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_invalid_filter (expressions_window.tests.NonQueryWindowTests) ... ok
+
+======================================================================
+ERROR: test_filter (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 924, in test_filter
+    self.assertQuerysetEqual(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/test/testcases.py", line 1318, in assertQuerysetEqual
+    items = map(transform, items)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 394, in __iter__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='case_first_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 973, in test_filter_conditional_annotation
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='q_first_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 973, in test_filter_conditional_annotation
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 986, in test_filter_conditional_expression
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 999, in test_filter_column_ref_rhs
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_values (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1013, in test_filter_values
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_alias (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1024, in test_filter_alias
+    self.assertQuerysetEqual(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/test/testcases.py", line 1318, in assertQuerysetEqual
+    items = map(transform, items)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 394, in __iter__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_select_related (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1041, in test_filter_select_related
+    self.assertQuerysetEqual(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/test/testcases.py", line 1318, in assertQuerysetEqual
+    items = map(transform, items)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 394, in __iter__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_exclude (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1059, in test_exclude
+    self.assertQuerysetEqual(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/test/testcases.py", line 1318, in assertQuerysetEqual
+    items = map(transform, items)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 394, in __iter__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1107, in test_heterogeneous_filter
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 281, in __iter__
+    for row in compiler.results_iter(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1405, in results_iter
+    results = self.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_limited_filter (expressions_window.tests.WindowFunctionTests)
+A query filtering against a window function have its limit applied
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1147, in test_limited_filter
+    self.assertQuerysetEqual(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/test/testcases.py", line 1318, in assertQuerysetEqual
+    items = map(transform, items)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 394, in __iter__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+======================================================================
+ERROR: test_filter_count (expressions_window.tests.WindowFunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/tests/expressions_window/tests.py", line 1161, in test_filter_count
+    Employee.objects.annotate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/query.py", line 621, in count
+    return self.query.get_count(using=self.db)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/query.py", line 559, in get_count
+    return obj.get_aggregation(using, ["__count"])["__count"]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/query.py", line 544, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1441, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 1972, in as_sql
+    inner_query_sql, inner_query_params = self.query.inner_query.get_compiler(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 674, in as_sql
+    result, params = self.get_qualify_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py", line 599, in get_qualify_sql
+    inner_query.where = WhereNode()
+NameError: name 'WhereNode' is not defined
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.032s
+
+FAILED (errors=12, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

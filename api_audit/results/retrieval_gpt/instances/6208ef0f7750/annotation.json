@@ -1,0 +1,137 @@
+{
+  "instance_id": "6208ef0f7750",
+  "generation_line": 80,
+  "repo": "django/django",
+  "base_commit": "fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+  "function_name": "def get_instance_lookups(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 65,
+  "generated_target_calls": 21,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "root_cause": "直接读取 class_lookups 字典代替合并继承层级的项目接口，丢失继承查找器。",
+      "api": "RegisterLookupMixin.get_class_lookups",
+      "code_location": "generated.py",
+      "api_availability": "同一历史补丁构造的目标项目代码；见 batch_gold_module.py 与 task.json",
+      "evidence": "只将一处 getattr 替换为 self.get_class_lookups()，其余合并代码不变，相同6项测试通过；见 batch_class_lookup_api_only.log。",
+      "failed_tests_log": "batch_generated.log",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/generated.py",
+          "line": 3,
+          "text": "    class_lookups = getattr(self.__class__, \"class_lookups\", {})"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/generated.py",
+          "line": 5,
+          "text": "    merged = dict(class_lookups)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "直接读取 class_lookups 字典代替合并继承层级的项目接口，丢失继承查找器。",
+  "limitations": [],
+  "execution_evidence": "instances/6208ef0f7750/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.187,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_gold.log",
+      "target_calls": 65,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.002s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.03,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_generated.log",
+      "target_calls": 21,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "class_lookup_api_only": {
+      "returncode": 0,
+      "seconds": 1.135,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_launch_class_lookup_api_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_launch_class_lookup_api_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_class_lookup_api_only.log",
+      "selection": [
+        "custom_lookups.tests.LookupTests.test_lookups_caching",
+        "custom_lookups.tests.RegisterLookupTests.test_instance_lookup",
+        "custom_lookups.tests.RegisterLookupTests.test_instance_lookup_override_class_lookups",
+        "custom_lookups.tests.RegisterLookupTests.test_instance_lookup_override",
+        "custom_lookups.tests.RegisterLookupTests.test_transform_on_field",
+        "custom_lookups.tests.RegisterLookupTests.test_instance_related_lookup"
+      ],
+      "target_calls": 65,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.003s",
+        "OK"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_meta.json"
+  }
+}

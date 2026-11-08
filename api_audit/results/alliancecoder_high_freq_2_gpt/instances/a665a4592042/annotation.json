@@ -1,0 +1,151 @@
+{
+  "instance_id": "a665a4592042",
+  "generation_line": 107,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "e8da6a5bb699d07219aa847eda9e73ef1cc8d856",
+  "function_name": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 4,
+  "generated_target_calls": 2,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "引入额外线性化辐射散热分母，与项目定义的 Faiman-rad 模型不同；普通数学公式错误。只调用第三方 NumPy，没有已执行的项目 API 误用。"
+  ],
+  "limitations": [],
+  "review_note": "引入额外线性化辐射散热分母，与项目定义的 Faiman-rad 模型不同；普通数学公式错误。只调用第三方 NumPy，没有已执行的项目 API 误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.988,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820167569866556_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_source/pvlib-python-e8da6a5bb699d07219aa847eda9e73ef1cc8d856",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820167569866556_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_default"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_list"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_ndarray"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_rad_no_ir"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_rad_ir"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820167569866556_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "6 passed, 27 deselected, 7 warnings in 0.05s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.501,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820170563329719_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_source/pvlib-python-e8da6a5bb699d07219aa847eda9e73ef1cc8d856",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820170563329719_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_default"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_list"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_ndarray"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_rad_no_ir"
+          ]
+        ],
+        [
+          "pvlib/tests/test_temperature.py",
+          [
+            "test_faiman_rad_ir"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/runs/1792820170563329719_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_temperature.py::test_faiman_rad_ir - AssertionError:"
+      ],
+      "test_summary_lines": [
+        "1 failed, 5 passed, 27 deselected, 7 warnings in 0.25s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a665a4592042/batch_meta.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "3346f2bbf6c3",
+  "code": "def __call__(self, value: typing.Any) -> typing.Any:\n    errors = []\n    kwargs = {}\n    for validator in self.validators:\n        try:\n            r = validator(value)\n            if not isinstance(validator, Validator) and r is False:\n                raise ValidationError(self.error)\n        except ValidationError as err:\n            kwargs.update(err.kwargs)\n            if isinstance(err.messages, dict):\n                errors.append(err.messages)\n            else:\n                errors.extend(typing.cast(list, err.messages))\n    if errors:\n        raise ValidationError(errors, **kwargs)\n    return value",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "3346f2bbf6c3_372",
+      "score": 0.5165727138519287,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`And.__call__(value)` runs a sequence of validators against the same input to enforce “all must pass” semantics: it invokes each validator with `value`, treats a returned `False` as a failure only for non-`Validator` callables (raising `ValidationError(self.error)`), and catches any `ValidationError` to aggregate failure details instead of stopping early. It merges each caught error’s `kwargs` into one dict (later keys can overwrite earlier ones) and collects messages by appending dict-shaped messages or extending with list-like messages; after all validators run, it raises a single `ValidationError(errors, **kwargs)` if any failures occurred, otherwise it returns the original `value` unchanged (validator return values are otherwise ignored).",
+      "signature": "And.__call__(self, value) -> typing.Any",
+      "package": "src.marshmallow.validate",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/validate.py",
+      "frequency": 12,
+      "source_code": "def __call__(self, value: typing.Any) -> typing.Any:\n        errors = []\n        kwargs = {}\n        for validator in self.validators:\n            try:\n                r = validator(value)\n                if not isinstance(validator, Validator) and r is False:\n                    raise ValidationError(self.error)\n            except ValidationError as err:\n                kwargs.update(err.kwargs)\n                if isinstance(err.messages, dict):\n                    errors.append(err.messages)\n                else:\n                    # FIXME : Get rid of cast\n                    errors.extend(typing.cast(list, err.messages))\n        if errors:\n            raise ValidationError(errors, **kwargs)\n        return value"
+    },
+    {
+      "api_id": "3346f2bbf6c3_132",
+      "score": 0.32190632820129395,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.valid_data` is an instance attribute that stores the subset of input data considered valid at the time a validation error is raised, allowing callers to inspect partially validated content alongside failure details. It takes a single value (`valid_data`) and assigns it directly with no transformation or checks, so accepted type/structure is unconstrained by this line and depends on upstream validation logic; the only side effect is setting object state (`self.valid_data`).",
+      "signature": "ValidationError.valid_data",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/exceptions.py",
+      "frequency": 5,
+      "source_code": "self.valid_data = valid_data"
+    },
+    {
+      "api_id": "3346f2bbf6c3_138",
+      "score": 0.3099067807197571,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldInstanceResolutionError` is a custom exception type used during schema/field resolution to signal invalid schema inputs: it should be raised when code expects something instantiable as a schema but receives a value that is neither a `Schema` class nor a `Schema` instance. It takes normal exception construction inputs (message/args), produces no return value, and its main side effect is interrupting control flow with an error that is both a `MarshmallowError` and a `TypeError`, allowing callers to catch it under either error hierarchy.",
+      "signature": "FieldInstanceResolutionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/exceptions.py",
+      "frequency": 3,
+      "source_code": "class FieldInstanceResolutionError(MarshmallowError, TypeError):\n    \"\"\"Raised when schema to instantiate is neither a Schema class nor an instance.\"\"\""
+    },
+    {
+      "api_id": "3346f2bbf6c3_126",
+      "score": 0.30929291248321533,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.store_error(messages, field_name=SCHEMA, index=None)` normalizes and merges new validation errors into `self.errors`: if the error is for a specific field (`field_name != SCHEMA`) or the provided `messages` is not a dict, it wraps the payload as `{field_name: messages}`; for schema-level errors (`field_name == SCHEMA`) with a dict payload, it keeps that dict at top level so multiple schema keys can merge directly. If `index` is provided, it further nests the error as `{index: ...}` (useful for list/item-scoped errors). It then updates state via `self.errors = merge_errors(self.errors, messages)`, so the method’s effect is in-place accumulation/merging of error structures rather than returning a value.",
+      "signature": "ErrorStore.store_error(self, messages, field_name = SCHEMA, index = None)",
+      "package": "src.marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/error_store.py",
+      "frequency": 3,
+      "source_code": "def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n            messages = {index: messages}\n        self.errors = merge_errors(self.errors, messages)"
+    },
+    {
+      "api_id": "3346f2bbf6c3_125",
+      "score": 0.2867307960987091,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.__init__` initializes a new error-tracking container for serialization workflows by creating an empty `errors` dictionary on the instance; it takes no inputs beyond `self`, returns no value, and its only side effect is setting up mutable state (`self.errors = {}`) where later serialization errors can be recorded, with no validation, defaults, or other constraints evident.",
+      "signature": "ErrorStore.__init__(self)",
+      "package": "src.marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/error_store.py",
+      "frequency": 4,
+      "source_code": "def __init__(self):\n        #: Dictionary of errors stored during serialization\n        self.errors = {}"
+    },
+    {
+      "api_id": "3346f2bbf6c3_358",
+      "score": 0.2739245891571045,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC._deserialize(self, value, attr, data, **kwargs)` is an abstract deserialization hook for a field type, intended to convert an input `value` into the field’s internal Python representation during loading; it takes the raw value plus field name/metadata (`attr`, `data`) and optional keyword arguments, and should return the deserialized value or raise an error on invalid input. In this base class it has no behavior and always raises `NotImplementedError`, so subclasses must override it to provide concrete conversion logic and any validation side effects.",
+      "signature": "FieldABC._deserialize(self, value, attr, data, **kwargs)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "def _deserialize(self, value, attr, data, **kwargs):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "3346f2bbf6c3_129",
+      "score": 0.25198325514793396,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.messages` stores the validation error payload as a message list-like value: if the provided `message` is a single string or bytes object, it is normalized into a one-element list (`[message]`); otherwise it is assigned as-is (typically an existing iterable/list of messages). Its purpose is to provide a consistent container for one or multiple validation messages, with no additional transformation, validation, or side effects beyond this assignment.",
+      "signature": "ValidationError.messages",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/exceptions.py",
+      "frequency": 8,
+      "source_code": "self.messages = [message] if isinstance(message, (str, bytes)) else message"
+    },
+    {
+      "api_id": "3346f2bbf6c3_134",
+      "score": 0.2366417646408081,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.__init__` constructs a validation exception object that captures structured error context for schema/field validation failures: it accepts a `message` (string/bytes, list, or dict), `field_name` (defaulting to `SCHEMA`), optional original `data`, optional partially accepted `valid_data`, and arbitrary extra keyword metadata. The initializer normalizes `message` into `self.messages` only when it is a string/bytes (wrapping it in a one-item list), otherwise preserving the provided list/dict as-is; it then stores `field_name`, `data`, `valid_data`, and `kwargs` on the instance, and finally calls the base exception constructor with the original `message` value, so the exception text remains tied to that raw input.",
+      "signature": "ValidationError.__init__(self, message, field_name = SCHEMA, data = None, valid_data = None, **kwargs)",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/exceptions.py",
+      "frequency": 46,
+      "source_code": "def __init__(\n        self,\n        message: typing.Union[str, typing.List, typing.Dict],\n        field_name: str = SCHEMA,\n        data: typing.Optional[\n            typing.Union[\n                typing.Mapping[str, typing.Any],\n                typing.Iterable[typing.Mapping[str, typing.Any]],\n            ]\n        ] = None,\n        valid_data: typing.Optional[\n            typing.Union[\n                typing.List[typing.Dict[str, typing.Any]],\n                typing.Dict[str, typing.Any],\n            ]\n        ] = None,\n        **kwargs\n    ):\n        self.messages = [message] if isinstance(message, (str, bytes)) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        super().__init__(message)"
+    },
+    {
+      "api_id": "3346f2bbf6c3_137",
+      "score": 0.23388409614562988,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`StringNotCollectionError` is a custom exception type used to signal a type-validation failure when code expects a collection (typically a list) of strings but receives a single string instead. It takes the standard exception constructor inputs (optional message/args) and produces no return value, with the side effect of interrupting normal flow when raised. By inheriting from both `MarshmallowError` and `TypeError`, it can be caught either as a Marshmallow validation error or as a Python type error, making it suitable for schema/serialization layers that enforce “list of strings” constraints.",
+      "signature": "StringNotCollectionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/exceptions.py",
+      "frequency": 2,
+      "source_code": "class StringNotCollectionError(MarshmallowError, TypeError):\n    \"\"\"Raised when a string is passed when a list of strings is expected.\"\"\""
+    },
+    {
+      "api_id": "3346f2bbf6c3_574",
+      "score": 0.14121074974536896,
+      "matched_api_need": "def __call__(self, value: typing.Any) -> typing.Any\n\\\"\\\"\\\"Execute a series of validators on the given value and handle any resulting errors.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute the validator on the given value and handle any validation errors.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value to validate.\\n\\n\\nRaises:\\n    ValidationError\\n        If any validation errors occur during the validation process.\\n\\n\\nReturns:\\n    typing.Any\\n        The validated value.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a Schema instance from a Schema class or instance.\n\n:param type|Schema cls_or_instance: Marshmallow Schema class or instance.",
+      "signature": "def resolve_field_instance(cls_or_instance)",
+      "package": "src.marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.11/src/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "def resolve_field_instance(cls_or_instance):\n    \"\"\"Return a Schema instance from a Schema class or instance.\n\n    :param type|Schema cls_or_instance: Marshmallow Schema class or instance.\n    \"\"\"\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance"
+    }
+  ]
+}

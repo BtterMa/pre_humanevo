@@ -1,0 +1,82 @@
+--- reference
++++ generated
+@@ -1,50 +1,43 @@
+ def ddm_irref(a):
+-    """a  <--  rref(a)"""
+-    # a is (m x n)
++    """Transforms a matrix into reduced row-echelon form (rref)."""
+     m = len(a)
+-    if not m:
++    if m == 0:
+         return []
+     n = len(a[0])
+-
+-    i = 0
+     pivots = []
++    i = 0  # current row
+ 
+     for j in range(n):
+-        # pivot
+-        aij = a[i][j]
++        if i >= m:
++            break
+ 
+-        # zero-pivot
+-        if not aij:
+-            for ip in range(i+1, m):
+-                aij = a[ip][j]
+-                # row-swap
+-                if aij:
+-                    a[i], a[ip] = a[ip], a[i]
+-                    break
+-            else:
+-                # next column
++        # Find pivot row at or below row i in column j
++        pivot_row = None
++        for r in range(i, m):
++            if a[r][j] != 0:
++                pivot_row = r
++                break
++        if pivot_row is None:
++            continue
++
++        # Swap pivot row into place
++        if pivot_row != i:
++            a[i], a[pivot_row] = a[pivot_row], a[i]
++
++        # Normalize pivot row
++        pivot_val = a[i][j]
++        if pivot_val != 1:
++            a[i] = [x / pivot_val for x in a[i]]
++
++        # Eliminate this column in all other rows
++        for r in range(m):
++            if r == i:
+                 continue
++            factor = a[r][j]
++            if factor != 0:
++                a[r] = [a[r][c] - factor * a[i][c] for c in range(n)]
+ 
+-        # normalise row
+-        ai = a[i]
+-        for l in range(j, n):
+-            ai[l] /= aij # ai[j] = one
+-
+-        # eliminate above and below to the right
+-        for k, ak in enumerate(a):
+-            if k == i or not ak[j]:
+-                continue
+-            akj = ak[j]
+-            ak[j] -= akj # ak[j] = zero
+-            for l in range(j+1, n):
+-                ak[l] -= akj * ai[l]
+-
+-        # next row
+         pivots.append(j)
+         i += 1
+ 
+-        # no more rows?
+-        if i >= m:
+-            break
+-
+     return pivots

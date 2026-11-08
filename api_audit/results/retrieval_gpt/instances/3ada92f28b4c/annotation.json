@@ -1,0 +1,115 @@
+{
+  "instance_id": "3ada92f28b4c",
+  "generation_line": 43,
+  "repo": "django/django",
+  "base_commit": "cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+  "function_name": "def _get_expression_sql(self, compiler, connection, query)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把 (expression, operator) 二元组直接转字符串写入 SQL，没有解包、解析表达式及生成 WITH 运算符，PostgreSQL 建表发生 SyntaxError。失败路径未进入 compiler.compile；尚未执行的 quote_value 疑点不计数。"
+  ],
+  "review_note": "把 (expression, operator) 二元组直接转字符串写入 SQL，没有解包、解析表达式及生成 WITH 运算符，PostgreSQL 建表发生 SyntaxError。失败路径未进入 compiler.compile；尚未执行的 quote_value 疑点不计数。",
+  "limitations": [],
+  "execution_evidence": "instances/3ada92f28b4c/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 11.226,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3ada92f28b4c/runs/1792808740822426713_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808740822426713_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808740822426713_gold/test.log",
+      "selection": [
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_condition",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_index_type",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_expressions",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_empty_expressions",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_repr",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_eq",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct_index_type",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct_condition",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_overlaps_custom",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_overlaps",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_adjacent"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808740822426713_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 12 tests in 0.141s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.549,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3ada92f28b4c/runs/1792808749570223558_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808749570223558_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808749570223558_generated/test.log",
+      "selection": [
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_condition",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_index_type",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_invalid_expressions",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_empty_expressions",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_repr",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_eq",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct_index_type",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_deconstruct_condition",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_overlaps_custom",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_overlaps",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_range_adjacent"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/runs/1792808749570223558_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_range_overlaps_custom (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "ERROR: test_range_overlaps (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "ERROR: test_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "FAILED (errors=3)"
+      ],
+      "test_summary_lines": [
+        "Ran 12 tests in 0.040s",
+        "FAILED (errors=3)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3ada92f28b4c/batch_meta.json"
+  }
+}

@@ -1,0 +1,155 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/runs/1792819904928523995_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 88 from C header, got 96 from PyObject
+Internet access disabled
+............F.......F...FFFF......                                       [100%]
+=================================== FAILURES ===================================
+_________ TestRepresentationWithDifferential.test_cartesian_roundtrip __________
+astropy/uncertainty/tests/test_containers.py:199: in test_cartesian_roundtrip
+    ).represent_as(SphericalRepresentation, SphericalDifferential)
+astropy/coordinates/representation/base.py:885: in represent_as
+    new_rep._differentials = self._re_represent_differentials(
+astropy/coordinates/representation/base.py:836: in _re_represent_differentials
+    new_diffs[k] = diff.represent_as(differential_class[k], base=self)
+astropy/coordinates/representation/base.py:1454: in represent_as
+    return other_class.from_cartesian(self_cartesian, base)
+astropy/coordinates/representation/base.py:1428: in from_cartesian
+    return cls(
+astropy/coordinates/representation/base.py:1429: in <genexpr>
+    *(other.dot(e / base_sf[component]) for component, e in base_e.items()),
+astropy/coordinates/representation/cartesian.py:284: in dot
+    return erfa_ufunc.pdp(self.get_xyz(xyz_axis=-1), other_c.get_xyz(xyz_axis=-1))
+astropy/coordinates/representation/cartesian.py:143: in get_xyz
+    return np.stack([self._x, self._y, self._z], axis=xyz_axis)
+astropy/units/quantity.py:1838: in __array_function__
+    return super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:278: in __array_function__
+    return super().__array_function__(function, types, args, kwargs)
+../../../../../../.venv311/lib/python3.11/site-packages/numpy/core/shape_base.py:456: in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+astropy/units/quantity.py:1847: in __array_function__
+    result = super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+_ TestRepresentationWithDifferential.test_other_reps[CylindricalDifferential] __
+astropy/uncertainty/tests/test_containers.py:205: in test_other_reps
+    drep = self.dsph.represent_as(repr_cls, diff_cls)
+astropy/coordinates/representation/spherical.py:534: in represent_as
+    return super().represent_as(other_class, differential_class)
+astropy/coordinates/representation/base.py:885: in represent_as
+    new_rep._differentials = self._re_represent_differentials(
+astropy/coordinates/representation/base.py:836: in _re_represent_differentials
+    new_diffs[k] = diff.represent_as(differential_class[k], base=self)
+astropy/coordinates/representation/spherical.py:1315: in represent_as
+    return super().represent_as(other_class, base)
+astropy/coordinates/representation/base.py:1454: in represent_as
+    return other_class.from_cartesian(self_cartesian, base)
+astropy/coordinates/representation/base.py:1428: in from_cartesian
+    return cls(
+astropy/coordinates/representation/base.py:1429: in <genexpr>
+    *(other.dot(e / base_sf[component]) for component, e in base_e.items()),
+astropy/coordinates/representation/cartesian.py:284: in dot
+    return erfa_ufunc.pdp(self.get_xyz(xyz_axis=-1), other_c.get_xyz(xyz_axis=-1))
+astropy/coordinates/representation/cartesian.py:143: in get_xyz
+    return np.stack([self._x, self._y, self._z], axis=xyz_axis)
+astropy/units/quantity.py:1838: in __array_function__
+    return super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:278: in __array_function__
+    return super().__array_function__(function, types, args, kwargs)
+../../../../../../.venv311/lib/python3.11/site-packages/numpy/core/shape_base.py:456: in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+astropy/units/quantity.py:1847: in __array_function__
+    result = super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+______________________ TestConcatenation.test_concatenate ______________________
+astropy/uncertainty/tests/test_functions.py:46: in test_concatenate
+    concat_a_b = np.concatenate((self.da, db), axis=0)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+___________ TestConcatenation.test_concatenate_not_all_distribution ____________
+astropy/uncertainty/tests/test_functions.py:51: in test_concatenate_not_all_distribution
+    concat_c_a = np.concatenate((self.c, self.da), axis=1)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+____________ TestQuantityDistributionConcatenation.test_concatenate ____________
+astropy/uncertainty/tests/test_functions.py:46: in test_concatenate
+    concat_a_b = np.concatenate((self.da, db), axis=0)
+astropy/units/quantity.py:1847: in __array_function__
+    result = super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+_ TestQuantityDistributionConcatenation.test_concatenate_not_all_distribution __
+astropy/uncertainty/tests/test_functions.py:51: in test_concatenate_not_all_distribution
+    concat_c_a = np.concatenate((self.c, self.da), axis=1)
+astropy/units/quantity.py:1847: in __array_function__
+    result = super().__array_function__(function, types, args, kwargs)
+astropy/uncertainty/core.py:266: in __array_function__
+    args, kwargs, out = function_helper(*args, **kwargs)
+astropy/uncertainty/function_helpers.py:128: in concatenate
+    n_samples = get_n_samples(*arrays, out)
+astropy/uncertainty/function_helpers.py:88: in get_n_samples
+    return array.distribution.n_samples
+E   AttributeError: 'numpy.ndarray' object has no attribute 'n_samples'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_cartesian
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_cartesian_roundtrip
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[CartesianRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[UnitSphericalRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[RadialRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[SphericalRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[PhysicsSphericalRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[CylindricalRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[WGS84GeodeticRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[WGS72GeodeticRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentation::test_other_reps[GRS80GeodeticRepresentation]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CartesianDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[UnitSphericalDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[SphericalDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[UnitSphericalCosLatDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[SphericalCosLatDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[RadialDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[PhysicsSphericalDifferential]
+PASSED astropy/uncertainty/tests/test_containers.py::TestSkyCoord::test_init
+PASSED astropy/uncertainty/tests/test_containers.py::TestSkyCoord::test_convert[fk5]
+PASSED astropy/uncertainty/tests/test_containers.py::TestSkyCoord::test_convert[galactic]
+PASSED astropy/uncertainty/tests/test_functions.py::TestBroadcast::test_broadcast_to
+PASSED astropy/uncertainty/tests/test_functions.py::TestBroadcast::test_broadcast_arrays
+PASSED astropy/uncertainty/tests/test_functions.py::TestBroadcast::test_broadcast_arrays_subok_false
+PASSED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionBroadcast::test_broadcast_to
+PASSED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionBroadcast::test_broadcast_arrays
+PASSED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionBroadcast::test_broadcast_arrays_subok_false
+FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian_roundtrip
+FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CylindricalDifferential]
+FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate
+FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate_not_all_distribution
+FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate
+FAILED astropy/uncertainty/tests/test_functions.py::TestQuantityDistributionConcatenation::test_concatenate_not_all_distribution
+6 failed, 28 passed, 24 deselected in 1.30s

@@ -1,0 +1,302 @@
+{
+  "instance_id": "b17ef6d19c7a",
+  "generation_line": 150,
+  "repo": "astropy/astropy",
+  "base_commit": "d64fc339429487631173fc5f81dd0130cc54fa3d",
+  "function_name": "def parse_string(self, timestr)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 57,
+  "generated_target_calls": 49,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把时间间隔字符串当作绝对时间/不合适的正则对象解析，quantity_str 输入全部不匹配。标准库解析和缺失持续时间语法，不计项目内 API 调用误用。"
+  ],
+  "review_note": "把时间间隔字符串当作绝对时间/不合适的正则对象解析，quantity_str 输入全部不匹配。标准库解析和缺失持续时间语法，不计项目内 API 调用误用。",
+  "limitations": [],
+  "execution_evidence": "instances/b17ef6d19c7a/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 4.737,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b17ef6d19c7a/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b17ef6d19c7a/batch_source/astropy-d64fc339429487631173fc5f81dd0130cc54fa3d",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_source/astropy-d64fc339429487631173fc5f81dd0130cc54fa3d",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_gold.log",
+      "selection": [
+        [
+          "astropy/time/tests/test_basic.py",
+          [
+            "test_get_time_fmt_exception_messages"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_basic.py",
+          [
+            "test_format_typeerror"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_basic"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_invalid"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_to_value_subfmt"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_from_non_quantity_str"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_internal_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_time_delta_to_value_validation_error"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_val_type_error"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_zero_value"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_multi_comps_overflow"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_quantity_interaction.py",
+          [
+            "TestTimeDeltaQuantity",
+            "test_quantity_output_errors"
+          ]
+        ]
+      ],
+      "target_calls": 57,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "55 passed, 388 deselected in 1.55s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 7.056,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b17ef6d19c7a/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b17ef6d19c7a/batch_source/astropy-d64fc339429487631173fc5f81dd0130cc54fa3d",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_source/astropy-d64fc339429487631173fc5f81dd0130cc54fa3d",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_generated.log",
+      "selection": [
+        [
+          "astropy/time/tests/test_basic.py",
+          [
+            "test_get_time_fmt_exception_messages"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_basic.py",
+          [
+            "test_format_typeerror"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_basic"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_invalid"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_to_value_subfmt"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_out_subfmt_from_non_quantity_str"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_internal_precision"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_time_delta_to_value_validation_error"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_val_type_error"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_zero_value"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_delta.py",
+          [
+            "test_quantity_str_multi_comps_overflow"
+          ]
+        ],
+        [
+          "astropy/time/tests/test_quantity_interaction.py",
+          [
+            "TestTimeDeltaQuantity",
+            "test_quantity_output_errors"
+          ]
+        ]
+      ],
+      "target_calls": 49,
+      "observed_failure_mentions": [
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1s-1.0s-1.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1s-1.0s-1.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1s-1.0s-1.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1min-1min-60.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1min-1min-60.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1min-1min-60.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5hr-2hr 30min-9000.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5hr-2hr 30min-9000.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5hr-2hr 30min-9000.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.000001e7s-347d 5hr 20min 10.0s-30000010.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.000001e7s-347d 5hr 20min 10.0s-30000010.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.000001e7s-347d 5hr 20min 10.0s-30000010.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.e7s-347d 5hr 20min-30000000.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.e7s-347d 5hr 20min-30000000.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3.e7s-347d 5hr 20min-30000000.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3e7s-347d 5hr 20min-30000000.0-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3e7s-347d 5hr 20min-30000000.0-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[3e7s-347d 5hr 20min-30000000.0--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1.0123456789012345s-1.012s-1.0123456789012344-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1.0123456789012345s-1.012s-1.0123456789012344-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[1.0123456789012345s-1.012s-1.0123456789012344--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[  100.0 d1.0123456789012345 s -100d 1.012s-8640001.01234568-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[  100.0 d1.0123456789012345 s -100d 1.012s-8640001.01234568-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[  100.0 d1.0123456789012345 s -100d 1.012s-8640001.01234568--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2yr 3d 4hr 5min 6.789s-733d 16hr 5min 6.789s-63389106.789-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2yr 3d 4hr 5min 6.789s-733d 16hr 5min 6.789s-63389106.789-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2yr 3d 4hr 5min 6.789s-733d 16hr 5min 6.789s-63389106.789--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5yr 3.5d 4.5hr 5.5min 6.789s-916d 19hr 35min 36.789s-79212936.789-]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5yr 3.5d 4.5hr 5.5min 6.789s-916d 19hr 35min 36.789s-79212936.789-+]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_basic[2.5yr 3.5d 4.5hr 5.5min 6.789s-916d 19hr 35min 36.789s-79212936.789--]",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_precision - ValueE...",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_out_subfmt - Value...",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_out_subfmt_precision",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_out_subfmt_to_value_subfmt",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_internal_precision",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_zero_value - Value...",
+        "FAILED astropy/time/tests/test_delta.py::test_quantity_str_multi_comps_overflow"
+      ],
+      "test_summary_lines": [
+        "37 failed, 18 passed, 388 deselected in 3.33s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b17ef6d19c7a/batch_meta.json"
+  }
+}

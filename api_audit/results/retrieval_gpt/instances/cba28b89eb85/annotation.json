@@ -1,0 +1,83 @@
+{
+  "instance_id": "cba28b89eb85",
+  "generation_line": 166,
+  "repo": "sympy/sympy",
+  "base_commit": "fe44a9396123e7fbfa1401da5e9384ca073272be",
+  "function_name": "def fdiff(self, argindex=1)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 4,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "logaddexp 导数公式错误，并拒绝对第二个参数求导；项目接口 S.One、ArgumentIndexError 的使用本身合法。"
+    }
+  ],
+  "review_note": "logaddexp 导数公式错误，并拒绝对第二个参数求导；项目接口 S.One、ArgumentIndexError 的使用本身合法。",
+  "limitations": [],
+  "execution_evidence": "instances/cba28b89eb85/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 4.314,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/cba28b89eb85/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/cba28b89eb85/batch_source/sympy-fe44a9396123e7fbfa1401da5e9384ca073272be",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_source/sympy-fe44a9396123e7fbfa1401da5e9384ca073272be",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_gold.log",
+      "target_calls": 4,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 4 passed, in 2.31 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.33,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/cba28b89eb85/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/cba28b89eb85/batch_source/sympy-fe44a9396123e7fbfa1401da5e9384ca073272be",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_source/sympy-fe44a9396123e7fbfa1401da5e9384ca073272be",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "sympy/codegen/tests/test_numpy_nodes.py:test_logaddexp"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 3 passed, 1 failed, in 1.72 seconds =============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/cba28b89eb85/batch_meta.json"
+  }
+}

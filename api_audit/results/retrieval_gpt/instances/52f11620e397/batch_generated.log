@@ -1,0 +1,79 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        75674278
+hash randomization: off
+
+sympy/physics/mechanics/tests/test_body.py[3] 
+test_custom_rigid_body ok
+test_particle_body ok
+test_particle_body_add_force ok                                             [OK]
+
+sympy/physics/mechanics/tests/test_jointsmethod.py[6] 
+test_jointsmethod ok
+test_jointmethod_duplicate_coordinates_speeds ok
+test_complete_simple_double_pendulum E
+test_two_dof_joints E
+test_simple_pedulum ok
+test_chaos_pendulum ok                                                    [FAIL]
+
+sympy/physics/mechanics/tests/test_kane.py[1] 
+test_one_dof ok                                                             [OK]
+
+
+________________________________________________________________________________
+ sympy/physics/mechanics/tests/test_jointsmethod.py:test_complete_simple_double_pendulum 
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/tests/test_jointsmethod.py", line 67, in test_complete_simple_double_pendulum
+    method.form_eoms()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/jointsmethod.py", line 296, in form_eoms
+    soln = self.method._form_eoms()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 564, in _form_eoms
+    fr, frstar = self.kanes_equations(self.bodylist, self.forcelist)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 544, in kanes_equations
+    frstar = self._form_frstar(bodies)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 353, in _form_frstar
+    I = zero_uaux(body.central_inertia)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 348, in <lambda>
+    zero_uaux = lambda expr: msubs(expr, uaux_zero)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 616, in msubs
+    return func(expr, sub_dict)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 612, in <lambda>
+    func = lambda expr, sub_dict: _crawl(expr, _sub_func, sub_dict)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 621, in _crawl
+    val = func(expr, *args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 632, in _sub_func
+    elif not expr.args or expr.is_Derivative:
+AttributeError: 'NoneType' object has no attribute 'args'
+________________________________________________________________________________
+____ sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/tests/test_jointsmethod.py", line 90, in test_two_dof_joints
+    method.form_eoms()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/jointsmethod.py", line 296, in form_eoms
+    soln = self.method._form_eoms()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 564, in _form_eoms
+    fr, frstar = self.kanes_equations(self.bodylist, self.forcelist)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 544, in kanes_equations
+    frstar = self._form_frstar(bodies)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 353, in _form_frstar
+    I = zero_uaux(body.central_inertia)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/kane.py", line 348, in <lambda>
+    zero_uaux = lambda expr: msubs(expr, uaux_zero)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 616, in msubs
+    return func(expr, sub_dict)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 612, in <lambda>
+    func = lambda expr, sub_dict: _crawl(expr, _sub_func, sub_dict)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 621, in _crawl
+    val = func(expr, *args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db/sympy/physics/mechanics/functions.py", line 632, in _sub_func
+    elif not expr.args or expr.is_Derivative:
+AttributeError: 'NoneType' object has no attribute 'args'
+
+=========== tests finished: 8 passed, 2 exceptions, in 3.42 seconds ============
+DO *NOT* COMMIT!

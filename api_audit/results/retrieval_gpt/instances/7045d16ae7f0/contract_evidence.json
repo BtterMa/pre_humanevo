@@ -1,0 +1,20 @@
+{
+  "base_commit": "319769964c4f3fa3839b90f5764709736717e2cd",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "infinitesimals",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7045d16ae7f0/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/lie_group.py",
+          "relative_path": "sympy/solvers/ode/lie_group.py",
+          "line": 163,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def infinitesimals(eq, func=None, order=None, hint='default', match=None):\n    r\"\"\"\n    The infinitesimal functions of an ordinary differential equation, `\\xi(x,y)`\n    and `\\eta(x,y)`, are the infinitesimals of the Lie group of point transformations\n    for which the differential equation is invariant. So, the ODE `y'=f(x,y)`\n    would admit a Lie group `x^*=X(x,y;\\varepsilon)=x+\\varepsilon\\xi(x,y)`,\n    `y^*=Y(x,y;\\varepsilon)=y+\\varepsilon\\eta(x,y)` such that `(y^*)'=f(x^*, y^*)`.\n    A change of coordinates, to `r(x,y)` and `s(x,y)`, can be performed so this Lie group\n    becomes the translation group, `r^*=r` and `s^*=s+\\varepsilon`.\n    They are tangents to the coordinate curves of the new system.\n\n    Consider the transformation `(x, y) \\to (X, Y)` such that the\n    differential equation remains invariant. `\\xi` and `\\eta` are the tangents to\n    the transformed coordinates `X` and `Y`, at `\\varepsilon=0`.\n\n    .. math:: \\left(\\frac{\\partial X(x,y;\\varepsilon)}{\\partial\\varepsilon\n                }\\right)|_{\\varepsilon=0} = \\xi,\n              \\left(\\frac{\\partial Y(x,y;\\varepsilon)}{\\partial\\varepsilon\n                }\\right)|_{\\varepsilon=0} = \\eta,\n\n    The infinitesimals can be found by solving the following PDE:\n\n        >>> from sympy import Function, Eq, pprint\n        >>> from sympy.abc import x, y\n        >>> xi, eta, h = map(Function, ['xi', 'eta', 'h'])\n        >>> h = h(x, y)  # dy/dx = h\n        >>> eta = eta(x, y)\n        >>> xi = xi(x, y)\n        >>> genform = Eq(eta.diff(x) + (eta.diff(y) - xi.diff(x))*h\n        ... - (xi.diff(y))*h**2 - xi*(h.diff(x)) - eta*(h.diff(y)), 0)\n        >>> pprint(genform)\n        /d               d           \\                     d              2       d\n        |--(eta(x, y)) - --(xi(x, y))|*h(x, y) - eta(x, y)*--(h(x, y)) - h (x, y)*--(x\n        \\dy              dx          /                     dy                     dy\n        <BLANKLINE>\n                            d             d\n        i(x, y)) - xi(x, y)*--(h(x, y)) + --(eta(x, y)) = 0\n                            dx            dx\n\n    Solving the above mentioned PDE is not trivial, and can be solved only by\n    making intelligent assumptions for `\\xi` and `\\eta` (heuristics). Once an\n    infinitesimal is found, the attempt to find more heuristics stops. This is done to\n    optimise the speed of solving the differential equation. If a list of all the\n    infinitesimals is needed, ``hint`` should be flagged as ``all``, which gives\n    the complete list of infinitesimals. If the infinitesimals for a particular"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "44c8031cb036",
+  "code": "async def get_response_async(self, request):\n    try:\n        response = await self.serve_async(request)\n    except Http404 as exc:\n        response = await self.get_response_for_exception_async(request, exc)\n    return response",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "44c8031cb036_7695",
+      "score": 0.3696877956390381,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Http404` is a custom exception type used to signal that a requested HTTP resource was not found (404 condition). It takes the same optional constructor inputs as a normal Python `Exception` (e.g., an error message), returns no value, and is intended to be raised and caught as control flow for not-found handling in web request logic. It has no additional methods, fields, or side effects beyond standard exception behavior.",
+      "signature": "Http404 pass",
+      "package": "django.http.response",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/http/response.py",
+      "frequency": 35,
+      "source_code": "class Http404(Exception):\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_1785",
+      "score": 0.34298837184906006,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ViewDoesNotExist` is a custom exception class used to signal that a requested view could not be found. It takes no special inputs, returns no value, and has no side effects beyond raising an exception; callers should catch it when view lookup or resolution fails.",
+      "signature": "ViewDoesNotExist pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "class ViewDoesNotExist(Exception):\n    \"\"\"The requested view does not exist\"\"\"\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_8387",
+      "score": 0.31462937593460083,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotRelationField` is a custom exception type used to signal that a given field is not a relation field in contexts where relation semantics are required. It takes the standard `Exception` inputs (typically an optional message) and produces no return value, serving only as an error signal when raised; it has no custom methods, state, or side effects beyond normal exception behavior.",
+      "signature": "NotRelationField pass",
+      "package": "django.contrib.admin.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/contrib/admin/utils.py",
+      "frequency": 2,
+      "source_code": "class NotRelationField(Exception):\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_197",
+      "score": 0.3040499687194824,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TemplateSyntaxError` is a custom exception type (subclass of `Exception`) used to signal syntax-related problems encountered while parsing or rendering templates. It has no custom methods or fields, so it behaves like a standard Python exception and can be raised with an error message and caught specifically to distinguish template syntax failures from other runtime errors.",
+      "signature": "TemplateSyntaxError pass",
+      "package": "django.template.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/template/exceptions.py",
+      "frequency": 11,
+      "source_code": "class TemplateSyntaxError(Exception):\n    \"\"\"\n    The exception used for syntax errors during parsing or rendering.\n    \"\"\"\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_1783",
+      "score": 0.3023741841316223,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RequestAborted` is a custom exception type used to signal that an in-progress request did not finish because the client closed it early or it timed out. It has no custom fields or methods, takes the standard `Exception` constructor inputs, and produces no side effects beyond normal exception raising/propagation; callers should catch it when they need to handle aborted or timeout-terminated requests distinctly from other failures.",
+      "signature": "RequestAborted pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "class RequestAborted(Exception):\n    \"\"\"The request was closed before it was completed, or timed out.\"\"\"\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_2006",
+      "score": 0.2912576198577881,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ASGIHandler.__init__` constructs a new ASGI request handler by first running the parent class initializer and then eagerly building the middleware stack via `load_middleware(is_async=True)`. It takes no explicit arguments beyond `self`, returns no value, and its main side effect is preparing the handler’s internal middleware configuration for asynchronous (ASGI) request processing, so middleware is ready immediately after instantiation.",
+      "signature": "ASGIHandler.__init__(self)",
+      "package": "django.core.handlers.asgi",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/core/handlers/asgi.py",
+      "frequency": 2,
+      "source_code": "def __init__(self):\n        super().__init__()\n        self.load_middleware(is_async=True)"
+    },
+    {
+      "api_id": "44c8031cb036_158",
+      "score": 0.27514487504959106,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a template-based HTTP response for a specific request by calling the parent template response constructor with the given template, optional context, content type, status, charset, and template engine alias, then storing the provided request on the instance as a private attribute. It primarily serves to bind a rendered template response to the originating request; it returns no value and has no other visible side effects beyond setting internal state.",
+      "signature": "TemplateResponse.__init__(self, request, template, context = None, content_type = None, status = None, charset = None, using = None)",
+      "package": "django.template.response",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/template/response.py",
+      "frequency": 12,
+      "source_code": "def __init__(self, request, template, context=None, content_type=None,\n                 status=None, charset=None, using=None):\n        super().__init__(template, context, content_type, status, charset, using)\n        self._request = request"
+    },
+    {
+      "api_id": "44c8031cb036_1599",
+      "score": 0.27405133843421936,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a list of template names to be used for the request. Must return\na list. May not be called if render_to_response() is overridden.",
+      "signature": "TemplateResponseMixin.get_template_names(self)",
+      "package": "django.views.generic.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/views/generic/base.py",
+      "frequency": 2,
+      "source_code": "def get_template_names(self):\n        \"\"\"\n        Return a list of template names to be used for the request. Must return\n        a list. May not be called if render_to_response() is overridden.\n        \"\"\"\n        if self.template_name is None:\n            raise ImproperlyConfigured(\n                \"TemplateResponseMixin requires either a definition of \"\n                \"'template_name' or an implementation of 'get_template_names()'\")\n        else:\n            return [self.template_name]"
+    },
+    {
+      "api_id": "44c8031cb036_1772",
+      "score": 0.26931363344192505,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldDoesNotExist` is a custom exception type used to signal that code attempted to access or reference a model field that is not defined. It has no custom methods or state beyond standard `Exception` behavior, takes the usual exception message/args as optional input when raised, and its main effect is to provide a specific, semantically meaningful error class that callers can catch to handle missing-field conditions separately from other errors.",
+      "signature": "FieldDoesNotExist pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/core/exceptions.py",
+      "frequency": 31,
+      "source_code": "class FieldDoesNotExist(Exception):\n    \"\"\"The requested model field does not exist\"\"\"\n    pass"
+    },
+    {
+      "api_id": "44c8031cb036_2267",
+      "score": 0.2655940353870392,
+      "matched_api_need": "async def get_response_async(self, request)\n\\\"\\\"\\\"Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the response asynchronously.\\nAttempts to serve the request asynchronously. If the request raises an\\nHttp404 exception, asynchronously generates a response for the exception.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request object.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    HttpResponse\\n        The HTTP response object.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CommandError.__init__` initializes a command-related exception while attaching an explicit process exit/status code: it accepts arbitrary positional and keyword arguments for the base exception plus an optional `returncode` keyword (default `1`), stores that value on `self.returncode`, and then delegates all remaining args/kwargs to `Exception` (or its parent class) initialization; its main side effect is enriching the exception instance with a standardized numeric return code, and callers must pass `returncode` as a keyword argument.",
+      "signature": "CommandError.__init__(self, *args, **kwargs)",
+      "package": "django.core.management.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/core/management/base.py",
+      "frequency": 22,
+      "source_code": "def __init__(self, *args, returncode=1, **kwargs):\n        self.returncode = returncode\n        super().__init__(*args, **kwargs)"
+    }
+  ]
+}

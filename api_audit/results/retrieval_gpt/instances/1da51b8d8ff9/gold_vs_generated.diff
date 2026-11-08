@@ -1,0 +1,93 @@
+--- reference
++++ generated
+@@ -1,50 +1,50 @@
+ def process_request(self, request):
+-    """
+-    Validate request integrity, extract and return request parameters.
++    from django.contrib.admin.exceptions import DisallowedModelAdminToField
++    from django.core.exceptions import FieldDoesNotExist, PermissionDenied
++    from django.http import Http404
+ 
+-    Since the subsequent view permission check requires the target model
+-    admin, which is determined here, raise PermissionDenied if the
+-    requested app, model or field are malformed.
++    term = request.GET.get("term", "")
++    app_label = request.GET.get("app_label")
++    model_name = request.GET.get("model_name")
++    field_name = request.GET.get("field_name")
++    to_field_name = request.GET.get("to_field")
+ 
+-    Raise Http404 if the target model admin is not configured properly with
+-    search_fields.
+-    """
+-    term = request.GET.get('term', '')
++    if not app_label or not model_name or not field_name:
++        raise PermissionDenied
++
+     try:
+-        app_label = request.GET['app_label']
+-        model_name = request.GET['model_name']
+-        field_name = request.GET['field_name']
+-    except KeyError as e:
+-        raise PermissionDenied from e
+-
+-    # Retrieve objects from parameters.
+-    try:
+-        source_model = apps.get_model(app_label, model_name)
+-    except LookupError as e:
+-        raise PermissionDenied from e
++        source_model = self.admin_site.get_model_admin_model(app_label, model_name)
++    except Exception:
++        source_model = None
++    if source_model is None:
++        raise PermissionDenied
+ 
+     try:
+         source_field = source_model._meta.get_field(field_name)
+-    except FieldDoesNotExist as e:
+-        raise PermissionDenied from e
+-    try:
+-        remote_model = source_field.remote_field.model
+-    except AttributeError as e:
+-        raise PermissionDenied from e
+-    try:
+-        model_admin = self.admin_site._registry[remote_model]
+-    except KeyError as e:
+-        raise PermissionDenied from e
+-
+-    # Validate suitability of objects.
+-    if not model_admin.get_search_fields(request):
+-        raise Http404(
+-            '%s must have search_fields for the autocomplete_view.' %
+-            type(model_admin).__qualname__
+-        )
+-
+-    to_field_name = getattr(source_field.remote_field, 'field_name', model_admin.model._meta.pk.name)
+-    if not model_admin.to_field_allowed(request, to_field_name):
++    except FieldDoesNotExist:
+         raise PermissionDenied
+ 
++    if to_field_name:
++        try:
++            target_field = source_model._meta.get_field(to_field_name)
++        except FieldDoesNotExist:
++            raise PermissionDenied
++        if not target_field.remote_field or target_field.remote_field.model is None:
++            raise PermissionDenied
++        if to_field_name != source_field.name:
++            raise DisallowedModelAdminToField
++    else:
++        to_field_name = source_field.name
++
++    target_model = getattr(source_field.remote_field, "model", None)
++    if target_model is None:
++        raise PermissionDenied
++
++    model_admin = self.admin_site._registry.get(target_model)
++    if model_admin is None:
++        raise PermissionDenied
++
++    if not getattr(model_admin, "search_fields", None):
++        raise Http404("No search_fields configured.")
++
+     return term, model_admin, source_field, to_field_name

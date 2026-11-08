@@ -1,0 +1,21 @@
+--- reference
++++ generated
+@@ -1,15 +1,6 @@
+ def check_database_version_supported(self):
+-    """
+-    Raise an error if the database version isn't supported by this
+-    version of Django.
+-    """
+-    if (
+-        self.features.minimum_database_version is not None
+-        and self.get_database_version() < self.features.minimum_database_version
+-    ):
+-        db_version = ".".join(map(str, self.get_database_version()))
+-        min_db_version = ".".join(map(str, self.features.minimum_database_version))
++    """Raise an error if the database version isn't supported by this version of Django."""
++    if Database.sqlite_version_info < (3, 9, 0):
+         raise NotSupportedError(
+-            f"{self.display_name} {min_db_version} or later is required "
+-            f"(found {db_version})."
++            "SQLite 3.9.0 or later is required (found %s)." % Database.sqlite_version
+         )

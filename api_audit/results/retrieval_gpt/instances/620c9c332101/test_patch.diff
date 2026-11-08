@@ -1,0 +1,94 @@
+diff --git a/sympy/matrices/expressions/tests/test_blockmatrix.py b/sympy/matrices/expressions/tests/test_blockmatrix.py
+--- a/sympy/matrices/expressions/tests/test_blockmatrix.py
++++ b/sympy/matrices/expressions/tests/test_blockmatrix.py
+@@ -172,6 +172,7 @@ def test_BlockDiagMatrix():
+     assert all(X.blocks[i, j].is_ZeroMatrix if i != j else X.blocks[i, j] in [A, B, C]
+             for i in range(3) for j in range(3))
+     assert X.__class__(*X.args) == X
++    assert X.get_diag_blocks() == (A, B, C)
+ 
+     assert isinstance(block_collapse(X.I * X), Identity)
+ 
+diff --git a/sympy/matrices/tests/test_commonmatrix.py b/sympy/matrices/tests/test_commonmatrix.py
+--- a/sympy/matrices/tests/test_commonmatrix.py
++++ b/sympy/matrices/tests/test_commonmatrix.py
+@@ -13,7 +13,9 @@
+     MatrixOperations, MatrixArithmetic, MatrixSpecial)
+ from sympy.matrices.matrices import MatrixCalculus
+ from sympy.matrices import (Matrix, diag, eye,
+-    matrix_multiply_elementwise, ones, zeros, SparseMatrix, banded)
++    matrix_multiply_elementwise, ones, zeros, SparseMatrix, banded,
++    MutableDenseMatrix, MutableSparseMatrix, ImmutableDenseMatrix,
++    ImmutableSparseMatrix)
+ from sympy.utilities.iterables import flatten
+ from sympy.testing.pytest import raises, XFAIL, warns_deprecated_sympy
+ 
+@@ -104,6 +106,16 @@ def test_vec():
+         assert m_vec[i] == i + 1
+ 
+ 
++def test_todok():
++    a, b, c, d = symbols('a:d')
++    m1 = MutableDenseMatrix([[a, b], [c, d]])
++    m2 = ImmutableDenseMatrix([[a, b], [c, d]])
++    m3 = MutableSparseMatrix([[a, b], [c, d]])
++    m4 = ImmutableSparseMatrix([[a, b], [c, d]])
++    assert m1.todok() == m2.todok() == m3.todok() == m4.todok() == \
++        {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
++
++
+ def test_tolist():
+     lst = [[S.One, S.Half, x*y, S.Zero], [x, y, z, x**2], [y, -S.One, z*x, 3]]
+     flat_lst = [S.One, S.Half, x*y, S.Zero, x, y, z, x**2, y, -S.One, z*x, 3]
+diff --git a/sympy/matrices/tests/test_graph.py b/sympy/matrices/tests/test_graph.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/matrices/tests/test_graph.py
+@@ -0,0 +1,47 @@
++from sympy.combinatorics import Permutation
++from sympy.core.symbol import symbols
++from sympy.matrices import Matrix
++from sympy.matrices.expressions import PermutationMatrix, BlockDiagMatrix
++
++
++def test_connected_components():
++    a, b, c, d, e, f, g, h, i, j, k, l, m = symbols('a:m')
++
++    M = Matrix([
++        [a, 0, 0, 0, b, 0, 0, 0, 0, 0, c, 0, 0],
++        [0, d, 0, 0, 0, e, 0, 0, 0, 0, 0, f, 0],
++        [0, 0, g, 0, 0, 0, h, 0, 0, 0, 0, 0, i],
++        [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [m, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, m, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, m, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
++        [j, 0, 0, 0, k, 0, 0, 1, 0, 0, l, 0, 0],
++        [0, j, 0, 0, 0, k, 0, 0, 1, 0, 0, l, 0],
++        [0, 0, j, 0, 0, 0, k, 0, 0, 1, 0, 0, l],
++        [0, 0, 0, 0, d, 0, 0, 0, 0, 0, 1, 0, 0],
++        [0, 0, 0, 0, 0, d, 0, 0, 0, 0, 0, 1, 0],
++        [0, 0, 0, 0, 0, 0, d, 0, 0, 0, 0, 0, 1]])
++    cc = M.connected_components()
++    assert cc == [[0, 4, 7, 10], [1, 5, 8, 11], [2, 6, 9, 12], [3]]
++
++    P, B = M.connected_components_decomposition()
++    p = Permutation([0, 4, 7, 10, 1, 5, 8, 11, 2, 6, 9, 12, 3])
++    assert P == PermutationMatrix(p)
++
++    B0 = Matrix([
++        [a, b, 0, c],
++        [m, 1, 0, 0],
++        [j, k, 1, l],
++        [0, d, 0, 1]])
++    B1 = Matrix([
++        [d, e, 0, f],
++        [m, 1, 0, 0],
++        [j, k, 1, l],
++        [0, d, 0, 1]])
++    B2 = Matrix([
++        [g, h, 0, i],
++        [m, 1, 0, 0],
++        [j, k, 1, l],
++        [0, d, 0, 1]])
++    B3 = Matrix([[1]])
++    assert B == BlockDiagMatrix(B0, B1, B2, B3)

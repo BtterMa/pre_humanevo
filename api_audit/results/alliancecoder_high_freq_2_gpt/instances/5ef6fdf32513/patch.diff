@@ -1,0 +1,374 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -1184,16 +1184,16 @@ def _deferrable_constraint_sql(self, deferrable):
+ 
+     def _unique_sql(
+         self, model, fields, name, condition=None, deferrable=None,
+-        include=None, opclasses=None,
++        include=None, opclasses=None, expressions=None,
+     ):
+         if (
+             deferrable and
+             not self.connection.features.supports_deferrable_unique_constraints
+         ):
+             return None
+-        if condition or include or opclasses:
+-            # Databases support conditional and covering unique constraints via
+-            # a unique index.
++        if condition or include or opclasses or expressions:
++            # Databases support conditional, covering, and functional unique
++            # constraints via a unique index.
+             sql = self._create_unique_sql(
+                 model,
+                 fields,
+@@ -1201,6 +1201,7 @@ def _unique_sql(
+                 condition=condition,
+                 include=include,
+                 opclasses=opclasses,
++                expressions=expressions,
+             )
+             if sql:
+                 self.deferred_sql.append(sql)
+@@ -1216,7 +1217,7 @@ def _unique_sql(
+ 
+     def _create_unique_sql(
+         self, model, columns, name=None, condition=None, deferrable=None,
+-        include=None, opclasses=None,
++        include=None, opclasses=None, expressions=None,
+     ):
+         if (
+             (
+@@ -1224,23 +1225,28 @@ def _create_unique_sql(
+                 not self.connection.features.supports_deferrable_unique_constraints
+             ) or
+             (condition and not self.connection.features.supports_partial_indexes) or
+-            (include and not self.connection.features.supports_covering_indexes)
++            (include and not self.connection.features.supports_covering_indexes) or
++            (expressions and not self.connection.features.supports_expression_indexes)
+         ):
+             return None
+ 
+         def create_unique_name(*args, **kwargs):
+             return self.quote_name(self._create_index_name(*args, **kwargs))
+ 
++        compiler = Query(model, alias_cols=False).get_compiler(connection=self.connection)
+         table = Table(model._meta.db_table, self.quote_name)
+         if name is None:
+             name = IndexName(model._meta.db_table, columns, '_uniq', create_unique_name)
+         else:
+             name = self.quote_name(name)
+-        columns = self._index_columns(table, columns, col_suffixes=(), opclasses=opclasses)
+-        if condition or include or opclasses:
++        if condition or include or opclasses or expressions:
+             sql = self.sql_create_unique_index
+         else:
+             sql = self.sql_create_unique
++        if columns:
++            columns = self._index_columns(table, columns, col_suffixes=(), opclasses=opclasses)
++        else:
++            columns = Expressions(model._meta.db_table, expressions, compiler, self.quote_value)
+         return Statement(
+             sql,
+             table=table,
+@@ -1253,7 +1259,7 @@ def create_unique_name(*args, **kwargs):
+ 
+     def _delete_unique_sql(
+         self, model, name, condition=None, deferrable=None, include=None,
+-        opclasses=None,
++        opclasses=None, expressions=None,
+     ):
+         if (
+             (
+@@ -1261,10 +1267,12 @@ def _delete_unique_sql(
+                 not self.connection.features.supports_deferrable_unique_constraints
+             ) or
+             (condition and not self.connection.features.supports_partial_indexes) or
+-            (include and not self.connection.features.supports_covering_indexes)
++            (include and not self.connection.features.supports_covering_indexes) or
++            (expressions and not self.connection.features.supports_expression_indexes)
++
+         ):
+             return None
+-        if condition or include or opclasses:
++        if condition or include or opclasses or expressions:
+             sql = self.sql_delete_index
+         else:
+             sql = self.sql_delete_unique
+diff --git a/django/db/backends/mysql/introspection.py b/django/db/backends/mysql/introspection.py
+--- a/django/db/backends/mysql/introspection.py
++++ b/django/db/backends/mysql/introspection.py
+@@ -289,7 +289,7 @@ def get_constraints(self, cursor, table_name):
+                 constraints[index] = {
+                     'columns': OrderedSet(),
+                     'primary_key': False,
+-                    'unique': False,
++                    'unique': not non_unique,
+                     'check': False,
+                     'foreign_key': None,
+                 }
+diff --git a/django/db/backends/oracle/introspection.py b/django/db/backends/oracle/introspection.py
+--- a/django/db/backends/oracle/introspection.py
++++ b/django/db/backends/oracle/introspection.py
+@@ -307,6 +307,7 @@ def get_constraints(self, cursor, table_name):
+             SELECT
+                 ind.index_name,
+                 LOWER(ind.index_type),
++                LOWER(ind.uniqueness),
+                 LISTAGG(LOWER(cols.column_name), ',') WITHIN GROUP (ORDER BY cols.column_position),
+                 LISTAGG(cols.descend, ',') WITHIN GROUP (ORDER BY cols.column_position)
+             FROM
+@@ -318,13 +319,13 @@ def get_constraints(self, cursor, table_name):
+                     FROM user_constraints cons
+                     WHERE ind.index_name = cons.index_name
+                 ) AND cols.index_name = ind.index_name
+-            GROUP BY ind.index_name, ind.index_type
++            GROUP BY ind.index_name, ind.index_type, ind.uniqueness
+         """, [table_name])
+-        for constraint, type_, columns, orders in cursor.fetchall():
++        for constraint, type_, unique, columns, orders in cursor.fetchall():
+             constraint = self.identifier_converter(constraint)
+             constraints[constraint] = {
+                 'primary_key': False,
+-                'unique': False,
++                'unique': unique == 'unique',
+                 'foreign_key': None,
+                 'check': False,
+                 'index': True,
+diff --git a/django/db/backends/sqlite3/schema.py b/django/db/backends/sqlite3/schema.py
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -419,13 +419,17 @@ def _alter_many_to_many(self, model, old_field, new_field, strict):
+         self.delete_model(old_field.remote_field.through)
+ 
+     def add_constraint(self, model, constraint):
+-        if isinstance(constraint, UniqueConstraint) and constraint.condition:
++        if isinstance(constraint, UniqueConstraint) and (
++            constraint.condition or constraint.contains_expressions
++        ):
+             super().add_constraint(model, constraint)
+         else:
+             self._remake_table(model)
+ 
+     def remove_constraint(self, model, constraint):
+-        if isinstance(constraint, UniqueConstraint) and constraint.condition:
++        if isinstance(constraint, UniqueConstraint) and (
++            constraint.condition or constraint.contains_expressions
++        ):
+             super().remove_constraint(model, constraint)
+         else:
+             self._remake_table(model)
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -2039,6 +2039,25 @@ def _check_constraints(cls, databases):
+                         id='models.W039',
+                     )
+                 )
++            if not (
++                connection.features.supports_expression_indexes or
++                'supports_expression_indexes' in cls._meta.required_db_features
++            ) and any(
++                isinstance(constraint, UniqueConstraint) and constraint.contains_expressions
++                for constraint in cls._meta.constraints
++            ):
++                errors.append(
++                    checks.Warning(
++                        '%s does not support unique constraints on '
++                        'expressions.' % connection.display_name,
++                        hint=(
++                            "A constraint won't be created. Silence this "
++                            "warning if you don't care about it."
++                        ),
++                        obj=cls,
++                        id='models.W044',
++                    )
++                )
+             fields = set(chain.from_iterable(
+                 (*constraint.fields, *constraint.include)
+                 for constraint in cls._meta.constraints if isinstance(constraint, UniqueConstraint)
+@@ -2051,6 +2070,12 @@ def _check_constraints(cls, databases):
+                         'supports_partial_indexes' not in cls._meta.required_db_features
+                     ) and isinstance(constraint.condition, Q):
+                         references.update(cls._get_expr_references(constraint.condition))
++                    if (
++                        connection.features.supports_expression_indexes or
++                        'supports_expression_indexes' not in cls._meta.required_db_features
++                    ) and constraint.contains_expressions:
++                        for expression in constraint.expressions:
++                            references.update(cls._get_expr_references(expression))
+                 elif isinstance(constraint, CheckConstraint):
+                     if (
+                         connection.features.supports_table_check_constraints or
+diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
+--- a/django/db/models/constraints.py
++++ b/django/db/models/constraints.py
+@@ -1,5 +1,7 @@
+ from enum import Enum
+ 
++from django.db.models.expressions import ExpressionList, F
++from django.db.models.indexes import IndexExpression
+ from django.db.models.query_utils import Q
+ from django.db.models.sql.query import Query
+ 
+@@ -10,6 +12,10 @@ class BaseConstraint:
+     def __init__(self, name):
+         self.name = name
+ 
++    @property
++    def contains_expressions(self):
++        return False
++
+     def constraint_sql(self, model, schema_editor):
+         raise NotImplementedError('This method must be implemented by a subclass.')
+ 
+@@ -83,16 +89,25 @@ class Deferrable(Enum):
+ class UniqueConstraint(BaseConstraint):
+     def __init__(
+         self,
+-        *,
+-        fields,
+-        name,
++        *expressions,
++        fields=(),
++        name=None,
+         condition=None,
+         deferrable=None,
+         include=None,
+         opclasses=(),
+     ):
+-        if not fields:
+-            raise ValueError('At least one field is required to define a unique constraint.')
++        if not name:
++            raise ValueError('A unique constraint must be named.')
++        if not expressions and not fields:
++            raise ValueError(
++                'At least one field or expression is required to define a '
++                'unique constraint.'
++            )
++        if expressions and fields:
++            raise ValueError(
++                'UniqueConstraint.fields and expressions are mutually exclusive.'
++            )
+         if not isinstance(condition, (type(None), Q)):
+             raise ValueError('UniqueConstraint.condition must be a Q instance.')
+         if condition and deferrable:
+@@ -107,6 +122,15 @@ def __init__(
+             raise ValueError(
+                 'UniqueConstraint with opclasses cannot be deferred.'
+             )
++        if expressions and deferrable:
++            raise ValueError(
++                'UniqueConstraint with expressions cannot be deferred.'
++            )
++        if expressions and opclasses:
++            raise ValueError(
++                'UniqueConstraint.opclasses cannot be used with expressions. '
++                'Use django.contrib.postgres.indexes.OpClass() instead.'
++            )
+         if not isinstance(deferrable, (type(None), Deferrable)):
+             raise ValueError(
+                 'UniqueConstraint.deferrable must be a Deferrable instance.'
+@@ -125,8 +149,16 @@ def __init__(
+         self.deferrable = deferrable
+         self.include = tuple(include) if include else ()
+         self.opclasses = opclasses
++        self.expressions = tuple(
++            F(expression) if isinstance(expression, str) else expression
++            for expression in expressions
++        )
+         super().__init__(name)
+ 
++    @property
++    def contains_expressions(self):
++        return bool(self.expressions)
++
+     def _get_condition_sql(self, model, schema_editor):
+         if self.condition is None:
+             return None
+@@ -136,39 +168,55 @@ def _get_condition_sql(self, model, schema_editor):
+         sql, params = where.as_sql(compiler, schema_editor.connection)
+         return sql % tuple(schema_editor.quote_value(p) for p in params)
+ 
++    def _get_index_expressions(self, model, schema_editor):
++        if not self.expressions:
++            return None
++        index_expressions = []
++        for expression in self.expressions:
++            index_expression = IndexExpression(expression)
++            index_expression.set_wrapper_classes(schema_editor.connection)
++            index_expressions.append(index_expression)
++        return ExpressionList(*index_expressions).resolve_expression(
++            Query(model, alias_cols=False),
++        )
++
+     def constraint_sql(self, model, schema_editor):
+         fields = [model._meta.get_field(field_name).column for field_name in self.fields]
+         include = [model._meta.get_field(field_name).column for field_name in self.include]
+         condition = self._get_condition_sql(model, schema_editor)
++        expressions = self._get_index_expressions(model, schema_editor)
+         return schema_editor._unique_sql(
+             model, fields, self.name, condition=condition,
+             deferrable=self.deferrable, include=include,
+-            opclasses=self.opclasses,
++            opclasses=self.opclasses, expressions=expressions,
+         )
+ 
+     def create_sql(self, model, schema_editor):
+         fields = [model._meta.get_field(field_name).column for field_name in self.fields]
+         include = [model._meta.get_field(field_name).column for field_name in self.include]
+         condition = self._get_condition_sql(model, schema_editor)
++        expressions = self._get_index_expressions(model, schema_editor)
+         return schema_editor._create_unique_sql(
+             model, fields, self.name, condition=condition,
+             deferrable=self.deferrable, include=include,
+-            opclasses=self.opclasses,
++            opclasses=self.opclasses, expressions=expressions,
+         )
+ 
+     def remove_sql(self, model, schema_editor):
+         condition = self._get_condition_sql(model, schema_editor)
+         include = [model._meta.get_field(field_name).column for field_name in self.include]
++        expressions = self._get_index_expressions(model, schema_editor)
+         return schema_editor._delete_unique_sql(
+             model, self.name, condition=condition, deferrable=self.deferrable,
+-            include=include, opclasses=self.opclasses,
++            include=include, opclasses=self.opclasses, expressions=expressions,
+         )
+ 
+     def __repr__(self):
+-        return '<%s: fields=%s name=%s%s%s%s%s>' % (
++        return '<%s:%s%s%s%s%s%s%s>' % (
+             self.__class__.__qualname__,
+-            repr(self.fields),
+-            repr(self.name),
++            '' if not self.fields else ' fields=%s' % repr(self.fields),
++            '' if not self.expressions else ' expressions=%s' % repr(self.expressions),
++            ' name=%s' % repr(self.name),
+             '' if self.condition is None else ' condition=%s' % self.condition,
+             '' if self.deferrable is None else ' deferrable=%s' % self.deferrable,
+             '' if not self.include else ' include=%s' % repr(self.include),
+@@ -183,13 +231,15 @@ def __eq__(self, other):
+                 self.condition == other.condition and
+                 self.deferrable == other.deferrable and
+                 self.include == other.include and
+-                self.opclasses == other.opclasses
++                self.opclasses == other.opclasses and
++                self.expressions == other.expressions
+             )
+         return super().__eq__(other)
+ 
+     def deconstruct(self):
+         path, args, kwargs = super().deconstruct()
+-        kwargs['fields'] = self.fields
++        if self.fields:
++            kwargs['fields'] = self.fields
+         if self.condition:
+             kwargs['condition'] = self.condition
+         if self.deferrable:
+@@ -198,4 +248,4 @@ def deconstruct(self):
+             kwargs['include'] = self.include
+         if self.opclasses:
+             kwargs['opclasses'] = self.opclasses
+-        return path, args, kwargs
++        return path, self.expressions, kwargs

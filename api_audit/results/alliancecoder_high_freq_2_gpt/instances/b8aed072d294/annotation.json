@@ -1,0 +1,186 @@
+{
+  "instance_id": "b8aed072d294",
+  "generation_line": 162,
+  "repo": "sympy/sympy",
+  "base_commit": "391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+  "function_name": "def kinetic_energy(self, frame)",
+  "review_status": "coverage_inconclusive",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 0,
+  "generated_target_calls": 0,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "所选测试虽通过，但未观察到目标执行；可能是后端、可选依赖、相关测试只覆盖其他函数或原测试缺少直接调用。未把未覆盖当通过，计数 null。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 6.582,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820287249958461_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820287249958461_gold/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820287249958461_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 5.10 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 6.812,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820291371071281_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820291371071281_generated/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/runs/1792820291371071281_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 5.14 seconds =================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b8aed072d294/batch_meta.json"
+  }
+}

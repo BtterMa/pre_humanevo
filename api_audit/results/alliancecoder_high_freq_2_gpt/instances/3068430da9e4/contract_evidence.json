@@ -1,0 +1,71 @@
+{
+  "base_commit": "4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "commit_sha": "00687549a3c2079fde8839eb39c98a0b91171b2a",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "AlgebraicNumber",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2515,
+          "qualified_name": "AlgebraicNumber",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class AlgebraicNumber(Expr):\n    \"\"\"Class for representing algebraic numbers in SymPy. \"\"\"\n\n    __slots__ = ('rep', 'root', 'alias', 'minpoly')\n\n    is_AlgebraicNumber = True\n    is_algebraic = True\n    is_number = True\n\n\n    kind = NumberKind\n\n    # Optional alias symbol is not free.\n    # Actually, alias should be a Str, but some methods\n    # expect that it be an instance of Expr.\n    free_symbols = set()\n\n    def __new__(cls, expr, coeffs=None, alias=None, **args):\n        \"\"\"Construct a new algebraic number. \"\"\"\n        from sympy import Poly\n        from sympy.polys.polyclasses import ANP, DMP\n        from sympy.polys.numberfields import minimal_polynomial\n        from sympy.core.symbol import Symbol\n\n        expr = sympify(expr)\n\n        if isinstance(expr, (tuple, Tuple)):\n            minpoly, root = expr\n\n            if not minpoly.is_Poly:\n                minpoly = Poly(minpoly)\n        elif expr.is_AlgebraicNumber:\n            minpoly, root = expr.minpoly, expr.root\n        else:\n            minpoly, root = minimal_polynomial(\n                expr, args.get('gen'), polys=True), expr\n\n        dom = minpoly.get_domain()\n\n        if coeffs is not None:\n            if not isinstance(coeffs, ANP):\n                rep = DMP.from_sympy_list(sympify(coeffs), 0, dom)\n                scoeffs = Tuple(*coeffs)\n            else:\n                rep = DMP.from_list(coeffs.to_list(), 0, dom)",
+          "constructors": [
+            {
+              "line": 2532,
+              "signature": "def __new__(cls, expr, coeffs=None, alias=None, **args)",
+              "excerpt": "    def __new__(cls, expr, coeffs=None, alias=None, **args):\n        \"\"\"Construct a new algebraic number. \"\"\"\n        from sympy import Poly\n        from sympy.polys.polyclasses import ANP, DMP\n        from sympy.polys.numberfields import minimal_polynomial\n        from sympy.core.symbol import Symbol\n\n        expr = sympify(expr)\n\n        if isinstance(expr, (tuple, Tuple)):\n            minpoly, root = expr\n\n            if not minpoly.is_Poly:\n                minpoly = Poly(minpoly)\n        elif expr.is_AlgebraicNumber:\n            minpoly, root = expr.minpoly, expr.root\n        else:\n            minpoly, root = minimal_polynomial(\n                expr, args.get('gen'), polys=True), expr\n\n        dom = minpoly.get_domain()\n\n        if coeffs is not None:\n            if not isinstance(coeffs, ANP):\n                rep = DMP.from_sympy_list(sympify(coeffs), 0, dom)\n                scoeffs = Tuple(*coeffs)\n            else:\n                rep = DMP.from_list(coeffs.to_list(), 0, dom)\n                scoeffs = Tuple(*coeffs.to_list())\n\n            if rep.degree() >= minpoly.degree():"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "factor_list",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 2467,
+          "qualified_name": "PolyElement.factor_list",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def factor_list(f):\n        return f.ring.dmp_factor_list(f)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 3317,
+          "qualified_name": "Poly.factor_list",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def factor_list(f):\n        \"\"\"\n        Returns a list of irreducible factors of ``f``.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x, y\n\n        >>> f = 2*x**5 + 2*x**4*y + 4*x**3 + 4*x**2*y + 2*x + 2*y\n\n        >>> Poly(f).factor_list()\n        (2, [(Poly(x + y, x, y, domain='ZZ'), 1),\n             (Poly(x**2 + 1, x, y, domain='ZZ'), 2)])\n\n        \"\"\"\n        if hasattr(f.rep, 'factor_list'):\n            try:\n                coeff, factors = f.rep.factor_list()\n            except DomainError:\n                return S.One, [(f, 1)]\n        else:  # pragma: no cover\n            raise OperationNotSupported(f, 'factor_list')\n\n        return f.rep.dom.to_sympy(coeff), [(f.per(g), k) for g, k in factors]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 6281,
+          "qualified_name": "factor_list",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def factor_list(f, *gens, **args):\n    \"\"\"\n    Compute a list of irreducible factors of ``f``.\n\n    Examples\n    ========\n\n    >>> from sympy import factor_list\n    >>> from sympy.abc import x, y\n\n    >>> factor_list(2*x**5 + 2*x**4*y + 4*x**3 + 4*x**2*y + 2*x + 2*y)\n    (2, [(x + y, 1), (x**2 + 1, 2)])\n\n    \"\"\"\n    return _generic_factor_list(f, gens, args, method='factor')\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/polyclasses.py",
+          "relative_path": "sympy/polys/polyclasses.py",
+          "line": 792,
+          "qualified_name": "DMP.factor_list",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def factor_list(f):\n        \"\"\"Returns a list of irreducible factors of ``f``. \"\"\"\n        coeff, factors = dmp_factor_list(f.rep, f.lev, f.dom)\n        return coeff, [ (f.per(g), k) for g, k in factors ]\n"
+        }
+      ]
+    }
+  ]
+}

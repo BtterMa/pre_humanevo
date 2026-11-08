@@ -1,0 +1,143 @@
+{
+  "base_commit": "27aa7035f57f0db30b6632e4274e18b430906799",
+  "commit_sha": "58b27e0dbb3d31ca1438790870b2b51ecdb10500",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "BaseIterable",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 42,
+          "qualified_name": "BaseIterable",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class BaseIterable:\n    def __init__(\n        self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE\n    ):\n        self.queryset = queryset\n        self.chunked_fetch = chunked_fetch\n        self.chunk_size = chunk_size\n\n    async def _async_generator(self):\n        # Generators don't actually start running until the first time you call\n        # next() on them, so make the generator object in the async thread and\n        # then repeatedly dispatch to it in a sync thread.\n        sync_generator = self.__iter__()\n\n        def next_slice(gen):\n            return list(islice(gen, self.chunk_size))\n\n        while True:\n            chunk = await sync_to_async(next_slice)(sync_generator)\n            for item in chunk:\n                yield item\n            if len(chunk) < self.chunk_size:\n                break\n\n    # __aiter__() is a *synchronous* method that has to then return an\n    # *asynchronous* iterator/generator. Thus, nest an async generator inside\n    # it.\n    # This is a generic iterable converter for now, and is going to suffer a\n    # performance penalty on large sets of items due to the cost of crossing\n    # over the sync barrier for each chunk. Custom __aiter__() methods should\n    # be added to each Iterable subclass, but that needs some work in the\n    # Compiler first.\n    def __aiter__(self):\n        return self._async_generator()\n\n\nclass ModelIterable(BaseIterable):\n    \"\"\"Iterable that yields a model instance for each row.\"\"\"\n\n    def __iter__(self):\n        queryset = self.queryset\n        db = queryset.db\n        compiler = queryset.query.get_compiler(using=db)\n        # Execute the query. This will also fill compiler.select, klass_info,\n        # and annotations.",
+          "constructors": [
+            {
+              "line": 43,
+              "signature": "def __init__(self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE)",
+              "excerpt": "    def __init__(\n        self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE\n    ):\n        self.queryset = queryset\n        self.chunked_fetch = chunked_fetch\n        self.chunk_size = chunk_size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "__iter__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 81,
+          "qualified_name": "ModelIterable.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        queryset = self.queryset\n        db = queryset.db\n        compiler = queryset.query.get_compiler(using=db)\n        # Execute the query. This will also fill compiler.select, klass_info,\n        # and annotations.\n        results = compiler.execute_sql(\n            chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size\n        )\n        select, klass_info, annotation_col_map = (\n            compiler.select,\n            compiler.klass_info,\n            compiler.annotation_col_map,\n        )\n        model_cls = klass_info[\"model\"]\n        select_fields = klass_info[\"select_fields\"]\n        model_fields_start, model_fields_end = select_fields[0], select_fields[-1] + 1\n        init_list = [\n            f[0].target.attname for f in select[model_fields_start:model_fields_end]\n        ]\n        related_populators = get_related_populators(klass_info, select, db)\n        known_related_objects = [\n            (\n                field,\n                related_objs,\n                operator.attrgetter(\n                    *[\n                        field.attname\n                        if from_field == \"self\"\n                        else queryset.model._meta.get_field(from_field).attname\n                        for from_field in field.from_fields\n                    ]\n                ),\n            )\n            for field, related_objs in queryset._known_related_objects.items()\n        ]\n        for row in compiler.results_iter(results):\n            obj = model_cls.from_db(\n                db, init_list, row[model_fields_start:model_fields_end]\n            )\n            for rel_populator in related_populators:\n                rel_populator.populate(row, obj)\n            if annotation_col_map:\n                for attr_name, col_pos in annotation_col_map.items():\n                    setattr(obj, attr_name, row[col_pos])"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 148,
+          "qualified_name": "ValuesIterable.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        queryset = self.queryset\n        query = queryset.query\n        compiler = query.get_compiler(queryset.db)\n\n        # extra(select=...) cols are always at the start of the row.\n        names = [\n            *query.extra_select,\n            *query.values_select,\n            *query.annotation_select,\n        ]\n        indexes = range(len(names))\n        for row in compiler.results_iter(\n            chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size\n        ):\n            yield {names[i]: row[i] for i in indexes}\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 172,
+          "qualified_name": "ValuesListIterable.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        queryset = self.queryset\n        query = queryset.query\n        compiler = query.get_compiler(queryset.db)\n\n        if queryset._fields:\n            # extra(select=...) cols are always at the start of the row.\n            names = [\n                *query.extra_select,\n                *query.values_select,\n                *query.annotation_select,\n            ]\n            fields = [\n                *queryset._fields,\n                *(f for f in query.annotation_select if f not in queryset._fields),\n            ]\n            if fields != names:\n                # Reorder according to fields.\n                index_map = {name: idx for idx, name in enumerate(names)}\n                rowfactory = operator.itemgetter(*[index_map[f] for f in fields])\n                return map(\n                    rowfactory,\n                    compiler.results_iter(\n                        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size\n                    ),\n                )\n        return compiler.results_iter(\n            tuple_expected=True,\n            chunked_fetch=self.chunked_fetch,\n            chunk_size=self.chunk_size,\n        )\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 211,
+          "qualified_name": "NamedValuesListIterable.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        queryset = self.queryset\n        if queryset._fields:\n            names = queryset._fields\n        else:\n            query = queryset.query\n            names = [\n                *query.extra_select,\n                *query.values_select,\n                *query.annotation_select,\n            ]\n        tuple_class = create_namedtuple_class(*names)\n        new = tuple.__new__\n        for row in super().__iter__():\n            yield new(tuple_class, row)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 234,
+          "qualified_name": "FlatValuesListIterable.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        queryset = self.queryset\n        compiler = queryset.query.get_compiler(queryset.db)\n        for row in compiler.results_iter(\n            chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size\n        ):\n            yield row[0]\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 335,
+          "qualified_name": "QuerySet.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        \"\"\"\n        The queryset iterator protocol uses three nested iterators in the\n        default case:\n            1. sql.compiler.execute_sql()\n               - Returns 100 rows at time (constants.GET_ITERATOR_CHUNK_SIZE)\n                 using cursor.fetchmany(). This part is responsible for\n                 doing some column masking, and returning the rows in chunks.\n            2. sql.compiler.results_iter()\n               - Returns one row at time. At this point the rows are still just\n                 tuples. In some cases the return values are converted to\n                 Python values at this location.\n            3. self.iterator()\n               - Responsible for turning the rows into model objects.\n        \"\"\"\n        self._fetch_all()\n        return iter(self._result_cache)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 1992,
+          "qualified_name": "RawQuerySet.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        self._fetch_all()\n        return iter(self._result_cache)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/test/utils.py",
+          "relative_path": "django/test/utils.py",
+          "line": 715,
+          "qualified_name": "CaptureQueriesContext.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        return iter(self.captured_queries)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/forms/forms.py",
+          "relative_path": "django/forms/forms.py",
+          "line": 170,
+          "qualified_name": "BaseForm.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        \"\"\"Yield the form's fields as BoundField objects.\"\"\"\n        for name in self.fields:\n            yield self[name]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/test/runner.py",
+          "relative_path": "django/test/runner.py",
+          "line": 539,
+          "qualified_name": "ParallelTestSuite.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        return iter(self.subsuites)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/forms/fields.py",
+          "relative_path": "django/forms/fields.py",
+          "line": 500,
+          "qualified_name": "DateTimeFormatsIterator.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        yield from formats.get_format(\"DATETIME_INPUT_FORMATS\")\n        yield from formats.get_format(\"DATE_INPUT_FORMATS\")\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/da4ea2a5506f/batch_source/django-27aa7035f57f0db30b6632e4274e18b430906799/django/forms/fields.py",
+          "relative_path": "django/forms/fields.py",
+          "line": 840,
+          "qualified_name": "CallableChoiceIterator.__iter__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __iter__(self):\n        yield from self.choices_func()\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819902748001070_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.
+Plugin: helpconfig, Hook: pytest_cmdline_parse
+ConftestImportFailure: NameError: name '_get_nonflat_cls' is not defined (from /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844/astropy/cosmology/tests/conftest.py)
+For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning
+  config = pluginmanager.hook.pytest_cmdline_parse(
+ImportError while loading conftest '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844/astropy/cosmology/tests/conftest.py'.
+astropy/cosmology/__init__.py:11: in <module>
+    from . import core, flrw, funcs, parameter, units, utils  # noqa F401
+astropy/cosmology/flrw/__init__.py:4: in <module>
+    from . import base, lambdacdm, w0cdm, w0wacdm, w0wzcdm, wpwazpcdm
+astropy/cosmology/flrw/base.py:1415: in <module>
+    class FlatFLRWMixin(FlatCosmologyMixin):
+astropy/cosmology/core.py:396: in __init_subclass__
+    cls._nonflat_cls_
+astropy/utils/decorators.py:689: in __get__
+    val = self.fget.__wrapped__(objtype)
+astropy/cosmology/core.py:415: in _get_nonflat_cls
+    found = _get_nonflat_cls(cls, base)
+E   NameError: name '_get_nonflat_cls' is not defined

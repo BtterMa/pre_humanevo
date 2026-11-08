@@ -1,0 +1,32 @@
+--- reference
++++ generated
+@@ -1,10 +1,21 @@
+ def _percentile(self, data: DataFrame, var: str) -> DataFrame:
++    """Calculate percentiles of a DataFrame column."""
++    values = data[var].dropna()
++    if values.empty:
++        return pd.DataFrame({var: []})
+ 
+-    k = list(np.linspace(0, 100, self.k)) if isinstance(self.k, int) else self.k
+-    method = cast(_MethodKind, self.method)
+-    values = data[var].dropna()
+-    if Version(np.__version__) < Version("1.22.0"):
+-        res = np.percentile(values, k, interpolation=method)  # type: ignore
+-    else:
+-        res = np.percentile(data[var].dropna(), k, method=method)
+-    return DataFrame({var: res, "percentile": k})
++    qs = getattr(self, "percentiles", None)
++    if qs is None:
++        qs = [0, 25, 50, 75, 100]
++
++    qs = list(qs)
++    if not qs:
++        return pd.DataFrame({var: []})
++
++    q_series = pd.Series(qs, dtype="float64")
++    if q_series.max() > 1:
++        q_series = q_series / 100.0
++    q_series = q_series.clip(0, 1)
++
++    result = values.quantile(q_series.to_list()).reset_index(drop=True)
++    return pd.DataFrame({var: result})

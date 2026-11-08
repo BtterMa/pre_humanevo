@@ -1,0 +1,93 @@
+{
+  "instance_id": "b7a56873cd77",
+  "generation_line": 153,
+  "repo": "django/django",
+  "base_commit": "78f163a4fb3937aca2e71786fbdd51a0ef39629e",
+  "function_name": "def _get_varchar_column(data)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 250,
+  "generated_target_calls": 68,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "max_length=None 被格式化成 varchar(None)，PostgreSQL SQL 语法错误。漏掉无限长度 varchar 边界分支，普通字符串生成错误。"
+  ],
+  "review_note": "max_length=None 被格式化成 varchar(None)，PostgreSQL SQL 语法错误。漏掉无限长度 varchar 边界分支，普通字符串生成错误。",
+  "limitations": [],
+  "execution_evidence": "instances/b7a56873cd77/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.09,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/runs/1792808765144596800_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808765144596800_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808765144596800_gold/test.log",
+      "selection": [
+        "admin_docs.test_views.TestFieldType.test_char_fields",
+        "inspectdb.tests.InspectDBTestCase.test_char_field_unlimited",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_missing_max_length",
+        "postgres_tests.test_array.TestChecks.test_field_checks",
+        "postgres_tests.test_array.TestChecks.test_nested_field_checks"
+      ],
+      "target_calls": 250,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808765144596800_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 5 tests in 0.039s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.026,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/runs/1792808767239609391_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808767239609391_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808767239609391_generated/test.log",
+      "selection": [
+        "admin_docs.test_views.TestFieldType.test_char_fields",
+        "inspectdb.tests.InspectDBTestCase.test_char_field_unlimited",
+        "invalid_models_tests.test_ordinary_fields.CharFieldTests.test_missing_max_length",
+        "postgres_tests.test_array.TestChecks.test_field_checks",
+        "postgres_tests.test_array.TestChecks.test_nested_field_checks"
+      ],
+      "target_calls": 68,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/runs/1792808767239609391_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b7a56873cd77/batch_meta.json"
+  }
+}

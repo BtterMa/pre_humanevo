@@ -1,0 +1,34 @@
+{
+  "base_commit": "c1942395eef233d9c60e19fc523fa24c320bd672",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_new_view",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a44dc153642/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/units/quantity.py",
+          "relative_path": "astropy/units/quantity.py",
+          "line": 762,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _new_view(self, obj=None, unit=None, propagate_info=True):\n        \"\"\"Create a Quantity view of some array-like input, and set the unit.\n\n        By default, return a view of ``obj`` of the same class as ``self`` and\n        with the same unit.  Subclasses can override the type of class for a\n        given unit using ``__quantity_subclass__``, and can ensure properties\n        other than the unit are copied using ``__array_finalize__``.\n\n        If the given unit defines a ``_quantity_class`` of which ``self``\n        is not an instance, a view using this class is taken.\n\n        Parameters\n        ----------\n        obj : ndarray or scalar, optional\n            The array to create a view of.  If obj is a numpy or python scalar,\n            it will be converted to an array scalar.  By default, ``self``\n            is converted.\n\n        unit : unit-like, optional\n            The unit of the resulting object.  It is used to select a\n            subclass, and explicitly assigned to the view if given.\n            If not given, the subclass and unit will be that of ``self``.\n\n        propagate_info : bool, optional\n            Whether to transfer ``info`` if present.  Default: `True`, as\n            appropriate for, e.g., unit conversions or slicing, where the\n            nature of the object does not change.\n\n        Returns\n        -------\n        view : `~astropy.units.Quantity` subclass\n\n        \"\"\"\n        # Determine the unit and quantity subclass that we need for the view.\n        if unit is None:\n            unit = self.unit\n            quantity_subclass = self.__class__\n        elif unit is self.unit and self.__class__ is Quantity:\n            # The second part is because we should not presume what other\n            # classes want to do for the same unit.  E.g., Constant will\n            # always want to fall back to Quantity, and relies on going\n            # through `__quantity_subclass__`.\n            quantity_subclass = Quantity\n        else:\n            unit = Unit(unit)"
+        }
+      ]
+    },
+    {
+      "symbol": "Distribution",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a44dc153642/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672/astropy/uncertainty/core.py",
+          "relative_path": "astropy/uncertainty/core.py",
+          "line": 33,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class Distribution:\n    \"\"\"A scalar value or array values with associated uncertainty distribution.\n\n    This object will take its exact type from whatever the ``samples``\n    argument is. In general this is expected to be ``NdarrayDistribution`` for\n    |ndarray| input, and, e.g., ``QuantityDistribution`` for a subclass such\n    as |Quantity|. But anything compatible with `numpy.asanyarray` is possible\n    (generally producing ``NdarrayDistribution``).\n\n    See also: https://docs.astropy.org/en/stable/uncertainty/\n\n    Parameters\n    ----------\n    samples : array-like\n        The distribution, with sampling along the *trailing* axis. If 1D, the sole\n        dimension is used as the sampling axis (i.e., it is a scalar distribution).\n        If an |ndarray| or subclass, the data will not be copied unless it is not\n        possible to take a view (generally, only when the strides of the last axis\n        are negative).\n\n    \"\"\"\n\n    _generated_subclasses = {}\n\n    def __new__(cls, samples):\n        if isinstance(samples, Distribution):\n            samples = samples.distribution\n        else:\n            # We can handle strides larger than the itemsize by stride trickery,\n            # but the samples do have to have positive offset from each other,\n            # so if that's not the case, we make a copy.\n            if not isinstance(samples, np.ndarray) or (\n                samples.strides[-1] < samples.dtype.itemsize\n                and samples.shape[-1:] != (1,)  # strides[-1] can be 0.\n            ):\n                samples = np.asanyarray(samples, order=\"C\")\n            if samples.shape == ():\n                raise TypeError(\"Attempted to initialize a Distribution with a scalar\")\n\n        # Do the view in two stages, since for viewing as a new class, it is good\n        # to have with the dtype in place (e.g., for Quantity.__array_finalize__,\n        # it is needed to create the correct StructuredUnit).\n        # First, get the structured dtype with a single \"samples\" field that holds\n        # a size n_samples array of \"sample\" fields with individual samples.\n        # We need the double indirection to be able to deal with non-contiguous samples"
+        }
+      ]
+    }
+  ]
+}

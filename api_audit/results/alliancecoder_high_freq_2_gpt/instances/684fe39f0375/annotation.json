@@ -1,0 +1,115 @@
+{
+  "instance_id": "684fe39f0375",
+  "generation_line": 172,
+  "repo": "sympy/sympy",
+  "base_commit": "69662b4fb4a9c585742da50ff33c5ba896108f23",
+  "function_name": "def _parse_Function(*args)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "Mathematica Slot(1) 并非普通 free_symbol，生成 Lambda 没有相应参数绑定。Lambda 接受空参定义，当前是占位符解析/绑定逻辑错误。"
+  ],
+  "limitations": [],
+  "review_note": "Mathematica Slot(1) 并非普通 free_symbol，生成 Lambda 没有相应参数绑定。Lambda 接受空参定义，当前是占位符解析/绑定逻辑错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.422,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820337206291691_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820337206291691_gold/test.log",
+      "selection": [
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_mathematica"
+          ]
+        ],
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_parser_mathematica_tokenizer"
+          ]
+        ],
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_parser_mathematica_exp_alt"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820337206291691_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 3 passed, in 0.98 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.528,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820339636001220_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820339636001220_generated/test.log",
+      "selection": [
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_mathematica"
+          ]
+        ],
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_parser_mathematica_tokenizer"
+          ]
+        ],
+        [
+          "sympy/parsing/tests/test_mathematica.py",
+          [
+            "test_parser_mathematica_exp_alt"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/runs/1792820339636001220_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/parsing/tests/test_mathematica.py:test_mathematica"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 0.94 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/684fe39f0375/batch_meta.json"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "instance_id": "d6f0c71ef0c8",
+  "generation_line": 124,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "739408b958f8e5a24de81e17e4cc2d4f34d93991",
+  "function_name": "def _force_enable_logging(self, level: Union[int, str], logger_obj: logging.Logger) -> int",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 16,
+  "generated_target_calls": 16,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "用 levelno < disable 而不是 logger.isEnabledFor 判定日志开启，遗漏相等边界及无效字符串。logging 属于标准库；本次没有项目 API 调用误用。"
+  ],
+  "limitations": [],
+  "review_note": "用 levelno < disable 而不是 logger.isEnabledFor 判定日志开启，遗漏相等边界及无效字符串。logging 属于标准库；本次没有项目 API 调用误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.832,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820188819172347_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820188819172347_gold/test.log",
+      "selection": [
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_disabled_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_with_statement_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_force_enable_logging_level_string"
+          ]
+        ]
+      ],
+      "target_calls": 16,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820188819172347_gold/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_change_level_undo.py::test1 - assert 0",
+        "FAILED test_change_level_undo.py::test2 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test1 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test2 - assert 0"
+      ],
+      "test_summary_lines": [
+        "============================== 2 failed in 0.07s ===============================",
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 3 passed in 0.02s ===============================",
+        "12 passed, 14 deselected in 0.38s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.802,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820189659532329_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_source/pytest-739408b958f8e5a24de81e17e4cc2d4f34d93991",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820189659532329_generated/test.log",
+      "selection": [
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_change_disabled_level_undo"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_with_statement_logging_disabled"
+          ]
+        ],
+        [
+          "testing/logging/test_fixture.py",
+          [
+            "test_force_enable_logging_level_string"
+          ]
+        ]
+      ],
+      "target_calls": 16,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/runs/1792820189659532329_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_change_level_undo.py::test1 - assert 0",
+        "FAILED test_change_level_undo.py::test2 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test1 - assert 0",
+        "FAILED test_change_disabled_level_undo.py::test2 - assert 0",
+        "FAILED testing/logging/test_fixture.py::test_force_enable_logging_level_string[CRITICAL-40]"
+      ],
+      "test_summary_lines": [
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 2 failed in 0.02s ===============================",
+        "============================== 3 passed in 0.02s ===============================",
+        "1 failed, 11 passed, 14 deselected in 0.40s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d6f0c71ef0c8/batch_meta.json"
+  }
+}

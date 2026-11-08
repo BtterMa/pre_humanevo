@@ -1,0 +1,122 @@
+{
+  "instance_id": "6208ef0f7750",
+  "code": "def get_instance_lookups(self):\n    class_lookups = {}\n    for cls in reversed(self.__class__.__mro__):\n        class_lookups.update(getattr(cls, \"class_lookups\", {}))\n    class_lookups.update(getattr(self, \"instance_lookups\", {}) or {})\n    return class_lookups",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "6208ef0f7750_5911",
+      "score": 0.4767480492591858,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Field.error_messages(self)` builds and returns the effective error-message mapping for a field by merging defaults from its class hierarchy and then applying instance-level overrides. It walks the class MRO in reverse (base classes first), collecting each class’s `default_error_messages` dict when present, so later/derived classes override earlier/base keys; after that it updates with `self._error_messages` (if set), which has highest precedence. The method returns a new dictionary and does not mutate class-level defaults, with the constraint that all merged values should be dict-like mappings keyed by error identifiers.",
+      "signature": "Field.error_messages(self)",
+      "package": "django.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/__init__.py",
+      "frequency": 2,
+      "source_code": "def error_messages(self):\n        messages = {}\n        for c in reversed(self.__class__.__mro__):\n            messages.update(getattr(c, \"default_error_messages\", {}))\n        messages.update(self._error_messages or {})\n        return messages"
+    },
+    {
+      "api_id": "6208ef0f7750_5842",
+      "score": 0.37457871437072754,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CheckFieldDefaultMixin.check(self, **kwargs)` augments a parent class validation routine by first calling `super().check(**kwargs)` to collect existing check errors, then appending any additional default-related errors from `self._check_default()`, and finally returning the combined error list; it takes arbitrary keyword arguments passed through to the superclass check, produces no other side effects beyond invoking these checks, and assumes `_check_default()` returns an iterable of error objects suitable for `errors.extend(...)`.",
+      "signature": "CheckFieldDefaultMixin.check(self, **kwargs)",
+      "package": "django.db.models.fields.mixins",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/mixins.py",
+      "frequency": 2,
+      "source_code": "def check(self, **kwargs):\n        errors = super().check(**kwargs)\n        errors.extend(self._check_default())\n        return errors"
+    },
+    {
+      "api_id": "6208ef0f7750_1888",
+      "score": 0.3531445264816284,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.update_error_dict(self, error_dict)` merges the current validation error into an existing mutable error mapping and returns that same mapping. If the `ValidationError` instance has an `error_dict` attribute (field-specific errors), it iterates through each field and appends that field’s error list onto `error_dict[field]`, creating an empty list first when missing; otherwise it treats the instance as non-field errors and appends `self.error_list` under the `NON_FIELD_ERRORS` key. The method mutates `error_dict` in place, preserves existing entries by extending lists rather than replacing them, and assumes incoming values are list-like collections compatible with `.extend()`.",
+      "signature": "ValidationError.update_error_dict(self, error_dict)",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "def update_error_dict(self, error_dict):\n        if hasattr(self, \"error_dict\"):\n            for field, error_list in self.error_dict.items():\n                error_dict.setdefault(field, []).extend(error_list)\n        else:\n            error_dict.setdefault(NON_FIELD_ERRORS, []).extend(self.error_list)\n        return error_dict"
+    },
+    {
+      "api_id": "6208ef0f7750_3698",
+      "score": 0.3419838547706604,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseForm.fields` is an instance-level mapping of form field definitions initialized by deep-copying `self.base_fields`, so each form instance gets its own independent set of field objects. Its purpose is to provide per-instance field state that can be modified at runtime (e.g., ordering, attributes, validators) without affecting class-level defaults or other instances. The key input is the class-provided `base_fields` collection, and the main effect is assignment to `self.fields` with full object duplication, implying mutations to nested field structures remain isolated per instance.",
+      "signature": "BaseForm.fields",
+      "package": "django.forms.forms",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/forms/forms.py",
+      "frequency": 8,
+      "source_code": "self.fields = copy.deepcopy(self.base_fields)"
+    },
+    {
+      "api_id": "6208ef0f7750_5685",
+      "score": 0.33761370182037354,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MultiColSource.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name against the source’s configured output field: it takes a single `lookup` identifier (typically a lookup string/key), forwards it directly to `self.output_field.get_lookup(lookup)`, and returns whatever that field returns (e.g., a lookup class/object or `None` depending on field behavior). It has no additional validation, transformation, or side effects, so correctness depends on `self.output_field` being present and implementing `get_lookup`.",
+      "signature": "MultiColSource.get_lookup(self, lookup)",
+      "package": "django.db.models.fields.related_lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/related_lookups.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "6208ef0f7750_5647",
+      "score": 0.31706503033638,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ForeignObjectRel.get_lookup(self, lookup_name)` is a thin delegation method used to resolve a lookup handler by name for a relation: it takes a single string-like `lookup_name`, forwards it directly to the related `field` object via `self.field.get_lookup(lookup_name)`, and returns whatever that field method returns (typically a lookup class or `None`/error depending on field behavior). It has no additional validation, transformation, or side effects of its own, so constraints and failure modes are entirely determined by `self.field` and its `get_lookup` implementation.",
+      "signature": "ForeignObjectRel.get_lookup(self, lookup_name)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/reverse_related.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup_name):\n        return self.field.get_lookup(lookup_name)"
+    },
+    {
+      "api_id": "6208ef0f7750_4508",
+      "score": 0.3169443607330322,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ResolvedOuterRef.resolve_expression()` delegates to its superclass to resolve the outer-reference expression into a column-like expression object, then annotates that resolved object with a `possibly_multivalued` flag based on whether the original reference name contains Django’s lookup separator (`LOOKUP_SEP`, typically `\"__\"`), and returns the annotated expression. Its purpose is to mark outer-ref resolutions that may span related joins; side effects are limited to mutating the returned expression object by setting this attribute. A visible constraint/todo is that this heuristic is acknowledged as imprecise and should eventually distinguish true multivalued relations (many-to-many/one-to-many) from non-multivalued joins.",
+      "signature": "ResolvedOuterRef.resolve_expression(self, *args, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, *args, **kwargs):\n        col = super().resolve_expression(*args, **kwargs)\n        # FIXME: Rename possibly_multivalued to multivalued and fix detection\n        # for non-multivalued JOINs (e.g. foreign key fields). This should take\n        # into account only many-to-many and one-to-many relationships.\n        col.possibly_multivalued = LOOKUP_SEP in self.name\n        return col"
+    },
+    {
+      "api_id": "6208ef0f7750_4579",
+      "score": 0.3153117895126343,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.__init__` constructs a conditional expression used in query/annotation logic, pairing a valid boolean condition with a `then` result. It accepts either a `Q` object, another conditional expression, or keyword lookups (which are converted into a `Q`), and stores the parsed `then` expression as the result. It raises `TypeError` if the condition is missing, not conditional, or mixed incorrectly with lookups, and `ValueError` if given an empty `Q()`. It initializes the base expression with no output field and sets `self.condition` and `self.result` for later evaluation.",
+      "signature": "When.__init__(self, condition = None, then = None, **lookups)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, condition=None, then=None, **lookups):\n        if lookups:\n            if condition is None:\n                condition, lookups = Q(**lookups), None\n            elif getattr(condition, \"conditional\", False):\n                condition, lookups = Q(condition, **lookups), None\n        if condition is None or not getattr(condition, \"conditional\", False) or lookups:\n            raise TypeError(\n                \"When() supports a Q object, a boolean expression, or lookups \"\n                \"as a condition.\"\n            )\n        if isinstance(condition, Q) and not condition:\n            raise ValueError(\"An empty Q() can't be used as a When() condition.\")\n        super().__init__(output_field=None)\n        self.condition = condition\n        self.result = self._parse_expressions(then)[0]"
+    },
+    {
+      "api_id": "6208ef0f7750_4461",
+      "score": 0.3082044720649719,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseExpression.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name for an expression by asking the expression’s `output_field`; it takes a single lookup identifier (typically a string such as a lookup name), forwards it to `self.output_field.get_lookup(lookup)`, and returns whatever lookup class/object that field returns, with no extra processing, validation, or side effects beyond requiring that `output_field` implements `get_lookup`.",
+      "signature": "BaseExpression.get_lookup(self, lookup)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    },
+    {
+      "api_id": "6208ef0f7750_4707",
+      "score": 0.30096435546875,
+      "matched_api_need": "def get_instance_lookups(self)\n\\\"\\\"\\\"Return a merged dictionary of class and instance lookups.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Return the instance lookups, combining class and instance level lookups.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing the combined class and instance level lookups.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.__init__(lhs, rhs)` initializes a lookup expression by storing the left-hand side and right-hand side operands, then normalizing them via `get_prep_lookup()` (for `rhs`) and `get_prep_lhs()` (for `lhs`). It inspects the prepared `lhs` for `get_bilateral_transforms()` support and records any returned transforms; if bilateral transforms exist, it immediately guards against unsupported usage by raising `NotImplementedError` when the original `rhs` is a nested Django `Query` object (bilateral transforms on nested querysets are not implemented). The main side effects are mutating instance fields (`lhs`, `rhs`, `bilateral_transforms`) and potentially throwing that error under the noted constraint.",
+      "signature": "Lookup.__init__(self, lhs, rhs)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 14,
+      "source_code": "def __init__(self, lhs, rhs):\n        self.lhs, self.rhs = lhs, rhs\n        self.rhs = self.get_prep_lookup()\n        self.lhs = self.get_prep_lhs()\n        if hasattr(self.lhs, \"get_bilateral_transforms\"):\n            bilateral_transforms = self.lhs.get_bilateral_transforms()\n        else:\n            bilateral_transforms = []\n        if bilateral_transforms:\n            # Warn the user as soon as possible if they are trying to apply\n            # a bilateral transformation on a nested QuerySet: that won't work.\n            from django.db.models.sql.query import Query  # avoid circular import\n\n            if isinstance(rhs, Query):\n                raise NotImplementedError(\n                    \"Bilateral transformations on nested querysets are not implemented.\"\n                )\n        self.bilateral_transforms = bilateral_transforms"
+    }
+  ]
+}

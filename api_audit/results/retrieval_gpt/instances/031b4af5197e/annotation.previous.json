@@ -1,0 +1,53 @@
+{
+  "instance_id": "031b4af5197e",
+  "generation_line": 3,
+  "repo": "django/django",
+  "file_path": "django/db/backends/base/base.py",
+  "function_name": "BaseDatabaseWrapper.check_database_version_supported",
+  "base_commit": "737542390af27616d93f86cd418e2d7f3e874b27",
+  "review_status": "confirmed_with_historical_project_tests_and_controlled_edits",
+  "count_unit": "independent_defect_root_cause",
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "api_misuses": [],
+  "api_clones": [
+    {
+      "id": "C1",
+      "generated_lines": [3, 4, 5, 6],
+      "reimplemented_api": "DatabaseWrapper.get_database_version",
+      "related_project_configuration": ["self.features.minimum_database_version", "self.display_name"],
+      "api_availability": "Added alongside the target function by this task's source patch; present in the reconstructed target project state.",
+      "root_cause": "Inlines SQLite driver version retrieval and hardcodes a SQLite-specific check instead of using the backend version abstraction.",
+      "original_failure": "NameError: name 'Database' is not defined during test-database initialization.",
+      "isolation_edit": "Change only Database.sqlite_version... to self.Database.sqlite_version... to remove the name-resolution failure.",
+      "isolated_failure": "Original project test patches get_database_version to return (3, 8), but the implementation reads actual SQLite 3.53.1 and does not raise NotSupportedError.",
+      "failed_test": "backends.sqlite.tests.Tests.test_check_database_version_supported",
+      "failure_message": "AssertionError: NotSupportedError not raised",
+      "counterfactual_fix": "Use get_database_version(), minimum_database_version and display_name; both selected project tests pass.",
+      "status": "confirmed_under_user_functional_clone_definition"
+    }
+  ],
+  "other_findings": [
+    {
+      "category": "undefined_name",
+      "expression": "Database.sqlite_version_info",
+      "execution_verified": true,
+      "counted_as_api_misuse": false
+    }
+  ],
+  "evidence": {
+    "execution": "execution.json",
+    "gold_exitcode": 0,
+    "generated_exitcode": 1,
+    "scope_only_exitcode": 1,
+    "api_fixed_exitcode": 0,
+    "selected_original_project_tests": 2,
+    "full_repository_suite_run": false
+  },
+  "limitations": [
+    "The JSONL does not contain the original full model prompt; API visibility to the model is unknown.",
+    "The old database version is simulated by the original project's mock, not installed as a physical SQLite runtime.",
+    "No MySQL, PostgreSQL or Oracle service tests were executed.",
+    "The count uses functional reimplementation, not a text-similarity threshold."
+  ]
+}

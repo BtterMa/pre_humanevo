@@ -1,0 +1,792 @@
+{
+  "instance_id": "be47addbcb8f",
+  "generation_line": 125,
+  "repo": "mwaskom/seaborn",
+  "base_commit": "bf4695466d742f301f361b8d0c8168c5c4bdf889",
+  "function_name": "def _get_support(self, data: DataFrame, orient: str) -> ndarray",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 31,
+  "generated_target_calls": 24,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "KDE._fit",
+      "root_cause": "参数数量/形态不符合项目拟合接口。",
+      "evidence": "kde_fit_arguments 消除缺 orient 的 TypeError；kde_fit_covariance 改读实际拟合协方差，kde_and_no_grid 再加无网格分支后通过31次目标调用。",
+      "api_symbols": [
+        "_fit"
+      ],
+      "code_needles": [
+        "self._fit(vals)"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/generated.py",
+          "line": 21,
+          "text": "        bw = self._fit(vals).scotts_factor() * vals.std(ddof=1)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/contract_evidence.json",
+      "failed_tests": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_columns[x] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_columns[y] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[20] - TypeError: ...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[30] - TypeError: ...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[1] - TypeError: _fit()...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - TypeError: _fit()...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_grid[True] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_grid[False] - TypeE...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm[True] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm[False] - TypeE...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm_variables - Ty...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_input_checks[norm]",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_input_checks[grid]",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_bw_adjust - TypeError: _fi...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_bw_method_scalar - TypeErr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cumulative[True] - TypeErr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cumulative[False] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals0] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals1] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals2] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals3] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_missing[y] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_missing[weight] - TypeErro..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820193750729957_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/controls.json",
+      "experiments": [
+        {
+          "stage": "kde_fit_arguments",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_fit_arguments.py",
+          "returncode": 1,
+          "target_calls": 31,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821206687552359_kde_fit_arguments/test.log",
+          "failures": [
+            "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+            "FAILED tests/_stats/test_density.py::TestKDE::test_cut[1] - assert -3.1912350...",
+            "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - assert -3.5915328..."
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "kde_fit_covariance",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_fit_covariance.py",
+          "returncode": 1,
+          "target_calls": 31,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821210093543496_kde_fit_covariance/test.log",
+          "failures": [
+            "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError..."
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "kde_and_no_grid",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_and_no_grid.py",
+          "returncode": 0,
+          "target_calls": 31,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821213206933441_kde_and_no_grid/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "Scotts 因子乘未加权标准差不能代替配置后的拟合协方差；缺 gridsize=None 分支。"
+  ],
+  "limitations": [],
+  "review_note": "KDE._fit 要求 data 与 orient；生成代码仅传一列 Series，缺少参数。修正后还有带宽与 gridsize=None 处理错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.533,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820190213741007_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820190213741007_gold/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820190213741007_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "33 passed, 21 deselected in 2.58s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.667,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820193750729957_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820193750729957_generated/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 24,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792820193750729957_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_columns[x] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_columns[y] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[20] - TypeError: ...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[30] - TypeError: ...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[1] - TypeError: _fit()...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - TypeError: _fit()...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_grid[True] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_grid[False] - TypeE...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm[True] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm[False] - TypeE...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_norm_variables - Ty...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_input_checks[norm]",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_common_input_checks[grid]",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_bw_adjust - TypeError: _fi...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_bw_method_scalar - TypeErr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cumulative[True] - TypeErr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cumulative[False] - TypeEr...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals0] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals1] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals2] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_singular[vals3] - TypeErro...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_missing[y] - TypeError: _f...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_missing[weight] - TypeErro..."
+      ],
+      "test_summary_lines": [
+        "24 failed, 9 passed, 21 deselected in 2.80s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "kde_fit_arguments": {
+      "returncode": 1,
+      "seconds": 3.4,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821206687552359_kde_fit_arguments/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821206687552359_kde_fit_arguments/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821206687552359_kde_fit_arguments/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[1] - assert -3.1912350...",
+        "FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - assert -3.5915328..."
+      ],
+      "test_summary_lines": [
+        "3 failed, 30 passed, 21 deselected in 2.59s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_fit_arguments.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "kde_fit_covariance": {
+      "returncode": 1,
+      "seconds": 3.108,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821210093543496_kde_fit_covariance/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821210093543496_kde_fit_covariance/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821210093543496_kde_fit_covariance/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError..."
+      ],
+      "test_summary_lines": [
+        "1 failed, 32 passed, 21 deselected in 2.27s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_fit_covariance.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "kde_and_no_grid": {
+      "returncode": 0,
+      "seconds": 2.95,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821213206933441_kde_and_no_grid/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821213206933441_kde_and_no_grid/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_norm_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_counting.py",
+          [
+            "TestHist",
+            "test_common_bins_warning"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_columns"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_gridsize"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cut"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_grid"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_norm_variables"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_common_input_checks"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_adjust"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_bw_method_scalar"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_cumulative_requires_scipy"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_singular"
+          ]
+        ],
+        [
+          "tests/_stats/test_density.py",
+          [
+            "TestKDE",
+            "test_missing"
+          ]
+        ]
+      ],
+      "target_calls": 31,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/runs/1792821213206933441_kde_and_no_grid/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "33 passed, 21 deselected in 2.14s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/kde_and_no_grid.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_meta.json"
+  }
+}

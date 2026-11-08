@@ -1,0 +1,287 @@
+{
+  "instance_id": "d2f483672c02",
+  "generation_line": 115,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "ae848177c7cafae78e4a28a7f9871c29ac484f92",
+  "function_name": "def _minimize(residual_function, guess, bounds, xtol)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 17,
+  "generated_target_calls": 17,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "optimize 未导入（模块实际导入 minimize）；还将优化结果对象错误裁成 .x，xtol=None/失败消息处理不符。SciPy 属于第三方，不计项目 API 误用。"
+  ],
+  "limitations": [],
+  "review_note": "optimize 未导入（模块实际导入 minimize）；还将优化结果对象错误裁成 .x，xtol=None/失败消息处理不符。SciPy 属于第三方，不计项目 API 误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.669,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820174576280279_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820174576280279_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_recover"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_ashrae_physical_no_fix_n"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_reverse_order_in_physical"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_xtol"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_wrong_model_parameters"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test__residual_zero_outside_range"
+          ]
+        ]
+      ],
+      "target_calls": 17,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820174576280279_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "23 passed, 29 deselected in 0.39s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.631,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820176252332738_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820176252332738_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_recover"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_ashrae_physical_no_fix_n"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_reverse_order_in_physical"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_xtol"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_wrong_model_parameters"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test__residual_zero_outside_range"
+          ]
+        ]
+      ],
+      "target_calls": 17,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/runs/1792820176252332738_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params0-martin_ruiz-expected0]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params1-ashrae-expected1]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params2-physical-expected2]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params3-martin_ruiz-expected3]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params4-physical-expected4]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params5-ashrae-expected5]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params0]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params1]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[martin_ruiz-source_params2]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_ashrae_physical_no_fix_n - NameE...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_reverse_order_in_physical - Name...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_xtol - NameError: name 'optimize...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_custom_weight_func - NameError: ...",
+        "FAILED pvlib/tests/test_iam.py::test_convert__minimize_fails - NameError: nam...",
+        "FAILED pvlib/tests/test_iam.py::test_fit - NameError: name 'optimize' is not ...",
+        "FAILED pvlib/tests/test_iam.py::test_fit_custom_weight_func - NameError: name...",
+        "FAILED pvlib/tests/test_iam.py::test_fit__minimize_fails - NameError: name 'o..."
+      ],
+      "test_summary_lines": [
+        "17 failed, 6 passed, 29 deselected in 1.31s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d2f483672c02/batch_meta.json"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "base_commit": "65e7294640461f305921fa36a57b5bdc1ff85eeb",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "evalf",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/stats/rv.py",
+          "relative_path": "sympy/stats/rv.py",
+          "line": 1250,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                                                    evalf=True, **kwargs):\n    \"\"\"\n    Sampling version of P\n\n    See Also\n    ========\n\n    P\n    sampling_E\n    sampling_density\n\n    \"\"\"\n\n    count_true = 0\n    count_false = 0\n\n    samples = sample_iter(condition, given_condition, library=library,\n                          numsamples=numsamples, **kwargs)\n\n    for sample in samples:\n        if sample:\n            count_true += 1\n        else:\n            count_false += 1\n\n    result = S(count_true) / numsamples\n    if evalf:\n        return result.evalf()\n    else:\n        return result\n\n\ndef sampling_E(expr, given_condition=None, library='scipy', numsamples=1,\n               evalf=True, **kwargs):\n    \"\"\"\n    Sampling version of E\n\n    See Also\n    ========\n\n    P\n    sampling_P\n    sampling_density\n    \"\"\"\n    samples = list(sample_iter(expr, given_condition, library=library,"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/stats/rv.py",
+          "relative_path": "sympy/stats/rv.py",
+          "line": 1283,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "               evalf=True, **kwargs):\n    \"\"\"\n    Sampling version of E\n\n    See Also\n    ========\n\n    P\n    sampling_P\n    sampling_density\n    \"\"\"\n    samples = list(sample_iter(expr, given_condition, library=library,\n                          numsamples=numsamples, **kwargs))\n    result = Add(*[samp for samp in samples]) / numsamples\n\n    if evalf:\n        return result.evalf()\n    else:\n        return result\n\ndef sampling_density(expr, given_condition=None, library='scipy',\n                    numsamples=1, **kwargs):\n    \"\"\"\n    Sampling version of density\n\n    See Also\n    ========\n    density\n    sampling_P\n    sampling_E\n    \"\"\"\n\n    results = {}\n    for result in sample_iter(expr, given_condition, library=library,\n                              numsamples=numsamples, **kwargs):\n        results[result] = results.get(result, 0) + 1\n\n    return results\n\n\ndef dependent(a, b):\n    \"\"\"\n    Dependence of two random expressions\n\n    Two expressions are independent if knowledge of one does not change"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/evalf.py",
+          "relative_path": "sympy/core/evalf.py",
+          "line": 1321,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def evalf(x, prec, options):\n    from sympy import re as re_, im as im_\n    try:\n        rf = evalf_table[x.func]\n        r = rf(x, prec, options)\n    except KeyError:\n        # Fall back to ordinary evalf if possible\n        if 'subs' in options:\n            x = x.subs(evalf_subs(prec, options['subs']))\n        xe = x._eval_evalf(prec)\n        if xe is None:\n            raise NotImplementedError\n        as_real_imag = getattr(xe, \"as_real_imag\", None)\n        if as_real_imag is None:\n            raise NotImplementedError # e.g. FiniteSet(-1.0, 1.0).evalf()\n        re, im = as_real_imag()\n        if re.has(re_) or im.has(im_):\n            raise NotImplementedError\n        if re == 0:\n            re = None\n            reprec = None\n        elif re.is_number:\n            re = re._to_mpmath(prec, allow_ints=False)._mpf_\n            reprec = prec\n        else:\n            raise NotImplementedError\n        if im == 0:\n            im = None\n            imprec = None\n        elif im.is_number:\n            im = im._to_mpmath(prec, allow_ints=False)._mpf_\n            imprec = prec\n        else:\n            raise NotImplementedError\n        r = re, im, reprec, imprec\n\n    if options.get(\"verbose\"):\n        print(\"### input\", x)\n        print(\"### output\", to_str(r[0] or fzero, 50))\n        print(\"### raw\", r) # r[0], r[2]\n        print()\n    chop = options.get('chop', False)\n    if chop:\n        if chop is True:\n            chop_prec = prec"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/evalf.py",
+          "relative_path": "sympy/core/evalf.py",
+          "line": 1384,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, n=15, subs=None, maxn=100, chop=False, strict=False, quad=None, verbose=False):\n        \"\"\"\n        Evaluate the given formula to an accuracy of *n* digits.\n\n        Parameters\n        ==========\n\n        subs : dict, optional\n            Substitute numerical values for symbols, e.g.\n            ``subs={x:3, y:1+pi}``. The substitutions must be given as a\n            dictionary.\n\n        maxn : int, optional\n            Allow a maximum temporary working precision of maxn digits.\n\n        chop : bool or number, optional\n            Specifies how to replace tiny real or imaginary parts in\n            subresults by exact zeros.\n\n            When ``True`` the chop value defaults to standard precision.\n\n            Otherwise the chop value is used to determine the\n            magnitude of \"small\" for purposes of chopping.\n\n            >>> from sympy import N\n            >>> x = 1e-4\n            >>> N(x, chop=True)\n            0.000100000000000000\n            >>> N(x, chop=1e-5)\n            0.000100000000000000\n            >>> N(x, chop=1e-4)\n            0\n\n        strict : bool, optional\n            Raise ``PrecisionExhausted`` if any subresult fails to\n            evaluate to full accuracy, given the available maxprec.\n\n        quad : str, optional\n            Choose algorithm for numerical quadrature. By default,\n            tanh-sinh quadrature is used. For oscillatory\n            integrals on an infinite interval, try ``quad='osc'``.\n\n        verbose : bool, optional\n            Print debug information.\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2864,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, prec=None, **options):\n        return self._eval_evalf(prec)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3030,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, prec=None, **options):\n        return self._eval_evalf(prec)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/function.py",
+          "relative_path": "sympy/core/function.py",
+          "line": 2312,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, prec=None, **options):\n        return self.doit().evalf(prec, **options)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/geometry/point.py",
+          "relative_path": "sympy/geometry/point.py",
+          "line": 449,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, prec=None, **options):\n        \"\"\"Evaluate the coordinates of the point.\n\n        This method will, where possible, create and return a new Point\n        where the coordinates are evaluated as floating point numbers to\n        the precision indicated (default=15).\n\n        Parameters\n        ==========\n\n        prec : int\n\n        Returns\n        =======\n\n        point : Point\n\n        Examples\n        ========\n\n        >>> from sympy import Point, Rational\n        >>> p1 = Point(Rational(1, 2), Rational(3, 2))\n        >>> p1\n        Point2D(1/2, 3/2)\n        >>> p1.evalf()\n        Point2D(0.5, 1.5)\n\n        \"\"\"\n        coords = [x.evalf(prec, **options) for x in self.args]\n        return Point(*coords, evaluate=False)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/matrices/common.py",
+          "relative_path": "sympy/matrices/common.py",
+          "line": 2008,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, n=15, subs=None, maxn=100, chop=False, strict=False, quad=None, verbose=False):\n        \"\"\"Apply evalf() to each element of self.\"\"\"\n        options = {'subs':subs, 'maxn':maxn, 'chop':chop, 'strict':strict,\n                'quad':quad, 'verbose':verbose}\n        return self.applyfunc(lambda i: i.evalf(n, **options))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/holonomic/holonomic.py",
+          "relative_path": "sympy/holonomic/holonomic.py",
+          "line": 1777,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, points, method='RK4', h=0.05, derivatives=False):\n        r\"\"\"\n        Finds numerical value of a holonomic function using numerical methods.\n        (RK4 by default). A set of points (real or complex) must be provided\n        which will be the path for the numerical integration.\n\n        Explanation\n        ===========\n\n        The path should be given as a list :math:`[x_1, x_2, ... x_n]`. The numerical\n        values will be computed at each point in this order\n        :math:`x_1 --> x_2 --> x_3 ... --> x_n`.\n\n        Returns values of the function at :math:`x_1, x_2, ... x_n` in a list.\n\n        Examples\n        ========\n\n        >>> from sympy.holonomic.holonomic import HolonomicFunction, DifferentialOperators\n        >>> from sympy.polys.domains import QQ\n        >>> from sympy import symbols\n        >>> x = symbols('x')\n        >>> R, Dx = DifferentialOperators(QQ.old_poly_ring(x),'Dx')\n\n        A straight line on the real axis from (0 to 1)\n\n        >>> r = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]\n\n        Runge-Kutta 4th order on e^x from 0.1 to 1.\n        Exact solution at 1 is 2.71828182845905\n\n        >>> HolonomicFunction(Dx - 1, x, 0, [1]).evalf(r)\n        [1.10517083333333, 1.22140257085069, 1.34985849706254, 1.49182424008069,\n        1.64872063859684, 1.82211796209193, 2.01375162659678, 2.22553956329232,\n        2.45960141378007, 2.71827974413517]\n\n        Euler's method for the same\n\n        >>> HolonomicFunction(Dx - 1, x, 0, [1]).evalf(r, method='Euler')\n        [1.1, 1.21, 1.331, 1.4641, 1.61051, 1.771561, 1.9487171, 2.14358881,\n        2.357947691, 2.5937424601]\n\n        One can also observe that the value obtained using Runge-Kutta 4th order\n        is much more accurate than Euler's method.\n        \"\"\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/polys/domains/domain.py",
+          "relative_path": "sympy/polys/domains/domain.py",
+          "line": 552,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, a, prec=None, **options):\n        \"\"\"Returns numerical approximation of ``a``. \"\"\"\n        return self.to_sympy(a).evalf(prec, **options)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/vector/basisdependent.py",
+          "relative_path": "sympy/vector/basisdependent.py",
+          "line": 57,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def evalf(self, n=15, subs=None, maxn=100, chop=False, strict=False, quad=None, verbose=False):\n        \"\"\"\n        Implements the SymPy evalf routine for this quantity.\n\n        evalf's documentation\n        =====================\n\n        \"\"\"\n        options = {'subs':subs, 'maxn':maxn, 'chop':chop, 'strict':strict,\n                'quad':quad, 'verbose':verbose}\n        vec = self.zero\n        for k, v in self.components.items():\n            vec += v.evalf(n, **options) * k\n        return vec\n"
+        }
+      ]
+    },
+    {
+      "symbol": "_eval_evalf",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/physics/vector/dyadic.py",
+          "relative_path": "sympy/physics/vector/dyadic.py",
+          "line": 532,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _eval_evalf(self, prec):\n        if not self.args:\n            return self\n        new_args = []\n        for inlist in self.args:\n            new_inlist = list(inlist)\n            new_inlist[0] = inlist[0].evalf(n=prec_to_dps(prec))\n            new_args.append(tuple(new_inlist))\n        return Dyadic(new_args)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/mul.py",
+          "relative_path": "sympy/core/mul.py",
+          "line": 672,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        c, m = self.as_coeff_Mul()\n        if c is S.NegativeOne:\n            if m.is_Mul:\n                rv = -AssocOp._eval_evalf(m, prec)\n            else:\n                mnew = m._eval_evalf(prec)\n                if mnew is not None:\n                    m = mnew\n                rv = -m\n        else:\n            rv = AssocOp._eval_evalf(self, prec)\n        if rv.is_number:\n            return rv.expand()\n        return rv\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/sets/sets.py",
+          "relative_path": "sympy/sets/sets.py",
+          "line": 1087,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return Interval(self.left._evalf(prec), self.right._evalf(prec),\n            left_open=self.left_open, right_open=self.right_open)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/sets/sets.py",
+          "relative_path": "sympy/sets/sets.py",
+          "line": 1278,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        try:\n            return Union(*(set._eval_evalf(prec) for set in self.args))\n        except (TypeError, ValueError, NotImplementedError):\n            import sys\n            raise (TypeError(\"Not all sets are evalf-able\"),\n                   None,\n                   sys.exc_info()[2])\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/sets/sets.py",
+          "relative_path": "sympy/sets/sets.py",
+          "line": 1886,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return FiniteSet(*[elem._evalf(prec) for elem in self])\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/evalf.py",
+          "relative_path": "sympy/core/evalf.py",
+          "line": 1509,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/power.py",
+          "relative_path": "sympy/core/power.py",
+          "line": 1273,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        base, exp = self.as_base_exp()\n        base = base._evalf(prec)\n        if not exp.is_Integer:\n            exp = exp._evalf(prec)\n        if exp.is_negative and base.is_number and base.is_extended_real is False:\n            base = base.conjugate() / (base * base.conjugate())._evalf(prec)\n            exp = -exp\n            return self.func(base, exp).expand()\n        return self.func(base, exp)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 678,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return Float._new(self._as_mpf_val(prec), prec)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2506,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return self.as_expr()._evalf(prec)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2861,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec=None):\n        return Float('inf')\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3027,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec=None):\n        return Float('-inf')\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 3384,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _eval_evalf(self, prec):\n        return Float._new(self._as_mpf_val(prec), prec)\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,798 @@
+{
+  "instance_id": "19581e27de7c",
+  "generation_line": 9,
+  "repo": "astropy/astropy",
+  "base_commit": "c1942395eef233d9c60e19fc523fa24c320bd672",
+  "function_name": "def __array_function__(self, function, types, args, kwargs)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 124,
+  "reference_target_calls": 24,
+  "generated_target_calls": null,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "FUNCTION_HELPERS / Distribution._result_as_distribution",
+      "root_cause": "手工数组函数适配绕过注册转换器及分布结果封装。",
+      "evidence": "fallback_super_only 仍失败；helper_and_super 保留其他分支，仅增加注册 helper 路径后原测试通过（24次调用）。",
+      "api_symbols": [
+        "FUNCTION_HELPERS",
+        "_result_as_distribution"
+      ],
+      "code_needles": [
+        "array_like =",
+        "return function(*args",
+        "supported_reductions"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 67,
+          "text": "    array_like = getattr(self, \"distribution\", None)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 69,
+          "text": "        array_like = getattr(self, \"value\", None)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 71,
+          "text": "        array_like = self"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 73,
+          "text": "    supported_reductions = {"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 90,
+          "text": "    if fn_name in supported_reductions:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+          "line": 95,
+          "text": "        return function(*args, **kwargs)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819906019262250_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/controls.json",
+      "experiments": [
+        {
+          "stage": "fallback_super_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/fallback_super_only.py",
+          "returncode": 1,
+          "target_calls": 24,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820381464618089_fallback_super_only/test.log",
+          "failures": [
+            "FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geocentric_distribution",
+            "FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geodetic_distribution"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "helper_and_super",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/helper_and_super.py",
+          "returncode": 0,
+          "target_calls": 24,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820382370998019_helper_and_super/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "默认分支直接调用正在分派的 NumPy 函数造成递归/超时。registered_helper_branch 单独仍超时，不能作为通过证据。"
+  ],
+  "limitations": [],
+  "review_note": "直接把 NumPy 函数分派到 self 重入 hook；排除默认分支自递归后，手写适配仍不满足 Distribution helper 协议。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.302,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819903686036029_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819903686036029_gold/test.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": 24,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819903686036029_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "49 passed, 86 deselected in 0.92s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 124,
+      "seconds": 180.012,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819906019262250_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819906019262250_generated/test.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": null,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792819906019262250_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "registered_helper_branch": {
+      "returncode": 124,
+      "seconds": 120.015,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820208885823504_registered_helper_branch/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820208885823504_registered_helper_branch/test.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": null,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820208885823504_registered_helper_branch/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/registered_helper_branch.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "fallback_super_only": {
+      "returncode": 1,
+      "seconds": 3.335,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820381464618089_fallback_super_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820381464618089_fallback_super_only/test.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": 24,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820381464618089_fallback_super_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geocentric_distribution",
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestAngles::test_earthlocation_geodetic_distribution"
+      ],
+      "test_summary_lines": [],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/fallback_super_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "helper_and_super": {
+      "returncode": 0,
+      "seconds": 2.61,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820382370998019_helper_and_super/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_source/astropy-c1942395eef233d9c60e19fc523fa24c320bd672",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820382370998019_helper_and_super/test.log",
+      "selection": [
+        [
+          "astropy/coordinates/tests/test_earth.py",
+          [
+            "TestInput",
+            "test_invalid_input"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geocentric_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestAngles",
+            "test_earthlocation_geodetic_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_angle_view_as_quantity"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype1"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_view_different_dtype2"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "test_distr_cannot_view_new_dtype"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setup"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_getitem_bad"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestGetSetItemAdvancedIndex",
+            "test_setitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_samples"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredQuantityDistributionInit",
+            "test_init_via_structured_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredAdvancedIndex",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_getitem"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_index_slice"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_distribution.py",
+          [
+            "TestStructuredDistribution",
+            "test_setitem_field"
+          ]
+        ]
+      ],
+      "target_calls": 24,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/runs/1792820382370998019_helper_and_super/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "49 passed, 86 deselected in 1.11s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/helper_and_super.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/19581e27de7c/batch_meta.json"
+  }
+}

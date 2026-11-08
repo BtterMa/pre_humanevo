@@ -1,0 +1,20 @@
+{
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "from_format",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9400f1b21cb5/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 77,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    from_format = UnifiedReadWriteMethod(CosmologyFromFormat)\n    to_format = UnifiedReadWriteMethod(CosmologyToFormat)\n\n    # Unified I/O read and write methods\n    read = UnifiedReadWriteMethod(CosmologyRead)\n    write = UnifiedReadWriteMethod(CosmologyWrite)\n\n    # Parameters\n    __parameters__ = ()\n    __all_parameters__ = ()\n\n    # ---------------------------------------------------------------\n\n    def __init_subclass__(cls):\n        super().__init_subclass__()\n\n        # -------------------\n        # Parameters\n\n        # Get parameters that are still Parameters, either in this class or above.\n        parameters = []\n        derived_parameters = []\n        for n in cls.__parameters__:\n            p = getattr(cls, n)\n            if isinstance(p, Parameter):\n                derived_parameters.append(n) if p.derived else parameters.append(n)\n\n        # Add new parameter definitions\n        for n, v in cls.__dict__.items():\n            if n in parameters or n.startswith(\"_\") or not isinstance(v, Parameter):\n                continue\n            derived_parameters.append(n) if v.derived else parameters.append(n)\n\n        # reorder to match signature\n        ordered = [parameters.pop(parameters.index(n))\n                   for n in cls._init_signature.parameters.keys()\n                   if n in parameters]\n        parameters = ordered + parameters  # place \"unordered\" at the end\n        cls.__parameters__ = tuple(parameters)\n        cls.__all_parameters__ = cls.__parameters__ + tuple(derived_parameters)\n\n        # -------------------\n        # register as a Cosmology subclass\n        _COSMOLOGY_CLASSES[cls.__qualname__] = cls\n"
+        }
+      ]
+    }
+  ]
+}

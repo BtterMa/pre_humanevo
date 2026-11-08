@@ -1,0 +1,122 @@
+{
+  "instance_id": "3ada92f28b4c",
+  "code": "def _get_expression_sql(self, compiler, connection, query):\n    sqls = []\n    for expr in self.get_source_expressions():\n        if expr is None:\n            continue\n        if hasattr(expr, \"as_sql\"):\n            sql, params = expr.as_sql(compiler, connection)\n        else:\n            sql, params = compiler.compile(expr)\n        if params:\n            sql = sql % tuple(connection.ops.quote_name(p) if False else p for p in params)\n        sqls.append(sql)\n    return sqls",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "3ada92f28b4c_4841",
+      "score": 0.49147626757621765,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.as_sql(self, compiler, connection)` generates the SQL text and bound parameters for the current query by creating a compiler tied to the provided database `connection` (`self.get_compiler(connection=connection)`) and delegating to its `as_sql()`. It returns a `(sql, params)` tuple, where `sql` is the compiled SQL string and `params` are its parameter values; if `self.subquery` is true, it wraps the SQL string in parentheses to make it valid as a subquery expression. It has no visible side effects beyond computing this return value, and notably ignores the passed-in `compiler` argument in this implementation.",
+      "signature": "Query.as_sql(self, compiler, connection)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        sql, params = self.get_compiler(connection=connection).as_sql()\n        if self.subquery:\n            sql = '(%s)' % sql\n        return sql, params"
+    },
+    {
+      "api_id": "3ada92f28b4c_3819",
+      "score": 0.4162840247154236,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Add extra SQL fragments to the query.",
+      "signature": "QuerySet.extra(self, select = None, where = None, params = None, tables = None, order_by = None, select_params = None)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def extra(self, select=None, where=None, params=None, tables=None,\n              order_by=None, select_params=None):\n        \"\"\"Add extra SQL fragments to the query.\"\"\"\n        assert self.query.can_filter(), \\\n            \"Cannot change a query once a slice has been taken\"\n        clone = self._chain()\n        clone.query.add_extra(select, select_params, where, params, tables, order_by)\n        return clone"
+    },
+    {
+      "api_id": "3ada92f28b4c_4814",
+      "score": 0.4049224853515625,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_compiler(using=None, connection=None)` builds and returns a compiler instance for the query, requiring at least one database context input: either a database alias (`using`) or an explicit `connection`. If both are omitted, it raises `ValueError(\"Need either using or connection\")`. When `using` is provided, it resolves the actual connection via `connections[using]` (effectively overriding/setting `connection`), then looks up the backend-specific compiler class through `connection.ops.compiler(self.compiler)` and instantiates it with `(self, connection, using)`.",
+      "signature": "Query.get_compiler(self, using = None, connection = None)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def get_compiler(self, using=None, connection=None):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(self, connection, using)"
+    },
+    {
+      "api_id": "3ada92f28b4c_3823",
+      "score": 0.3591735363006592,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Select which database this QuerySet should execute against.",
+      "signature": "QuerySet.using(self, alias)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 8,
+      "source_code": "def using(self, alias):\n        \"\"\"Select which database this QuerySet should execute against.\"\"\"\n        clone = self._chain()\n        clone._db = alias\n        return clone"
+    },
+    {
+      "api_id": "3ada92f28b4c_3587",
+      "score": 0.3536123037338257,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.create_sql()` builds and returns the SQL object/string needed to create a database index for a given Django model by resolving each indexed field from `self.fields_orders`, extracting per-column ordering suffixes, and generating any partial-index condition via `_get_condition_sql(model, schema_editor)`, then delegating to `schema_editor._create_index_sql(...)` with the index name, optional `using` method, tablespace, opclasses, and condition; it does not execute SQL itself, and it assumes `self.fields_orders` references valid model field names and that `schema_editor` supports `_create_index_sql` with these parameters.",
+      "signature": "Index.create_sql(self, model, schema_editor, using = '')",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/indexes.py",
+      "frequency": 3,
+      "source_code": "def create_sql(self, model, schema_editor, using=''):\n        fields = [model._meta.get_field(field_name) for field_name, _ in self.fields_orders]\n        col_suffixes = [order[1] for order in self.fields_orders]\n        condition = self._get_condition_sql(model, schema_editor)\n        return schema_editor._create_index_sql(\n            model, fields, name=self.name, using=using, db_tablespace=self.db_tablespace,\n            col_suffixes=col_suffixes, opclasses=self.opclasses, condition=condition,\n        )"
+    },
+    {
+      "api_id": "3ada92f28b4c_3805",
+      "score": 0.3460967540740967,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a new QuerySet instance with the args ANDed to the existing\nset.",
+      "signature": "QuerySet.filter(self, *args, **kwargs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 5,
+      "source_code": "def filter(self, *args, **kwargs):\n        \"\"\"\n        Return a new QuerySet instance with the args ANDed to the existing\n        set.\n        \"\"\"\n        return self._filter_or_exclude(False, *args, **kwargs)"
+    },
+    {
+      "api_id": "3ada92f28b4c_4807",
+      "score": 0.34413251280784607,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.__init__(model, where=WhereNode)` initializes a new SQL query state container for a given ORM model, setting up all core internal structures used to build and compile queries: join/alias tracking (`alias_map`, `alias_refcount`, `table_map`, `external_aliases`, `used_aliases`), default behavior flags (default columns and ordering, sticky filters, subquery marker), clause containers (`select`, `where`, `group_by`, `order_by`), slicing bounds (`low_mark=0`, `high_mark=None`), distinct and `select_for_update` options, relational loading controls (`select_related`, `max_depth=5`), and value-selection bookkeeping (`values_select`). The `where` input is expected to be a node class/factory (default `WhereNode`) and is instantiated immediately (`self.where = where()`), while `self.where_class` keeps the class reference. It returns no value and mainly performs in-place initialization, with important constraints that many fields start as empty tuples/dicts/sets or booleans and are intended to be mutated by later query-building steps.",
+      "signature": "Query.__init__(self, model, where = WhereNode)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, model, where=WhereNode):\n        self.model = model\n        self.alias_refcount = {}\n        # alias_map is the most important data structure regarding joins.\n        # It's used for recording which joins exist in the query and what\n        # types they are. The key is the alias of the joined table (possibly\n        # the table name) and the value is a Join-like object (see\n        # sql.datastructures.Join for more information).\n        self.alias_map = {}\n        # Sometimes the query contains references to aliases in outer queries (as\n        # a result of split_exclude). Correct alias quoting needs to know these\n        # aliases too.\n        self.external_aliases = set()\n        self.table_map = {}     # Maps table names to list of aliases.\n        self.default_cols = True\n        self.default_ordering = True\n        self.standard_ordering = True\n        self.used_aliases = set()\n        self.filter_is_sticky = False\n        self.subquery = False\n\n        # SQL-related attributes\n        # Select and related select clauses are expressions to use in the\n        # SELECT clause of the query.\n        # The select is used for cases where we want to set up the select\n        # clause to contain other than default fields (values(), subqueries...)\n        # Note that annotations go to annotations dictionary.\n        self.select = ()\n        self.where = where()\n        self.where_class = where\n        # The group_by attribute can have one of the following forms:\n        #  - None: no group by at all in the query\n        #  - A tuple of expressions: group by (at least) those expressions.\n        #    String refs are also allowed for now.\n        #  - True: group by all select fields of the model\n        # See compiler.get_group_by() for details.\n        self.group_by = None\n        self.order_by = ()\n        self.low_mark, self.high_mark = 0, None  # Used for offset/limit\n        self.distinct = False\n        self.distinct_fields = ()\n        self.select_for_update = False\n        self.select_for_update_nowait = False\n        self.select_for_update_skip_locked = False\n        self.select_for_update_of = ()\n\n        self.select_related = False\n        # Arbitrary limit for select_related to prevents infinite recursion.\n        self.max_depth = 5\n\n        # Holds the selects defined by a call to values() or values_list()\n        # excluding annotation_select and extra_select.\n        self.values_select = ()\n\n        # SQL annotation-related attributes\n        self.annotations = {}  # Maps alias -> Annotation Expression\n        self.annotation_select_mask = None\n        self._annotation_select_cache = None\n\n        # Set combination attributes\n        self.combinator = None\n        self.combinator_all = False\n        self.combined_queries = ()\n\n        # These are for extensions. The contents are more or less appended\n        # verbatim to the appropriate clause.\n        self.extra = {}  # Maps col_alias -> (col_sql, params).\n        self.extra_select_mask = None\n        self._extra_select_cache = None\n\n        self.extra_tables = ()\n        self.extra_order_by = ()\n\n        # A tuple that is a set of model field names and either True, if these\n        # are the fields to defer, or False if these are the only fields to\n        # load.\n        self.deferred_loading = (frozenset(), True)\n\n        self._filtered_relations = {}\n\n        self.explain_query = False\n        self.explain_format = None\n        self.explain_options = {}"
+    },
+    {
+      "api_id": "3ada92f28b4c_3825",
+      "score": 0.3138091564178467,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the database used if this query is executed now.",
+      "signature": "QuerySet.db(self)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def db(self):\n        \"\"\"Return the database used if this query is executed now.\"\"\"\n        if self._for_write:\n            return self._db or router.db_for_write(self.model, **self._hints)\n        return self._db or router.db_for_read(self.model, **self._hints)"
+    },
+    {
+      "api_id": "3ada92f28b4c_3747",
+      "score": 0.29032739996910095,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet._db` stores the database alias a queryset should use for execution (set from the `using` value). Its purpose is to bind the queryset to a specific database connection in multi-database setups; key input is the `using` alias, and the effect is assigning that alias to the internal `_db` attribute. It does not itself execute queries or return a value, but influences where subsequent queryset operations are routed.",
+      "signature": "QuerySet._db",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 4,
+      "source_code": "self._db = using"
+    },
+    {
+      "api_id": "3ada92f28b4c_3836",
+      "score": 0.2688089609146118,
+      "matched_api_need": "def _get_expression_sql(self, compiler, connection, query)\n\\\"\\\"\\\"Return the SQL representation of the expressions in the queryset along with their operators.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL representation of the expressions in this F object.\\n\\n\\nParameters:\\ncompiler : ~django.db.models.sql.compiler.SQLCompiler\\n    The SQL compiler to use for generating the SQL.\\n\\nconnection : django.db.backends.base.base.BaseDatabaseWrapper\\n    The database connection to use for generating the SQL.\\n\\nquery : django.db.models.sql.Query\\n    The query object representing the current database query.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    List[str]\\n    A list of SQL expressions with their respective operators.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Check if this QuerySet has any filtering going on. This isn't\nequivalent with checking if all objects are present in results, for\nexample, qs[1:]._has_filters() -> False.",
+      "signature": "QuerySet._has_filters(self)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 3,
+      "source_code": "def _has_filters(self):\n        \"\"\"\n        Check if this QuerySet has any filtering going on. This isn't\n        equivalent with checking if all objects are present in results, for\n        example, qs[1:]._has_filters() -> False.\n        \"\"\"\n        return self.query.has_filters()"
+    }
+  ]
+}

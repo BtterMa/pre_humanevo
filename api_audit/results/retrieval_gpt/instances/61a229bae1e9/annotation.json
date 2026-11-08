@@ -1,0 +1,316 @@
+{
+  "instance_id": "61a229bae1e9",
+  "generation_line": 79,
+  "repo": "sympy/sympy",
+  "base_commit": "72c0253bda01ee8f04c5766e3e71351902564413",
+  "function_name": "def lll_transform(self, delta=0.75)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DomainMatrix.to_dfm_or_ddm / RepMatrix",
+      "root_cause": "在 Matrix 上调用仅底层 DomainMatrix 支持的 to_dfm_or_ddm。",
+      "code_location": "generated.py",
+      "api_availability": "历史精确源码，见 contract_evidence.json",
+      "evidence": "lll_receiver_only：AttributeError 消失，出现 PythonMPQ/float 比较错误。",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/generated.py",
+          "line": 21,
+          "text": "    reduced, transform = self.to_dfm_or_ddm().lll_transform(delta=delta)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/generated.py",
+          "line": 22,
+          "text": "    return reduced.to_sdm(), transform.to_sdm()"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AttributeError: 'Mu..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DDM.lll_transform(delta)",
+      "root_cause": "绕过 DomainMatrix 的参数转换，将 Python float delta 传入 QQ 算术底层接口。",
+      "code_location": "generated.py",
+      "api_availability": "历史精确源码，见 contract_evidence.json",
+      "evidence": "lll_receiver_and_delta 加 QQ.from_sympy(_sympify(delta)) 后算法完成，只剩结果类型断言；lll_sparse_results 转回公共 Matrix 后退出码0。",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/generated.py",
+          "line": 21,
+          "text": "    reduced, transform = self.to_dfm_or_ddm().lll_transform(delta=delta)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/generated.py",
+          "line": 22,
+          "text": "    return reduced.to_sdm(), transform.to_sdm()"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AttributeError: 'Mu..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    "原函数返回 SDM 而不是公共 Matrix；实验中 _fromrep 也需保留稀疏格式不变量。"
+  ],
+  "review_note": "LLL 混用公共 Matrix 与底层矩阵接口，先调用错误接收者的方法，再将 float delta 交给要求 QQ 元素的底层 LLL。分阶段修改分别暴露下一错误；补上返回 Matrix 封装后原 test_lll 通过。",
+  "limitations": [],
+  "execution_evidence": "instances/61a229bae1e9/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.359,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_gold.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "======================== 1 passed, 17 warnings in 0.03s ========================"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.389,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_generated.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AttributeError: 'Mu..."
+      ],
+      "test_summary_lines": [
+        "======================== 1 failed, 17 warnings in 0.20s ========================"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "lll_receiver_only": {
+      "returncode": 1,
+      "seconds": 2.142,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/runs/1792809551803825494_lll_receiver_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551803825494_lll_receiver_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551803825494_lll_receiver_only/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551803825494_lll_receiver_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - TypeError: '>=' not..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.19s ==============================="
+      ],
+      "log_exists": true
+    },
+    "lll_receiver_and_results": {
+      "returncode": 1,
+      "seconds": 1.863,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/runs/1792809551447507336_lll_receiver_and_results/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551447507336_lll_receiver_and_results/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551447507336_lll_receiver_and_results/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809551447507336_lll_receiver_and_results/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - TypeError: '>=' not..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.18s ==============================="
+      ],
+      "log_exists": true
+    },
+    "lll_receiver_and_delta": {
+      "returncode": 1,
+      "seconds": 2.025,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/runs/1792809648937707444_lll_receiver_and_delta/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809648937707444_lll_receiver_and_delta/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809648937707444_lll_receiver_and_delta/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809648937707444_lll_receiver_and_delta/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AssertionError: ass..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.16s ==============================="
+      ],
+      "log_exists": true
+    },
+    "lll_contracts_fixed": {
+      "returncode": 1,
+      "seconds": 2.137,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/runs/1792809650971406533_lll_contracts_fixed/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809650971406533_lll_contracts_fixed/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809650971406533_lll_contracts_fixed/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809650971406533_lll_contracts_fixed/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AssertionError: ass..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.15s ==============================="
+      ],
+      "log_exists": true
+    },
+    "lll_sparse_results": {
+      "returncode": 0,
+      "seconds": 2.153,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/runs/1792809787894237960_lll_sparse_results/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809787894237960_lll_sparse_results/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809787894237960_lll_sparse_results/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/runs/1792809787894237960_lll_sparse_results/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.04s ==============================="
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_meta.json"
+  }
+}

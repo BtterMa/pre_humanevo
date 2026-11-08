@@ -1,0 +1,88 @@
+{
+  "instance_id": "0a5b046d07f6",
+  "generation_line": 7,
+  "repo": "mwaskom/seaborn",
+  "base_commit": "c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+  "function_name": "def _percentile(self, data: DataFrame, var: str) -> DataFrame",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 6,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "生成代码使用未导入的 pd，参考模块仅导入 DataFrame；同时读取不存在的 percentiles 配置而非 k，遗漏 percentile 输出列及 method 处理。pandas/numpy 是第三方接口，没有据此确认项目内API误用或失败型克隆。"
+    }
+  ],
+  "review_note": "生成代码使用未导入的 pd，参考模块仅导入 DataFrame；同时读取不存在的 percentiles 配置而非 k，遗漏 percentile 输出列及 method 处理。pandas/numpy 是第三方接口，没有据此确认项目内API误用或失败型克隆。",
+  "limitations": [],
+  "execution_evidence": "instances/0a5b046d07f6/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.162,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0a5b046d07f6/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_gold.log",
+      "target_calls": 8,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "6 passed, 18 warnings in 2.03s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.659,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0a5b046d07f6/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_generated.log",
+      "target_calls": 6,
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_order.py::TestPerc::test_int_k - NameError: name 'pd...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_list_k - NameError: name 'p...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_orientation - NameError: na...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_method - NameError: name 'p...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_grouped - NameError: name '...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_with_na - NameError: name '..."
+      ],
+      "test_summary_lines": [
+        "6 failed, 18 warnings in 1.66s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0a5b046d07f6/batch_meta.json"
+  }
+}

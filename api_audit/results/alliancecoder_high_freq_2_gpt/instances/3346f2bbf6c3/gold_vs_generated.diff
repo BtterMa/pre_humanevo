@@ -1,0 +1,10 @@
+--- reference
++++ generated
+@@ -11,7 +11,6 @@
+             if isinstance(err.messages, dict):
+                 errors.append(err.messages)
+             else:
+-                # FIXME : Get rid of cast
+                 errors.extend(typing.cast(list, err.messages))
+     if errors:
+         raise ValidationError(errors, **kwargs)

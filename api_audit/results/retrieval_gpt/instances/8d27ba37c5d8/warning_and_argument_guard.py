@@ -1,0 +1,11 @@
+def _resolve_msg_to_reason(func_name: str, reason: str, msg: Optional[str] = None) -> str:
+    """Handle converting the deprecated msg parameter into reason, raising a deprecation warning."""
+    if msg is not None:
+        if reason:
+            from pytest import UsageError
+            raise UsageError(f'Passing both ``reason`` and ``msg`` to pytest.{func_name}(...) is not permitted.')
+        import warnings
+
+        warnings.warn(KEYWORD_MSG_ARG.format(func=func_name), stacklevel=3)
+        return msg
+    return reason

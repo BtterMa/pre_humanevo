@@ -1,0 +1,41 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/454f63ac30c8/batch_launch_source_output_field_only.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/454f63ac30c8/batch_source/django-61d5e57353bb811df7b5457a1856baee31299429/django'
+Importing application db_functions
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, db_functions, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying db_functions.0001_setup_extensions... OK
+  Applying db_functions.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_null_with_precision (db_functions.math.test_round.RoundTests) ... ok
+test_null_with_negative_precision (db_functions.math.test_round.RoundTests) ... skipped "SQLite doesn't support negative precision for ROUND()."
+test_decimal_with_precision (db_functions.math.test_round.RoundTests) ... ok
+test_decimal_with_negative_precision (db_functions.math.test_round.RoundTests) ... skipped "SQLite doesn't support negative precision for ROUND()."
+test_float_with_precision (db_functions.math.test_round.RoundTests) ... ok
+test_float_with_negative_precision (db_functions.math.test_round.RoundTests) ... skipped "SQLite doesn't support negative precision for ROUND()."
+test_integer_with_precision (db_functions.math.test_round.RoundTests) ... ok
+test_integer_with_negative_precision (db_functions.math.test_round.RoundTests) ... skipped "SQLite doesn't support negative precision for ROUND()."
+test_unsupported_negative_precision (db_functions.math.test_round.RoundTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.013s
+
+OK (skipped=4)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

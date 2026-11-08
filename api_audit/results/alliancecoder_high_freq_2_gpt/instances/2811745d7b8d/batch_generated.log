@@ -1,0 +1,42 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/runs/1792820320639732672_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        69010170
+hash randomization: off
+
+sympy/core/tests/test_args.py[1] 
+test_sympy__vector__vector__VectorMul ok                                    [OK]
+
+sympy/vector/tests/test_implicitregion.py[4] 
+test_ImplicitRegion ok
+test_regular_point E
+test_singular_points_and_multiplicty ok
+test_rational_parametrization E                                           [FAIL]
+
+
+________________________________________________________________________________
+_________ sympy/vector/tests/test_implicitregion.py:test_regular_point _________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/tests/test_implicitregion.py", line 22, in test_regular_point
+    r1.regular_point() == (-4,)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/implicitregion.py", line 75, in regular_point
+    x, y = self.variables
+ValueError: not enough values to unpack (expected 2, got 1)
+________________________________________________________________________________
+___ sympy/vector/tests/test_implicitregion.py:test_rational_parametrization ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/tests/test_implicitregion.py", line 55, in test_rational_parametrization
+    assert circle1.rational_parametrization(parameters=t) == (4/(t**2 + 1), 4*t/(t**2 + 1) - 3)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/implicitregion.py", line 227, in rational_parametrization
+    point = self.regular_point()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/implicitregion.py", line 76, in regular_point
+    poly = self.as_expr()
+AttributeError: 'ImplicitRegion' object has no attribute 'as_expr'
+
+=========== tests finished: 3 passed, 2 exceptions, in 5.34 seconds ============
+DO *NOT* COMMIT!

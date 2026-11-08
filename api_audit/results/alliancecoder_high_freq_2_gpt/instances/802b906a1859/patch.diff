@@ -1,0 +1,466 @@
+diff --git a/setup.py b/setup.py
+--- a/setup.py
++++ b/setup.py
+@@ -93,6 +93,7 @@
+     'sympy.crypto',
+     'sympy.diffgeom',
+     'sympy.discrete',
++    'sympy.equation',
+     'sympy.external',
+     'sympy.functions',
+     'sympy.functions.combinatorial',
+@@ -358,6 +359,7 @@ def run(self):
+     'sympy.crypto.tests',
+     'sympy.diffgeom.tests',
+     'sympy.discrete.tests',
++    'sympy.equation.tests',
+     'sympy.external.tests',
+     'sympy.functions.combinatorial.tests',
+     'sympy.functions.elementary.tests',
+diff --git a/sympy/__init__.py b/sympy/__init__.py
+--- a/sympy/__init__.py
++++ b/sympy/__init__.py
+@@ -152,6 +152,8 @@ def __sympy_debug():
+         inverse_mobius_transform, convolution, covering_product,
+         intersecting_product)
+ 
++from .equation import (Equation, Eqn,)
++
+ from .simplify import (simplify, hypersimp, hypersimilar, logcombine,
+         separatevars, posify, besselsimp, kroneckersimp, signsimp, bottom_up,
+         nsimplify, FU, fu, sqrtdenest, cse, use, epath, EPath, hyperexpand,
+@@ -376,6 +378,9 @@ def __sympy_debug():
+     'inverse_mobius_transform', 'convolution', 'covering_product',
+     'intersecting_product',
+ 
++    # sympy.equation
++    'Equation', 'Eqn',
++
+     # sympy.simplify
+     'simplify', 'hypersimp', 'hypersimilar', 'logcombine', 'separatevars',
+     'posify', 'besselsimp', 'kroneckersimp', 'signsimp', 'bottom_up',
+diff --git a/sympy/core/basic.py b/sympy/core/basic.py
+--- a/sympy/core/basic.py
++++ b/sympy/core/basic.py
+@@ -762,17 +762,24 @@ def subs(self, *args, **kwargs):
+         """
+         Substitutes old for new in an expression after sympifying args.
+ 
+-        `args` is either:
+-          - two arguments, e.g. foo.subs(old, new)
+-          - one iterable argument, e.g. foo.subs(iterable). The iterable may be
+-             o an iterable container with (old, new) pairs. In this case the
++        This method is capable of complicated substitution by calling
++        ``self._eval_subs()`` method.
++
++        ``args`` is either:
++          - two arguments, e.g. ``foo.subs(old, new)``
++          - an ``Equation`` instance, e.g. ``foo.subs(Eqn(old, new))``
++          - one iterable argument, e.g. ``foo.subs(iterable)``. The iterable may be
++             o an iterable container with ``(old, new)`` pairs. In this case the
+                replacements are processed in the order given with successive
+                patterns possibly affecting replacements already made.
++             o an iterable container with ``Equation`` instance
++               instances, e.g. ``Eqn(old, new)``. This is processed as an
++               iterable container of ``(old, new)`` pairs.
+              o a dict or set whose key/value items correspond to old/new pairs.
+                In this case the old/new pairs will be sorted by op count and in
+-               case of a tie, by number of args and the default_sort_key. The
+-               resulting sorted list is then processed as an iterable container
+-               (see previous).
++               case of a tie, by number of args and the ``default_sort_key``.
++               The resulting sorted list is then processed as an iterable
++               container (see previous).
+ 
+         If the keyword ``simultaneous`` is True, the subexpressions will not be
+         evaluated until all the substitutions have been made.
+@@ -794,10 +801,22 @@ def subs(self, *args, **kwargs):
+         >>> (x + y).subs(reversed(reps))
+         x**2 + 2
+ 
++        ``Equation`` instance is treated as a container of ``(old, new)`` pair.
++
++        >>> from sympy import Eqn
++        >>> eqn1, eqn2 = Eqn(x, pi), Eqn(y, 2)
++        >>> (1 + x*y).subs(eqn1)
++        pi*y + 1
++        >>> (1 + x*y).subs([eqn1, eqn2])
++        1 + 2*pi
++
++        Complicated substitution can be done. Here, ``x**4`` is identified as
++        the square of ``x**2`` and substituted.
++
+         >>> (x**2 + x**4).subs(x**2, y)
+         y**2 + y
+ 
+-        To replace only the x**2 but not the x**4, use xreplace:
++        To replace only the ``x**2`` but not the ``x**4``, use ``xreplace``:
+ 
+         >>> (x**2 + x**4).xreplace({x**2: y})
+         x**4 + y
+@@ -864,16 +883,19 @@ def subs(self, *args, **kwargs):
+ 
+         See Also
+         ========
++
+         replace: replacement capable of doing wildcard-like matching,
+                  parsing of match, and conditional replacements
+         xreplace: exact node replacement in expr tree; also capable of
+                   using matching rules
+-        sympy.core.evalf.EvalfMixin.evalf: calculates the given formula to a desired level of precision
++        sympy.core.evalf.EvalfMixin.evalf: calculates the given formula
++                                           to a desired level of precision
+ 
+         """
+         from sympy.core.compatibility import _nodes, default_sort_key
+         from sympy.core.containers import Dict
+         from sympy.core.symbol import Dummy, Symbol
++        from sympy.equation import Equation
+         from sympy.utilities.misc import filldedent
+ 
+         unordered = False
+@@ -884,6 +906,8 @@ def subs(self, *args, **kwargs):
+             elif isinstance(sequence, (Dict, Mapping)):
+                 unordered = True
+                 sequence = sequence.items()
++            elif isinstance(sequence, Equation):
++                sequence = [sequence.args]
+             elif not iterable(sequence):
+                 raise ValueError(filldedent("""
+                    When a single argument is passed to subs
+@@ -896,6 +920,10 @@ def subs(self, *args, **kwargs):
+ 
+         sequence = list(sequence)
+         for i, s in enumerate(sequence):
++            if isinstance(s, Equation):
++                # treat equation as a container
++                s = s.args
++
+             if isinstance(s[0], str):
+                 # when old is a string we prefer Symbol
+                 s = Symbol(s[0]), s[1]
+diff --git a/sympy/equation/__init__.py b/sympy/equation/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/equation/__init__.py
+@@ -0,0 +1,7 @@
++"""
++Module for symbolic relations.
++"""
++
++from .equation import Equation, Eqn
++
++__all__ = ["Equation", "Eqn",]
+diff --git a/sympy/equation/equation.py b/sympy/equation/equation.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/equation/equation.py
+@@ -0,0 +1,117 @@
++from sympy.core import Basic
++from sympy.core.sympify import _sympify
++
++from .sideproxy import SideProxy
++
++
++class SymbolicRelation(Basic):
++    """
++    Base class for all symbolic binary relations.
++
++    Explanation
++    ===========
++
++    Unlike boolean relation, symbolic relation behaves as a container for
++    the arguments. Its truth value is never evaluated, and all features are
++    aimed for symbolic manipulation of the arguments.
++
++    See the docstring of :obj:`~.Equation` for the examples.
++
++    See Also
++    ========
++
++    sympy.core.relational.Relational : Boolean relation
++
++    """
++
++    def __new__(cls, lhs, rhs, **kwargs):
++        lhs = _sympify(lhs)
++        rhs = _sympify(rhs)
++        return super().__new__(cls, lhs, rhs)
++
++    @property
++    def lhs(self):
++        """The left-hand side of the relation."""
++        return self.args[0]
++
++    @property
++    def rhs(self):
++        """The right-hand side of the relation."""
++        return self.args[1]
++
++    @property
++    def apply(self):
++        """Proxy object to apply operation on both sides."""
++        return SideProxy(self, "both")
++
++    @property
++    def applylhs(self):
++        """Proxy object to apply operation on left hand sides."""
++        return SideProxy(self, "lhs")
++
++    @property
++    def applyrhs(self):
++        """Proxy object to apply operation on right hand sides."""
++        return SideProxy(self, "rhs")
++
++
++class Equation(SymbolicRelation):
++    """
++    Symbolic equation.
++
++    Examples
++    ========
++
++    Symbolic equation is not reduced to boolean value.
++
++    >>> from sympy import Eqn
++    >>> Eqn(1, 1).simplify()
++    Eqn(1, 1)
++
++    Arguments can be manipulated by ``applylhs``, ``applyrhs``, or ``apply``
++    properties. Note that this is purely structural manipulation, and does not
++    guarantee mathematical correctness.
++
++    >>> from sympy import cos, sin, gamma, trigsimp
++    >>> from sympy.abc import x
++    >>> eqn = Eqn(sin(x)**2 + cos(x)**2, gamma(x)/gamma(x-2))
++    >>> eqn.apply.simplify()    # apply simplify method on both sides
++    Eqn(1, (x - 2)*(x - 1))
++    >>> eqn.applyrhs.simplify()     # apply simplify method on right hand side
++    Eqn(sin(x)**2 + cos(x)**2, (x - 2)*(x - 1))
++    >>> eqn.applylhs(trigsimp)      # apply trigsimp function on left hand side
++    Eqn(1, gamma(x)/gamma(x - 2))
++
++    Equation is a valid argument for ``subs()`` method.
++
++    >>> (x**2).subs(Eqn(x, 2))
++    4
++
++    See Also
++    ========
++
++    sympy.core.relational.Equality : Boolean equality
++
++    """
++    rel_op = "=="
++
++    @property
++    def reversed(self):
++        """
++        Return the equation with sides reversed.
++
++        Examples
++        ========
++
++        >>> from sympy import Eqn
++        >>> from sympy.abc import x
++        >>> Eqn(x, 1)
++        Eqn(x, 1)
++        >>> _.reversed
++        Eqn(1, x)
++
++        """
++        return self.func(self.rhs, self.lhs)
++
++
++Eqn = Equation
+diff --git a/sympy/equation/sideproxy.py b/sympy/equation/sideproxy.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/equation/sideproxy.py
+@@ -0,0 +1,120 @@
++"""
++Module to implement proxy object for symbolic manipulation of relations.
++"""
++
++from functools import partial
++
++
++class SideProxy:
++    """
++    Proxy object to apply methods on relation.
++
++    This object passes the expression manipulation down to the arguments
++    of applied relation object, and returns a new one. It is implemented
++    to distinguish the operation on relation itself, and operation on
++    the arguments.
++
++    Applying attributes on proxy object calls the attributes of relation's
++    arguments and assembles a new relation. Calling the proxy object and
++    passing the function as first argument applies the function on
++    relation's arguments and assembles a new one.
++
++    This class is intended to be accessed by ``.apply``, ``.applylhs``,
++    and ``.applyrhs`` properties of ``SymbolicRelation`` object. Do not
++    construct this object directly.
++
++    Parameters
++    ==========
++
++    rel : SymbolicRelation
++
++    side : "both", "lhs" or "rhs"
++
++    Examples
++    ========
++
++    ``SideProxy`` can be accessed via ``apply`` attribute of
++    ``SymbolicRelation`` object.
++
++    >>> from sympy import exp, sin, Function, Eqn
++    >>> from sympy.abc import x
++    >>> f = Function('f')
++    >>> eqn = Eqn(f(x), sin(x))
++    >>> eqn.apply
++    <Side proxy for 'Eqn(f(x), sin(x))' on both side>
++    >>> eqn.applyrhs
++    <Side proxy for 'Eqn(f(x), sin(x))' on rhs side>
++
++    Applying methods on ``SideProxy`` applies the operation down to the
++    corresponding argument(s).
++
++    >>> eqn.apply.diff(x)
++    Eqn(Derivative(f(x), x), cos(x))
++    >>> eqn.applyrhs.rewrite(exp)
++    Eqn(f(x), -I*(exp(I*x) - exp(-I*x))/2)
++
++    Passing a function or a class to ``SideProxy`` applies it down to the
++    corresponding argument(s). Note that keyword arguments can be passed, but
++    the function or the class must be unary.
++
++    >>> Eqn(x, 2).apply(lambda x: x**2)
++    Eqn(x**2, 4)
++    >>> Eqn(x, 0).apply(sin, evaluate=False)
++    Eqn(sin(x), sin(0))
++    """
++    def __init__(self, rel, side):
++        if side not in ("both", "lhs", "rhs"):
++            raise ValueError("Only 'both', 'lhs' or 'rhs' is allowed for side.")
++        self.rel = rel
++        self.side = side
++
++    def __repr__(self):
++        return "<Side proxy for '%s' on %s side>" % (self.rel, self.side)
++
++    def _apply_func(self, func, *args, **kwargs):
++        lhs, rhs = self.rel.args
++        if self.side in ("both", "lhs"):
++            lhs = func(lhs, *args, **kwargs)
++        if self.side in ("both", "rhs"):
++            rhs = func(rhs, *args, **kwargs)
++        return self.rel.func(lhs, rhs)
++
++    def _apply_attr(self, attrname):
++        lhs, rhs = self.rel.args
++        if self.side in ("both", "lhs"):
++            lhs = getattr(lhs, attrname)
++        if self.side in ("both", "rhs"):
++            rhs = getattr(rhs, attrname)
++        return self.rel.func(lhs, rhs)
++
++    def _apply_method(self, methodname, *args, **kwargs):
++        lhs, rhs = self.rel.args
++        if self.side in ("both", "lhs"):
++            lhs = getattr(lhs, methodname)(*args, **kwargs)
++        if self.side in ("both", "rhs"):
++            rhs = getattr(rhs, methodname)(*args, **kwargs)
++        return self.rel.func(lhs, rhs)
++
++    def __getattr__(self, attrname):
++        lhs, rhs = self.rel.args
++
++        attrs = []
++        if self.side in ("both", "lhs"):
++            attrs.append(getattr(lhs, attrname))
++        if self.side in ("both", "rhs"):
++            attrs.append(getattr(rhs, attrname))
++
++        if not all(callable(attr) for attr in attrs):
++            return partial(self._apply_attr, attrname)
++        elif all(callable(attr) for attr in attrs):
++            return partial(self._apply_method, attrname)
++        else:
++            raise AttributeError("Inconsistent methods are called.")
++
++    def __call__(self, func, **kwargs):
++        lhs, rhs = self.rel.args
++        if self.side in ("both", "lhs"):
++            lhs = func(lhs, **kwargs)
++        if self.side in ("both", "rhs"):
++            rhs = func(rhs, **kwargs)
++        return self.rel.func(lhs, rhs)
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -1601,6 +1601,9 @@ def _print_Relational(self, expr):
+         return "%s %s %s" % (self._print(expr.lhs),
+                              charmap[expr.rel_op], self._print(expr.rhs))
+ 
++    def _print_SymbolicRelation(self, expr):
++        return self._print_Relational(expr)
++
+     def _print_Piecewise(self, expr):
+         ecpairs = [r"%s & \text{for}\: %s" % (self._print(e), self._print(c))
+                    for e, c in expr.args[:-1]]
+diff --git a/sympy/printing/precedence.py b/sympy/printing/precedence.py
+--- a/sympy/printing/precedence.py
++++ b/sympy/printing/precedence.py
+@@ -48,6 +48,7 @@
+     "KroneckerProduct": PRECEDENCE["Mul"],
+     "Equality": PRECEDENCE["Mul"],
+     "Unequality": PRECEDENCE["Mul"],
++    "Equation": PRECEDENCE["Mul"],
+ }
+ 
+ # Sometimes it's not enough to assign a fixed precedence value to a
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -220,12 +220,14 @@ def _print_binomial(self, e):
+ 
+     def _print_Relational(self, e):
+         op = prettyForm(' ' + xsym(e.rel_op) + ' ')
+-
+         l = self._print(e.lhs)
+         r = self._print(e.rhs)
+         pform = prettyForm(*stringPict.next(l, op, r))
+         return pform
+ 
++    def _print_SymbolicRelation(self, expr):
++        return self._print_Relational(expr)
++
+     def _print_Not(self, e):
+         from sympy import Equivalent, Implies
+         if self._use_unicode:
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -762,6 +762,19 @@ def _print_Relational(self, expr):
+                            self._relationals.get(expr.rel_op) or expr.rel_op,
+                            self.parenthesize(expr.rhs, precedence(expr)))
+ 
++    def _print_SymbolicRelation(self, expr):
++        charmap = {
++            "==": "Eqn",
++        }
++
++        if expr.rel_op in charmap:
++            return '%s(%s, %s)' % (charmap[expr.rel_op], self._print(expr.lhs),
++                                   self._print(expr.rhs))
++
++        return '%s %s %s' % (self.parenthesize(expr.lhs, precedence(expr)),
++                           self._relationals.get(expr.rel_op) or expr.rel_op,
++                           self.parenthesize(expr.rhs, precedence(expr)))
++
+     def _print_ComplexRootOf(self, expr):
+         return "CRootOf(%s, %d)" % (self._print_Add(expr.expr,  order='lex'),
+                                     expr.index)

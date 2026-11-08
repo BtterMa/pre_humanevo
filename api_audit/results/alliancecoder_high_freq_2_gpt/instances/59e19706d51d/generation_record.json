@@ -1,0 +1,122 @@
+{
+  "instance_id": "59e19706d51d",
+  "code": "def deconstruct(self):\n    path = \"%s.%s\" % (self.__class__.__module__, self.__class__.__name__)\n    path = path.replace(\"django.db.models.indexes\", \"django.db.models\")\n    kwargs = {\"name\": self.name}\n    if self.fields:\n        kwargs[\"fields\"] = self.fields\n    if self.db_tablespace is not None:\n        kwargs[\"db_tablespace\"] = self.db_tablespace\n    if self.opclasses:\n        kwargs[\"opclasses\"] = self.opclasses\n    if self.condition:\n        kwargs[\"condition\"] = self.condition\n    if self.include:\n        kwargs[\"include\"] = self.include\n    return (path, self.expressions, kwargs)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "59e19706d51d_3872",
+      "score": 0.5670521259307861,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.deconstruct()` serializes an `Index` instance into a migration-friendly tuple describing how to recreate it: it builds a class import path from the index class module/name (with a compatibility rewrite from `django.db.models.indexes` to `django.db.models`), collects keyword arguments starting with required `name` and conditionally adding only non-empty/non-`None` options (`fields`, `db_tablespace`, `opclasses`, `condition`, `include`), and returns `(path, self.expressions, kwargs)` where `self.expressions` is the positional-args component; it has no side effects beyond reading instance attributes, and omitted options are intentionally excluded to keep the serialized form minimal.",
+      "signature": "Index.deconstruct(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 7,
+      "source_code": "def deconstruct(self):\n        path = \"%s.%s\" % (self.__class__.__module__, self.__class__.__name__)\n        path = path.replace(\"django.db.models.indexes\", \"django.db.models\")\n        kwargs = {\"name\": self.name}\n        if self.fields:\n            kwargs[\"fields\"] = self.fields\n        if self.db_tablespace is not None:\n            kwargs[\"db_tablespace\"] = self.db_tablespace\n        if self.opclasses:\n            kwargs[\"opclasses\"] = self.opclasses\n        if self.condition:\n            kwargs[\"condition\"] = self.condition\n        if self.include:\n            kwargs[\"include\"] = self.include\n        return (path, self.expressions, kwargs)"
+    },
+    {
+      "api_id": "59e19706d51d_4020",
+      "score": 0.4718949794769287,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Q.deconstruct(self)` serializes a `Q` query object into a constructor-like triple for migrations or cloning: it builds a dotted class path from the instance’s module and class name (with a compatibility rewrite from `django.db.models.query_utils...` to `django.db.models...`), captures positional arguments as a tuple of `self.children`, and emits keyword options only when non-default state is present (`_connector` if `self.connector` differs from `self.default`, and `_negated=True` if negated). It returns `(path, args, kwargs)` without mutating object state.",
+      "signature": "Q.deconstruct(self)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query_utils.py",
+      "frequency": 5,
+      "source_code": "def deconstruct(self):\n        path = \"%s.%s\" % (self.__class__.__module__, self.__class__.__name__)\n        if path.startswith(\"django.db.models.query_utils\"):\n            path = path.replace(\"django.db.models.query_utils\", \"django.db.models\")\n        args = tuple(self.children)\n        kwargs = {}\n        if self.connector != self.default:\n            kwargs[\"_connector\"] = self.connector\n        if self.negated:\n            kwargs[\"_negated\"] = True\n        return path, args, kwargs"
+    },
+    {
+      "api_id": "59e19706d51d_959",
+      "score": 0.4071352779865265,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ImmutableList.__new__(cls, *args, warning=\"ImmutableList object is immutable.\", **kwargs)` constructs a new `ImmutableList` instance by delegating storage creation to `tuple.__new__`, so it behaves like an immutable tuple-backed sequence while allowing arbitrary tuple-constructor positional/keyword arguments. It also attaches a `warning` attribute to the created object, defaulting to `\"ImmutableList object is immutable.\"`, which is likely used by mutation-blocking logic elsewhere. The method returns the newly created instance and performs no other side effects beyond setting this attribute; because it relies on tuple construction, contents are fixed at creation time.",
+      "signature": "ImmutableList.__new__(cls, *args, **kwargs)",
+      "package": "django.utils.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/datastructures.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, *args, warning=\"ImmutableList object is immutable.\", **kwargs):\n        self = tuple.__new__(cls, *args, **kwargs)\n        self.warning = warning\n        return self"
+    },
+    {
+      "api_id": "59e19706d51d_6266",
+      "score": 0.36099809408187866,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`InvalidBasesError` is a custom exception type (subclass of `ValueError`) used to signal that a model’s base classes could not be resolved during processing (e.g., model construction or schema introspection). It has no constructor parameters or methods of its own beyond standard exception behavior, produces no side effects except raising an error, and serves mainly as a semantic marker so callers can specifically catch and handle unresolved-base-class failures.",
+      "signature": "InvalidBasesError pass",
+      "package": "django.db.migrations.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/migrations/exceptions.py",
+      "frequency": 2,
+      "source_code": "class InvalidBasesError(ValueError):\n    \"\"\"A model's base classes can't be resolved.\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "59e19706d51d_8759",
+      "score": 0.34034252166748047,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IncorrectLookupParameters` is a custom exception type used to signal that lookup-related arguments or parameters are invalid for an operation. It takes the standard `Exception` inputs (typically an optional error message), produces no return value, and its primary side effect is interrupting normal control flow when raised so callers can catch and handle parameter-validation failures specifically. No additional fields, methods, or constraints are defined beyond normal Python exception behavior.",
+      "signature": "IncorrectLookupParameters pass",
+      "package": "django.contrib.admin.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/admin/options.py",
+      "frequency": 2,
+      "source_code": "class IncorrectLookupParameters(Exception):\n    pass"
+    },
+    {
+      "api_id": "59e19706d51d_1875",
+      "score": 0.3395426869392395,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ImproperlyConfigured` is a custom exception type (subclassing Python’s `Exception`) used to signal that Django has been set up incorrectly or is in an invalid configuration state. It takes the standard exception inputs (typically an optional message) and produces no return value, with the side effect of interrupting normal control flow when raised. It contains no extra fields or methods beyond its docstring, so its behavior is identical to a normal exception except for the semantic meaning conveyed by its specific type.",
+      "signature": "ImproperlyConfigured pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/core/exceptions.py",
+      "frequency": 41,
+      "source_code": "class ImproperlyConfigured(Exception):\n    \"\"\"Django is somehow improperly configured\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "59e19706d51d_8807",
+      "score": 0.3373405933380127,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ModelAdmin.list_display` specifies which fields or callables are shown as columns in the Django admin changelist view; here it is set to `(\"__str__\",)`, meaning each row displays only the object’s string representation (via `__str__`). It takes no runtime input itself (it is a class attribute configuration), affects admin UI rendering as a side effect, and must be a tuple/list of valid field names or methods recognized by Django admin.",
+      "signature": "ModelAdmin.list_display",
+      "package": "django.contrib.admin.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/admin/options.py",
+      "frequency": 3,
+      "source_code": "list_display = (\"__str__\",)"
+    },
+    {
+      "api_id": "59e19706d51d_1299",
+      "score": 0.33502358198165894,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RemovedInDjango50Warning` is a marker warning class used to signal features or behaviors pending removal in Django 5.0; it subclasses Python’s `PendingDeprecationWarning` and defines no additional methods or fields. It takes the same constructor inputs as standard warnings (typically a message when raised/emitted), produces no return value, and has no side effects by itself beyond enabling warning filtering/categorization based on this specific type.",
+      "signature": "RemovedInDjango50Warning pass",
+      "package": "django.utils.deprecation",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/deprecation.py",
+      "frequency": 5,
+      "source_code": "class RemovedInDjango50Warning(PendingDeprecationWarning):\n    pass"
+    },
+    {
+      "api_id": "59e19706d51d_1026",
+      "score": 0.33418089151382446,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `cached_property` descriptor by storing the wrapped callable (`func`) as `self.real_func` and copying its docstring to the descriptor (`self.__doc__`) for introspection/docs. It accepts an optional `name` parameter only for backward compatibility; if `name` is provided, it emits a `RemovedInDjango50Warning` deprecation warning (with `stacklevel=2`) because explicit naming is no longer needed in Python 3.6+. It returns no value and has no side effects beyond setting instance attributes and potentially issuing the warning.",
+      "signature": "cached_property.__init__(self, func, name = None)",
+      "package": "django.utils.functional",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/functional.py",
+      "frequency": 69,
+      "source_code": "def __init__(self, func, name=None):\n        from django.utils.deprecation import RemovedInDjango50Warning\n\n        if name is not None:\n            warnings.warn(\n                \"The name argument is deprecated as it's unnecessary as of \"\n                \"Python 3.6.\",\n                RemovedInDjango50Warning,\n                stacklevel=2,\n            )\n        self.real_func = func\n        self.__doc__ = getattr(func, \"__doc__\")"
+    },
+    {
+      "api_id": "59e19706d51d_5150",
+      "score": 0.3298158645629883,
+      "matched_api_need": "def deconstruct(self)\n\\\"\\\"\\\"Generate a deconstruction tuple for the object.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Deconstructs the method into a serializable form.\\nThis method deconstructs the instance into a serializable form, typically a tuple, so that it can be reconstructed later.\\n\\nParameters:\\n\\n\\nRaises:\\n\\n\\nReturns:\\ntuple\\nA tuple representing the deconstructed form of the instance, typically containing the class name, an empty list, and a dictionary of keyword arguments.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Join.table_name` stores the name of the table involved in a join operation, with the constructor/initializer assigning the provided `table_name` input directly to the instance attribute (`self.table_name = table_name`). It takes a single value (presumably a string or table identifier), produces no computed return value, and has the side effect of mutating object state by setting this field; no validation, transformation, or constraints are enforced in the shown code.",
+      "signature": "Join.table_name",
+      "package": "django.db.models.sql.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/datastructures.py",
+      "frequency": 3,
+      "source_code": "self.table_name = table_name"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "base_commit": "12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_get_solcast",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9/pvlib/iotools/solcast.py",
+          "relative_path": "pvlib/iotools/solcast.py",
+          "line": 438,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _get_solcast(\n        endpoint,\n        params,\n        api_key,\n        map_variables"
+        }
+      ]
+    },
+    {
+      "symbol": "_solcast2pvlib",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9/pvlib/iotools/solcast.py",
+          "relative_path": "pvlib/iotools/solcast.py",
+          "line": 403,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _solcast2pvlib(data):\n    \"\"\"Format the data from Solcast to pvlib's conventions.\n\n    Parameters\n    ----------\n    data : pandas.DataFrame\n        contains the data returned from the Solcast API\n\n    Returns\n    -------\n    a pandas.DataFrame with the data cast to pvlib's conventions\n    \"\"\"\n    # move from period_end to period_middle as per pvlib convention\n    # to support Pandas 0.25 we cast PTXX to XX as ISO8601\n    # durations without days aren't supported:\n    # https://github.com/pandas-dev/pandas/pull/37159\\\n    # Can remove once minimum supported Pandas version is >=1.2\n    periods = data.period.str.replace(\"PT\", \"\").str.replace(\"M\", \"m\")\n\n    data[\"period_mid\"] = pd.to_datetime(\n        data.period_end) - pd.to_timedelta(periods) / 2\n    data = data.set_index(\"period_mid\").drop(columns=[\"period_end\", \"period\"])\n\n    # rename and convert variables\n    for variable in VARIABLE_MAP:\n        if variable.solcast_name in data.columns:\n            data.rename(\n                columns={variable.solcast_name: variable.pvlib_name},\n                inplace=True\n            )\n            data[variable.pvlib_name] = data[\n                variable.pvlib_name].apply(variable.conversion)\n    return data\n\n"
+        }
+      ]
+    }
+  ]
+}

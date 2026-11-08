@@ -1,0 +1,98 @@
+{
+  "instance_id": "59e19706d51d",
+  "generation_line": 27,
+  "repo": "django/django",
+  "base_commit": "20e65a34aea0ace077033c84854dcf225e248f8c",
+  "function_name": "def deconstruct(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 10,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把 Index.deconstruct 的逻辑放到迁移 RenameIndex 类，self.name/fields 等属性不存在。整体功能/接收对象假设错误，未调用项目方法前即失败。"
+  ],
+  "limitations": [],
+  "review_note": "把 Index.deconstruct 的逻辑放到迁移 RenameIndex 类，self.name/fields 等属性不存在。整体功能/接收对象假设错误，未调用项目方法前即失败。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.495,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819962045943162_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819962045943162_gold/test.log",
+      "selection": [
+        "migrations.test_operations.OperationTests.test_rename_index",
+        "migrations.test_operations.OperationTests.test_rename_index_arguments",
+        "migrations.test_operations.OperationTests.test_rename_index_unnamed_index",
+        "migrations.test_operations.OperationTests.test_rename_index_unknown_unnamed_index",
+        "migrations.test_operations.OperationTests.test_rename_index_state_forwards",
+        "migrations.test_operations.OperationTests.test_rename_index_state_forwards_unnamed_index",
+        "migrations.test_optimizer.OptimizerTests.test_rename_index"
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819962045943162_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 7 tests in 0.148s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.32,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819963549339748_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819963549339748_generated/test.log",
+      "selection": [
+        "migrations.test_operations.OperationTests.test_rename_index",
+        "migrations.test_operations.OperationTests.test_rename_index_arguments",
+        "migrations.test_operations.OperationTests.test_rename_index_unnamed_index",
+        "migrations.test_operations.OperationTests.test_rename_index_unknown_unnamed_index",
+        "migrations.test_operations.OperationTests.test_rename_index_state_forwards",
+        "migrations.test_operations.OperationTests.test_rename_index_state_forwards_unnamed_index",
+        "migrations.test_optimizer.OptimizerTests.test_rename_index"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/runs/1792819963549339748_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_rename_index (migrations.test_operations.OperationTests)",
+        "ERROR: test_rename_index_unnamed_index (migrations.test_operations.OperationTests)",
+        "ERROR: test_rename_index (migrations.test_optimizer.OptimizerTests)",
+        "FAILED (errors=3)"
+      ],
+      "test_summary_lines": [
+        "Ran 7 tests in 0.157s",
+        "FAILED (errors=3)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/59e19706d51d/batch_meta.json"
+  }
+}

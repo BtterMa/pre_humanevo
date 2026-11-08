@@ -1,0 +1,29 @@
+--- reference
++++ generated
+@@ -1,9 +1,18 @@
+ def _eval_todok(self):
+-    dok = {}
+-    rows, cols = self.shape
+-    for i in range(rows):
+-        for j in range(cols):
+-            val = self[i, j]
+-            if val != self.zero:
+-                dok[i, j] = val
+-    return dok
++    """Populates a dictionary with the nonzero elements of the matrix in dictionary of keys (dok) format.
++
++    Evaluate the dictionary of keys (DoK) representation of the matrix.
++
++    Parameters:
++        None
++
++    Raises:
++        None
++
++    Returns:
++        dict
++            A dictionary representing the non-zero elements of the matrix
++            in the format (i, j): val, where (i, j) are the row and column
++            indices, and val is the corresponding matrix element.
++    """
++    return {(i, j): v for i, j, v in self.row_list()}

@@ -1,0 +1,153 @@
+diff --git a/django/test/client.py b/django/test/client.py
+--- a/django/test/client.py
++++ b/django/test/client.py
+@@ -219,9 +219,7 @@ async def __call__(self, scope):
+             body_file = FakePayload("")
+ 
+         request_started.disconnect(close_old_connections)
+-        await sync_to_async(request_started.send, thread_sensitive=False)(
+-            sender=self.__class__, scope=scope
+-        )
++        await request_started.asend(sender=self.__class__, scope=scope)
+         request_started.connect(close_old_connections)
+         # Wrap FakePayload body_file to allow large read() in test environment.
+         request = ASGIRequest(scope, LimitedStream(body_file, len(body_file)))
+diff --git a/django/test/signals.py b/django/test/signals.py
+--- a/django/test/signals.py
++++ b/django/test/signals.py
+@@ -183,7 +183,7 @@ def complex_setting_changed(*, enter, setting, **kwargs):
+         # this stacklevel shows the line containing the override_settings call.
+         warnings.warn(
+             f"Overriding setting {setting} can lead to unexpected behavior.",
+-            stacklevel=6,
++            stacklevel=5,
+         )
+ 
+ 
+diff --git a/tests/postgres_tests/test_apps.py b/tests/postgres_tests/test_apps.py
+--- a/tests/postgres_tests/test_apps.py
++++ b/tests/postgres_tests/test_apps.py
+@@ -31,14 +31,14 @@ def test_register_type_handlers_connection(self):
+         from django.contrib.postgres.signals import register_type_handlers
+ 
+         self.assertNotIn(
+-            register_type_handlers, connection_created._live_receivers(None)
++            register_type_handlers, connection_created._live_receivers(None)[0]
+         )
+         with modify_settings(INSTALLED_APPS={"append": "django.contrib.postgres"}):
+             self.assertIn(
+-                register_type_handlers, connection_created._live_receivers(None)
++                register_type_handlers, connection_created._live_receivers(None)[0]
+             )
+         self.assertNotIn(
+-            register_type_handlers, connection_created._live_receivers(None)
++            register_type_handlers, connection_created._live_receivers(None)[0]
+         )
+ 
+     def test_register_serializer_for_migrations(self):
+diff --git a/tests/signals/tests.py b/tests/signals/tests.py
+--- a/tests/signals/tests.py
++++ b/tests/signals/tests.py
+@@ -1,5 +1,7 @@
++import asyncio
+ from unittest import mock
+ 
++from django import dispatch
+ from django.apps.registry import Apps
+ from django.db import models
+ from django.db.models import signals
+@@ -530,3 +532,94 @@ def test_register_model_class_senders_immediately(self):
+         apps2 = Apps()
+         signals.post_init.connect(self.receiver, sender=Book, apps=apps2)
+         self.assertEqual(list(apps2._pending_operations), [])
++
++
++class SyncHandler:
++    param = 0
++
++    def __call__(self, **kwargs):
++        self.param += 1
++        return self.param
++
++
++class AsyncHandler:
++    _is_coroutine = asyncio.coroutines._is_coroutine
++    param = 0
++
++    async def __call__(self, **kwargs):
++        self.param += 1
++        return self.param
++
++
++class AsyncReceiversTests(SimpleTestCase):
++    async def test_asend(self):
++        sync_handler = SyncHandler()
++        async_handler = AsyncHandler()
++        signal = dispatch.Signal()
++        signal.connect(sync_handler)
++        signal.connect(async_handler)
++        result = await signal.asend(self.__class__)
++        self.assertEqual(result, [(sync_handler, 1), (async_handler, 1)])
++
++    def test_send(self):
++        sync_handler = SyncHandler()
++        async_handler = AsyncHandler()
++        signal = dispatch.Signal()
++        signal.connect(sync_handler)
++        signal.connect(async_handler)
++        result = signal.send(self.__class__)
++        self.assertEqual(result, [(sync_handler, 1), (async_handler, 1)])
++
++    def test_send_robust(self):
++        class ReceiverException(Exception):
++            pass
++
++        receiver_exception = ReceiverException()
++
++        async def failing_async_handler(**kwargs):
++            raise receiver_exception
++
++        sync_handler = SyncHandler()
++        async_handler = AsyncHandler()
++        signal = dispatch.Signal()
++        signal.connect(failing_async_handler)
++        signal.connect(async_handler)
++        signal.connect(sync_handler)
++        result = signal.send_robust(self.__class__)
++        # The ordering here is different than the order that signals were
++        # connected in.
++        self.assertEqual(
++            result,
++            [
++                (sync_handler, 1),
++                (failing_async_handler, receiver_exception),
++                (async_handler, 1),
++            ],
++        )
++
++    async def test_asend_robust(self):
++        class ReceiverException(Exception):
++            pass
++
++        receiver_exception = ReceiverException()
++
++        async def failing_async_handler(**kwargs):
++            raise receiver_exception
++
++        sync_handler = SyncHandler()
++        async_handler = AsyncHandler()
++        signal = dispatch.Signal()
++        signal.connect(failing_async_handler)
++        signal.connect(async_handler)
++        signal.connect(sync_handler)
++        result = await signal.asend_robust(self.__class__)
++        # The ordering here is different than the order that signals were
++        # connected in.
++        self.assertEqual(
++            result,
++            [
++                (sync_handler, 1),
++                (failing_async_handler, receiver_exception),
++                (async_handler, 1),
++            ],
++        )

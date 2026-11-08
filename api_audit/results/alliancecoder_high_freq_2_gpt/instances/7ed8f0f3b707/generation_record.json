@@ -1,0 +1,122 @@
+{
+  "instance_id": "7ed8f0f3b707",
+  "code": "def _set_lame_coefficient_mapping(self, curv_coord_name):\n    \"\"\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\"\"\"\n    if curv_coord_name == 'cartesian':\n        return (1, 1, 1)\n    elif curv_coord_name == 'spherical':\n        return (1, self._r, self._r * sin(self._theta))\n    elif curv_coord_name == 'cylindrical':\n        return (1, self._r, 1)\n    else:\n        raise ValueError('Wrong set of parameters. Type of coordinate system is not defined')",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7ed8f0f3b707_749",
+      "score": 0.3941406011581421,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Line3D.__new__` constructs a 3D line-like linear entity from either an existing `LinearEntity3D` or a start point plus either a second point or a direction ratio vector: if `p1` is a `LinearEntity3D`, `pt` must be `None` and its two defining points are reused; otherwise `p1` is coerced to a 3D `Point`. Then exactly one of two creation modes is allowed: provide `pt` (converted to 3D `Point`) with no `direction_ratio`, or provide a 3-element `direction_ratio` with `pt=None`, in which case the second point is computed as `p1 + direction_ratio`. Any other combination raises `ValueError` (including both/none, wrong vector length, or passing `pt` when `p1` is already linear). It returns a new instance via `LinearEntity3D.__new__(cls, p1, pt, **kwargs)` with no side effects beyond validation/conversion and error raising.",
+      "signature": "Line3D.__new__(cls, p1, pt = None, direction_ratio = [], **kwargs)",
+      "package": "sympy.geometry.line",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/geometry/line.py",
+      "frequency": 5,
+      "source_code": "def __new__(cls, p1, pt=None, direction_ratio=[], **kwargs):\n        if isinstance(p1, LinearEntity3D):\n            if pt is not None:\n                raise ValueError('if p1 is a LinearEntity, pt must be None.')\n            p1, pt = p1.args\n        else:\n            p1 = Point(p1, dim=3)\n        if pt is not None and len(direction_ratio) == 0:\n            pt = Point(pt, dim=3)\n        elif len(direction_ratio) == 3 and pt is None:\n            pt = Point3D(p1.x + direction_ratio[0], p1.y + direction_ratio[1],\n                         p1.z + direction_ratio[2])\n        else:\n            raise ValueError('A 2nd Point or keyword \"direction_ratio\" must '\n            'be used.')\n\n        return LinearEntity3D.__new__(cls, p1, pt, **kwargs)"
+    },
+    {
+      "api_id": "7ed8f0f3b707_12241",
+      "score": 0.3701511323451996,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CoordSysCartesian.__init__` is a constructor signature placeholder for creating a Cartesian coordinate system object, exposing configuration for the system’s `name`, optional spatial `location`, orientation via `rotation_matrix`, hierarchical `parent` frame, basis/vector naming (`vector_names`, `latex_vects`, `pretty_vects`), scalar/variable naming (`variable_names`, `latex_scalars`, `pretty_scalars`), and optional `curv_coord_name`; however, the shown implementation is a dummy (`pass`) used for documentation, so in this source it performs no initialization, validation, computation, or side effects and returns nothing beyond normal constructor behavior.",
+      "signature": "CoordSysCartesian.__init__(self, name, location = None, rotation_matrix = None, parent = None, vector_names = None, variable_names = None, latex_vects = None, pretty_vects = None, latex_scalars = None, curv_coord_name = None, pretty_scalars = None)",
+      "package": "sympy.vector.coordsysrect",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/vector/coordsysrect.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, name, location=None, rotation_matrix=None,\n                 parent=None, vector_names=None, variable_names=None,\n                 latex_vects=None, pretty_vects=None, latex_scalars=None,\n                 curv_coord_name=None, pretty_scalars=None):\n        # Dummy initializer for setting docstring\n        pass"
+    },
+    {
+      "api_id": "7ed8f0f3b707_12123",
+      "score": 0.3625674545764923,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Point.__init__(coord_sys, coords)` constructs a point object by binding it to a specific coordinate system and storing its coordinate values in matrix form. It takes a `coord_sys` object and `coords` data (any `Matrix`-convertible sequence/expression), calls the parent initializer, converts and saves coordinates as `self._coords = Matrix(coords)`, stores the coordinate system as `self._coord_sys`, and sets `self._args` to `(self._coord_sys, self._coords)` for downstream symbolic/object protocol use. The main side effect is internal state initialization, with an implicit constraint that `coords` must be valid input for `Matrix(...)`.",
+      "signature": "Point.__init__(self, coord_sys, coords)",
+      "package": "sympy.diffgeom.diffgeom",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/diffgeom/diffgeom.py",
+      "frequency": 38,
+      "source_code": "def __init__(self, coord_sys, coords):\n        super(Point, self).__init__()\n        self._coord_sys = coord_sys\n        self._coords = Matrix(coords)\n        self._args = self._coord_sys, self._coords"
+    },
+    {
+      "api_id": "7ed8f0f3b707_751",
+      "score": 0.3609216809272766,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ray3D.__new__` constructs a 3D ray by normalizing inputs into two points and delegating to `LinearEntity3D.__new__`: it accepts either an existing `LinearEntity3D` as `p1` (in which case `pt` must be `None` and the entity’s two defining points are reused) or a first point-like value coerced to `Point(..., dim=3)`, plus exactly one way to define direction—either a second point `pt` (coerced to 3D point) when `direction_ratio` is empty, or a 3-component `direction_ratio` when `pt` is `None`, which is converted into a second point by offsetting `p1`’s coordinates; any invalid combination raises `ValueError` (including providing both/ neither, wrong ratio length, or `pt` with a linear entity), and it returns a new `Ray3D`/linear-entity instance without other side effects.",
+      "signature": "Ray3D.__new__(cls, p1, pt = None, direction_ratio = [], **kwargs)",
+      "package": "sympy.geometry.line",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/geometry/line.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, p1, pt=None, direction_ratio=[], **kwargs):\n        if isinstance(p1, LinearEntity3D):\n            if pt is not None:\n                raise ValueError('If p1 is a LinearEntity, pt must be None')\n            p1, pt = p1.args\n        else:\n            p1 = Point(p1, dim=3)\n        if pt is not None and len(direction_ratio) == 0:\n            pt = Point(pt, dim=3)\n        elif len(direction_ratio) == 3 and pt is None:\n            pt = Point3D(p1.x + direction_ratio[0], p1.y + direction_ratio[1],\n                         p1.z + direction_ratio[2])\n        else:\n            raise ValueError('A 2nd Point or keyword \"direction_ratio\" must'\n            'be used.')\n\n        return LinearEntity3D.__new__(cls, p1, pt, **kwargs)"
+    },
+    {
+      "api_id": "7ed8f0f3b707_7624",
+      "score": 0.3591117262840271,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DMP.__init__` initializes a dense multivariate polynomial object by normalizing the internal representation (`rep`) against a coefficient domain (`dom`) and polynomial level (`lev`). If `lev` is provided, it coerces `rep` based on its type: dictionaries are converted via `dmp_from_dict`, non-list scalars are converted to the domain with `dom.convert` and wrapped as a ground polynomial using `dmp_ground`, while list inputs are assumed already dense. If `lev` is omitted, it infers and validates both representation and level using `dmp_validate(rep)`. It then stores `self.rep`, `self.lev`, `self.dom`, and optional `self.ring`; side effects are limited to object state assignment, with constraints that conversion/validation must succeed and representation handling is type-sensitive (dict vs list vs scalar).",
+      "signature": "DMP.__init__(self, rep, dom, lev = None, ring = None)",
+      "package": "sympy.polys.polyclasses",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/polys/polyclasses.py",
+      "frequency": 8,
+      "source_code": "def __init__(self, rep, dom, lev=None, ring=None):\n        if lev is not None:\n            if type(rep) is dict:\n                rep = dmp_from_dict(rep, lev, dom)\n            elif type(rep) is not list:\n                rep = dmp_ground(dom.convert(rep), lev)\n        else:\n            rep, lev = dmp_validate(rep)\n\n        self.rep = rep\n        self.lev = lev\n        self.dom = dom\n        self.ring = ring"
+    },
+    {
+      "api_id": "7ed8f0f3b707_12207",
+      "score": 0.3539178967475891,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CoordSysCartesian._z` initializes the Cartesian coordinate system’s third scalar coordinate by creating a `BaseScalar` tied to the parent coordinate system object: it uses `variable_names[2]` as the symbol/name, fixed index `2` to mark the z-axis position, `obj` as the owning coordinate system, and `pretty_scalars[2]` / `latex_scalars[2]` for display formatting. Its effect is to assign this constructed scalar to `obj._z`; it returns no value directly and assumes the provided name/format arrays contain at least three elements with consistent indexing.",
+      "signature": "CoordSysCartesian._z",
+      "package": "sympy.vector.coordsysrect",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/vector/coordsysrect.py",
+      "frequency": 3,
+      "source_code": "obj._z = BaseScalar(variable_names[2], 2, obj,\n                            pretty_scalars[2], latex_scalars[2])"
+    },
+    {
+      "api_id": "7ed8f0f3b707_12204",
+      "score": 0.35233309864997864,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CoordSysCartesian._k` is the Cartesian coordinate system’s third basis vector (the z-direction unit vector), created as a `BaseVector` tied to the parent coordinate system object with index `2`, symbolic name `vector_names[2]`, and display metadata `pretty_vects[2]`/`latex_vects[2]`; it takes no runtime inputs itself and serves as a pre-initialized attribute used in vector expressions, with the key constraint that it is fixed to the coordinate system and its third axis ordering/notation.",
+      "signature": "CoordSysCartesian._k",
+      "package": "sympy.vector.coordsysrect",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/vector/coordsysrect.py",
+      "frequency": 3,
+      "source_code": "obj._k = BaseVector(vector_names[2], 2, obj,\n                            pretty_vects[2], latex_vects[2])"
+    },
+    {
+      "api_id": "7ed8f0f3b707_10371",
+      "score": 0.3503592610359192,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TensMul.from_data(coeff, components, free, dum, **kw_args)` is a convenience constructor that builds a `TensMul` object from raw tensor-structure data: it takes a scalar `coeff`, plus `components`, `free`, and `dum` metadata describing the tensor factors and index structure, converts those structural inputs into tensor arguments via `TensMul._get_tensors_from_components_free_dum(components, free, dum)`, and then returns `TensMul(coeff, *converted_tensors, **kw_args)`. Its main side effect is object creation (no extra processing shown), and correctness depends on `components/free/dum` being valid for `_get_tensors_from_components_free_dum`; any extra keyword arguments are passed through directly to `TensMul`.",
+      "signature": "TensMul.from_data(coeff, components, free, dum, **kw_args)",
+      "package": "sympy.tensor.tensor",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/tensor/tensor.py",
+      "frequency": 2,
+      "source_code": "def from_data(coeff, components, free, dum, **kw_args):\n        return TensMul(coeff, *TensMul._get_tensors_from_components_free_dum(components, free, dum), **kw_args)"
+    },
+    {
+      "api_id": "7ed8f0f3b707_736",
+      "score": 0.3471829295158386,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Line2D.__new__(cls, p1, pt=None, slope=None, **kwargs)` constructs a 2D line-like linear entity from either an existing `LinearEntity` or a first point plus direction data: if `p1` is a `LinearEntity`, `pt` must be `None` and its endpoints are normalized to 2D; otherwise `p1` is converted to a 2D `Point`. Exactly one of `pt` or `slope` must be provided: with `pt`, it is parsed as a second 2D `Point` (and invalid point-like input raises a `ValueError` suggesting `slope=` if intended); with `slope`, the value is sympified and a second point is synthesized from `p1` using `(dx,dy)=(1,slope)` or `(0,1)` for infinite slope, without coordinate simplification (`evaluate=False`). It returns `LinearEntity2D.__new__(cls, p1, p2, **kwargs)`, and raises `ValueError` for invalid argument combinations (both/neither `pt` and `slope`, or `pt` given with `LinearEntity` `p1`).",
+      "signature": "Line2D.__new__(cls, p1, pt = None, slope = None, **kwargs)",
+      "package": "sympy.geometry.line",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/geometry/line.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, p1, pt=None, slope=None, **kwargs):\n        if isinstance(p1, LinearEntity):\n            if pt is not None:\n                raise ValueError('When p1 is a LinearEntity, pt should be None')\n            p1, pt = Point._normalize_dimension(*p1.args, dim=2)\n        else:\n            p1 = Point(p1, dim=2)\n        if pt is not None and slope is None:\n            try:\n                p2 = Point(pt, dim=2)\n            except (NotImplementedError, TypeError, ValueError):\n                raise ValueError('The 2nd argument was not a valid Point. '\n                'If it was a slope, enter it with keyword \"slope\".')\n        elif slope is not None and pt is None:\n            slope = sympify(slope)\n            if slope.is_finite is False:\n                # when infinite slope, don't change x\n                dx = 0\n                dy = 1\n            else:\n                # go over 1 up slope\n                dx = 1\n                dy = slope\n            # XXX avoiding simplification by adding to coords directly\n            p2 = Point(p1.x + dx, p1.y + dy, evaluate=False)\n        else:\n            raise ValueError('A 2nd Point or keyword \"slope\" must be used.')\n        return LinearEntity2D.__new__(cls, p1, p2, **kwargs)"
+    },
+    {
+      "api_id": "7ed8f0f3b707_12297",
+      "score": 0.3470156192779541,
+      "matched_api_need": "def _set_lame_coefficient_mapping(self, curv_coord_name)\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Store information about Lame coefficient, for pre-defined curvilinear coordinate systems. Return tuple with scaling factor.\\n\\n\\nParameters:\\n    curv_coord_name : str\\n        The type of the new coordinate system.\\n\\n\\nRaises:\\n    ValueError\\n        If the type of coordinate system is not defined.\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing scaling factors for the Lame coefficients.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Axis rotation is a rotation about an arbitrary axis by\nsome angle. The angle is supplied as a SymPy expr scalar, and\nthe axis is supplied as a Vector.\n\nParameters\n==========\n\nangle : Expr\n    The angle by which the new system is to be rotated\n\naxis : Vector\n    The axis around which the rotation has to be performed\n\nExamples\n========\n\n>>> from sympy.vector import CoordSysCartesian\n>>> from sympy import symbols\n>>> q1 = symbols('q1')\n>>> N = CoordSysCartesian('N')\n>>> from sympy.vector import AxisOrienter\n>>> orienter = AxisOrienter(q1, N.i + 2 * N.j)\n>>> B = N.orient_new('B', (orienter, ))",
+      "signature": "AxisOrienter.__init__(self, angle, axis)",
+      "package": "sympy.vector.orienters",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.0/sympy/vector/orienters.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, angle, axis):\n        \"\"\"\n        Axis rotation is a rotation about an arbitrary axis by\n        some angle. The angle is supplied as a SymPy expr scalar, and\n        the axis is supplied as a Vector.\n\n        Parameters\n        ==========\n\n        angle : Expr\n            The angle by which the new system is to be rotated\n\n        axis : Vector\n            The axis around which the rotation has to be performed\n\n        Examples\n        ========\n\n        >>> from sympy.vector import CoordSysCartesian\n        >>> from sympy import symbols\n        >>> q1 = symbols('q1')\n        >>> N = CoordSysCartesian('N')\n        >>> from sympy.vector import AxisOrienter\n        >>> orienter = AxisOrienter(q1, N.i + 2 * N.j)\n        >>> B = N.orient_new('B', (orienter, ))\n\n        \"\"\"\n        # Dummy initializer for docstrings\n        pass"
+    }
+  ]
+}

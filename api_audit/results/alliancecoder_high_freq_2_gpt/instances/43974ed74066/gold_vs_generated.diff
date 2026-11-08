@@ -1,0 +1,50 @@
+--- reference
++++ generated
+@@ -1,22 +1,30 @@
+ def __divmod__(self, other):
+-    if not other:
+-        raise ZeroDivisionError('divmod({}, 0)'.format(self))
+-    x, y = self._get_xy(other)
+-    if x is None:
+-        return NotImplemented
++    """Perform division and modulo operation using complex numbers.
+ 
+-    # multiply self and other by x - I*y
+-    # self/other == (a + I*b)/c
+-    a, b = self.x*x + self.y*y, -self.x*y + self.y*x
+-    c = x*x + y*y
++    Parameters:
++        other : complex or GaussianInteger
++            The divisor.
+ 
+-    # find integers qx and qy such that
+-    # |a - qx*c| <= c/2 and |b - qy*c| <= c/2
+-    qx = (2*a + c) // (2*c)  # -c <= 2*a - qx*2*c < c
+-    qy = (2*b + c) // (2*c)
++    Raises:
++        ZeroDivisionError
++            If the divisor is zero.
+ 
+-    q = GaussianInteger(qx, qy)
+-    # |self/other - q| < 1 since
+-    # |a/c - qx|**2 + |b/c - qy|**2 <= 1/4 + 1/4 < 1
++    Returns:
++        tuple
++            A tuple containing the result of the division and the remainder,
++            both as GaussianInteger objects.
++    """
++    if not isinstance(other, self.__class__):
++        other = self.__class__(other)
+ 
+-    return q, self - q*other  # |r| < |other|
++    if other.real == 0 and other.imag == 0:
++        raise ZeroDivisionError("division by zero")
++
++    z_self = complex(self.real, self.imag)
++    z_other = complex(other.real, other.imag)
++
++    q_complex = z_self / z_other
++    q = self.__class__(round(q_complex.real), round(q_complex.imag))
++    r = self - (q * other)
++
++    return q, r

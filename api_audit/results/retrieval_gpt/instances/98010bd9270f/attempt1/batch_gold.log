@@ -1,0 +1,31 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b/django'
+Importing application invalid_models_tests
+Importing application migrations
+Importing application model_fields
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_launch_gold.py", line 16, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/runtests.py", line 778, in <module>
+    failures = django_tests(
+               ^^^^^^^^^^^^^
+  File "tests/runtests.py", line 428, in django_tests
+    failures = test_runner.run_tests(test_labels)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b/django/test/runner.py", line 1050, in run_tests
+    suite = self.build_suite(test_labels)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b/django/test/runner.py", line 905, in build_suite
+    tests = self.load_tests_for_label(label, discover_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/98010bd9270f/batch_source/django-cafe7266ee69f7e017ddbc0d440084ace559b04b/django/test/runner.py", line 863, in load_tests_for_label
+    tests = self.test_loader.loadTestsFromName(label)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 217, in loadTestsFromName
+    test = obj()
+           ^^^^^
+TypeError: GeneratedFieldTestMixin.test_unsaved_error() missing 1 required positional argument: 'self'

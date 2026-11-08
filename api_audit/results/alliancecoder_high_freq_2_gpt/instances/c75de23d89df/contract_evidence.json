@@ -1,0 +1,66 @@
+{
+  "base_commit": "b425652464523e13ba3f52c69422b0d1170db36f",
+  "commit_sha": "37cc87ef6a46376ac27b18d322b7ddd28e1665ec",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "check_arguments",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/plotting/plot.py",
+          "relative_path": "sympy/plotting/plot.py",
+          "line": 1813,
+          "qualified_name": "check_arguments",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def check_arguments(args, expr_len, nb_of_free_symbols):\n    \"\"\"\n    Checks the arguments and converts into tuples of the\n    form (exprs, ranges)\n\n    Examples\n    ========\n\n    >>> from sympy import plot, cos, sin, symbols\n    >>> from sympy.plotting.plot import check_arguments\n    >>> x = symbols('x')\n    >>> check_arguments([cos(x), sin(x)], 2, 1)\n        [(cos(x), sin(x), (x, -10, 10))]\n\n    >>> check_arguments([x, x**2], 1, 1)\n        [(x, (x, -10, 10)), (x**2, (x, -10, 10))]\n    \"\"\"\n    if expr_len > 1 and isinstance(args[0], Expr):\n        # Multiple expressions same range.\n        # The arguments are tuples when the expression length is\n        # greater than 1.\n        if len(args) < expr_len:\n            raise ValueError(\"len(args) should not be less than expr_len\")\n        for i in range(len(args)):\n            if isinstance(args[i], Tuple):\n                break\n        else:\n            i = len(args) + 1\n\n        exprs = Tuple(*args[:i])\n        free_symbols = list(set().union(*[e.free_symbols for e in exprs]))\n        if len(args) == expr_len + nb_of_free_symbols:\n            #Ranges given\n            plots = [exprs + Tuple(*args[expr_len:])]\n        else:\n            default_range = Tuple(-10, 10)\n            ranges = []\n            for symbol in free_symbols:\n                ranges.append(Tuple(symbol) + default_range)\n\n            for i in range(len(free_symbols) - nb_of_free_symbols):\n                ranges.append(Tuple(Dummy()) + default_range)\n            plots = [exprs + Tuple(*ranges)]\n        return plots\n"
+        }
+      ]
+    },
+    {
+      "symbol": "ContourSeries",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/plotting/plot.py",
+          "relative_path": "sympy/plotting/plot.py",
+          "line": 820,
+          "qualified_name": "ContourSeries",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class ContourSeries(BaseSeries):\n    \"\"\"Representation for a contour plot.\"\"\"\n    # The code is mostly repetition of SurfaceOver2DRange.\n    # Presently used in contour_plot function\n\n    is_contour = True\n\n    def __init__(self, expr, var_start_end_x, var_start_end_y):\n        super(ContourSeries, self).__init__()\n        self.nb_of_points_x = 50\n        self.nb_of_points_y = 50\n        self.expr = sympify(expr)\n        self.var_x = sympify(var_start_end_x[0])\n        self.start_x = float(var_start_end_x[1])\n        self.end_x = float(var_start_end_x[2])\n        self.var_y = sympify(var_start_end_y[0])\n        self.start_y = float(var_start_end_y[1])\n        self.end_y = float(var_start_end_y[2])\n\n        self.get_points = self.get_meshes\n\n    def __str__(self):\n        return ('contour: %s for '\n                '%s over %s and %s over %s') % (\n                    str(self.expr),\n                    str(self.var_x),\n                    str((self.start_x, self.end_x)),\n                    str(self.var_y),\n                    str((self.start_y, self.end_y)))\n\n    def get_meshes(self):\n        np = import_module('numpy')\n        mesh_x, mesh_y = np.meshgrid(np.linspace(self.start_x, self.end_x,\n                                                 num=self.nb_of_points_x),\n                                     np.linspace(self.start_y, self.end_y,\n                                                 num=self.nb_of_points_y))\n        f = vectorized_lambdify((self.var_x, self.var_y), self.expr)\n        return (mesh_x, mesh_y, f(mesh_x, mesh_y))\n\n\n##############################################################################\n# Backends\n##############################################################################\n\nclass BaseBackend(object):",
+          "constructors": [
+            {
+              "line": 827,
+              "signature": "def __init__(self, expr, var_start_end_x, var_start_end_y)",
+              "excerpt": "    def __init__(self, expr, var_start_end_x, var_start_end_y):\n        super(ContourSeries, self).__init__()\n        self.nb_of_points_x = 50\n        self.nb_of_points_y = 50\n        self.expr = sympify(expr)\n        self.var_x = sympify(var_start_end_x[0])\n        self.start_x = float(var_start_end_x[1])\n        self.end_x = float(var_start_end_x[2])\n        self.var_y = sympify(var_start_end_y[0])\n        self.start_y = float(var_start_end_y[1])\n        self.end_y = float(var_start_end_y[2])\n\n        self.get_points = self.get_meshes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Plot",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f/sympy/plotting/plot.py",
+          "relative_path": "sympy/plotting/plot.py",
+          "line": 72,
+          "qualified_name": "Plot",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Plot(object):\n    \"\"\"The central class of the plotting module.\n\n    For interactive work the function ``plot`` is better suited.\n\n    This class permits the plotting of sympy expressions using numerous\n    backends (matplotlib, textplot, the old pyglet module for sympy, Google\n    charts api, etc).\n\n    The figure can contain an arbitrary number of plots of sympy expressions,\n    lists of coordinates of points, etc. Plot has a private attribute _series that\n    contains all data series to be plotted (expressions for lines or surfaces,\n    lists of points, etc (all subclasses of BaseSeries)). Those data series are\n    instances of classes not imported by ``from sympy import *``.\n\n    The customization of the figure is on two levels. Global options that\n    concern the figure as a whole (eg title, xlabel, scale, etc) and\n    per-data series options (eg name) and aesthetics (eg. color, point shape,\n    line type, etc.).\n\n    The difference between options and aesthetics is that an aesthetic can be\n    a function of the coordinates (or parameters in a parametric plot). The\n    supported values for an aesthetic are:\n    - None (the backend uses default values)\n    - a constant\n    - a function of one variable (the first coordinate or parameter)\n    - a function of two variables (the first and second coordinate or\n    parameters)\n    - a function of three variables (only in nonparametric 3D plots)\n    Their implementation depends on the backend so they may not work in some\n    backends.\n\n    If the plot is parametric and the arity of the aesthetic function permits\n    it the aesthetic is calculated over parameters and not over coordinates.\n    If the arity does not permit calculation over parameters the calculation is\n    done over coordinates.\n\n    Only cartesian coordinates are supported for the moment, but you can use\n    the parametric plots to plot in polar, spherical and cylindrical\n    coordinates.\n\n    The arguments for the constructor Plot must be subclasses of BaseSeries.\n\n    Any global option can be specified as a keyword argument.\n",
+          "constructors": [
+            {
+              "line": 158,
+              "signature": "def __init__(self, *args, **kwargs)",
+              "excerpt": "    def __init__(self, *args, **kwargs):\n        super(Plot, self).__init__()\n\n        #  Options for the graph as a whole.\n        #  The possible values for each option are described in the docstring of\n        # Plot. They are based purely on convention, no checking is done.\n        self.title = None\n        self.xlabel = None\n        self.ylabel = None\n        self.aspect_ratio = 'auto'\n        self.xlim = None\n        self.ylim = None\n        self.axis_center = 'auto'\n        self.axis = True\n        self.xscale = 'linear'\n        self.yscale = 'linear'\n        self.legend = False\n        self.autoscale = True\n        self.margin = 0\n\n        # Contains the data objects to be plotted. The backend should be smart\n        # enough to iterate over this list.\n        self._series = []\n        self._series.extend(args)\n\n        # The backend type. On every show() a new backend instance is created\n        # in self._backend which is tightly coupled to the Plot instance\n        # (thanks to the parent attribute of the backend).\n        self.backend = DefaultBackend\n\n        # The keyword arguments should only contain options for the plot."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

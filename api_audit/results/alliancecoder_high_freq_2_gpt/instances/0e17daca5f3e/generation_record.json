@@ -1,0 +1,122 @@
+{
+  "instance_id": "0e17daca5f3e",
+  "code": "def _format_names_with_class(self, cls, objs):\n    \"\"\"\n    App label/class name interpolation for object names.\n    \"\"\"\n    opts = cls._meta\n    app_label = opts.app_label\n    model_name = opts.model_name\n    return [name % {\"app_label\": app_label, \"class\": model_name} for name in objs]",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "0e17daca5f3e_4129",
+      "score": 0.33768731355667114,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.as_sql()` renders a SQL function/expression call by first validating backend support (`connection.ops.check_expression_support(self)`), compiling each item in `self.source_expressions` via `compiler.compile()` into SQL fragments and a flat parameter list, then interpolating those fragments into a format template. It merges context from `self.extra` and `**extra_context`, resolves `function` with precedence of explicit method argument over init-time extra over class default (`self.function`), and similarly resolves `template` and `arg_joiner` from explicit arguments then context then class defaults. It stores the joined argument SQL under both `expressions` and `field` keys and returns a tuple `(rendered_sql_string, params)`; side effects are limited to support checking and local context construction, with key constraints being the precedence rules and requirement that source expressions be compilable.",
+      "signature": "Func.as_sql(self, compiler, connection, function = None, template = None, arg_joiner = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection, function=None, template=None, arg_joiner=None, **extra_context):\n        connection.ops.check_expression_support(self)\n        sql_parts = []\n        params = []\n        for arg in self.source_expressions:\n            arg_sql, arg_params = compiler.compile(arg)\n            sql_parts.append(arg_sql)\n            params.extend(arg_params)\n        data = {**self.extra, **extra_context}\n        # Use the first supplied value in this order: the parameter to this\n        # method, a value supplied in __init__()'s **extra (the value in\n        # `data`), or the value defined on the class.\n        if function is not None:\n            data['function'] = function\n        else:\n            data.setdefault('function', self.function)\n        template = template or data.get('template', self.template)\n        arg_joiner = arg_joiner or data.get('arg_joiner', self.arg_joiner)\n        data['expressions'] = data['field'] = arg_joiner.join(sql_parts)\n        return template % data, params"
+    },
+    {
+      "api_id": "0e17daca5f3e_751",
+      "score": 0.3139193654060364,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "For a specific format type, return the format for the current\nlanguage (locale). Default to the format in the settings.\nformat_type is the name of the format, e.g. 'DATE_FORMAT'.\n\nIf use_l10n is provided and is not None, it forces the value to\nbe localized (or not), overriding the value of settings.USE_L10N.",
+      "signature": "def get_format(format_type, lang = None, use_l10n = None)",
+      "package": "django.utils.formats",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/utils/formats.py",
+      "frequency": 5,
+      "source_code": "def get_format(format_type, lang=None, use_l10n=None):\n    \"\"\"\n    For a specific format type, return the format for the current\n    language (locale). Default to the format in the settings.\n    format_type is the name of the format, e.g. 'DATE_FORMAT'.\n\n    If use_l10n is provided and is not None, it forces the value to\n    be localized (or not), overriding the value of settings.USE_L10N.\n    \"\"\"\n    use_l10n = use_l10n or (use_l10n is None and settings.USE_L10N)\n    if use_l10n and lang is None:\n        lang = get_language()\n    cache_key = (format_type, lang)\n    try:\n        return _format_cache[cache_key]\n    except KeyError:\n        pass\n\n    # The requested format_type has not been cached yet. Try to find it in any\n    # of the format_modules for the given lang if l10n is enabled. If it's not\n    # there or if l10n is disabled, fall back to the project settings.\n    val = None\n    if use_l10n:\n        for module in get_format_modules(lang):\n            val = getattr(module, format_type, None)\n            if val is not None:\n                break\n    if val is None:\n        if format_type not in FORMAT_SETTINGS:\n            return format_type\n        val = getattr(settings, format_type)\n    elif format_type in ISO_INPUT_FORMATS:\n        # If a list of input formats from one of the format_modules was\n        # retrieved, make sure the ISO_INPUT_FORMATS are in this list.\n        val = list(val)\n        for iso_input in ISO_INPUT_FORMATS.get(format_type, ()):\n            if iso_input not in val:\n                val.append(iso_input)\n    _format_cache[cache_key] = val\n    return val"
+    },
+    {
+      "api_id": "0e17daca5f3e_9096",
+      "score": 0.2860247492790222,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ContentType.__str__(self)` returns the object’s human-readable application-labeled name by directly returning `self.app_labeled_name`. It takes no inputs beyond the instance, has no side effects, and produces a string representation intended for display/logging; it assumes the instance has a valid `app_labeled_name` attribute (otherwise normal attribute access errors would occur).",
+      "signature": "ContentType.__str__(self)",
+      "package": "django.contrib.contenttypes.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/contenttypes/models.py",
+      "frequency": 8,
+      "source_code": "def __str__(self):\n        return self.app_labeled_name"
+    },
+    {
+      "api_id": "0e17daca5f3e_1492",
+      "score": 0.2806980609893799,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`JavaScriptCatalog.get` handles a GET request by building and returning a JavaScript translation catalog response for the current active language. It reads `domain` and `packages` from `kwargs` (falling back to `self.domain` and `self.packages`), where `packages` is expected as a `'+'`-delimited string and is split into a list; if not provided, it defaults to all configured packages. It resolves locale paths via `self.get_paths(packages)` (or `None` if no packages), constructs `self.translation` as a `DjangoTranslation(locale, domain=..., localedirs=...)`, then generates context with `self.get_context_data(**kwargs)` and returns `self.render_to_response(context)`. A key side effect is mutating `self.translation`, and behavior assumes package names are encoded in the `packages` kwarg format.",
+      "signature": "JavaScriptCatalog.get(self, request, *args, **kwargs)",
+      "package": "django.views.i18n",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/views/i18n.py",
+      "frequency": 2,
+      "source_code": "def get(self, request, *args, **kwargs):\n        locale = get_language()\n        domain = kwargs.get('domain', self.domain)\n        # If packages are not provided, default to all installed packages, as\n        # DjangoTranslation without localedirs harvests them all.\n        packages = kwargs.get('packages', '')\n        packages = packages.split('+') if packages else self.packages\n        paths = self.get_paths(packages) if packages else None\n        self.translation = DjangoTranslation(locale, domain=domain, localedirs=paths)\n        context = self.get_context_data(**kwargs)\n        return self.render_to_response(context)"
+    },
+    {
+      "api_id": "0e17daca5f3e_11140",
+      "score": 0.2781261205673218,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SpatialOperator.as_sql(connection, lookup, template_params, sql_params)` builds the SQL fragment for a spatial lookup/operator by choosing a format template in priority order (`self.sql_template`, then `lookup.sql_template`, then `self.default_template`), injecting operator metadata (`'op'` from `self.op` and `'func'` from `self.func`) into `template_params`, and returning a tuple of the rendered SQL string (`sql_template % template_params`) plus the original `sql_params` unchanged. Its main side effect is mutating the provided `template_params` dict in place, and it assumes the selected template and parameters are compatible with Python `%` string formatting keys.",
+      "signature": "SpatialOperator.as_sql(self, connection, lookup, template_params, sql_params)",
+      "package": "django.contrib.gis.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/utils.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, connection, lookup, template_params, sql_params):\n        sql_template = self.sql_template or lookup.sql_template or self.default_template\n        template_params.update({'op': self.op, 'func': self.func})\n        return sql_template % template_params, sql_params"
+    },
+    {
+      "api_id": "0e17daca5f3e_779",
+      "score": 0.2674570083618164,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Similar to str.format, but pass all arguments through conditional_escape(),\nand call mark_safe() on the result. This function should be used instead\nof str.format or % interpolation to build up small HTML fragments.",
+      "signature": "def format_html(format_string, *args, **kwargs)",
+      "package": "django.utils.html",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/utils/html.py",
+      "frequency": 5,
+      "source_code": "def format_html(format_string, *args, **kwargs):\n    \"\"\"\n    Similar to str.format, but pass all arguments through conditional_escape(),\n    and call mark_safe() on the result. This function should be used instead\n    of str.format or % interpolation to build up small HTML fragments.\n    \"\"\"\n    args_safe = map(conditional_escape, args)\n    kwargs_safe = {k: conditional_escape(v) for (k, v) in kwargs.items()}\n    return mark_safe(format_string.format(*args_safe, **kwargs_safe))"
+    },
+    {
+      "api_id": "0e17daca5f3e_1703",
+      "score": 0.26458466053009033,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AppConfig.label` stores a short, local identifier for an app by taking the final segment of `app_name` after the last dot (`.`), using `app_name.rpartition(\".\")[2]`. Its purpose is to normalize dotted module paths (e.g., `package.subpackage.app`) into a concise app label (`app`). The key input is the `app_name` string; the output is assignment to the instance attribute `self.label` (a side effect during configuration initialization). A visible constraint is that splitting is purely delimiter-based and returns the whole string unchanged if no dot is present.",
+      "signature": "AppConfig.label",
+      "package": "django.apps.config",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/apps/config.py",
+      "frequency": 2,
+      "source_code": "self.label = app_name.rpartition(\".\")[2]"
+    },
+    {
+      "api_id": "0e17daca5f3e_5849",
+      "score": 0.26000750064849854,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a dict mapping (app_name, migration_name) to Migration instances\nfor all applied migrations.",
+      "signature": "MigrationRecorder.applied_migrations(self)",
+      "package": "django.db.migrations.recorder",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/recorder.py",
+      "frequency": 2,
+      "source_code": "def applied_migrations(self):\n        \"\"\"\n        Return a dict mapping (app_name, migration_name) to Migration instances\n        for all applied migrations.\n        \"\"\"\n        if self.has_table():\n            return {(migration.app, migration.name): migration for migration in self.migration_qs}\n        else:\n            # If the django_migrations table doesn't exist, then no migrations\n            # are applied.\n            return {}"
+    },
+    {
+      "api_id": "0e17daca5f3e_17",
+      "score": 0.2577194571495056,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`reverse()` builds a URL string for a named view (or callable view object) using the active or provided URL configuration: it accepts a `viewname` (optionally namespaced like `\"ns1:ns2:view\"`), optional positional `args`, keyword `kwargs`, optional `urlconf`, and optional `current_app` to disambiguate app namespaces; it defaults missing `args/kwargs` to empty and uses the current script prefix and resolver. For string view names, it walks namespace segments, resolving app-instance ambiguity via `resolver.app_dict` and `current_app`, accumulates namespace patterns/converters, and switches to nested namespace resolvers; invalid namespaces raise `NoReverseMatch` with context-sensitive messages. It finally delegates to `resolver._reverse_with_prefix(...)` and returns a URI-encoded URL via `iri_to_uri`, with no side effects beyond resolver lookups and possible exceptions when reversal fails.",
+      "signature": "def reverse(viewname, urlconf = None, args = None, kwargs = None, current_app = None)",
+      "package": "django.urls.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/urls/base.py",
+      "frequency": 13,
+      "source_code": "def reverse(viewname, urlconf=None, args=None, kwargs=None, current_app=None):\n    if urlconf is None:\n        urlconf = get_urlconf()\n    resolver = get_resolver(urlconf)\n    args = args or []\n    kwargs = kwargs or {}\n\n    prefix = get_script_prefix()\n\n    if not isinstance(viewname, str):\n        view = viewname\n    else:\n        *path, view = viewname.split(':')\n\n        if current_app:\n            current_path = current_app.split(':')\n            current_path.reverse()\n        else:\n            current_path = None\n\n        resolved_path = []\n        ns_pattern = ''\n        ns_converters = {}\n        for ns in path:\n            current_ns = current_path.pop() if current_path else None\n            # Lookup the name to see if it could be an app identifier.\n            try:\n                app_list = resolver.app_dict[ns]\n                # Yes! Path part matches an app in the current Resolver.\n                if current_ns and current_ns in app_list:\n                    # If we are reversing for a particular app, use that\n                    # namespace.\n                    ns = current_ns\n                elif ns not in app_list:\n                    # The name isn't shared by one of the instances (i.e.,\n                    # the default) so pick the first instance as the default.\n                    ns = app_list[0]\n            except KeyError:\n                pass\n\n            if ns != current_ns:\n                current_path = None\n\n            try:\n                extra, resolver = resolver.namespace_dict[ns]\n                resolved_path.append(ns)\n                ns_pattern = ns_pattern + extra\n                ns_converters.update(resolver.pattern.converters)\n            except KeyError as key:\n                if resolved_path:\n                    raise NoReverseMatch(\n                        \"%s is not a registered namespace inside '%s'\" %\n                        (key, ':'.join(resolved_path))\n                    )\n                else:\n                    raise NoReverseMatch(\"%s is not a registered namespace\" % key)\n        if ns_pattern:\n            resolver = get_ns_resolver(ns_pattern, resolver, tuple(ns_converters.items()))\n\n    return iri_to_uri(resolver._reverse_with_prefix(view, prefix, *args, **kwargs))"
+    },
+    {
+      "api_id": "0e17daca5f3e_2597",
+      "score": 0.2505655288696289,
+      "matched_api_need": "def _format_names_with_class(self, cls, objs)\n\\\"\\\"\\\"App label/class name interpolation for object names.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"App label/class name interpolation for object names.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ncls : class\\n    The class to use for interpolation.\\nobjs : list\\n    List of objects to interpolate.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    List of objects with interpolated names.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Options.verbose_name` sets a human-readable singular label for the model/object to `\"cache entry\"` by assigning `self.verbose_name = 'cache entry'`. It takes no external input in this snippet, produces no return value, and its side effect is storing this descriptive name on the instance for use in metadata, display, or admin/UI contexts where an object’s readable name is needed.",
+      "signature": "Options.verbose_name",
+      "package": "django.core.cache.backends.db",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/core/cache/backends/db.py",
+      "frequency": 2,
+      "source_code": "self.verbose_name = 'cache entry'"
+    }
+  ]
+}

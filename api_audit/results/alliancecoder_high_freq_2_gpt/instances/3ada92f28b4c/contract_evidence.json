@@ -1,0 +1,167 @@
+{
+  "base_commit": "cf79f92abee2ff5fd4fdcc1a124129a9773805b8",
+  "commit_sha": "a3417282ac0464a9a2d1d7685bcfef10feed2597",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "ExclusionConstraint",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/contrib/postgres/constraints.py",
+          "relative_path": "django/contrib/postgres/constraints.py",
+          "line": 9,
+          "qualified_name": "ExclusionConstraint",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class ExclusionConstraint(BaseConstraint):\n    template = 'CONSTRAINT %(name)s EXCLUDE USING %(index_type)s (%(expressions)s)%(where)s'\n\n    def __init__(self, *, name, expressions, index_type=None, condition=None):\n        if index_type and index_type.lower() not in {'gist', 'spgist'}:\n            raise ValueError(\n                'Exclusion constraints only support GiST or SP-GiST indexes.'\n            )\n        if not expressions:\n            raise ValueError(\n                'At least one expression is required to define an exclusion '\n                'constraint.'\n            )\n        if not all(\n            isinstance(expr, (list, tuple)) and len(expr) == 2\n            for expr in expressions\n        ):\n            raise ValueError('The expressions must be a list of 2-tuples.')\n        if not isinstance(condition, (type(None), Q)):\n            raise ValueError(\n                'ExclusionConstraint.condition must be a Q instance.'\n            )\n        self.expressions = expressions\n        self.index_type = index_type or 'GIST'\n        self.condition = condition\n        super().__init__(name=name)\n\n    def _get_expression_sql(self, compiler, connection, query):\n        expressions = []\n        for expression, operator in self.expressions:\n            if isinstance(expression, str):\n                expression = F(expression)\n            if isinstance(expression, F):\n                expression = expression.resolve_expression(query=query, simple_col=True)\n            else:\n                expression = expression.resolve_expression(query=query)\n            sql, params = expression.as_sql(compiler, connection)\n            expressions.append('%s WITH %s' % (sql % params, operator))\n        return expressions\n\n    def _get_condition_sql(self, compiler, schema_editor, query):\n        if self.condition is None:\n            return None\n        where = query.build_where(self.condition)\n        sql, params = where.as_sql(compiler, schema_editor.connection)",
+          "constructors": [
+            {
+              "line": 12,
+              "signature": "def __init__(self, *, name, expressions, index_type=None, condition=None)",
+              "excerpt": "    def __init__(self, *, name, expressions, index_type=None, condition=None):\n        if index_type and index_type.lower() not in {'gist', 'spgist'}:\n            raise ValueError(\n                'Exclusion constraints only support GiST or SP-GiST indexes.'\n            )\n        if not expressions:\n            raise ValueError(\n                'At least one expression is required to define an exclusion '\n                'constraint.'\n            )\n        if not all(\n            isinstance(expr, (list, tuple)) and len(expr) == 2\n            for expr in expressions\n        ):\n            raise ValueError('The expressions must be a list of 2-tuples.')\n        if not isinstance(condition, (type(None), Q)):\n            raise ValueError(\n                'ExclusionConstraint.condition must be a Q instance.'\n            )\n        self.expressions = expressions\n        self.index_type = index_type or 'GIST'\n        self.condition = condition\n        super().__init__(name=name)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "resolve_expression",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 1276,
+          "qualified_name": "QuerySet.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, *args, **kwargs):\n        if self._fields and len(self._fields) > 1:\n            # values() queryset can only be used as nested queries\n            # if they are set up to select only a single field.\n            raise TypeError('Cannot use multi-field values as a filter value.')\n        query = self.query.resolve_expression(*args, **kwargs)\n        query._db = self._db\n        return query"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 1015,
+          "qualified_name": "Query.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query, *args, **kwargs):\n        clone = self.clone()\n        # Subqueries need to use a different set of aliases than the outer query.\n        clone.bump_prefix(query)\n        clone.subquery = True\n        # It's safe to drop ordering if the queryset isn't using slicing,\n        # distinct(*fields) or select_for_update().\n        if (self.low_mark == 0 and self.high_mark is None and\n                not self.distinct_fields and\n                not self.select_for_update):\n            clone.clear_ordering(True)\n        clone.where.resolve_expression(query, *args, **kwargs)\n        for key, value in clone.annotations.items():\n            resolved = value.resolve_expression(query, *args, **kwargs)\n            if hasattr(resolved, 'external_aliases'):\n                resolved.external_aliases.update(clone.alias_map)\n            clone.annotations[key] = resolved\n        # Outer query's aliases are considered external.\n        clone.external_aliases.update(\n            alias for alias, table in query.alias_map.items()\n            if (\n                isinstance(table, Join) and table.join_field.related_model._meta.db_table != alias\n            ) or (\n                isinstance(table, BaseTable) and table.table_name != table.table_alias\n            )\n        )\n        return clone\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/sql/where.py",
+          "relative_path": "django/db/models/sql/where.py",
+          "line": 200,
+          "qualified_name": "WhereNode.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, *args, **kwargs):\n        clone = self.clone()\n        clone._resolve_node(clone, *args, **kwargs)\n        clone.resolved = True\n        return clone\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/aggregates.py",
+          "relative_path": "django/db/models/aggregates.py",
+          "line": 45,
+          "qualified_name": "Aggregate.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # Aggregates are not allowed in UPDATE queries, so ignore for_save\n        c = super().resolve_expression(query, allow_joins, reuse, summarize)\n        c.filter = c.filter and c.filter.resolve_expression(query, allow_joins, reuse, summarize)\n        if not summarize:\n            # Call Aggregate.get_source_expressions() to avoid\n            # returning self.filter and including that in this loop.\n            expressions = super(Aggregate, c).get_source_expressions()\n            for index, expr in enumerate(expressions):\n                if expr.contains_aggregate:\n                    before_resolved = self.get_source_expressions()[index]\n                    name = before_resolved.name if hasattr(before_resolved, 'name') else repr(before_resolved)\n                    raise FieldError(\"Cannot compute %s('%s'): '%s' is an aggregate\" % (c.name, name, name))\n        return c\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/template/defaulttags.py",
+          "relative_path": "django/template/defaulttags.py",
+          "line": 340,
+          "qualified_name": "RegroupNode.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, obj, context):\n        # This method is called for each object in self.target. See regroup()\n        # for the reason why we temporarily put the object in the context.\n        context[self.var_name] = obj\n        return self.expression.resolve(context, ignore_failures=True)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 224,
+          "qualified_name": "BaseExpression.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        \"\"\"\n        Provide the chance to do any preprocessing or validation before being\n        added to the query.\n\n        Arguments:\n         * query: the backend query implementation\n         * allow_joins: boolean allowing or denying use of joins\n           in this query\n         * reuse: a set of reusable joins for multijoins\n         * summarize: a terminal aggregate clause\n         * for_save: whether this expression about to be used in a save or update\n\n        Return: an Expression to be added to the query.\n        \"\"\"\n        c = self.copy()\n        c.is_summary = summarize\n        c.set_source_expressions([\n            expr.resolve_expression(query, allow_joins, reuse, summarize)\n            if expr else None\n            for expr in c.get_source_expressions()\n        ])\n        return c\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 450,
+          "qualified_name": "CombinedExpression.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        c.lhs = c.lhs.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        c.rhs = c.rhs.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 516,
+          "qualified_name": "F.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False, simple_col=False):\n        return query.resolve_ref(self.name, allow_joins, reuse, summarize, simple_col)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 553,
+          "qualified_name": "OuterRef.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False, simple_col=False):\n        if isinstance(self.name, self.__class__):\n            return self.name\n        return ResolvedOuterRef(self.name)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 599,
+          "qualified_name": "Func.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = self.copy()\n        c.is_summary = summarize\n        for pos, arg in enumerate(c.source_expressions):\n            c.source_expressions[pos] = arg.resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        return c\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 669,
+          "qualified_name": "Value.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = super().resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        c.for_save = for_save\n        return c\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 702,
+          "qualified_name": "RawSQL.resolve_expression",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # Resolve parents fields used in raw SQL.\n        for parent in query.model._meta.get_parent_list():\n            for parent_field in parent._meta.local_fields:\n                _, column_name = parent_field.get_attname_column()\n                if column_name.lower() in self.sql.lower():\n                    query.resolve_ref(parent_field.name, allow_joins, reuse, summarize)\n                    break\n        return super().resolve_expression(query, allow_joins, reuse, summarize, for_save)\n\n"
+        }
+      ]
+    },
+    {
+      "symbol": "compile",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 405,
+          "qualified_name": "SQLCompiler.compile",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def compile(self, node, select_format=False):\n        vendor_impl = getattr(node, 'as_' + self.connection.vendor, None)\n        if vendor_impl:\n            sql, params = vendor_impl(self, self.connection)\n        else:\n            sql, params = node.as_sql(self, self.connection)\n        if select_format is FORCE or (select_format and not self.query.subquery):\n            return node.output_field.select_format(self, sql, params)\n        return sql, params\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3ada92f28b4c/batch_source/django-cf79f92abee2ff5fd4fdcc1a124129a9773805b8/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 459,
+          "qualified_name": "DurationExpression.compile",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def compile(self, side, compiler, connection):\n        if not isinstance(side, DurationValue):\n            try:\n                output = side.output_field\n            except FieldError:\n                pass\n            else:\n                if output.get_internal_type() == 'DurationField':\n                    sql, params = compiler.compile(side)\n                    return connection.ops.format_for_duration_arithmetic(sql), params\n        return compiler.compile(side)\n"
+        }
+      ]
+    }
+  ]
+}

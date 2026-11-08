@@ -1,0 +1,122 @@
+{
+  "instance_id": "35135aaa6cc2",
+  "code": "def state_forwards(self, app_label, state):\n    for operation in self.operations:\n        operation.state_forwards(app_label, state)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "35135aaa6cc2_9740",
+      "score": 0.39387887716293335,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines this migration’s executable steps as a single `migrations.RunPython` operation that runs `update_proxy_model_permissions` on apply and `revert_proxy_model_permissions` on rollback. Its purpose is to perform a data-level permission update for proxy models rather than schema changes. It takes no direct runtime inputs beyond Django’s migration context, produces no return value, and its side effects are database permission mutations; rollback is explicitly supported via the paired reverse function.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0011_update_proxy_permissions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0011_update_proxy_permissions.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.RunPython(\n            update_proxy_model_permissions, revert_proxy_model_permissions\n        ),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9745",
+      "score": 0.3895648419857025,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `auth` app’s migration `0007_alter_validators_add_error_messages`, ensuring migration ordering across apps. Its purpose is to enforce prerequisite schema/state changes before this migration is applied; it takes no runtime inputs and produces no direct output beyond influencing Django’s migration planner/execution order. The key constraint is that the referenced app label and migration name must exist and remain accurate, or dependency resolution will fail.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0008_alter_user_username_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0008_alter_user_username_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0007_alter_validators_add_error_messages\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_10003",
+      "score": 0.3771684169769287,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations: it depends on the `sites` app’s migration `0001_initial`, meaning this migration cannot run until that initial `sites` schema migration has been applied. It takes no runtime inputs and produces no direct output, but it controls migration ordering and enforces cross-app schema consistency during Django migration execution.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.flatpages.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/flatpages/migrations/0001_initial.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"sites\", \"0001_initial\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9749",
+      "score": 0.37409132719039917,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can run only after the `auth` app’s migration `0004_alter_user_username_opts` has been applied, establishing cross-app ordering in Django’s migration graph. Its purpose is to enforce prerequisite schema/state consistency; input is effectively the static list of `(app_label, migration_name)` tuples, and the side effect is migration execution sequencing (this migration is blocked until those dependencies are satisfied). Constraint: the dependency must reference an existing migration identifier in the target app.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0005_alter_user_last_login_null",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0005_alter_user_last_login_null.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0004_alter_user_username_opts\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9755",
+      "score": 0.3722534477710724,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations, ensuring execution order in Django’s migration system: it depends on the `auth` app’s migration `0009_alter_user_last_name_max_length`. It takes no runtime input and produces no direct output, but has the side effect of forcing this migration to run only after that specific auth migration has been applied, enforcing schema compatibility and preventing out-of-order migration application.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0010_alter_group_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0010_alter_group_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0009_alter_user_last_name_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9174",
+      "score": 0.3705645799636841,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration cannot run until the `admin` app’s migration `0002_logentry_remove_auto_add` has been applied, establishing execution order in Django’s migration graph. It takes no runtime inputs (it is a static class attribute), produces no direct return value, and its side effect is to enforce migration sequencing and cross-app consistency during database schema evolution.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.admin.migrations.0003_logentry_add_action_flag_choices",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/admin/migrations/0003_logentry_add_action_flag_choices.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"admin\", \"0002_logentry_remove_auto_add\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9739",
+      "score": 0.3668391704559326,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can only run after two prerequisite app migrations: `auth` migration `0010_alter_group_name_max_length` and `contenttypes` migration `0002_remove_content_type_name`. It takes no runtime input (it is a static class-level list of `(app_label, migration_name)` tuples) and produces no direct return value; its effect is to constrain Django’s migration graph and execution order so this migration is applied only once those upstream schema changes are present.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0011_update_proxy_permissions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0011_update_proxy_permissions.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0010_alter_group_name_max_length\"),\n        (\"contenttypes\", \"0002_remove_content_type_name\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9753",
+      "score": 0.35572612285614014,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s required predecessors: it can run only after Django app migrations `auth:0005_alter_user_last_login_null` and `contenttypes:0002_remove_content_type_name` have been applied. Its purpose is to enforce migration ordering across apps, taking no runtime inputs and producing no direct data output beyond influencing Django’s migration graph and execution sequence.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0006_require_contenttypes_0002",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0006_require_contenttypes_0002.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0005_alter_user_last_login_null\"),\n        (\"contenttypes\", \"0002_remove_content_type_name\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9743",
+      "score": 0.355512797832489,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations: it depends on the `auth` app’s migration `0002_alter_permission_name_max_length`, meaning Django must apply that auth migration before this one. The input is a static list of `(app_label, migration_name)` tuples defined on the migration class, and the effect is ordering/graph constraints in Django’s migration planner rather than runtime data processing; no direct output is produced besides influencing migration execution order.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0003_alter_user_email_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0003_alter_user_email_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0002_alter_permission_name_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "35135aaa6cc2_9741",
+      "score": 0.3510212302207947,
+      "matched_api_need": "def state_forwards(self, app_label, state)\n\\\"\\\"\\\"Apply changes for a schema migration forwards.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply a database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nstate : ModelState\\n    The database state to apply the change to.\\n\\n\\nRaises:\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations: it depends on the `auth` app’s migration `0001_initial` having been applied first. The value is a static list of `(app_label, migration_name)` tuples, used by Django’s migration graph to order execution and enforce cross-app migration sequencing; it has no runtime inputs and no direct side effects beyond controlling migration application order.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0002_alter_permission_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0002_alter_permission_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0001_initial\"),\n    ]"
+    }
+  ]
+}

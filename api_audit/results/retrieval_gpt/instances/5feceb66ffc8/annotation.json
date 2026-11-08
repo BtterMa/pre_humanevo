@@ -1,0 +1,134 @@
+{
+  "instance_id": "5feceb66ffc8",
+  "generation_line": 78,
+  "repo": "astropy/astropy",
+  "base_commit": "2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+  "function_name": "def _get_nonflat_cls(cls, kls: Optional[Type[_CosmoT]]=None) -> Optional[Type[Cosmology]]",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 4,
+  "reference_target_calls": 7,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "类方法递归写成裸名称 _get_nonflat_cls，模块加载时 NameError；另有非平坦类选择逻辑问题。未将裸名称解析错误直接重复计为 API 调用误用。"
+  ],
+  "review_note": "类方法递归写成裸名称 _get_nonflat_cls，模块加载时 NameError；另有非平坦类选择逻辑问题。未将裸名称解析错误直接重复计为 API 调用误用。",
+  "limitations": [],
+  "execution_evidence": "instances/5feceb66ffc8/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.034,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5feceb66ffc8/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_gold.log",
+      "selection": [
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_nonflat_class_"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_equivalent_nonflat"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_subclassing"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "test_nonflat_cls_multiple_nonflat_inheritance"
+          ]
+        ]
+      ],
+      "target_calls": 7,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "1 passed, 133 deselected in 0.64s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 4,
+      "seconds": 1.469,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5feceb66ffc8/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_generated.log",
+      "selection": [
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_nonflat_class_"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_equivalent_nonflat"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_subclassing"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "test_nonflat_cls_multiple_nonflat_inheritance"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5feceb66ffc8/batch_meta.json"
+  }
+}

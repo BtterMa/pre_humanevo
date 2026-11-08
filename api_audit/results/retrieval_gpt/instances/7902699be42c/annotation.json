@@ -1,0 +1,441 @@
+{
+  "instance_id": "7902699be42c",
+  "generation_line": 106,
+  "repo": "astropy/astropy",
+  "base_commit": "e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+  "function_name": "def get_n_samples(*arrays)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 13,
+  "generated_target_calls": 4,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "将 n_samples 数值属性当成方法，以 callable 判断和调用，拒绝合法 Distribution。",
+      "api": "Distribution.n_samples",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "只修正分布类型判断和属性读取，相同项目测试通过；见 samples_property_only。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 1,
+          "text": "def get_n_samples(*arrays):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 3,
+          "text": "    Get n_samples from the first Distribution amount arrays."
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 4,
+          "text": "    The logic of getting ``n_samples`` from the first |Distribution| is that"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 6,
+          "text": "    have the same ``n_samples``."
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 11,
+          "text": "        Arrays to extract n_samples from."
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 24,
+          "text": "        if hasattr(arr, \"n_samples\") and callable(getattr(arr, \"n_samples\")):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+          "line": 25,
+          "text": "            return arr.n_samples()"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/contract_evidence.json",
+      "failed_tests": [
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian_roundtrip",
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CylindricalDifferential]",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate_not_all_distribution"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "将 n_samples 数值属性当成方法，以 callable 判断和调用，拒绝合法 Distribution。",
+  "limitations": [],
+  "execution_evidence": "instances/7902699be42c/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.891,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_gold.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 13,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.101,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_generated.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "observed_failure_mentions": [
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_cartesian_roundtrip",
+        "FAILED astropy/uncertainty/tests/test_containers.py::TestRepresentationWithDifferential::test_other_reps[CylindricalDifferential]",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate",
+        "FAILED astropy/uncertainty/tests/test_functions.py::TestConcatenation::test_concatenate_not_all_distribution"
+      ],
+      "test_summary_lines": [
+        "4 failed, 25 passed in 1.01s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "samples_property_only": {
+      "returncode": 0,
+      "seconds": 2.731,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_launch_samples_property_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_launch_samples_property_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_source/astropy-e6ff15a68bdd7a0464f801991a616bed7d4d1207",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_samples_property_only.log",
+      "selection": [
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentation",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_cartesian_roundtrip"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestRepresentationWithDifferential",
+            "test_other_reps"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_init"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_containers.py",
+          [
+            "TestSkyCoord",
+            "test_convert"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestConcatenation",
+            "test_concatenate_not_all_distribution"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_to"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays"
+          ]
+        ],
+        [
+          "astropy/uncertainty/tests/test_functions.py",
+          [
+            "TestBroadcast",
+            "test_broadcast_arrays_subok_false"
+          ]
+        ]
+      ],
+      "target_calls": 13,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "29 passed in 0.95s"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7902699be42c/batch_meta.json"
+  }
+}

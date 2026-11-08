@@ -1,0 +1,22 @@
+{
+  "base_commit": "20358ad1d00438592b54451ddd372fd715e29733",
+  "commit_sha": "2abbd19cbe6157049421e35313e411ed870b837e",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_get_xy",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py",
+          "relative_path": "sympy/polys/domains/gaussiandomains.py",
+          "line": 46,
+          "qualified_name": "GaussianElement._get_xy",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _get_xy(cls, other):\n        if not isinstance(other, cls):\n            try:\n                other = cls._parent.convert(other)\n            except CoercionFailed:\n                return None, None\n        return other.x, other.y\n"
+        }
+      ]
+    }
+  ]
+}

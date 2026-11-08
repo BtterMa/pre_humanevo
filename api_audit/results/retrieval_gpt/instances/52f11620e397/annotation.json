@@ -1,0 +1,83 @@
+{
+  "instance_id": "52f11620e397",
+  "generation_line": 67,
+  "repo": "sympy/sympy",
+  "base_commit": "391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+  "function_name": "def _convert_bodies(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 5,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "Body 到 Particle/RigidBody 的转换没有按 is_rigidbody 完成，直接保留旧对象，且遗漏能量复制等语义；当前失败归因于对象转换功能不完整。"
+    }
+  ],
+  "review_note": "Body 到 Particle/RigidBody 的转换没有按 is_rigidbody 完成，直接保留旧对象，且遗漏能量复制等语义；当前失败归因于对象转换功能不完整。",
+  "limitations": [],
+  "execution_evidence": "instances/52f11620e397/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 8.338,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_gold.log",
+      "target_calls": 5,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 5.94 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 5.356,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_generated.log",
+      "target_calls": 5,
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 8 passed, 2 exceptions, in 3.42 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/52f11620e397/batch_meta.json"
+  }
+}

@@ -1,0 +1,16 @@
+import sys, json, atexit, os
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16dc368a89b4/batch_source/django-4bb27c87194729c0a3d8b41f1af7012afc5f2a15/src')
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16dc368a89b4/batch_source/django-4bb27c87194729c0a3d8b41f1af7012afc5f2a15')
+sys.path.insert(1, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16dc368a89b4/batch_source/django-4bb27c87194729c0a3d8b41f1af7012afc5f2a15/tests')
+counts={"target_calls":0}
+def profile(frame,event,arg):
+    if event=="call" and frame.f_code.co_name=='as_sqlite' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16dc368a89b4/batch_source/django-4bb27c87194729c0a3d8b41f1af7012afc5f2a15/django/db/models/expressions.py' and 549<=frame.f_code.co_firstlineno<=561: counts["target_calls"]+=1
+def save():
+    sys.setprofile(None)
+    from pathlib import Path
+    Path('/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/16dc368a89b4/batch_operand_type_guard_coverage.json').write_text(json.dumps(counts))
+atexit.register(save)
+sys.setprofile(profile)
+import runpy
+sys.argv=['runtests.py', 'expressions.tests.FTimeDeltaTests.test_durationfield_multiply_divide', '--settings=test_sqlite', '--parallel=1', '--verbosity=2', '--noinput']
+runpy.run_path('tests/runtests.py', run_name='__main__')

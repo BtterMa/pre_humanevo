@@ -1,0 +1,56 @@
+{
+  "instance_id": "a665a4592042",
+  "code": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,\n               u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88):\n    \"\"\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\"\"\"\n    import numpy as np\n\n    sigma = 5.670374419e-8  # Stefan-Boltzmann constant [W m-2 K-4]\n    t_air_k = np.asarray(temp_air) + 273.15\n    poa_global = np.asarray(poa_global)\n    wind_speed = np.asarray(wind_speed)\n\n    u = u0 + u1 * wind_speed\n\n    if ir_down is None:\n        return temp_air + poa_global / u\n\n    ir_down = np.asarray(ir_down)\n\n    # Solve linearized energy balance:\n    # poa_global + sky_view * emissivity * (ir_down - sigma*T^4) = u*(T - T_air)\n    # Linearize sigma*T^4 around T_air: sigma*T^4 ≈ sigma*T_air^4 + 4*sigma*T_air^3*(T-T_air)\n    # gives:\n    # (u + 4*sky_view*emissivity*sigma*T_air^3)*(T-T_air)\n    #   = poa_global + sky_view*emissivity*(ir_down - sigma*T_air^4)\n    denom = u + 4.0 * sky_view * emissivity * sigma * t_air_k**3\n    numer = poa_global + sky_view * emissivity * (ir_down - sigma * t_air_k**4)\n\n    return temp_air + numer / denom",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)\n\\\"\\\"\\\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Calculate the Faiman model temperature based on the provided parameters.\\nThis function computes the temperature using the Faiman model, which estimates the temperature of a PV module or other surface based on various environmental parameters.\\n\\nParameters: poa\\_global : float The incident irradiance on the module surface in W/m^2. temp\\_air : float The ambient air temperature in Celsius. wind\\_speed : float, optional The wind speed in m/s. Defaults to 1.0. ir\\_down : float, optional The downward infrared radiation in W/m^2. Defaults to None. u0 : float, optional The Faiman model coefficient for convection at 0 m/s wind speed. Defaults to 25.0. u1 : float, optional The Faiman model coefficient for wind effect. Defaults to 6.84. sky\\_view : float, optional The fraction of the sky visible from the module surface. Defaults to 1.0. emissivity : float, optional The emissivity of the module surface. Defaults to 0.88.\\n\\nRaises: None\\n\\nReturns: float The estimated temperature of the module surface in Celsius.\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "a665a4592042_316",
+      "score": 0.37271738052368164,
+      "matched_api_need": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)\n\\\"\\\"\\\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Calculate the Faiman model temperature based on the provided parameters.\\nThis function computes the temperature using the Faiman model, which estimates the temperature of a PV module or other surface based on various environmental parameters.\\n\\nParameters: poa\\_global : float The incident irradiance on the module surface in W/m^2. temp\\_air : float The ambient air temperature in Celsius. wind\\_speed : float, optional The wind speed in m/s. Defaults to 1.0. ir\\_down : float, optional The downward infrared radiation in W/m^2. Defaults to None. u0 : float, optional The Faiman model coefficient for convection at 0 m/s wind speed. Defaults to 25.0. u1 : float, optional The Faiman model coefficient for wind effect. Defaults to 6.84. sky\\_view : float, optional The fraction of the sky visible from the module surface. Defaults to 1.0. emissivity : float, optional The emissivity of the module surface. Defaults to 0.88.\\n\\nRaises: None\\n\\nReturns: float The estimated temperature of the module surface in Celsius.\\\"\\\"\\\"",
+      "api_llm_docstring": "Tan with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Tan of the angle",
+      "signature": "def tand(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 5,
+      "source_code": "def tand(angle):\n    \"\"\"\n    Tan with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Tan of the angle\n    \"\"\"\n\n    res = np.tan(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "a665a4592042_315",
+      "score": 0.3570934534072876,
+      "matched_api_need": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)\n\\\"\\\"\\\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Calculate the Faiman model temperature based on the provided parameters.\\nThis function computes the temperature using the Faiman model, which estimates the temperature of a PV module or other surface based on various environmental parameters.\\n\\nParameters: poa\\_global : float The incident irradiance on the module surface in W/m^2. temp\\_air : float The ambient air temperature in Celsius. wind\\_speed : float, optional The wind speed in m/s. Defaults to 1.0. ir\\_down : float, optional The downward infrared radiation in W/m^2. Defaults to None. u0 : float, optional The Faiman model coefficient for convection at 0 m/s wind speed. Defaults to 25.0. u1 : float, optional The Faiman model coefficient for wind effect. Defaults to 6.84. sky\\_view : float, optional The fraction of the sky visible from the module surface. Defaults to 1.0. emissivity : float, optional The emissivity of the module surface. Defaults to 0.88.\\n\\nRaises: None\\n\\nReturns: float The estimated temperature of the module surface in Celsius.\\\"\\\"\\\"",
+      "api_llm_docstring": "Sine with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Sin of the angle",
+      "signature": "def sind(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 13,
+      "source_code": "def sind(angle):\n    \"\"\"\n    Sine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Sin of the angle\n    \"\"\"\n\n    res = np.sin(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "a665a4592042_314",
+      "score": 0.2945803999900818,
+      "matched_api_need": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)\n\\\"\\\"\\\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Calculate the Faiman model temperature based on the provided parameters.\\nThis function computes the temperature using the Faiman model, which estimates the temperature of a PV module or other surface based on various environmental parameters.\\n\\nParameters: poa\\_global : float The incident irradiance on the module surface in W/m^2. temp\\_air : float The ambient air temperature in Celsius. wind\\_speed : float, optional The wind speed in m/s. Defaults to 1.0. ir\\_down : float, optional The downward infrared radiation in W/m^2. Defaults to None. u0 : float, optional The Faiman model coefficient for convection at 0 m/s wind speed. Defaults to 25.0. u1 : float, optional The Faiman model coefficient for wind effect. Defaults to 6.84. sky\\_view : float, optional The fraction of the sky visible from the module surface. Defaults to 1.0. emissivity : float, optional The emissivity of the module surface. Defaults to 0.88.\\n\\nRaises: None\\n\\nReturns: float The estimated temperature of the module surface in Celsius.\\\"\\\"\\\"",
+      "api_llm_docstring": "Cosine with angle input in degrees\n\nParameters\n----------\nangle : float or array-like\n    Angle in degrees\n\nReturns\n-------\nresult : float or array-like\n    Cosine of the angle",
+      "signature": "def cosd(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 19,
+      "source_code": "def cosd(angle):\n    \"\"\"\n    Cosine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float or array-like\n        Angle in degrees\n\n    Returns\n    -------\n    result : float or array-like\n        Cosine of the angle\n    \"\"\"\n\n    res = np.cos(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "a665a4592042_317",
+      "score": 0.2860466539859772,
+      "matched_api_need": "def faiman_rad(poa_global, temp_air, wind_speed=1.0, ir_down=None,u0=25.0, u1=6.84, sky_view=1.0, emissivity=0.88)\n\\\"\\\"\\\"Calculate cell or module temperature using the Faiman model augmented with a radiative loss term.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Calculate the Faiman model temperature based on the provided parameters.\\nThis function computes the temperature using the Faiman model, which estimates the temperature of a PV module or other surface based on various environmental parameters.\\n\\nParameters: poa\\_global : float The incident irradiance on the module surface in W/m^2. temp\\_air : float The ambient air temperature in Celsius. wind\\_speed : float, optional The wind speed in m/s. Defaults to 1.0. ir\\_down : float, optional The downward infrared radiation in W/m^2. Defaults to None. u0 : float, optional The Faiman model coefficient for convection at 0 m/s wind speed. Defaults to 25.0. u1 : float, optional The Faiman model coefficient for wind effect. Defaults to 6.84. sky\\_view : float, optional The fraction of the sky visible from the module surface. Defaults to 1.0. emissivity : float, optional The emissivity of the module surface. Defaults to 0.88.\\n\\nRaises: None\\n\\nReturns: float The estimated temperature of the module surface in Celsius.\\\"\\\"\\\"",
+      "api_llm_docstring": "Inverse Sine returning an angle in degrees\n\nParameters\n----------\nnumber : float\n    Input number\n\nReturns\n-------\nresult : float\n    arcsin result",
+      "signature": "def asind(number)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 2,
+      "source_code": "def asind(number):\n    \"\"\"\n    Inverse Sine returning an angle in degrees\n\n    Parameters\n    ----------\n    number : float\n        Input number\n\n    Returns\n    -------\n    result : float\n        arcsin result\n    \"\"\"\n\n    res = np.degrees(np.arcsin(number))\n    return res"
+    }
+  ]
+}

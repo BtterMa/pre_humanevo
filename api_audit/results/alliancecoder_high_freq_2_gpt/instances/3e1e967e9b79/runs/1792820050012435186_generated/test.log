@@ -1,0 +1,156 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/runs/1792820050012435186_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django'
+Importing application custom_lookups
+Found 6 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, custom_lookups, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table custom_lookups_author
+    Creating table custom_lookups_article
+    Creating table custom_lookups_mysqlunixtimestamp
+    Creating table custom_lookups_custommodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_lookups_caching (custom_lookups.tests.LookupTests) ... ok
+test_instance_lookup (custom_lookups.tests.RegisterLookupTests) ... ERROR
+test_instance_lookup_override_class_lookups (custom_lookups.tests.RegisterLookupTests) ... ERROR
+test_instance_lookup_override (custom_lookups.tests.RegisterLookupTests) ... ERROR
+test_transform_on_field (custom_lookups.tests.RegisterLookupTests) ... ERROR
+test_instance_related_lookup (custom_lookups.tests.RegisterLookupTests) ... ERROR
+
+======================================================================
+ERROR: test_instance_lookup (custom_lookups.tests.RegisterLookupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 997, in register_lookup
+    field.register_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 275, in register_instance_lookup
+    self.instance_lookups[lookup_name] = lookup
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/tests/custom_lookups/tests.py", line 676, in test_instance_lookup
+    with register_lookup(author_name, CustomStartsWith):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 1001, in register_lookup
+    field._unregister_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 301, in _unregister_instance_lookup
+    del self.instance_lookups[lookup_name]
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+======================================================================
+ERROR: test_instance_lookup_override_class_lookups (custom_lookups.tests.RegisterLookupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 997, in register_lookup
+    field.register_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 275, in register_instance_lookup
+    self.instance_lookups[lookup_name] = lookup
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/tests/custom_lookups/tests.py", line 688, in test_instance_lookup_override_class_lookups
+    with register_lookup(author_alias, CustomEndsWith, lookup_name="st_end"):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 1001, in register_lookup
+    field._unregister_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 301, in _unregister_instance_lookup
+    del self.instance_lookups[lookup_name]
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+======================================================================
+ERROR: test_instance_lookup_override (custom_lookups.tests.RegisterLookupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 997, in register_lookup
+    field.register_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 275, in register_instance_lookup
+    self.instance_lookups[lookup_name] = lookup
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/tests/custom_lookups/tests.py", line 698, in test_instance_lookup_override
+    with register_lookup(author_name, CustomStartsWith, lookup_name="st_end"):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 1001, in register_lookup
+    field._unregister_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 301, in _unregister_instance_lookup
+    del self.instance_lookups[lookup_name]
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+======================================================================
+ERROR: test_transform_on_field (custom_lookups.tests.RegisterLookupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 997, in register_lookup
+    field.register_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 275, in register_instance_lookup
+    self.instance_lookups[lookup_name] = lookup
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/tests/custom_lookups/tests.py", line 721, in test_transform_on_field
+    with register_lookup(author_alias, Div3Transform):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 1001, in register_lookup
+    field._unregister_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 301, in _unregister_instance_lookup
+    del self.instance_lookups[lookup_name]
+AttributeError: 'CharField' object has no attribute 'instance_lookups'
+
+======================================================================
+ERROR: test_instance_related_lookup (custom_lookups.tests.RegisterLookupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 997, in register_lookup
+    field.register_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 275, in register_instance_lookup
+    self.instance_lookups[lookup_name] = lookup
+AttributeError: 'ForeignKey' object has no attribute 'instance_lookups'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/tests/custom_lookups/tests.py", line 736, in test_instance_related_lookup
+    with register_lookup(article_author, RelatedMoreThan):
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/test/utils.py", line 1001, in register_lookup
+    field._unregister_lookup(lookup, lookup_name)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3e1e967e9b79/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py", line 301, in _unregister_instance_lookup
+    del self.instance_lookups[lookup_name]
+AttributeError: 'ForeignKey' object has no attribute 'instance_lookups'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (errors=5)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

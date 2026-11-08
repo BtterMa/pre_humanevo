@@ -1,0 +1,122 @@
+{
+  "instance_id": "71ee45a3c0db",
+  "code": "def can_introspect_check_constraints(self):\n    if not self.connection.mysql_is_mariadb:\n        return False\n    return (\n        (10, 2, 22) <= self.connection.mysql_version < (10, 3) or\n        self.connection.mysql_version >= (10, 3, 10)\n    )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "71ee45a3c0db_3516",
+      "score": 0.35722970962524414,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 11,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "71ee45a3c0db_7141",
+      "score": 0.30452960729599,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.input_size` defines the expected Oracle bind/input type for datetime values, setting it to `Database.TIMESTAMP`. Its purpose is to tell the database driver that values handled by this API should be bound as timestamp fields (date/time precision), influencing parameter binding behavior during SQL execution. It takes no runtime inputs itself (it is a class/module attribute), produces no direct return value, and has the side effect of enforcing timestamp typing where this attribute is used; the key constraint is that consumers must be compatible with Oracle `TIMESTAMP` semantics.",
+      "signature": "Oracle_datetime.input_size",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/oracle/utils.py",
+      "frequency": 2,
+      "source_code": "input_size = Database.TIMESTAMP"
+    },
+    {
+      "api_id": "71ee45a3c0db_4560",
+      "score": 0.30142515897750854,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_sql(self, compiler, connection, **extra_context)` generates SQL for a cast expression by first computing the target database type from `self.output_field.cast_db_type(connection)` and storing it in `extra_context['db_type']`, then delegating to the parent implementation to build the final SQL fragment. Its main purpose is to ensure backend-specific cast type information is injected before SQL compilation; key inputs are the SQL compiler, database connection, and optional context kwargs, and its output/side effect is the superclass SQL result (typically SQL string plus params) with `extra_context` mutated to include `db_type`.",
+      "signature": "Cast.as_sql(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/functions/comparison.py",
+      "frequency": 13,
+      "source_code": "def as_sql(self, compiler, connection, **extra_context):\n        extra_context['db_type'] = self.output_field.cast_db_type(connection)\n        return super().as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "71ee45a3c0db_977",
+      "score": 0.2949722409248352,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a tuple of version numbers (e.g. (1, 2, 3)) from the version\nstring (e.g. '1.2.3').",
+      "signature": "def get_version_tuple(version)",
+      "package": "django.utils.version",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/utils/version.py",
+      "frequency": 5,
+      "source_code": "def get_version_tuple(version):\n    \"\"\"\n    Return a tuple of version numbers (e.g. (1, 2, 3)) from the version\n    string (e.g. '1.2.3').\n    \"\"\"\n    loose_version = LooseVersion(version)\n    version_numbers = []\n    for item in loose_version.version:\n        if not isinstance(item, int):\n            break\n        version_numbers.append(item)\n    return tuple(version_numbers)"
+    },
+    {
+      "api_id": "71ee45a3c0db_11199",
+      "score": 0.2932527959346771,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseSpatialOperations.geography` is a class-level boolean configuration flag (default `False`) that indicates whether geography-type spatial behavior is enabled in the backend operations layer. It takes no runtime input and produces no direct output; instead, it influences conditional logic elsewhere that may switch SQL generation or capability handling between geometry and geography semantics. Constraint: as defined here it is a static default value only, so support must be explicitly enabled/overridden by subclasses or backend-specific implementations.",
+      "signature": "BaseSpatialOperations.geography",
+      "package": "django.contrib.gis.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "geography = False"
+    },
+    {
+      "api_id": "71ee45a3c0db_4294",
+      "score": 0.29285135865211487,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Manager` is a Django model manager class that directly inherits all manager/query capabilities from `BaseManager.from_queryset(QuerySet)` without adding custom methods or behavior. Its purpose is to expose a manager backed by the project’s custom `QuerySet` type, so key inputs are whatever standard manager/queryset operations accept (e.g., filter criteria, annotations, ordering), and outputs are standard Django `QuerySet` objects or model instances depending on the called method. It has no explicit side effects beyond normal ORM database interactions and no additional constraints visible in this definition.",
+      "signature": "Manager pass",
+      "package": "django.db.models.manager",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/manager.py",
+      "frequency": 2,
+      "source_code": "class Manager(BaseManager.from_queryset(QuerySet)):\n    pass"
+    },
+    {
+      "api_id": "71ee45a3c0db_3513",
+      "score": 0.2860044240951538,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IntegrityError` is a custom exception type used to signal database integrity violations, defined as a subclass of `DatabaseError` with no additional fields or methods. Its purpose is to let callers catch and distinguish integrity-related failures (such as constraint violations) from other database errors via exception type matching. It takes the standard exception constructor inputs inherited from its base class, produces no return value, and has no side effects beyond normal exception propagation.",
+      "signature": "IntegrityError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 3,
+      "source_code": "class IntegrityError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "71ee45a3c0db_5609",
+      "score": 0.2856893241405487,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ModelState.get_constraint_by_name(name)` looks up a constraint object in the model’s configured constraints by matching `constraint.name` to the provided `name` string. It iterates through `self.options['constraints']` and returns the first matching constraint instance when found. If no match exists, it raises a `ValueError` with a message that includes both the missing constraint name and the model name (`self.name`). It performs no mutation and assumes `self.options['constraints']` is an iterable of objects that expose a `.name` attribute.",
+      "signature": "ModelState.get_constraint_by_name(self, name)",
+      "package": "django.db.migrations.state",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/state.py",
+      "frequency": 2,
+      "source_code": "def get_constraint_by_name(self, name):\n        for constraint in self.options['constraints']:\n            if constraint.name == name:\n                return constraint\n        raise ValueError('No constraint named %s on model %s' % (name, self.name))"
+    },
+    {
+      "api_id": "71ee45a3c0db_3755",
+      "score": 0.2841373085975647,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet._known_related_objects` is an internal cache on a Django `QuerySet` used to track already-resolved related model instances, primarily to avoid extra database fetches when populating relations. It is initialized as an empty dict and structured as `{rel_field: {pk: rel_obj}}`, where each relation field maps primary keys to concrete related objects. The key input is relation resolution during queryset evaluation/population, and the effect is in-memory state mutation only (no direct I/O); constraints are that keys must be relation fields and primary keys, and values must be model instances consistent with those relations.",
+      "signature": "QuerySet._known_related_objects",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "self._known_related_objects = {}  # {rel_field: {pk: rel_obj}}"
+    },
+    {
+      "api_id": "71ee45a3c0db_3623",
+      "score": 0.28113025426864624,
+      "matched_api_need": "def can_introspect_check_constraints(self)\n\\\"\\\"\\\"Returns True if the database supports introspecting check constraints for MySQL (MariaDB) versions 10.2.22 to 10.2.x or 10.3.10 onwards; otherwise, returns False. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Determines whether the database backend can introspect check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the database backend supports introspecting check constraints,\\n    False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Save the current instance. Override this in a subclass if you want to\ncontrol the saving process.\n\nThe 'force_insert' and 'force_update' parameters can be used to insist\nthat the \"save\" must be an SQL insert or update (or equivalent for\nnon-SQL backends), respectively. Normally, they should not be set.",
+      "signature": "Model.save(self, force_insert = False, force_update = False, using = None, update_fields = None)",
+      "package": "django.db.models.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/base.py",
+      "frequency": 3,
+      "source_code": "def save(self, force_insert=False, force_update=False, using=None,\n             update_fields=None):\n        \"\"\"\n        Save the current instance. Override this in a subclass if you want to\n        control the saving process.\n\n        The 'force_insert' and 'force_update' parameters can be used to insist\n        that the \"save\" must be an SQL insert or update (or equivalent for\n        non-SQL backends), respectively. Normally, they should not be set.\n        \"\"\"\n        # Ensure that a model instance without a PK hasn't been assigned to\n        # a ForeignKey or OneToOneField on this model. If the field is\n        # nullable, allowing the save() would result in silent data loss.\n        for field in self._meta.concrete_fields:\n            # If the related field isn't cached, then an instance hasn't\n            # been assigned and there's no need to worry about this check.\n            if field.is_relation and field.is_cached(self):\n                obj = getattr(self, field.name, None)\n                if not obj:\n                    continue\n                # A pk may have been assigned manually to a model instance not\n                # saved to the database (or auto-generated in a case like\n                # UUIDField), but we allow the save to proceed and rely on the\n                # database to raise an IntegrityError if applicable. If\n                # constraints aren't supported by the database, there's the\n                # unavoidable risk of data corruption.\n                if obj.pk is None:\n                    # Remove the object from a related instance cache.\n                    if not field.remote_field.multiple:\n                        field.remote_field.delete_cached_value(obj)\n                    raise ValueError(\n                        \"save() prohibited to prevent data loss due to \"\n                        \"unsaved related object '%s'.\" % field.name\n                    )\n                elif getattr(self, field.attname) is None:\n                    # Use pk from related object if it has been saved after\n                    # an assignment.\n                    setattr(self, field.attname, obj.pk)\n                # If the relationship's pk/to_field was changed, clear the\n                # cached relationship.\n                if getattr(obj, field.target_field.attname) != getattr(self, field.attname):\n                    field.delete_cached_value(self)\n\n        using = using or router.db_for_write(self.__class__, instance=self)\n        if force_insert and (force_update or update_fields):\n            raise ValueError(\"Cannot force both insert and updating in model saving.\")\n\n        deferred_fields = self.get_deferred_fields()\n        if update_fields is not None:\n            # If update_fields is empty, skip the save. We do also check for\n            # no-op saves later on for inheritance cases. This bailout is\n            # still needed for skipping signal sending.\n            if not update_fields:\n                return\n\n            update_fields = frozenset(update_fields)\n            field_names = set()\n\n            for field in self._meta.fields:\n                if not field.primary_key:\n                    field_names.add(field.name)\n\n                    if field.name != field.attname:\n                        field_names.add(field.attname)\n\n            non_model_fields = update_fields.difference(field_names)\n\n            if non_model_fields:\n                raise ValueError(\"The following fields do not exist in this \"\n                                 \"model or are m2m fields: %s\"\n                                 % ', '.join(non_model_fields))\n\n        # If saving to the same database, and this model is deferred, then\n        # automatically do an \"update_fields\" save on the loaded fields.\n        elif not force_insert and deferred_fields and using == self._state.db:\n            field_names = set()\n            for field in self._meta.concrete_fields:\n                if not field.primary_key and not hasattr(field, 'through'):\n                    field_names.add(field.attname)\n            loaded_fields = field_names.difference(deferred_fields)\n            if loaded_fields:\n                update_fields = frozenset(loaded_fields)\n\n        self.save_base(using=using, force_insert=force_insert,\n                       force_update=force_update, update_fields=update_fields)"
+    }
+  ]
+}

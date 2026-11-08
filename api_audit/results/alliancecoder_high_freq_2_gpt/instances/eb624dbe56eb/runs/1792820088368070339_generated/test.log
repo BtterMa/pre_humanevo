@@ -1,0 +1,250 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/runs/1792820088368070339_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_exact (model_fields.test_uuid.TestQuerying) ... ok
+test_iexact (model_fields.test_uuid.TestQuerying) ... FAIL
+test_contains (model_fields.test_uuid.TestQuerying) ... FAIL
+test_icontains (model_fields.test_uuid.TestQuerying) ... FAIL
+test_startswith (model_fields.test_uuid.TestQuerying) ... FAIL
+test_istartswith (model_fields.test_uuid.TestQuerying) ... FAIL
+test_endswith (model_fields.test_uuid.TestQuerying) ... FAIL
+test_iendswith (model_fields.test_uuid.TestQuerying) ... FAIL
+test_filter_with_expr (model_fields.test_uuid.TestQuerying) ... ERROR
+
+======================================================================
+ERROR: test_filter_with_expr (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 198, in test_filter_with_expr
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/unittest/case.py", line 955, in assertSequenceEqual
+    len1 = len(seq1)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/query.py", line 258, in __len__
+    self._fetch_all()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/query.py", line 1261, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/query.py", line 57, in __iter__
+    results = compiler.execute_sql(chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 1077, in execute_sql
+    sql, params = self.as_sql()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 495, in as_sql
+    where, w_params = self.compile(self.where) if self.where is not None else ("", [])
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 412, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/where.py", line 81, in as_sql
+    sql, params = compiler.compile(child)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 412, in compile
+    sql, params = node.as_sql(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/lookups.py", line 177, in as_sql
+    rhs_sql, rhs_params = self.process_rhs(compiler, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/lookups.py", line 565, in process_rhs
+    rhs, params = super().process_rhs(qn, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/lookups.py", line 414, in process_rhs
+    rhs, params = super().process_rhs(qn, connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/lookups.py", line 94, in process_rhs
+    return compiler.compile(value)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 410, in compile
+    sql, params = vendor_impl(self, self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/expressions.py", line 22, in as_sqlite
+    sql, params = self.as_sql(compiler, connection, **extra_context)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/expressions.py", line 624, in as_sql
+    arg_sql, arg_params = compiler.compile(arg)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/sql/compiler.py", line 412, in compile
+    sql, params = node.as_sql(self, self.connection)
+AttributeError: 'F' object has no attribute 'as_sql'
+
+======================================================================
+FAIL: test_iexact (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 118, in test_iexact
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_contains (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 138, in test_contains
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_icontains (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 148, in test_icontains
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_startswith (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 158, in test_startswith
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_istartswith (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 168, in test_istartswith
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_endswith (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 178, in test_endswith
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+======================================================================
+FAIL: test_iendswith (model_fields.test_uuid.TestQuerying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 188, in test_iendswith
+    self.assertSequenceEqualWithoutHyphens(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/tests/model_fields/test_uuid.py", line 100, in assertSequenceEqualWithoutHyphens
+    self.assertSequenceEqual(
+AssertionError: Sequences differ: <QuerySet []> != [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+Second sequence contains 1 additional elements.
+First extra element 0:
+<NullableUUIDModel: NullableUUIDModel object (2)>
+
+- <QuerySet []>
++ [<NullableUUIDModel: NullableUUIDModel object (2)>]
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.021s
+
+FAILED (failures=7, errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django'
+Importing application model_fields
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, model_fields, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table model_fields_foo
+    Creating table model_fields_bar
+    Creating table model_fields_whiz
+    Creating table model_fields_whizdelayed
+    Creating table model_fields_whiziter
+    Creating table model_fields_whiziterempty
+    Creating table model_fields_choiceful
+    Creating table model_fields_bigd
+    Creating table model_fields_floatmodel
+    Creating table model_fields_bigs
+    Creating table model_fields_unicodeslugfield
+    Creating table model_fields_automodel
+    Creating table model_fields_bigautomodel
+    Creating table model_fields_smallautomodel
+    Creating table model_fields_smallintegermodel
+    Creating table model_fields_integermodel
+    Creating table model_fields_bigintegermodel
+    Creating table model_fields_positivesmallintegermodel
+    Creating table model_fields_positiveintegermodel
+    Creating table model_fields_post
+    Creating table model_fields_nullbooleanmodel
+    Creating table model_fields_booleanmodel
+    Creating table model_fields_datetimemodel
+    Creating table model_fields_durationmodel
+    Creating table model_fields_nulldurationmodel
+    Creating table model_fields_primarykeycharmodel
+    Creating table model_fields_fkstobooleans
+    Creating table model_fields_fktochar
+    Creating table model_fields_renamedfield
+    Creating table model_fields_verbosenamefield
+    Creating table model_fields_genericipaddress
+    Creating table model_fields_decimallessthanone
+    Creating table model_fields_fieldclassattributemodel
+    Creating table model_fields_datamodel
+    Creating table model_fields_document
+    Creating table model_fields_person
+    Creating table model_fields_personwithheight
+    Creating table model_fields_personwithheightandwidth
+    Creating table model_fields_persondimensionsfirst
+    Creating table model_fields_persontwoimages
+    Creating table model_fields_allfieldsmodel
+    Creating table model_fields_manytomany
+    Creating table model_fields_uuidmodel
+    Creating table model_fields_nullableuuidmodel
+    Creating table model_fields_primarykeyuuidmodel
+    Creating table model_fields_relatedtouuidmodel
+    Creating table model_fields_uuidchild
+    Creating table model_fields_uuidgrandchild
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).

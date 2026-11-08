@@ -1,0 +1,123 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django'
+Importing application field_deconstruction
+Importing application invalid_models_tests
+Importing application migrations
+Importing application model_fields
+Importing application utils_tests
+Importing application forms_tests
+Found 53 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, field_deconstruction, forms_tests, invalid_models_tests, messages, migrations, model_fields, sessions, staticfiles, utils_tests
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table model_fields_foo
+    Creating table model_fields_bar
+    Creating table model_fields_whiz
+    Creating table model_fields_whizdelayed
+    Creating table model_fields_whiziter
+    Creating table model_fields_whiziterempty
+    Creating table model_fields_choiceful
+    Creating table model_fields_bigd
+    Creating table model_fields_floatmodel
+    Creating table model_fields_bigs
+    Creating table model_fields_unicodeslugfield
+    Creating table model_fields_automodel
+    Creating table model_fields_bigautomodel
+    Creating table model_fields_smallautomodel
+    Creating table model_fields_smallintegermodel
+    Creating table model_fields_integermodel
+    Creating table model_fields_bigintegermodel
+    Creating table model_fields_positivebigintegermodel
+    Creating table model_fields_positivesmallintegermodel
+    Creating table model_fields_positiveintegermodel
+    Creating table model_fields_post
+    Creating table model_fields_nullbooleanmodel
+    Creating table model_fields_booleanmodel
+    Creating table model_fields_datetimemodel
+    Creating table model_fields_durationmodel
+    Creating table model_fields_nulldurationmodel
+    Creating table model_fields_primarykeycharmodel
+    Creating table model_fields_fkstobooleans
+    Creating table model_fields_fktochar
+    Creating table model_fields_renamedfield
+    Creating table model_fields_verbosenamefield
+    Creating table model_fields_genericipaddress
+    Creating table model_fields_decimallessthanone
+    Creating table model_fields_fieldclassattributemodel
+    Creating table model_fields_datamodel
+    Creating table model_fields_document
+    Creating table model_fields_jsonmodel
+    Creating table model_fields_nullablejsonmodel
+    Creating table model_fields_relatedjsonmodel
+    Creating table model_fields_allfieldsmodel
+    Creating table model_fields_manytomany
+    Creating table model_fields_uuidmodel
+    Creating table model_fields_nullableuuidmodel
+    Creating table model_fields_primarykeyuuidmodel
+    Creating table model_fields_relatedtouuidmodel
+    Creating table model_fields_uuidchild
+    Creating table model_fields_uuidgrandchild
+    Creating table utils_tests_category
+    Creating table utils_tests_categoryinfo
+    Creating table forms_tests_boundarymodel
+    Creating table forms_tests_defaults
+    Creating table forms_tests_choicemodel
+    Creating table forms_tests_choiceoptionmodel
+    Creating table forms_tests_choicefieldmodel
+    Creating table forms_tests_optionalmultichoicemodel
+    Creating table forms_tests_filemodel
+    Creating table forms_tests_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/runs/1792809569548228526_choices_enum_dispatch/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/runtests.py", line 770, in <module>
+    failures = django_tests(
+               ^^^^^^^^^^^^^
+  File "tests/runtests.py", line 429, in django_tests
+    failures = test_runner.run_tests(test_labels)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/test/runner.py", line 1043, in run_tests
+    self.run_checks(databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/test/runner.py", line 966, in run_checks
+    call_command("check", verbosity=self.verbosity, databases=databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/core/management/base.py", line 458, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/core/management/commands/check.py", line 76, in handle
+    self.check(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django/core/management/base.py", line 556, in check
+    raise SystemCheckError(msg)
+django.core.management.base.SystemCheckError: SystemCheckError: System check identified some issues:
+
+ERRORS:
+model_fields.Whiz.c: (fields.E005) 'choices' must be a mapping of actual values to human readable names or an iterable containing (actual value, human readable name) tuples.
+model_fields.WhizDelayed.c: (fields.E005) 'choices' must be a mapping of actual values to human readable names or an iterable containing (actual value, human readable name) tuples.
+model_fields.WhizIter.c: (fields.E005) 'choices' must be a mapping of actual values to human readable names or an iterable containing (actual value, human readable name) tuples.
+
+System check identified 3 issues (0 silenced).

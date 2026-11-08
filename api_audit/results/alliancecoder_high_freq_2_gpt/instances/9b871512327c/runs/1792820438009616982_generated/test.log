@@ -1,0 +1,27 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9b871512327c/runs/1792820438009616982_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        48645810
+hash randomization: off
+
+sympy/physics/vector/tests/test_dyadic.py[1] 
+test_dyadic_evalf F                                                       [FAIL]
+
+sympy/physics/vector/tests/test_vector.py[1] 
+test_vector_evalf ok                                                        [OK]
+
+
+________________________________________________________________________________
+_________ sympy/physics/vector/tests/test_dyadic.py:test_dyadic_evalf __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9b871512327c/batch_source/sympy-65e7294640461f305921fa36a57b5bdc1ff85eeb/sympy/physics/vector/tests/test_dyadic.py", line 103, in test_dyadic_evalf
+    assert a.evalf(3) == Float('3.1416', 3) * (N.x | N.x)
+AssertionError
+
+============= tests finished: 1 passed, 1 failed, in 0.78 seconds ==============
+DO *NOT* COMMIT!

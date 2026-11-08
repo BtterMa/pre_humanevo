@@ -1,0 +1,122 @@
+--- reference
++++ generated
+@@ -1,77 +1,54 @@
+ def _connected_components_decomposition(M):
+-    """Decomposes a square matrix into block diagonal form only
+-    using the permutations.
++    from sympy.combinatorics.permutations import Permutation
++    from sympy.matrices.expressions.permutation import PermutationMatrix
++    from sympy.matrices.expressions.blockmatrix import BlockDiagMatrix
+ 
+-    Explanation
+-    ===========
++    if not M.is_square:
++        raise ValueError("The matrix must be square.")
+ 
+-    The decomposition is in a form of $A = P B P^{-1}$ where $P$ is a
+-    permutation matrix and $B$ is a block diagonal matrix.
++    n = M.rows
++    if n == 0:
++        p = Permutation([])
++        return PermutationMatrix(p), BlockDiagMatrix()
+ 
+-    Returns
+-    =======
++    # Build undirected adjacency from nonzero pattern
++    adj = [set() for _ in range(n)]
++    for i in range(n):
++        for j in range(n):
++            if M[i, j] != 0 or M[j, i] != 0:
++                if i != j:
++                    adj[i].add(j)
++                    adj[j].add(i)
+ 
+-    P, B : PermutationMatrix, BlockDiagMatrix
+-        *P* is a permutation matrix for the similarity transform
+-        as in the explanation. And *B* is the block diagonal matrix of
+-        the result of the permutation.
++    # Find connected components
++    visited = [False] * n
++    components = []
++    for s in range(n):
++        if not visited[s]:
++            stack = [s]
++            visited[s] = True
++            comp = []
++            while stack:
++                u = stack.pop()
++                comp.append(u)
++                for v in adj[u]:
++                    if not visited[v]:
++                        visited[v] = True
++                        stack.append(v)
++            components.append(sorted(comp))
+ 
+-        If you would like to get the diagonal blocks from the
+-        BlockDiagMatrix, see
+-        :meth:`~sympy.matrices.expressions.blockmatrix.BlockDiagMatrix.get_diag_blocks`.
++    # New ordering keeps components contiguous
++    order = [i for comp in components for i in comp]
+ 
+-    Examples
+-    ========
+-
+-    >>> from sympy import symbols, Matrix
+-    >>> a, b, c, d, e, f, g, h = symbols('a:h')
+-    >>> A = Matrix([
+-    ...     [a, 0, b, 0],
+-    ...     [0, e, 0, f],
+-    ...     [c, 0, d, 0],
+-    ...     [0, g, 0, h]])
+-
+-    >>> P, B = A.connected_components_decomposition()
+-    >>> P = P.as_explicit()
+-    >>> P_inv = P.inv().as_explicit()
+-    >>> B = B.as_explicit()
+-
+-    >>> P
+-    Matrix([
+-    [1, 0, 0, 0],
+-    [0, 0, 1, 0],
+-    [0, 1, 0, 0],
+-    [0, 0, 0, 1]])
+-    >>> B
+-    Matrix([
+-    [a, b, 0, 0],
+-    [c, d, 0, 0],
+-    [0, 0, e, f],
+-    [0, 0, g, h]])
+-    >>> P * B * P_inv
+-    Matrix([
+-    [a, 0, b, 0],
+-    [0, e, 0, f],
+-    [c, 0, d, 0],
+-    [0, g, 0, h]])
+-
+-    Notes
+-    =====
+-
+-    This problem corresponds to the finding of the connected components
+-    of a graph, when a matrix is viewed as a weighted graph.
+-    """
+-    from sympy.combinatorics.permutations import Permutation
+-    from sympy.matrices.expressions.blockmatrix import BlockDiagMatrix
+-    from sympy.matrices.expressions.permutation import PermutationMatrix
+-
+-    iblocks = M.connected_components()
+-
+-    p = Permutation(flatten(iblocks))
++    # Build permutation p such that p(new_index) = old_index
++    p = Permutation(order)
+     P = PermutationMatrix(p)
+ 
++    # Construct block diagonal matrix B = P^{-1} * M * P
+     blocks = []
+-    for b in iblocks:
+-        blocks.append(M[b, b])
++    for comp in components:
++        idx = comp
++        blocks.append(M.extract(idx, idx))
+     B = BlockDiagMatrix(*blocks)
++
+     return P, B

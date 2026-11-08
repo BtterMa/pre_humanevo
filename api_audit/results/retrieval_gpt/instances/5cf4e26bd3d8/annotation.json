@@ -1,0 +1,166 @@
+{
+  "instance_id": "5cf4e26bd3d8",
+  "generation_line": 74,
+  "repo": "sympy/sympy",
+  "base_commit": "61469dab5e6d864c4f5ad4735067ab86428e66ca",
+  "function_name": "def ecm(n, B1=10000, B2=100000, max_curve=200, seed=1234)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 15,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "生成代码自身局部函数的参数名不匹配。"
+  ],
+  "review_note": "启用原有 slow test_ecm 后暴露局部 helper 调用关键字错误。生成函数内部定义 ecm_one_factor(m,_B1,_B2,_max_curve,_seed)，却用 B1 等关键字调用；只改为位置参数，保留手工 Pollard-Rho 实现，原测试通过（10次调用）。该局部 helper 属于生成代码，不是项目 API，故不计误用。",
+  "limitations": [],
+  "execution_evidence": "instances/5cf4e26bd3d8/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 12.751,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/runs/1792810042438244799_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810042438244799_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810042438244799_gold/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810042438244799_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 11.33 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.261,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/runs/1792810055200129611_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810055200129611_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810055200129611_generated/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810055200129611_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/ntheory/tests/test_ecm.py:test_ecm"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 1 exceptions, in 0.08 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "local_keyword_names_only": {
+      "returncode": 0,
+      "seconds": 86.621,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/runs/1792810133523810261_local_keyword_names_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810133523810261_local_keyword_names_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810133523810261_local_keyword_names_only/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810133523810261_local_keyword_names_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 85.38 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "local_factor_api_only": {
+      "returncode": 0,
+      "seconds": 12.591,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/runs/1792810212596834806_local_factor_api_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810212596834806_local_factor_api_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_source/sympy-61469dab5e6d864c4f5ad4735067ab86428e66ca",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810212596834806_local_factor_api_only/test.log",
+      "selection": [
+        [
+          "sympy/ntheory/tests/test_ecm.py",
+          [
+            "test_ecm"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/runs/1792810212596834806_local_factor_api_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 1 passed, in 11.40 seconds =================="
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [
+    {
+      "api": "项目模块全局 ecm_one_factor",
+      "reason": "local_keyword_names_only 已通过；项目 helper 虽可替代手工算法，但尚无本次失败由重写算法造成的证据。"
+    }
+  ],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/5cf4e26bd3d8/batch_meta.json"
+  }
+}

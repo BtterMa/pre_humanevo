@@ -1,0 +1,193 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/runs/1792809622346327226_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30
+...........                                                              [100%]
+==================================== PASSES ====================================
+________ TestSkipMsgArgumentDeprecated.test_skip_with_msg_is_deprecated ________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_skip_with_msg_is_deprecated0
+collected 1 item
+
+test_skip_with_msg_is_deprecated.py s                                    [100%]
+
+=============================== warnings summary ===============================
+test_skip_with_msg_is_deprecated.py::test_skipping_msg
+  /tmp/pytest-of-betterman/pytest-33/test_skip_with_msg_is_deprecated0/test_skip_with_msg_is_deprecated.py:4: PytestDeprecationWarning: pytest.skip(msg=...) is now deprecated, use pytest.skip(reason=...) instead
+    pytest.skip(msg="skippedmsg")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 skipped, 1 warning in 0.01s =========================
+________ TestSkipMsgArgumentDeprecated.test_fail_with_msg_is_deprecated ________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_fail_with_msg_is_deprecated0
+collected 1 item
+
+test_fail_with_msg_is_deprecated.py F                                    [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_failing_msg _______________________________
+
+    def test_failing_msg():
+>       pytest.fail(msg="failedmsg")
+E       Failed: failedmsg
+
+test_fail_with_msg_is_deprecated.py:4: Failed
+=============================== warnings summary ===============================
+test_fail_with_msg_is_deprecated.py::test_failing_msg
+  /tmp/pytest-of-betterman/pytest-33/test_fail_with_msg_is_deprecated0/test_fail_with_msg_is_deprecated.py:4: PytestDeprecationWarning: pytest.fail(msg=...) is now deprecated, use pytest.fail(reason=...) instead
+    pytest.fail(msg="failedmsg")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg
+========================= 1 failed, 1 warning in 0.03s =========================
+________ TestSkipMsgArgumentDeprecated.test_exit_with_msg_is_deprecated ________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_exit_with_msg_is_deprecated0
+collected 1 item
+
+test_exit_with_msg_is_deprecated.py 
+
+=============================== warnings summary ===============================
+test_exit_with_msg_is_deprecated.py::test_exit_msg
+  /tmp/pytest-of-betterman/pytest-33/test_exit_with_msg_is_deprecated0/test_exit_with_msg_is_deprecated.py:4: PytestDeprecationWarning: pytest.exit(msg=...) is now deprecated, use pytest.exit(reason=...) instead
+    pytest.exit(msg="exitmsg")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+!!!!!!!!!!!!!!!!!!!!!!!! _pytest.outcomes.Exit: exitmsg !!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 warning in 0.41s ==============================
+__________________ test_wrap_session_exit_sessionfinish[None] __________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_wrap_session_exit_sessionfinish0
+collected 0 items
+----------------------------- Captured stderr call -----------------------------
+Exit: exit_pytest_sessionfinish
+___________________ test_wrap_session_exit_sessionfinish[42] ___________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_wrap_session_exit_sessionfinish1
+collected 0 items
+----------------------------- Captured stderr call -----------------------------
+Exit: exit_pytest_sessionfinish
+_______________________ test_skip_using_reason_works_ok ________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_skip_using_reason_works_ok0
+collected 1 item
+
+test_skip_using_reason_works_ok.py s                                     [100%]
+
+============================== 1 skipped in 0.01s ==============================
+_______________________ test_fail_using_reason_works_ok ________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_fail_using_reason_works_ok0
+collected 1 item
+
+test_fail_using_reason_works_ok.py F                                     [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_failing_reason ______________________________
+
+    def test_failing_reason():
+>       pytest.fail(reason="failedreason")
+E       Failed: failedreason
+
+test_fail_using_reason_works_ok.py:4: Failed
+=========================== short test summary info ============================
+FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...
+============================== 1 failed in 0.01s ===============================
+_____________________ test_fail_fails_with_msg_and_reason ______________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_fail_fails_with_msg_and_reason0
+collected 1 item
+
+test_fail_fails_with_msg_and_reason.py F                                 [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_fail_both_arguments ___________________________
+
+    def test_fail_both_arguments():
+>       pytest.fail(reason="foo", msg="bar")
+E       _pytest.config.exceptions.UsageError: Passing both ``reason`` and ``msg`` to pytest.fail(...) is not permitted.
+
+test_fail_fails_with_msg_and_reason.py:4: UsageError
+=========================== short test summary info ============================
+FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...
+============================== 1 failed in 0.01s ===============================
+_____________________ test_skip_fails_with_msg_and_reason ______________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_skip_fails_with_msg_and_reason0
+collected 1 item
+
+test_skip_fails_with_msg_and_reason.py F                                 [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_skip_both_arguments ___________________________
+
+    def test_skip_both_arguments():
+>       pytest.skip(reason="foo", msg="bar")
+E       _pytest.config.exceptions.UsageError: Passing both ``reason`` and ``msg`` to pytest.skip(...) is not permitted.
+
+test_skip_fails_with_msg_and_reason.py:4: UsageError
+=========================== short test summary info ============================
+FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...
+============================== 1 failed in 0.01s ===============================
+_____________________ test_exit_with_msg_and_reason_fails ______________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_exit_with_msg_and_reason_fails0
+collected 1 item
+
+test_exit_with_msg_and_reason_fails.py F                                 [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_exit_both_arguments ___________________________
+
+    def test_exit_both_arguments():
+>       pytest.exit(reason="foo", msg="bar")
+E       _pytest.config.exceptions.UsageError: cannot pass reason and msg to exit(), `msg` is deprecated, use `reason`.
+
+test_exit_with_msg_and_reason_fails.py:4: UsageError
+=========================== short test summary info ============================
+FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...
+============================== 1 failed in 0.01s ===============================
+________________________ test_exit_with_reason_works_ok ________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.0, py-1.11.0, pluggy-1.0.0
+rootdir: /tmp/pytest-of-betterman/pytest-33/test_exit_with_reason_works_ok0
+collected 1 item
+
+test_exit_with_reason_works_ok.py 
+
+!!!!!!!!!!!!!!!!!!!!!!!!!! _pytest.outcomes.Exit: foo !!!!!!!!!!!!!!!!!!!!!!!!!!
+============================ no tests ran in 0.37s =============================
+=========================== short test summary info ============================
+PASSED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated
+PASSED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated
+PASSED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_exit_with_msg_is_deprecated
+PASSED testing/test_main.py::test_wrap_session_exit_sessionfinish[None]
+PASSED testing/test_main.py::test_wrap_session_exit_sessionfinish[42]
+PASSED testing/test_skipping.py::test_skip_using_reason_works_ok
+PASSED testing/test_skipping.py::test_fail_using_reason_works_ok
+PASSED testing/test_skipping.py::test_fail_fails_with_msg_and_reason
+PASSED testing/test_skipping.py::test_skip_fails_with_msg_and_reason
+PASSED testing/test_skipping.py::test_exit_with_msg_and_reason_fails
+PASSED testing/test_skipping.py::test_exit_with_reason_works_ok
+11 passed, 126 deselected in 1.62s

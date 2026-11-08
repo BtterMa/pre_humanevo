@@ -1,0 +1,122 @@
+{
+  "instance_id": "734d0759cdb4",
+  "code": "def _apply_Dedekind_criterion(T, p):\n    \"\"\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\"\"\"\n    # Minimal, robust implementation that works with the expected domain object\n    # used in algebraic number field/order computations in SymPy.\n    f = T.mod\n    x = T.symbol\n    n = f.degree()\n\n    # Reduction modulo p and formal derivative\n    fp = f.set_domain(T.dom.convert(p).parent() if hasattr(T.dom.convert(p), \"parent\") else T.dom).trunc(p)\n    fbar = f.trunc(p)\n    g = fbar.gcd(fbar.diff())\n\n    # If gcd is 1 mod p, criterion says no enlargement needed at p\n    if g.degree() == 0:\n        return True, n\n\n    # Compute h = (f - fbar_lift)/p over ZZ and test gcd condition\n    # fbar already has coefficients reduced mod p; lift via integer reps\n    flift = fbar.set_domain(f.get_domain())\n    h = (f - flift).exquo_ground(p)\n    hbar = h.trunc(p)\n\n    # Dedekind criterion: gcd(g, hbar) == 1 in F_p[x]\n    test = g.gcd(hbar).degree() == 0\n    return test, n",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "734d0759cdb4_1521",
+      "score": 0.3937057554721832,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`Piecewise.__new__(cls, *args, **options)` constructs a Piecewise expression from one or more `(expr, cond)` pairs (or `ExprCondPair` objects), requiring at least one input and raising `TypeError` otherwise. It normalizes each argument via `ExprCondPair`, drops branches whose condition is explicitly `false`, and stops processing further branches after the first explicitly `true` condition (since later cases are unreachable). It then checks the `evaluate` option (defaulting to `global_parameters.evaluate`): if enabled, it delegates to `cls.eval(*newargs)` and returns that result when simplification/evaluation succeeds (`!= None`); if evaluation is disabled and there is exactly one remaining branch with condition `True`, it returns that branch’s expression directly instead of a Piecewise wrapper. Otherwise, it returns a new `Basic`-based Piecewise instance built from the filtered pairs, passing through any remaining options.",
+      "signature": "Piecewise.__new__(cls, *args, **options)",
+      "package": "sympy.functions.elementary.piecewise",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/functions/elementary/piecewise.py",
+      "frequency": 24,
+      "source_code": "def __new__(cls, *args, **options):\n        if len(args) == 0:\n            raise TypeError(\"At least one (expr, cond) pair expected.\")\n        # (Try to) sympify args first\n        newargs = []\n        for ec in args:\n            # ec could be a ExprCondPair or a tuple\n            pair = ExprCondPair(*getattr(ec, 'args', ec))\n            cond = pair.cond\n            if cond is false:\n                continue\n            newargs.append(pair)\n            if cond is true:\n                break\n\n        eval = options.pop('evaluate', global_parameters.evaluate)\n        if eval:\n            r = cls.eval(*newargs)\n            if r is not None:\n                return r\n        elif len(newargs) == 1 and newargs[0].cond == True:\n            return newargs[0].expr\n\n        return Basic.__new__(cls, *newargs, **options)"
+    },
+    {
+      "api_id": "734d0759cdb4_11092",
+      "score": 0.39355146884918213,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`DMP.__ge__(f, g)` implements the “greater-than-or-equal” comparison between two `DMP` objects by first normalizing them via `f.unify(g)` and then comparing the unified internal polynomial forms `F` and `G`; it returns a boolean result of `F >= G`. Its key input is another comparable polynomial-like object `g`, and an important constraint is that both operands must be unifiable/comparable under `unify`, since no extra validation or fallback logic is present beyond delegating to unified representation comparison.",
+      "signature": "DMP.__ge__(f, g)",
+      "package": "sympy.polys.polyclasses",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polyclasses.py",
+      "frequency": 2,
+      "source_code": "def __ge__(f, g):\n        _, _, _, F, G = f.unify(g)\n        return F >= G"
+    },
+    {
+      "api_id": "734d0759cdb4_8421",
+      "score": 0.3803681433200836,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "Return a tuple containing x = floor(y**(1/n))\nand a boolean indicating whether the result is exact (that is,\nwhether x**n == y).\n\nExamples\n========\n\n>>> from sympy import integer_nthroot\n>>> integer_nthroot(16, 2)\n(4, True)\n>>> integer_nthroot(26, 2)\n(5, False)\n\nTo simply determine if a number is a perfect square, the is_square\nfunction should be used:\n\n>>> from sympy.ntheory.primetest import is_square\n>>> is_square(26)\nFalse\n\nSee Also\n========\nsympy.ntheory.primetest.is_square\ninteger_log",
+      "signature": "def integer_nthroot(y, n)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/core/power.py",
+      "frequency": 7,
+      "source_code": "def integer_nthroot(y, n):\n    \"\"\"\n    Return a tuple containing x = floor(y**(1/n))\n    and a boolean indicating whether the result is exact (that is,\n    whether x**n == y).\n\n    Examples\n    ========\n\n    >>> from sympy import integer_nthroot\n    >>> integer_nthroot(16, 2)\n    (4, True)\n    >>> integer_nthroot(26, 2)\n    (5, False)\n\n    To simply determine if a number is a perfect square, the is_square\n    function should be used:\n\n    >>> from sympy.ntheory.primetest import is_square\n    >>> is_square(26)\n    False\n\n    See Also\n    ========\n    sympy.ntheory.primetest.is_square\n    integer_log\n    \"\"\"\n    y, n = as_int(y), as_int(n)\n    if y < 0:\n        raise ValueError(\"y must be nonnegative\")\n    if n < 1:\n        raise ValueError(\"n must be positive\")\n    if HAS_GMPY and n < 2**63:\n        # Currently it works only for n < 2**63, else it produces TypeError\n        # sympy issue: https://github.com/sympy/sympy/issues/18374\n        # gmpy2 issue: https://github.com/aleaxit/gmpy/issues/257\n        if HAS_GMPY >= 2:\n            x, t = gmpy.iroot(y, n)\n        else:\n            x, t = gmpy.root(y, n)\n        return as_int(x), bool(t)\n    return _integer_nthroot_python(y, n)"
+    },
+    {
+      "api_id": "734d0759cdb4_10459",
+      "score": 0.37337416410446167,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`PolyRing.ngens` exposes the ring’s number of generators (indeterminates/variables): it is a direct attribute binding (`obj.ngens = ngens`) that stores a precomputed count on the object, so callers can read `ring.ngens` to know the dimension of the polynomial variable set. It takes no call-time inputs, returns that integer-like value when accessed, and has no side effects beyond the initial assignment during object setup; constraints are implicit—its correctness depends on `ngens` being initialized consistently and kept in sync with the ring’s generator list.",
+      "signature": "PolyRing.ngens",
+      "package": "sympy.polys.rings",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/rings.py",
+      "frequency": 4,
+      "source_code": "obj.ngens = ngens"
+    },
+    {
+      "api_id": "734d0759cdb4_10852",
+      "score": 0.3647235631942749,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`Poly.__eq__(self, other)` checks structural equality between a polynomial and another object by first attempting to coerce `other` into the same polynomial class using `self`’s generators and domain when `other` is not already a `Poly`; if coercion fails (raising `PolynomialError`, `DomainError`, or `CoercionFailed`) it returns `False`. Equality then requires an exact match of generator tuple (`gens`) and internal coefficient domain (`rep.dom`), and finally compares the underlying polynomial representations (`rep`) for value equality; it returns a boolean and has no side effects beyond temporary coercion attempts.",
+      "signature": "Poly.__eq__(self, other)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polytools.py",
+      "frequency": 3,
+      "source_code": "def __eq__(self, other):\n        f, g = self, other\n\n        if not g.is_Poly:\n            try:\n                g = f.__class__(g, f.gens, domain=f.get_domain())\n            except (PolynomialError, DomainError, CoercionFailed):\n                return False\n\n        if f.gens != g.gens:\n            return False\n\n        if f.rep.dom != g.rep.dom:\n            return False\n\n        return f.rep == g.rep"
+    },
+    {
+      "api_id": "734d0759cdb4_7680",
+      "score": 0.364315927028656,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`Unequality.__new__(cls, lhs, rhs, **options)` constructs a symbolic “not equal” relation by first sympifying both `lhs` and `rhs`, then optionally evaluating it based on `options['evaluate']` (defaulting to `global_parameters.evaluate`): when evaluation is enabled it calls `is_neq(lhs, rhs)` and returns a concrete sympified boolean if decidable, but if undecidable (`None`) it returns an unevaluated `Unequality(lhs, rhs, evaluate=False)` object; when evaluation is disabled it directly creates a relational instance via `Relational.__new__(cls, lhs, rhs, **options)`, with the key constraint that the `evaluate` option is consumed (popped) and controls simplification versus preserving symbolic form.",
+      "signature": "Unequality.__new__(cls, lhs, rhs, **options)",
+      "package": "sympy.core.relational",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/core/relational.py",
+      "frequency": 4,
+      "source_code": "def __new__(cls, lhs, rhs, **options):\n        lhs = _sympify(lhs)\n        rhs = _sympify(rhs)\n        evaluate = options.pop('evaluate', global_parameters.evaluate)\n        if evaluate:\n            val = is_neq(lhs, rhs)\n            if val is None:\n                return cls(lhs, rhs, evaluate=False)\n            else:\n                return _sympify(val)\n\n        return Relational.__new__(cls, lhs, rhs, **options)"
+    },
+    {
+      "api_id": "734d0759cdb4_11090",
+      "score": 0.36206522583961487,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`DMP.__le__(f, g)` implements the “less-than-or-equal” comparison for `DMP` objects by first normalizing both operands through `f.unify(g)` and then comparing the unified internal polynomial representations `F` and `G` with `F <= G`. Its purpose is to provide consistent ordering between possibly heterogeneous polynomial instances by coercing them to a common form before comparison; it takes one other operand `g`, returns a boolean result, and has no explicit side effects beyond any internal work done by `unify` and the delegated `<=` operation.",
+      "signature": "DMP.__le__(f, g)",
+      "package": "sympy.polys.polyclasses",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polyclasses.py",
+      "frequency": 2,
+      "source_code": "def __le__(f, g):\n        _, _, _, F, G = f.unify(g)\n        return F <= G"
+    },
+    {
+      "api_id": "734d0759cdb4_1529",
+      "score": 0.3601815104484558,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`Piecewise._eval_evalf(self, prec)` numerically evaluates a `Piecewise` expression by applying `_evalf(prec)` to each branch expression `e` at the requested precision `prec` while leaving each corresponding condition `c` unchanged, then reconstructing and returning a new object via `self.func(...)` with the transformed `(evaluated_expr, condition)` pairs; it has no explicit side effects, assumes `self.args` is an iterable of two-tuples `(expression, condition)` where expressions support `_evalf`, and preserves the original piecewise structure and conditions rather than trying to evaluate or simplify branch predicates.",
+      "signature": "Piecewise._eval_evalf(self, prec)",
+      "package": "sympy.functions.elementary.piecewise",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/functions/elementary/piecewise.py",
+      "frequency": 3,
+      "source_code": "def _eval_evalf(self, prec):\n        return self.func(*[(e._evalf(prec), c) for e, c in self.args])"
+    },
+    {
+      "api_id": "734d0759cdb4_8462",
+      "score": 0.36017462611198425,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`Pow._eval_evalf(self, prec)` numerically evaluates a power expression at a requested precision by first splitting into `base` and `exp`, with a special-case for natural-exponential forms (`E**x`) that delegates to SymPy’s `exp` numeric evaluator for consistency and accuracy; otherwise it evaluates the base numerically, evaluates the exponent only when it is non-integer, and returns a rebuilt `Pow(base, exp)`. If the exponent is negative and the base is a non-real numeric value, it rewrites the base as its reciprocal via conjugation (`conjugate(base)/(base*conjugate(base))`), flips the exponent sign, and returns an expanded expression to avoid unstable direct negative complex powers. The method’s main side effect is symbolic/numeric rewriting (including possible expansion), and it assumes SymPy predicates (`is_Integer`, `is_negative`, `is_number`, `is_extended_real`) are available to control these paths.",
+      "signature": "Pow._eval_evalf(self, prec)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/core/power.py",
+      "frequency": 3,
+      "source_code": "def _eval_evalf(self, prec):\n        base, exp = self.as_base_exp()\n        if base == S.Exp1:\n            # Use mpmath function associated to class \"exp\":\n            from sympy.functions.elementary.exponential import exp as exp_function\n            return exp_function(self.exp, evaluate=False)._eval_evalf(prec)\n        base = base._evalf(prec)\n        if not exp.is_Integer:\n            exp = exp._evalf(prec)\n        if exp.is_negative and base.is_number and base.is_extended_real is False:\n            base = base.conjugate() / (base * base.conjugate())._evalf(prec)\n            exp = -exp\n            return self.func(base, exp).expand()\n        return self.func(base, exp)"
+    },
+    {
+      "api_id": "734d0759cdb4_1360",
+      "score": 0.3570145070552826,
+      "matched_api_need": "def _apply_Dedekind_criterion(T, p)\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the \"Dedekind criterion\" to test whether the order needs to be enlarged relative to a given prime *p*.\\n\\n\\nParameters:\\n    T : domain\\n        The domain of the order.\\n    p : int\\n        The prime number to test against.\\n\\n\\n Raises:\\n\\n\\n:   Returns:\\n    A tuple containing the result of the criterion test and the degree of the polynomial.\\n \\\"\\\"\\\"",
+      "api_llm_docstring": "`LambertW.eval(cls, x, k=None)` symbolically evaluates the Lambert W function on branch `k`, defaulting `k` to the principal branch (`0`) unless explicitly provided, and also handling `k == 0` by returning the one-argument form `cls(x)`. It performs branch- and value-specific simplifications: on the principal branch it returns exact constants for several special inputs (e.g., `x=0→0`, `e→1`, `-1/e→-1`, `-log(2)/2→-log(2)`, `2*log(2)→log(2)`, `-pi/2→I*pi/2`, `exp(1+e)→e`, `∞→∞`), while for nonzero branches it maps `x=0` to `-∞`; for branch `k=-1` it additionally recognizes a few exact values (`-pi/2→-I*pi/2`, `-1/e→-1`, `-2*exp(-2)→-2`). If none of these guarded symbolic conditions match (or branch zero-ness is indeterminate), it leaves the expression unevaluated with no side effects beyond canonical symbolic simplification.",
+      "signature": "LambertW.eval(cls, x, k = None)",
+      "package": "sympy.functions.elementary.exponential",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/functions/elementary/exponential.py",
+      "frequency": 2,
+      "source_code": "def eval(cls, x, k=None):\n        if k == S.Zero:\n            return cls(x)\n        elif k is None:\n            k = S.Zero\n\n        if k.is_zero:\n            if x.is_zero:\n                return S.Zero\n            if x is S.Exp1:\n                return S.One\n            if x == -1/S.Exp1:\n                return S.NegativeOne\n            if x == -log(2)/2:\n                return -log(2)\n            if x == 2*log(2):\n                return log(2)\n            if x == -S.Pi/2:\n                return S.ImaginaryUnit*S.Pi/2\n            if x == exp(1 + S.Exp1):\n                return S.Exp1\n            if x is S.Infinity:\n                return S.Infinity\n            if x.is_zero:\n                return S.Zero\n\n        if fuzzy_not(k.is_zero):\n            if x.is_zero:\n                return S.NegativeInfinity\n        if k is S.NegativeOne:\n            if x == -S.Pi/2:\n                return -S.ImaginaryUnit*S.Pi/2\n            elif x == -1/S.Exp1:\n                return S.NegativeOne\n            elif x == -2*exp(-2):\n                return -Integer(2)"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "instance_id": "434c9b5ae514",
+  "generation_line": 82,
+  "repo": "django/django",
+  "base_commit": "441103a04d1d167dc870eaaf90e3fba974f67c93",
+  "function_name": "def validate(self, model, instance, exclude=None, using=DEFAULT_DB_ALIAS)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Q.check",
+      "root_cause": "没有检查可选 condition，就在 None 上调用项目条件检查接口。",
+      "evidence": "constraint_error_import_only 仍为 NoneType.check；constraint_condition_guard 转为 ValidationError 未抛出。",
+      "api_symbols": [
+        "check"
+      ],
+      "code_needles": [
+        "self.condition.check"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/generated.py",
+          "line": 4,
+          "text": "        if not self.condition.check(against, using=using):"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "FAILED (errors=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820117446084638_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/controls.json",
+      "experiments": [
+        {
+          "stage": "constraint_error_import_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/constraint_error_import_only.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820757246427236_constraint_error_import_only/test.log",
+          "failures": [
+            "ERROR: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+            "FAILED (errors=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "constraint_condition_guard",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/constraint_condition_guard.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820760454192440_constraint_condition_guard/test.log",
+          "failures": [
+            "FAIL: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+            "FAILED (failures=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "未导入 FieldError；排斥运算/查询校验整体缺失。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "排除未导入 FieldError 后，证实在没有条件时把 None 当作 Q 接收者调用 check；加守卫消除接口异常后仍不检查实际排斥冲突。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.739,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820113702817744_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820113702817744_gold/test.log",
+      "selection": [
+        "constraints.tests.BaseConstraintTests.test_validate",
+        "constraints.tests.BaseConstraintTests.test_default_violation_error_message",
+        "constraints.tests.BaseConstraintTests.test_custom_violation_error_message",
+        "constraints.tests.CheckConstraintTests.test_validate",
+        "constraints.tests.CheckConstraintTests.test_validate_boolean_expressions",
+        "constraints.tests.CheckConstraintTests.test_validate_rawsql_expressions_noop",
+        "constraints.tests.UniqueConstraintTests.test_model_validation",
+        "constraints.tests.UniqueConstraintTests.test_model_validation_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate",
+        "constraints.tests.UniqueConstraintTests.test_validate_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression_condition",
+        "invalid_models_tests.test_models.ConstraintsTests.test_check_constraint_raw_sql_check",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_validate_range_adjacent",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_on_child_model",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints_disabled"
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820113702817744_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 21 tests in 0.187s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.062,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820117446084638_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820117446084638_generated/test.log",
+      "selection": [
+        "constraints.tests.BaseConstraintTests.test_validate",
+        "constraints.tests.BaseConstraintTests.test_default_violation_error_message",
+        "constraints.tests.BaseConstraintTests.test_custom_violation_error_message",
+        "constraints.tests.CheckConstraintTests.test_validate",
+        "constraints.tests.CheckConstraintTests.test_validate_boolean_expressions",
+        "constraints.tests.CheckConstraintTests.test_validate_rawsql_expressions_noop",
+        "constraints.tests.UniqueConstraintTests.test_model_validation",
+        "constraints.tests.UniqueConstraintTests.test_model_validation_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate",
+        "constraints.tests.UniqueConstraintTests.test_validate_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression_condition",
+        "invalid_models_tests.test_models.ConstraintsTests.test_check_constraint_raw_sql_check",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_validate_range_adjacent",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_on_child_model",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints_disabled"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820117446084638_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 21 tests in 0.169s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "constraint_error_import_only": {
+      "returncode": 1,
+      "seconds": 3.198,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820757246427236_constraint_error_import_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820757246427236_constraint_error_import_only/test.log",
+      "selection": [
+        "constraints.tests.BaseConstraintTests.test_validate",
+        "constraints.tests.BaseConstraintTests.test_default_violation_error_message",
+        "constraints.tests.BaseConstraintTests.test_custom_violation_error_message",
+        "constraints.tests.CheckConstraintTests.test_validate",
+        "constraints.tests.CheckConstraintTests.test_validate_boolean_expressions",
+        "constraints.tests.CheckConstraintTests.test_validate_rawsql_expressions_noop",
+        "constraints.tests.UniqueConstraintTests.test_model_validation",
+        "constraints.tests.UniqueConstraintTests.test_model_validation_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate",
+        "constraints.tests.UniqueConstraintTests.test_validate_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression_condition",
+        "invalid_models_tests.test_models.ConstraintsTests.test_check_constraint_raw_sql_check",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_validate_range_adjacent",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_on_child_model",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints_disabled"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820757246427236_constraint_error_import_only/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 21 tests in 0.161s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/constraint_error_import_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "constraint_condition_guard": {
+      "returncode": 1,
+      "seconds": 2.66,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820760454192440_constraint_condition_guard/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_source/django-441103a04d1d167dc870eaaf90e3fba974f67c93",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820760454192440_constraint_condition_guard/test.log",
+      "selection": [
+        "constraints.tests.BaseConstraintTests.test_validate",
+        "constraints.tests.BaseConstraintTests.test_default_violation_error_message",
+        "constraints.tests.BaseConstraintTests.test_custom_violation_error_message",
+        "constraints.tests.CheckConstraintTests.test_validate",
+        "constraints.tests.CheckConstraintTests.test_validate_boolean_expressions",
+        "constraints.tests.CheckConstraintTests.test_validate_rawsql_expressions_noop",
+        "constraints.tests.UniqueConstraintTests.test_model_validation",
+        "constraints.tests.UniqueConstraintTests.test_model_validation_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate",
+        "constraints.tests.UniqueConstraintTests.test_validate_condition",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression",
+        "constraints.tests.UniqueConstraintTests.test_validate_expression_condition",
+        "invalid_models_tests.test_models.ConstraintsTests.test_check_constraint_raw_sql_check",
+        "postgres_tests.test_constraints.ExclusionConstraintTests.test_validate_range_adjacent",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_on_child_model",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_check_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_unique_constraints_disabled",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints",
+        "validation.test_constraints.PerformConstraintChecksTest.test_full_clean_with_partial_unique_constraints_disabled"
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/runs/1792820760454192440_constraint_condition_guard/coverage.json",
+      "observed_failure_mentions": [
+        "FAIL: test_validate_range_adjacent (postgres_tests.test_constraints.ExclusionConstraintTests)",
+        "FAILED (failures=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 21 tests in 0.161s",
+        "FAILED (failures=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/constraint_condition_guard.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/434c9b5ae514/batch_meta.json"
+  }
+}

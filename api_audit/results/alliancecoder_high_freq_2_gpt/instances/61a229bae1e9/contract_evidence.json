@@ -1,0 +1,91 @@
+{
+  "base_commit": "72c0253bda01ee8f04c5766e3e71351902564413",
+  "commit_sha": "554818e949f92fe7186c36a5be6463252e73900e",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "lll_transform",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 3611,
+          "qualified_name": "DomainMatrix.lll_transform",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        \"\"\"\n        Performs the Lenstra–Lenstra–Lovász (LLL) basis reduction algorithm\n        and returns the reduced basis and transformation matrix.\n\n        Explanation\n        ===========\n\n        Parameters, algorithm and basis are the same as for :meth:`lll` except that\n        the return value is a tuple `(B, T)` with `B` the reduced basis and\n        `T` a transformation matrix. The original basis `A` is transformed to\n        `B` with `T*A == B`. If only `B` is needed then :meth:`lll` should be\n        used as it is a little faster.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.domains import ZZ, QQ\n        >>> from sympy.polys.matrices import DM\n        >>> X = DM([[1, 0, 0, 0, -20160],\n        ...         [0, 1, 0, 0, 33768],\n        ...         [0, 0, 1, 0, 39578],\n        ...         [0, 0, 0, 1, 47757]], ZZ)\n        >>> B, T = X.lll_transform(delta=QQ(5, 6))\n        >>> T * X == B\n        True\n\n        See also\n        ========\n\n        lll\n\n        \"\"\"\n        reduced, transform = A.rep.lll_transform(delta=delta)\n        return DomainMatrix.from_rep(reduced), DomainMatrix.from_rep(transform)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/matrices/repmatrix.py",
+          "relative_path": "sympy/matrices/repmatrix.py",
+          "line": 430,
+          "qualified_name": "RepMatrix.lll_transform",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def lll_transform(self, delta=0.75):\n        \"\"\"LLL-reduced basis and transformation matrix.\n\n        Performs the Lenstra–Lenstra–Lovász (LLL) basis reduction algorithm.\n\n        The implementation is provided by :class:`~DomainMatrix`. See\n        :meth:`~DomainMatrix.lll_transform` for more details.\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix\n        >>> M = Matrix([[1, 0, 0, 0, -20160],\n        ...             [0, 1, 0, 0, 33768],\n        ...             [0, 0, 1, 0, 39578],\n        ...             [0, 0, 0, 1, 47757]])\n        >>> B, T = M.lll_transform()\n        >>> B\n        Matrix([\n        [ 10, -3,  -2,  8,  -4],\n        [  3, -9,   8,  1, -11],\n        [ -3, 13,  -9, -3,  -9],\n        [-12, -7, -11,  9,  -1]])\n        >>> T\n        Matrix([\n        [ 10, -3,  -2,  8],\n        [  3, -9,   8,  1],\n        [ -3, 13,  -9, -3],\n        [-12, -7, -11,  9]])\n\n        The transformation matrix maps the original basis to the LLL-reduced\n        basis:\n\n        >>> T * M == B\n        True\n\n        See Also\n        ========\n\n        lll\n        sympy.polys.matrices.domainmatrix.DomainMatrix.lll_transform\n        \"\"\"\n        delta = QQ.from_sympy(_sympify(delta))\n        dM = self._rep.convert_to(ZZ)\n        basis, transform = dM.lll_transform(delta=delta)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/ddm.py",
+          "relative_path": "sympy/polys/matrices/ddm.py",
+          "line": 913,
+          "qualified_name": "DDM.lll_transform",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        return ddm_lll_transform(A, delta=delta)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/sdm.py",
+          "relative_path": "sympy/polys/matrices/sdm.py",
+          "line": 1267,
+          "qualified_name": "SDM.lll_transform",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        \"\"\"\n        Returns the LLL-reduced basis and transformation matrix.\n        \"\"\"\n        reduced, transform = A.to_dfm_or_ddm().lll_transform(delta=delta)\n        return reduced.to_sdm(), transform.to_sdm()\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/_dfm.py",
+          "relative_path": "sympy/polys/matrices/_dfm.py",
+          "line": 821,
+          "qualified_name": "DFM.lll_transform",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(self, delta=0.75):\n        \"\"\"Compute LLL-reduced basis and transform using FLINT.\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix\n        >>> M = Matrix([[1, 2, 3], [4, 5, 6]]).to_DM().to_dfm()\n        >>> M_lll, T = M.lll_transform()\n        >>> M_lll\n        [[2, 1, 0], [-1, 1, 3]]\n        >>> T\n        [[-2, 1], [3, -1]]\n        >>> T.matmul(M) == M_lll\n        True\n\n        See Also\n        ========\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.lll\n            Higher level interface to compute LLL-reduced basis.\n        lll\n            Compute LLL-reduced basis without transform matrix.\n        \"\"\"\n        if self.domain != ZZ:\n            raise DMDomainError(\"ZZ expected, got %s\" % self.domain)\n        elif self.rows > self.cols:\n            raise DMShapeError(\"Matrix must not have more rows than columns.\")\n\n        rep, T = self._lll(transform=True, delta=delta)\n        basis = self._new_rep(rep)\n        T_dfm = self._new(T, (self.rows, self.rows), self.domain)\n        return basis, T_dfm\n\n\n# Avoid circular imports"
+        }
+      ]
+    },
+    {
+      "symbol": "to_Matrix",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 818,
+          "qualified_name": "DomainMatrix.to_Matrix",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_Matrix(self):\n        r\"\"\"\n        Convert DomainMatrix to Matrix\n\n        Returns\n        =======\n\n        Matrix\n            MutableDenseMatrix for the DomainMatrix\n\n        Examples\n        ========\n\n        >>> from sympy import ZZ\n        >>> from sympy.polys.matrices import DomainMatrix\n        >>> A = DomainMatrix([\n        ...    [ZZ(1), ZZ(2)],\n        ...    [ZZ(3), ZZ(4)]], (2, 2), ZZ)\n\n        >>> A.to_Matrix()\n        Matrix([\n            [1, 2],\n            [3, 4]])\n\n        See Also\n        ========\n\n        from_Matrix\n\n        \"\"\"\n        from sympy.matrices.dense import MutableDenseMatrix\n\n        # XXX: If the internal representation of RepMatrix changes then this\n        # might need to be changed also.\n        if self.domain in (ZZ, QQ, EXRAW):\n            if self.rep.fmt == \"sparse\":\n                rep = self.copy()\n            else:\n                rep = self.to_sparse()\n        else:\n            rep = self.convert_to(EXRAW).to_sparse()\n\n        return MutableDenseMatrix._fromrep(rep)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/polymatrix.py",
+          "relative_path": "sympy/polys/polymatrix.py",
+          "line": 136,
+          "qualified_name": "MutablePolyDenseMatrix.to_Matrix",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_Matrix(self):\n        return self._dm.to_Matrix()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/algebras/quaternion.py",
+          "relative_path": "sympy/algebras/quaternion.py",
+          "line": 282,
+          "qualified_name": "Quaternion.to_Matrix",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_Matrix(self, vector_only=False):\n        \"\"\"Returns elements of quaternion as a column vector.\n        By default, a ``Matrix`` of length 4 is returned, with the real part as the\n        first element.\n        If ``vector_only`` is ``True``, returns only imaginary part as a Matrix of\n        length 3.\n\n        Parameters\n        ==========\n\n        vector_only : bool\n            If True, only imaginary part is returned.\n            Default value: False\n\n        Returns\n        =======\n\n        Matrix\n            A column vector constructed by the elements of the quaternion.\n\n        Examples\n        ========\n\n        >>> from sympy import Quaternion\n        >>> from sympy.abc import a, b, c, d\n        >>> q = Quaternion(a, b, c, d)\n        >>> q\n        a + b*i + c*j + d*k\n\n        >>> q.to_Matrix()\n        Matrix([\n        [a],\n        [b],\n        [c],\n        [d]])\n\n\n        >>> q.to_Matrix(vector_only=True)\n        Matrix([\n        [b],\n        [c],\n        [d]])\n\n        \"\"\"\n        if vector_only:"
+        }
+      ]
+    }
+  ]
+}

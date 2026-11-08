@@ -1,0 +1,83 @@
+--- reference
++++ generated
+@@ -1,57 +1,31 @@
+ def _hprint_Pow(self, expr, rational=False, sqrt='math.sqrt'):
+-    """Printing helper function for ``Pow``
++    """Printing helper function for `Pow`.
+ 
+-    Notes
+-    =====
++    Parameters:
++        expr : sympy.Pow
++            The `Pow` expression to be printed.
++        rational : bool, optional
++            If True, prints the expression in a rational form, default is False.
++        sqrt : str, optional
++            The string representation of the square root function, default is 'math.sqrt'.
+ 
+-    This only preprocesses the ``sqrt`` as math formatter
++    Returns:
++        str
++            The string representation of the `Pow` expression.
++    """
++    from sympy import S, Rational, Pow
+ 
+-    Examples
+-    ========
++    base, exp = expr.as_base_exp()
+ 
+-    >>> from sympy.functions import sqrt
+-    >>> from sympy.printing.pycode import PythonCodePrinter
+-    >>> from sympy.abc import x
++    if exp == S.Half:
++        return f"{sqrt}({self._print(base)})"
+ 
+-    Python code printer automatically looks up ``math.sqrt``.
++    if rational and isinstance(exp, Rational):
++        if exp.q == 1:
++            return f"({self._print(base)})**{exp.p}"
++        return f"({self._print(base)})**({exp.p}/{exp.q})"
+ 
+-    >>> printer = PythonCodePrinter({'standard':'python3'})
+-    >>> printer._hprint_Pow(sqrt(x), rational=True)
+-    'x**(1/2)'
+-    >>> printer._hprint_Pow(sqrt(x), rational=False)
+-    'math.sqrt(x)'
+-    >>> printer._hprint_Pow(1/sqrt(x), rational=True)
+-    'x**(-1/2)'
+-    >>> printer._hprint_Pow(1/sqrt(x), rational=False)
+-    '1/math.sqrt(x)'
++    if exp.is_Rational and exp.q != 1:
++        return f"({self._print(base)})**({self._print(exp)})"
+ 
+-    Using sqrt from numpy or mpmath
+-
+-    >>> printer._hprint_Pow(sqrt(x), sqrt='numpy.sqrt')
+-    'numpy.sqrt(x)'
+-    >>> printer._hprint_Pow(sqrt(x), sqrt='mpmath.sqrt')
+-    'mpmath.sqrt(x)'
+-
+-    See Also
+-    ========
+-
+-    sympy.printing.str.StrPrinter._print_Pow
+-    """
+-    PREC = precedence(expr)
+-
+-    if expr.exp == S.Half and not rational:
+-        func = self._module_format(sqrt)
+-        arg = self._print(expr.base)
+-        return '{func}({arg})'.format(func=func, arg=arg)
+-
+-    if expr.is_commutative:
+-        if -expr.exp is S.Half and not rational:
+-            func = self._module_format(sqrt)
+-            num = self._print(S.One)
+-            arg = self._print(expr.base)
+-            return "{num}/{func}({arg})".format(
+-                num=num, func=func, arg=arg)
+-
+-    base_str = self.parenthesize(expr.base, PREC, strict=False)
+-    exp_str = self.parenthesize(expr.exp, PREC, strict=False)
+-    return "{}**{}".format(base_str, exp_str)
++    return f"({self._print(base)})**({self._print(exp)})"

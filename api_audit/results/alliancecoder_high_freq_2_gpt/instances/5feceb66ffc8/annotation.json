@@ -1,0 +1,129 @@
+{
+  "instance_id": "5feceb66ffc8",
+  "generation_line": 1,
+  "repo": "astropy/astropy",
+  "base_commit": "2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+  "function_name": "def _get_nonflat_cls(cls, kls: Optional[Type[_CosmoT]]=None) -> Optional[Type[Cosmology]]",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 4,
+  "reference_target_calls": 7,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "类方法递归使用裸名称 _get_nonflat_cls，模块导入时 NameError；另有非平坦父类选择逻辑错误。按名称解析与算法错误记录，不因出现递归名称就计项目 API 调用误用。"
+  ],
+  "limitations": [],
+  "review_note": "类方法递归使用裸名称 _get_nonflat_cls，模块导入时 NameError；另有非平坦父类选择逻辑错误。按名称解析与算法错误记录，不因出现递归名称就计项目 API 调用误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.955,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819899787289606_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819899787289606_gold/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_nonflat_class_"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_equivalent_nonflat"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_subclassing"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "test_nonflat_cls_multiple_nonflat_inheritance"
+          ]
+        ]
+      ],
+      "target_calls": 7,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819899787289606_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "1 passed, 133 deselected in 0.47s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 4,
+      "seconds": 1.161,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819902748001070_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819902748001070_generated/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_nonflat_class_"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_equivalent_nonflat"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "FlatCosmologyMixinTest",
+            "test_subclassing"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_core.py",
+          [
+            "test_nonflat_cls_multiple_nonflat_inheritance"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/runs/1792819902748001070_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5feceb66ffc8/batch_meta.json"
+  }
+}

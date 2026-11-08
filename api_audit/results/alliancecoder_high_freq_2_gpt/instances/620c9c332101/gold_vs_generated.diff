@@ -1,0 +1,17 @@
+--- reference
++++ generated
+@@ -1,9 +1,8 @@
+ def _eval_todok(self):
+     dok = {}
+-    rows, cols = self.shape
+-    for i in range(rows):
+-        for j in range(cols):
+-            val = self[i, j]
+-            if val != self.zero:
+-                dok[i, j] = val
++    for i in range(self.rows):
++        for j in range(self.cols):
++            v = self[i, j]
++            if v != 0:
++                dok[(i, j)] = v
+     return dok

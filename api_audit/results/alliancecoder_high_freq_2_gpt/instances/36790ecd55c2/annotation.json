@@ -1,0 +1,91 @@
+{
+  "instance_id": "36790ecd55c2",
+  "generation_line": 198,
+  "repo": "sympy/sympy",
+  "base_commit": "68a011f75ec8a2c2edb2f3ee7de2349af0b0d567",
+  "function_name": "def apply_load(self, order, load)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 2,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把点载荷直接写到 _loads 顶层，没有维护 point_load 子字典和独立位置映射；边界判断也不符。状态结构/载荷模型错误。"
+  ],
+  "limitations": [],
+  "review_note": "把点载荷直接写到 _loads 顶层，没有维护 point_load 子字典和独立位置映射；边界判断也不符。状态结构/载荷模型错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.335,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820429476372361_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_source/sympy-68a011f75ec8a2c2edb2f3ee7de2349af0b0d567",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820429476372361_gold/test.log",
+      "selection": [
+        [
+          "sympy/physics/continuum_mechanics/tests/test_cable.py",
+          [
+            "test_cable"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820429476372361_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.61s ==============================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.539,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820431814851271_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_source/sympy-68a011f75ec8a2c2edb2f3ee7de2349af0b0d567",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820431814851271_generated/test.log",
+      "selection": [
+        [
+          "sympy/physics/continuum_mechanics/tests/test_cable.py",
+          [
+            "test_cable"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/runs/1792820431814851271_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/physics/continuum_mechanics/tests/test_cable.py::test_cable - As..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.73s ==============================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/36790ecd55c2/batch_meta.json"
+  }
+}

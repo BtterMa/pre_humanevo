@@ -1,0 +1,132 @@
+{
+  "instance_id": "6e4001871c0c",
+  "generation_line": 94,
+  "repo": "django/django",
+  "base_commit": "68ef274bc505cd44f305c03cbf84cf08826200a8",
+  "function_name": "def generate_altered_db_table_comment(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 4,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "HumanEvo 元数据 file_path 错误，按补丁文件、函数名和精确行号唯一定位到 migrations/autodetector.py。生成实现错误地尝试生成SQL，而非从两份迁移状态构造操作，当前运行未产生应有迁移。"
+    }
+  ],
+  "review_note": "HumanEvo 元数据 file_path 错误，按补丁文件、函数名和精确行号唯一定位到 migrations/autodetector.py。生成实现错误地尝试生成SQL，而非从两份迁移状态构造操作，当前运行未产生应有迁移。",
+  "limitations": [
+    "官方 file_path 有误，按补丁及函数唯一匹配修正；详见 batch_meta.json.metadata_path_correction。"
+  ],
+  "execution_evidence": "instances/6e4001871c0c/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.515,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6e4001871c0c/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6e4001871c0c/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_gold.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 4,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.053s",
+        "OK (skipped=10)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.393,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6e4001871c0c/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6e4001871c0c/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_generated.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 4,
+      "observed_failure_mentions": [
+        "FAIL: test_alter_db_table_comment_add (migrations.test_autodetector.AutodetectorTests)",
+        "FAIL: test_alter_db_table_comment_change (migrations.test_autodetector.AutodetectorTests)",
+        "FAIL: test_alter_db_table_comment_remove (migrations.test_autodetector.AutodetectorTests)",
+        "FAILED (failures=3, skipped=10)"
+      ],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.054s",
+        "FAILED (failures=3, skipped=10)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6e4001871c0c/batch_meta.json"
+  }
+}

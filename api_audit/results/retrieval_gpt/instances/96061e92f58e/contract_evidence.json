@@ -1,0 +1,28 @@
+{
+  "base_commit": "580e644f24f1c5ae5b94784fb73a9953a178fd26",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "get_script_prefix",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/96061e92f58e/batch_source/django-580e644f24f1c5ae5b94784fb73a9953a178fd26/django/urls/base.py",
+          "relative_path": "django/urls/base.py",
+          "line": 108,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def get_script_prefix():\n    \"\"\"\n    Return the currently active script prefix. Useful for client code that\n    wishes to construct their own URLs manually (although accessing the request\n    instance is normally going to be a lot cleaner).\n    \"\"\"\n    return getattr(_prefixes, \"value\", '/')\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/96061e92f58e/batch_source/django-580e644f24f1c5ae5b94784fb73a9953a178fd26/django/core/handlers/asgi.py",
+          "relative_path": "django/core/handlers/asgi.py",
+          "line": 286,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_script_prefix(self, scope):\n        \"\"\"\n        Return the script prefix to use from either the scope or a setting.\n        \"\"\"\n        if settings.FORCE_SCRIPT_NAME:\n            return settings.FORCE_SCRIPT_NAME\n        return scope.get('root_path', '') or ''"
+        }
+      ]
+    }
+  ]
+}

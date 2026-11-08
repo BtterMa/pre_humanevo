@@ -1,0 +1,122 @@
+{
+  "instance_id": "5a39cadd1b00",
+  "code": "def fdiff(self, argindex=1):\n    \"\"\"\n    Derivative of the function with respect to a single argument.\n    \"\"\"\n    if argindex == 1:\n        return 1 / self.args[0]\n    raise ArgumentIndexError(self, argindex)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "5a39cadd1b00_8186",
+      "score": 0.5731865167617798,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Add._eval_derivative(self, s)` computes the derivative of an addition expression by applying linearity: it differentiates each term in `self.args` with respect to the symbol/variable `s` (via `a.diff(s)`) and then rebuilds the summed result by calling `self.func` on those per-term derivatives. Its key input is the differentiation variable `s`, and its output is a new symbolic expression representing the derivative; it has no side effects and assumes each argument supports `.diff(s)` and that `self.func` can reconstruct the same additive expression type from the transformed arguments.",
+      "signature": "Add._eval_derivative(self, s)",
+      "package": "sympy.core.add",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/core/add.py",
+      "frequency": 2,
+      "source_code": "def _eval_derivative(self, s):\n        return self.func(*[a.diff(s) for a in self.args])"
+    },
+    {
+      "api_id": "5a39cadd1b00_8519",
+      "score": 0.5699125528335571,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.expr(self)` is a simple accessor that returns the underlying expression being differentiated, specifically the first positional argument stored in `self._args` (`self._args[0]`). Its purpose is to expose the base expression of a derivative object; it takes no additional inputs, produces that expression as output, and has no side effects. A visible constraint is that the derivative instance must have at least one argument in `_args`, since the method directly indexes position 0.",
+      "signature": "Derivative.expr(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/core/function.py",
+      "frequency": 3,
+      "source_code": "def expr(self):\n        return self._args[0]"
+    },
+    {
+      "api_id": "5a39cadd1b00_2469",
+      "score": 0.5507175326347351,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.\n\nExamples\n========\n\n>>> from sympy import DiracDelta, diff\n>>> from sympy.abc import x\n\n>>> DiracDelta(x).fdiff()\nDiracDelta(x, 1)\n\n>>> DiracDelta(x, 1).fdiff()\nDiracDelta(x, 2)\n\n>>> DiracDelta(x**2 - 1).fdiff()\nDiracDelta(x**2 - 1, 1)\n\n>>> diff(DiracDelta(x, 1)).fdiff()\nDiracDelta(x, 3)\n\nParameters\n==========\n\nargindex : integer\n    degree of derivative",
+      "signature": "DiracDelta.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.delta_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/special/delta_functions.py",
+      "frequency": 19,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        Examples\n        ========\n\n        >>> from sympy import DiracDelta, diff\n        >>> from sympy.abc import x\n\n        >>> DiracDelta(x).fdiff()\n        DiracDelta(x, 1)\n\n        >>> DiracDelta(x, 1).fdiff()\n        DiracDelta(x, 2)\n\n        >>> DiracDelta(x**2 - 1).fdiff()\n        DiracDelta(x**2 - 1, 1)\n\n        >>> diff(DiracDelta(x, 1)).fdiff()\n        DiracDelta(x, 3)\n\n        Parameters\n        ==========\n\n        argindex : integer\n            degree of derivative\n\n        \"\"\"\n        if argindex == 1:\n            #I didn't know if there is a better way to handle default arguments\n            k = 0\n            if len(self.args) > 1:\n                k = self.args[1]\n            return self.func(self.args[0], k + 1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_1619",
+      "score": 0.5497498512268066,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get the first derivative of the argument to Abs().",
+      "signature": "Abs.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.elementary.complexes",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/elementary/complexes.py",
+      "frequency": 47,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Get the first derivative of the argument to Abs().\n\n        \"\"\"\n        if argindex == 1:\n            return sign(self.args[0])\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_2554",
+      "score": 0.5355215668678284,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.",
+      "signature": "SingularityFunction.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.singularity_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/special/singularity_functions.py",
+      "frequency": 3,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        \"\"\"\n\n        if argindex == 1:\n            x, a, n = self.args\n            if n in (S.Zero, S.NegativeOne):\n                return self.func(x, a, n-1)\n            elif n.is_positive:\n                return n*self.func(x, a, n-1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_2476",
+      "score": 0.528435468673706,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a Heaviside Function.\n\nExamples\n========\n\n>>> from sympy import Heaviside, diff\n>>> from sympy.abc import x\n\n>>> Heaviside(x).fdiff()\nDiracDelta(x)\n\n>>> Heaviside(x**2 - 1).fdiff()\nDiracDelta(x**2 - 1)\n\n>>> diff(Heaviside(x)).fdiff()\nDiracDelta(x, 1)\n\nParameters\n==========\n\nargindex : integer\n    order of derivative",
+      "signature": "Heaviside.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.delta_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/special/delta_functions.py",
+      "frequency": 29,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a Heaviside Function.\n\n        Examples\n        ========\n\n        >>> from sympy import Heaviside, diff\n        >>> from sympy.abc import x\n\n        >>> Heaviside(x).fdiff()\n        DiracDelta(x)\n\n        >>> Heaviside(x**2 - 1).fdiff()\n        DiracDelta(x**2 - 1)\n\n        >>> diff(Heaviside(x)).fdiff()\n        DiracDelta(x, 1)\n\n        Parameters\n        ==========\n\n        argindex : integer\n            order of derivative\n\n        \"\"\"\n        if argindex == 1:\n            return DiracDelta(self.args[0])\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_1726",
+      "score": 0.5216397047042847,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Max.fdiff(argindex)` returns the formal derivative of a SymPy `Max` expression with respect to one of its arguments, producing a `Heaviside` step function that indicates whether the selected argument is greater than the others. It accepts a 1-based argument index; if the index is valid, it computes `Heaviside(arg - other)` for the two-argument case, or `Heaviside(selected_arg - Max(remaining_args))` for three or more arguments. If `argindex` is out of range, it raises `ArgumentIndexError`.",
+      "signature": "Max.fdiff(self, argindex)",
+      "package": "sympy.functions.elementary.miscellaneous",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/elementary/miscellaneous.py",
+      "frequency": 18,
+      "source_code": "def fdiff( self, argindex ):\n        from sympy.functions.special.delta_functions import Heaviside\n        n = len(self.args)\n        if 0 < argindex and argindex <= n:\n            argindex -= 1\n            if n == 2:\n                return Heaviside(self.args[argindex] - self.args[1 - argindex])\n            newargs = tuple([self.args[i] for i in range(n) if i != argindex])\n            return Heaviside(self.args[argindex] - Max(*newargs))\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_8405",
+      "score": 0.5060453414916992,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mul._eval_derivative(self, s)` computes the symbolic derivative of a product expression with respect to variable `s` by applying the product rule across all factors in `self.args`: for each factor, it differentiates that factor (`args[i].diff(s)`), skips it if the derivative is zero/falsy, and otherwise forms a term by multiplying the derivative into the unchanged remaining factors (using `reduce(..., S.One)` to preserve multiplication behavior with subtype/priority constraints), then returns the sum of all such terms via `Add.fromiter(terms)`. The main inputs are the product factors and differentiation symbol `s`; the output is a symbolic additive expression (or zero/empty-add equivalent when no nonzero terms exist), with no side effects beyond constructing new symbolic terms.",
+      "signature": "Mul._eval_derivative(self, s)",
+      "package": "sympy.core.mul",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/core/mul.py",
+      "frequency": 2,
+      "source_code": "def _eval_derivative(self, s):\n        args = list(self.args)\n        terms = []\n        for i in range(len(args)):\n            d = args[i].diff(s)\n            if d:\n                # Note: reduce is used in step of Mul as Mul is unable to\n                # handle subtypes and operation priority:\n                terms.append(reduce(lambda x, y: x*y, (args[:i] + [d] + args[i + 1:]), S.One))\n        return Add.fromiter(terms)"
+    },
+    {
+      "api_id": "5a39cadd1b00_1734",
+      "score": 0.49841225147247314,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Min.fdiff(self, argindex)` returns the partial derivative behavior of a symbolic `Min` expression with respect to one argument index: it accepts a 1-based `argindex`, and if the index is valid (`1 <= argindex <= len(self.args)`) it returns a `Heaviside` step function describing when the chosen argument is the minimum. For a two-argument `Min`, it returns `Heaviside(other - chosen)`; for more than two arguments, it builds `Heaviside(Min(*other_args) - chosen_arg)`. If `argindex` is out of range, it raises `ArgumentIndexError`.",
+      "signature": "Min.fdiff(self, argindex)",
+      "package": "sympy.functions.elementary.miscellaneous",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/functions/elementary/miscellaneous.py",
+      "frequency": 12,
+      "source_code": "def fdiff( self, argindex ):\n        from sympy.functions.special.delta_functions import Heaviside\n        n = len(self.args)\n        if 0 < argindex and argindex <= n:\n            argindex -= 1\n            if n == 2:\n                return Heaviside( self.args[1-argindex] - self.args[argindex] )\n            newargs = tuple([ self.args[i] for i in range(n) if i != argindex])\n            return Heaviside( Min(*newargs) - self.args[argindex] )\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "5a39cadd1b00_894",
+      "score": 0.49301499128341675,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Derivative of the function with respect to a single argument.\n\\n\\n\\nParameters:\\n\\nargindex : int\\n    The index of the function's arguments with respect to which the derivative should be taken. Argument indexes start at ``1``. Default is ``1``.\n\\n\\n\\nRaises:\\n\\nArgumentIndexError\\n    If the provided `argindex` is invalid for the function.\\n\\n\\nReturns:\\n\\nexpr\\n    The derivative of the function with respect to the specified argument.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return ``dy/dx`` assuming that ``eq == 0``.\n\nParameters\n==========\n\ny : the dependent variable or a list of dependent variables (with y first)\nx : the variable that the derivative is being taken with respect to\nn : the order of the derivative (default is 1)\n\nExamples\n========\n\n>>> from sympy.abc import x, y, a\n>>> from sympy.geometry.util import idiff\n\n>>> circ = x**2 + y**2 - 4\n>>> idiff(circ, y, x)\n-x/y\n>>> idiff(circ, y, x, 2).simplify()\n(-x**2 - y**2)/y**3\n\nHere, ``a`` is assumed to be independent of ``x``:\n\n>>> idiff(x + a + y, y, x)\n-1\n\nNow the x-dependence of ``a`` is made explicit by listing ``a`` after\n``y`` in a list.\n\n>>> idiff(x + a + y, [y, a], x)\n-Derivative(a, x) - 1\n\nSee Also\n========\n\nsympy.core.function.Derivative: represents unevaluated derivatives\nsympy.core.function.diff: explicitly differentiates wrt symbols",
+      "signature": "def idiff(eq, y, x, n = 1)",
+      "package": "sympy.geometry.util",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/geometry/util.py",
+      "frequency": 2,
+      "source_code": "def idiff(eq, y, x, n=1):\n    \"\"\"Return ``dy/dx`` assuming that ``eq == 0``.\n\n    Parameters\n    ==========\n\n    y : the dependent variable or a list of dependent variables (with y first)\n    x : the variable that the derivative is being taken with respect to\n    n : the order of the derivative (default is 1)\n\n    Examples\n    ========\n\n    >>> from sympy.abc import x, y, a\n    >>> from sympy.geometry.util import idiff\n\n    >>> circ = x**2 + y**2 - 4\n    >>> idiff(circ, y, x)\n    -x/y\n    >>> idiff(circ, y, x, 2).simplify()\n    (-x**2 - y**2)/y**3\n\n    Here, ``a`` is assumed to be independent of ``x``:\n\n    >>> idiff(x + a + y, y, x)\n    -1\n\n    Now the x-dependence of ``a`` is made explicit by listing ``a`` after\n    ``y`` in a list.\n\n    >>> idiff(x + a + y, [y, a], x)\n    -Derivative(a, x) - 1\n\n    See Also\n    ========\n\n    sympy.core.function.Derivative: represents unevaluated derivatives\n    sympy.core.function.diff: explicitly differentiates wrt symbols\n\n    \"\"\"\n    if is_sequence(y):\n        dep = set(y)\n        y = y[0]\n    elif isinstance(y, Symbol):\n        dep = {y}\n    elif isinstance(y, Function):\n        pass\n    else:\n        raise ValueError(\"expecting x-dependent symbol(s) or function(s) but got: %s\" % y)\n\n    f = {s: Function(s.name)(x) for s in eq.free_symbols\n        if s != x and s in dep}\n\n    if isinstance(y, Symbol):\n        dydx = Function(y.name)(x).diff(x)\n    else:\n        dydx = y.diff(x)\n\n    eq = eq.subs(f)\n    derivs = {}\n    for i in range(n):\n        # equation will be linear in dydx, a*dydx + b, so dydx = -b/a\n        deq = eq.diff(x)\n        b = deq.xreplace({dydx: S.Zero})\n        a = (deq - b).xreplace({dydx: S.One})\n        yp = factor_terms(expand_mul(cancel((-b/a).subs(derivs)), deep=False))\n        if i == n - 1:\n            return yp.subs([(v, k) for k, v in f.items()])\n        derivs[dydx] = yp\n        eq = dydx - yp\n        dydx = dydx.diff(x)"
+    }
+  ]
+}

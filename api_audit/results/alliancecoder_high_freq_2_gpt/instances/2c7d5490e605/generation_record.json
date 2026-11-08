@@ -1,0 +1,122 @@
+{
+  "instance_id": "2c7d5490e605",
+  "code": "def formatTime(self, record: LogRecord, datefmt=None) -> str:\n    ct = self.converter(record.created)\n    if datefmt:\n        return time.strftime(datefmt, ct)\n    s = time.strftime(self.default_time_format, ct)\n    if self.default_msec_format:\n        s = self.default_msec_format % (s, record.msecs)\n    return s",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "2c7d5490e605_1871",
+      "score": 0.33773159980773926,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the stored `ReprTraceback` object representing the exception’s traceback for later formatting or display. It takes no inputs, has no side effects, and simply exposes the traceback representation; it assumes the `ReprExceptionInfo` instance already contains a valid `reprtraceback` value.",
+      "signature": "ReprExceptionInfo.reprtraceback",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_code/code.py",
+      "frequency": 2,
+      "source_code": "reprtraceback: \"ReprTraceback\""
+    },
+    {
+      "api_id": "2c7d5490e605_1863",
+      "score": 0.3015584647655487,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ExceptionRepr.reprtraceback` is an attribute (typed as `ReprTraceback`) on `ExceptionRepr` that holds the structured, display-ready traceback representation for an exception. Its purpose is to carry the formatted traceback data used by reporters/UI layers rather than raw traceback objects, so consumers can render or serialize exception context consistently. It has no callable inputs itself (it is data, not a method), produces no direct side effects, and is constrained by its expected type: callers should treat it as a `ReprTraceback` instance and rely on that object for frame/stack details.",
+      "signature": "ExceptionRepr.reprtraceback",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_code/code.py",
+      "frequency": 2,
+      "source_code": "reprtraceback: \"ReprTraceback\""
+    },
+    {
+      "api_id": "2c7d5490e605_1280",
+      "score": 0.2924357056617737,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseReport.when` is an optional string field (`Optional[str]`) used to capture “when” information for a report—typically a time, date, or contextual timing label. Its key input is either a string value or `None`; if provided, the value is stored as-is, and if omitted/`None`, no timing metadata is recorded. The field itself has no visible computation or side effects in this snippet, and the main constraint visible is nullability (it may be absent).",
+      "signature": "BaseReport.when",
+      "package": "src._pytest.reports",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/reports.py",
+      "frequency": 7,
+      "source_code": "when: Optional[str]"
+    },
+    {
+      "api_id": "2c7d5490e605_1222",
+      "score": 0.26775774359703064,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`TerminalReporter.write_sep` ensures the current output is on a new line, then delegates to the underlying terminal writer to print a separator line using the given separator string `sep`, an optional `title`, and an optional `fullwidth` width override, passing through any additional text markup flags. It returns `None` and has the side effect of writing formatted separator output to the terminal; callers should provide a separator token compatible with the terminal writer’s `sep` method.",
+      "signature": "TerminalReporter.write_sep(self, sep, title = None, fullwidth = None, **markup) -> None",
+      "package": "src._pytest.terminal",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/terminal.py",
+      "frequency": 4,
+      "source_code": "def write_sep(\n        self,\n        sep: str,\n        title: Optional[str] = None,\n        fullwidth: Optional[int] = None,\n        **markup: bool,\n    ) -> None:\n        self.ensure_newline()\n        self._tw.sep(sep, title, fullwidth, **markup)"
+    },
+    {
+      "api_id": "2c7d5490e605_1320",
+      "score": 0.2608041763305664,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Stores the provided `longrepr` value on the `CollectReport` instance as the report’s long-form representation. It takes a single input, `longrepr`, and has no return value beyond mutating the object state.",
+      "signature": "CollectReport.longrepr",
+      "package": "src._pytest.reports",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/reports.py",
+      "frequency": 4,
+      "source_code": "self.longrepr = longrepr"
+    },
+    {
+      "api_id": "2c7d5490e605_1872",
+      "score": 0.25876715779304504,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ReprExceptionInfo.reprcrash` is an optional field holding a `ReprFileLocation` object that describes where an exception occurred, typically including file/location details for crash reporting. It is a read-only-style data attribute used as part of exception representation rather than a callable API, and may be `None` when no crash location is available.",
+      "signature": "ReprExceptionInfo.reprcrash",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_code/code.py",
+      "frequency": 2,
+      "source_code": "reprcrash: Optional[\"ReprFileLocation\"]"
+    },
+    {
+      "api_id": "2c7d5490e605_2231",
+      "score": 0.2563934624195099,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a size-limited safe repr-string for the given object.\n\nFailing __repr__ functions of user instances will be represented\nwith a short exception info and 'saferepr' generally takes\ncare to never raise exceptions itself.\n\nThis function is a wrapper around the Repr/reprlib functionality of the\nstdlib.",
+      "signature": "def saferepr(obj, maxsize = DEFAULT_REPR_MAX_SIZE, use_ascii = False) -> str",
+      "package": "src._pytest._io.saferepr",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_io/saferepr.py",
+      "frequency": 14,
+      "source_code": "def saferepr(\n    obj: object, maxsize: Optional[int] = DEFAULT_REPR_MAX_SIZE, use_ascii: bool = False\n) -> str:\n    \"\"\"Return a size-limited safe repr-string for the given object.\n\n    Failing __repr__ functions of user instances will be represented\n    with a short exception info and 'saferepr' generally takes\n    care to never raise exceptions itself.\n\n    This function is a wrapper around the Repr/reprlib functionality of the\n    stdlib.\n    \"\"\"\n\n    return SafeRepr(maxsize, use_ascii).repr(obj)"
+    },
+    {
+      "api_id": "2c7d5490e605_1893",
+      "score": 0.25549882650375366,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ReprEntry.__str__` builds a human-readable multi-line representation of a `ReprEntry` by concatenating three parts in fixed order: all entries in `self.lines` joined with newline separators, then `self.reprlocals`, then `self.reprfileloc`, with a newline inserted between each section. It takes no explicit arguments beyond `self`, returns a single `str`, and has no side effects; the output always contains exactly two section-separating newlines (plus any newlines already present in `self.lines` or the component strings).",
+      "signature": "ReprEntry.__str__(self) -> str",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_code/code.py",
+      "frequency": 4,
+      "source_code": "def __str__(self) -> str:\n        return \"{}\\n{}\\n{}\".format(\n            \"\\n\".join(self.lines), self.reprlocals, self.reprfileloc\n        )"
+    },
+    {
+      "api_id": "2c7d5490e605_2220",
+      "score": 0.2531692385673523,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Determine how many columns are needed to display a string in a terminal.\n\nReturns -1 if the string contains non-printable characters.",
+      "signature": "def wcswidth(s) -> int",
+      "package": "src._pytest._io.wcwidth",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_io/wcwidth.py",
+      "frequency": 3,
+      "source_code": "def wcswidth(s: str) -> int:\n    \"\"\"Determine how many columns are needed to display a string in a terminal.\n\n    Returns -1 if the string contains non-printable characters.\n    \"\"\"\n    width = 0\n    for c in unicodedata.normalize(\"NFC\", s):\n        wc = wcwidth(c)\n        if wc < 0:\n            return -1\n        width += wc\n    return width"
+    },
+    {
+      "api_id": "2c7d5490e605_1873",
+      "score": 0.25202232599258423,
+      "matched_api_need": "def formatTime(self, record: LogRecord, datefmt=None) -> str\n\\\"\\\"\\\"Formats the time in a log record according to the specified date format, considering milliseconds if present.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Format the time specified by the LogRecord's creation time using the specified date format.\\n\\nParameters:\\n    record : LogRecord\\n        The LogRecord instance to format.\\n    datefmt : str, optional\\n        The date format string. If None, use the default date format.\\n\\nRaises:\\n    None\\n\\nReturns:\\n    str\\n        The formatted time string.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ReprExceptionInfo.toterminal(self, tw)` renders this exception representation to a terminal-like writer by delegating output in a fixed order: it first calls `self.reprtraceback.toterminal(tw)` to print the stored traceback, then invokes the superclass implementation (`super().toterminal(tw)`) to emit any additional exception-info formatting. Its key input is a `TerminalWriter` instance `tw`; it returns `None` and works via side effects on `tw` (writing formatted text). An important constraint is that traceback output always precedes the superclass-provided output.",
+      "signature": "ReprExceptionInfo.toterminal(self, tw) -> None",
+      "package": "src._pytest._code.code",
+      "file_path": "HumanEvo/evaluation/testbed/pytest-dev__pytest__7.4/src/_pytest/_code/code.py",
+      "frequency": 2,
+      "source_code": "def toterminal(self, tw: TerminalWriter) -> None:\n        self.reprtraceback.toterminal(tw)\n        super().toterminal(tw)"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/runs/1792821869847841412_joint_rotation_type_only/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        62708157
+hash randomization: off
+
+sympy/physics/mechanics/tests/test_joint.py[5] 
+test_spherical_joint E
+test_spherical_joint_speeds_as_derivative_terms E
+test_spherical_joint_coords E
+test_spherical_joint_orient_body E
+test_spherical_joint_orient_space E                                       [FAIL]
+
+
+________________________________________________________________________________
+_______ sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint _______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/tests/test_joint.py", line 876, in test_spherical_joint
+    S = SphericalJoint('S', P, C)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1923, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 192, in __init__
+    self._orient_frames()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1947, in _orient_frames
+    child.orient(parent, rot_type, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1181, in orient
+    self.orient_body_fixed(parent, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 908, in orient_body_fixed
+    amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 803, in _parse_consecutive_rotations
+    amounts = list(angles)
+TypeError: 'NoneType' object is not iterable
+________________________________________________________________________________
+ sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_speeds_as_derivative_terms 
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/tests/test_joint.py", line 906, in test_spherical_joint_speeds_as_derivative_terms
+    S = SphericalJoint('S', P, C, coordinates=[q0, q1, q2], speeds=[u0, u1, u2])
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1923, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 192, in __init__
+    self._orient_frames()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1947, in _orient_frames
+    child.orient(parent, rot_type, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1181, in orient
+    self.orient_body_fixed(parent, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 908, in orient_body_fixed
+    amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 803, in _parse_consecutive_rotations
+    amounts = list(angles)
+TypeError: 'NoneType' object is not iterable
+________________________________________________________________________________
+___ sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_coords ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/tests/test_joint.py", line 920, in test_spherical_joint_coords
+    S = SphericalJoint('S', P, C, [q0, q1, q2], [u0, u1, u2])
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1923, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 192, in __init__
+    self._orient_frames()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1947, in _orient_frames
+    child.orient(parent, rot_type, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1181, in orient
+    self.orient_body_fixed(parent, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 908, in orient_body_fixed
+    amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 803, in _parse_consecutive_rotations
+    amounts = list(angles)
+TypeError: 'NoneType' object is not iterable
+________________________________________________________________________________
+_ sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_orient_body _
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/tests/test_joint.py", line 958, in test_spherical_joint_orient_body
+    S = SphericalJoint('S', P, C, coordinates=[q0, q1, q2], speeds=[u0, u1, u2],
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1923, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 192, in __init__
+    self._orient_frames()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1947, in _orient_frames
+    child.orient(parent, rot_type, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1181, in orient
+    self.orient_body_fixed(parent, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 908, in orient_body_fixed
+    amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 803, in _parse_consecutive_rotations
+    amounts = list(angles)
+TypeError: 'NoneType' object is not iterable
+________________________________________________________________________________
+ sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_orient_space _
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/tests/test_joint.py", line 1018, in test_spherical_joint_orient_space
+    S = SphericalJoint('S', P, C, coordinates=[q0, q1, q2], speeds=[u0, u1, u2],
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1923, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 192, in __init__
+    self._orient_frames()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py", line 1947, in _orient_frames
+    child.orient(parent, rot_type, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1184, in orient
+    self.orient_space_fixed(parent, amounts, rot_order)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 1006, in orient_space_fixed
+    amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py", line 803, in _parse_consecutive_rotations
+    amounts = list(angles)
+TypeError: 'NoneType' object is not iterable
+
+=========== tests finished: 0 passed, 5 exceptions, in 1.45 seconds ============
+DO *NOT* COMMIT!

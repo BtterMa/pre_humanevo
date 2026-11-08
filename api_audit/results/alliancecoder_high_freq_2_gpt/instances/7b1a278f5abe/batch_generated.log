@@ -1,0 +1,329 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820138943037102_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b
+test_array_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate) ... ERROR
+test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) ... test_array_agg_integerfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) ... ERROR
+test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) ... test_string_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate) ... ERROR
+test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) ... test_orderable_agg_alternative_fields (postgres_tests.test_aggregates.TestGeneralAggregate) ... ERROR
+test_json_agg (postgres_tests.test_aggregates.TestGeneralAggregate) ... ok
+
+======================================================================
+ERROR: test_array_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 29, in test_array_agg_charfield
+    values = AggregateTestModel.objects.aggregate(arrayagg=ArrayAgg('char_field'))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=True), expected_output=['Foo4', 'Foo3', 'Foo2', 'Foo1'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=False), expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(char_field), expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=[F(boolean_field), OrderBy(F(char_field), descending=True)], expected_output=['Foo4', 'Foo2', 'Foo3', 'Foo1'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=(F(boolean_field), OrderBy(F(char_field), descending=True)), expected_output=['Foo4', 'Foo2', 'Foo3', 'Foo1'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering='char_field', expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering='-char_field', expected_output=['Foo4', 'Foo3', 'Foo2', 'Foo1'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 44, in test_array_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_integerfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 54, in test_array_agg_integerfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(boolean_field), descending=False), expected_output=[False, False, True, True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 71, in test_array_agg_booleanfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(boolean_field), descending=True), expected_output=[True, True, False, False])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 71, in test_array_agg_booleanfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(boolean_field), expected_output=[False, False, True, True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 71, in test_array_agg_booleanfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_string_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 160, in test_string_agg_charfield
+    values = AggregateTestModel.objects.aggregate(stringagg=StringAgg('char_field', delimiter=';'))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'StringAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=True), expected_output='Foo4;Foo3;Foo2;Foo1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 171, in test_string_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'StringAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=False), expected_output='Foo1;Foo2;Foo3;Foo4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 171, in test_string_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'StringAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(char_field), expected_output='Foo1;Foo2;Foo3;Foo4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 171, in test_string_agg_charfield_ordering
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'StringAgg' object has no attribute 'expression'
+
+======================================================================
+ERROR: test_orderable_agg_alternative_fields (postgres_tests.test_aggregates.TestGeneralAggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/tests/postgres_tests/test_aggregates.py", line 182, in test_orderable_agg_alternative_fields
+    values = AggregateTestModel.objects.aggregate(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/query.py", line 367, in aggregate
+    query.add_annotation(aggregate_expr, alias, is_summary=True)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/db/models/sql/query.py", line 987, in add_annotation
+    annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django/contrib/postgres/aggregates/mixins.py", line 19, in resolve_expression
+    self.expression = self.expression.resolve_expression(*args, **kwargs)
+AttributeError: 'ArrayAgg' object has no attribute 'expression'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+FAILED (errors=17)
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b/django'
+Importing application postgres_tests
+Creating test database for alias 'default' ('test_he_7b1a278f5abe')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('test_he_7b1a278f5abe_other')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+Destroying test database for alias 'default' ('test_he_7b1a278f5abe')...
+Destroying test database for alias 'other' ('test_he_7b1a278f5abe_other')...

@@ -1,0 +1,274 @@
+{
+  "instance_id": "f6e0a1e2ac41",
+  "generation_line": 105,
+  "repo": "marshmallow-code/marshmallow",
+  "base_commit": "232520d2d42f03d07161d89fbce997a08246ce4f",
+  "function_name": "def _bind_to_schema(self, field_name, schema)",
+  "review_status": "passed_not_further_audited",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 2,
+  "generated_target_calls": 2,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.688,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820162720955445_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_source/marshmallow-232520d2d42f03d07161d89fbce997a08246ce4f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820162720955445_gold/test.log",
+      "selection": [
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestDeserializingNone",
+            "test_tuple_field_deserialize_none_to_none"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_datetime_int_tuple_field_deserialization"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_invalid_item"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_multiple_invalid_items"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_value_that_is_not_a_collection"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_invalid_length"
+          ]
+        ],
+        [
+          "tests/test_fields.py",
+          [
+            "TestParentAndName",
+            "test_tuple_field_inner_parent_and_name"
+          ]
+        ],
+        [
+          "tests/test_fields.py",
+          [
+            "TestParentAndName",
+            "test_tuple_field_inner_root"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_bad_list_field"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_datetime_integer_tuple_field"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_with_error"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_serialize_none_returns_none"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_respect_inner_attribute"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_bad_tuple_field"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820162720955445_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "18 passed, 395 deselected, 1 warning in 1.18s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 1.573,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820164541209187_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_source/marshmallow-232520d2d42f03d07161d89fbce997a08246ce4f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820164541209187_generated/test.log",
+      "selection": [
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestDeserializingNone",
+            "test_tuple_field_deserialize_none_to_none"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_datetime_int_tuple_field_deserialization"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_invalid_item"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_multiple_invalid_items"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_value_that_is_not_a_collection"
+          ]
+        ],
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_tuple_field_deserialize_invalid_length"
+          ]
+        ],
+        [
+          "tests/test_fields.py",
+          [
+            "TestParentAndName",
+            "test_tuple_field_inner_parent_and_name"
+          ]
+        ],
+        [
+          "tests/test_fields.py",
+          [
+            "TestParentAndName",
+            "test_tuple_field_inner_root"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_bad_list_field"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_datetime_integer_tuple_field"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_with_error"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_serialize_none_returns_none"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_tuple_field_respect_inner_attribute"
+          ]
+        ],
+        [
+          "tests/test_serialization.py",
+          [
+            "TestFieldSerialization",
+            "test_bad_tuple_field"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/runs/1792820164541209187_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "18 passed, 395 deselected, 1 warning in 1.12s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f6e0a1e2ac41/batch_meta.json"
+  }
+}

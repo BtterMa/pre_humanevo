@@ -1,0 +1,23 @@
+{
+  "instance_id": "8b940be7fb78",
+  "code": "def _alter_column_type_sql(self, table, old_field, new_field, new_type):\n    \"\"\"\n    Special case handling for altering column type when the dimension changes.\n\n\n    Parameters:\n        table : str\n            The name of the table containing the column.\n        old_field : Field\n            The old field definition.\n        new_field : Field\n            The new field definition.\n        new_type : str\n            The new type of the column.\n\n\n     Raises:\n        None\n\n\n    Returns:\n        tuple\n            A tuple containing a SQL string for altering the column type and an empty list.\n    \"\"\"\n    if (old_field.get_internal_type() in (\"CharField\", \"BinaryField\") and\n            new_field.get_internal_type() in (\"CharField\", \"BinaryField\") and\n            old_field.max_length is not None and\n            new_field.max_length is not None and\n            old_field.max_length != new_field.max_length):\n        new_type = self._set_field_new_type(old_field, new_type)\n\n    return super(DatabaseSchemaEditor, self)._alter_column_type_sql(\n        table, old_field, new_field, new_type\n    )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _alter_column_type_sql(self, table, old_field, new_field, new_type)\n\\\"\\\"\\\"Special case handling for altering column types when dimensions change.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Special case handling for altering column type when the dimension changes.\\n\\n\\nParameters:\\n    table : str\\n        The name of the table containing the column.\\n    old_field : Field\\n        The old field definition.\\n    new_field : Field\\n        The new field definition.\\n    new_type : str\\n        The new type of the column.\\n\\n\\n Raises:\\n    None\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing a SQL string for altering the column type and an empty list.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "8b940be7fb78_6623",
+      "score": 0.2645510733127594,
+      "matched_api_need": "def _alter_column_type_sql(self, table, old_field, new_field, new_type)\n\\\"\\\"\\\"Special case handling for altering column types when dimensions change.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Special case handling for altering column type when the dimension changes.\\n\\n\\nParameters:\\n    table : str\\n        The name of the table containing the column.\\n    old_field : Field\\n        The old field definition.\\n    new_field : Field\\n        The new field definition.\\n    new_type : str\\n        The new type of the column.\\n\\n\\n Raises:\\n    None\\n\\n\\nReturns:\\n    tuple\\n        A tuple containing a SQL string for altering the column type and an empty list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DatabaseSchemaEditor._field_should_be_indexed(self, model, field)` decides whether Django should create an index for a model field, starting from the base schema editor’s default decision and then applying a MySQL-engine-specific override. It takes a `model` (used for table metadata) and a `field`, queries the table’s storage engine via `self.connection.introspection.get_storage_engine(cursor, model._meta.db_table)`, and returns a boolean. For `InnoDB` tables, if the base logic says to create an index and the field is a `ForeignKey` with `db_constraint=True`, it returns `False` to avoid creating a redundant index (since the FK constraint already provides one); otherwise it returns the original base decision, including cases like non-InnoDB engines or `ForeignKey` with `db_constraint=False`.",
+      "signature": "DatabaseSchemaEditor._field_should_be_indexed(self, model, field)",
+      "package": "django.db.backends.mysql.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/db/backends/mysql/schema.py",
+      "frequency": 2,
+      "source_code": "def _field_should_be_indexed(self, model, field):\n        create_index = super(DatabaseSchemaEditor, self)._field_should_be_indexed(model, field)\n        storage = self.connection.introspection.get_storage_engine(\n            self.connection.cursor(), model._meta.db_table\n        )\n        # No need to create an index for ForeignKey fields except if\n        # db_constraint=False because the index from that constraint won't be\n        # created.\n        if (storage == \"InnoDB\" and\n                create_index and\n                field.get_internal_type() == 'ForeignKey' and\n                field.db_constraint):\n            return False\n        return create_index"
+    }
+  ]
+}

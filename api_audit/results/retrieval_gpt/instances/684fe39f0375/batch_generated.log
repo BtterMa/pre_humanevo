@@ -1,0 +1,36 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        64674071
+hash randomization: off
+
+sympy/parsing/tests/test_mathematica.py[3] 
+test_mathematica E
+test_parser_mathematica_tokenizer ok
+test_parser_mathematica_exp_alt ok                                        [FAIL]
+
+
+________________________________________________________________________________
+___________ sympy/parsing/tests/test_mathematica.py:test_mathematica ___________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/parsing/tests/test_mathematica.py", line 76, in test_mathematica
+    assert mathematica("Sin[#]^2 + Cos[#]^2 &[x]") == sin(x)**2 + cos(x)**2
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/parsing/mathematica.py", line 79, in mathematica
+    return parser.parse(s)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/parsing/mathematica.py", line 570, in parse
+    s4 = self._from_fullformlist_to_sympy(s3)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/parsing/mathematica.py", line 1083, in _from_fullformlist_to_sympy
+    return recurse(full_form_list)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/parsing/mathematica.py", line 1079, in recurse
+    return head(*list(recurse(arg) for arg in expr[1:]))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23/sympy/core/function.py", line 2047, in __call__
+    raise BadArgumentsError(temp % {
+sympy.core.function.BadArgumentsError: Lambda((), sin(Slot(1))**2 + cos(Slot(1))**2) takes exactly 0 arguments (1 given)
+
+=========== tests finished: 2 passed, 1 exceptions, in 0.89 seconds ============
+DO *NOT* COMMIT!

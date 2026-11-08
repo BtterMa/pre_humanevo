@@ -1,0 +1,32 @@
+--- reference
++++ generated
+@@ -1,12 +1,19 @@
+ def _print_Pow(self, expr, **kwargs):
++    from sympy import Rational, S
++
+     PREC = precedence(expr)
+-    if expr.exp == -1:
+-        return '1/%s' % (self.parenthesize(expr.base, PREC))
+-    elif expr.exp == 0.5 or expr.exp == S(1) / 2:
+-        return 'sqrt(%s)' % self._print(expr.base)
+-    elif expr.exp == -0.5 or expr.exp == -S(1) / 2:
+-        return '1/sqrt(%s)' % self._print(expr.base)
+-    else:
+-        return '{base}^{exp}'.format(
+-            base=self.parenthesize(expr.base, PREC),
+-            exp=self.parenthesize(expr.exp, PREC))
++    if expr.exp is S.Half and not rational:
++        return "sqrt(%s)" % self._print(expr.base, **kwargs)
++    if expr.exp is S.NegativeOne:
++        return '%s/%s' % ('1', self.parenthesize(expr.base, PREC, strict=False))
++    if expr.exp is Rational(1, 3) and not rational:
++        return "cbrt(%s)" % self._print(expr.base, **kwargs)
++    if expr.exp.is_Rational and expr.exp.p == 1 and expr.exp.q != 1 and not rational:
++        return "%s**(%s)" % (
++            self.parenthesize(expr.base, PREC, strict=False),
++            self._print(expr.exp, **kwargs)
++        )
++    return '%s**%s' % (
++        self.parenthesize(expr.base, PREC, strict=False),
++        self.parenthesize(expr.exp, PREC, strict=False)
++    )

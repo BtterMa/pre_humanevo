@@ -1,0 +1,90 @@
+{
+  "base_commit": "72c0253bda01ee8f04c5766e3e71351902564413",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "to_dfm_or_ddm",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/ddm.py",
+          "relative_path": "sympy/polys/matrices/ddm.py",
+          "line": 428,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_dfm_or_ddm(self):\n        \"\"\"\n        Convert to :class:`~.DFM` if possible or otherwise return self.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.matrices.ddm import DDM\n        >>> from sympy import QQ\n        >>> A = DDM([[1, 2], [3, 4]], (2, 2), QQ)\n        >>> A.to_dfm_or_ddm()\n        [[1, 2], [3, 4]]\n        >>> type(A.to_dfm_or_ddm())\n        <class 'sympy.polys.matrices._dfm.DFM'>\n\n        See Also\n        ========\n\n        to_dfm\n        to_ddm\n        sympy.polys.matrices.domainmatrix.DomainMatrix.to_dfm_or_ddm\n        \"\"\"\n        if DFM._supports_domain(self.domain):\n            return self.to_dfm()\n        return self\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/sdm.py",
+          "relative_path": "sympy/polys/matrices/sdm.py",
+          "line": 549,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_dfm_or_ddm(M):\n        \"\"\"\n        Convert to :py:class:`~.DFM` if possible, else :py:class:`~.DDM`.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> from sympy import QQ\n        >>> A = SDM({0:{1:QQ(2)}, 1:{}}, (2, 2), QQ)\n        >>> A.to_dfm_or_ddm()\n        [[0, 2], [0, 0]]\n        >>> type(A.to_dfm_or_ddm())  # depends on the ground types\n        <class 'sympy.polys.matrices._dfm.DFM'>\n\n        See Also\n        ========\n\n        to_ddm\n        to_dfm\n        sympy.polys.matrices.domainmatrix.DomainMatrix.to_dfm_or_ddm\n        \"\"\"\n        return M.to_ddm().to_dfm_or_ddm()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/_dfm.py",
+          "relative_path": "sympy/polys/matrices/_dfm.py",
+          "line": 205,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_dfm_or_ddm(self):\n        \"\"\"\n        Convert to a :class:`DFM`.\n\n        This :class:`DFM` method exists to parallel the :class:`~.DDM` and\n        :class:`~.SDM` methods. For :class:`DFM` it will always return self.\n\n        See Also\n        ========\n\n        to_ddm\n        to_sdm\n        sympy.polys.matrices.domainmatrix.DomainMatrix.to_dfm_or_ddm\n        \"\"\"\n        return self\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 697,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_dfm_or_ddm(self):\n        \"\"\"\n        Return a :class:`~.DFM` or :class:`~.DDM` representation of *self*.\n\n        Explanation\n        ===========\n\n        The :class:`~.DFM` representation can only be used if the ground types\n        are ``flint`` and the ground domain is supported by ``python-flint``.\n        This method will return a :class:`~.DFM` representation if possible,\n        but will return a :class:`~.DDM` representation otherwise.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.matrices import DomainMatrix\n        >>> from sympy import QQ\n        >>> A = DomainMatrix([[1, 0],[0, 2]], (2, 2), QQ)\n        >>> dfm = A.to_dfm_or_ddm()\n        >>> dfm\n        [[1, 0], [0, 2]]\n        >>> type(dfm)  # Depends on the ground domain and ground types\n        <class 'sympy.polys.matrices._dfm.DFM'>\n\n        See Also\n        ========\n\n        to_ddm: Always return a :class:`~.DDM` representation.\n        to_dfm: Returns a :class:`~.DFM` representation or raise an error.\n        to_dense: Convert internally to a :class:`~.DFM` or :class:`~.DDM`\n        DFM: The :class:`~.DFM` dense FLINT matrix representation.\n        DDM: The Python :class:`~.DDM` dense domain matrix representation.\n        \"\"\"\n        return self.rep.to_dfm_or_ddm()\n"
+        }
+      ]
+    },
+    {
+      "symbol": "lll_transform",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/matrices/repmatrix.py",
+          "relative_path": "sympy/matrices/repmatrix.py",
+          "line": 430,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def lll_transform(self, delta=0.75):\n        \"\"\"LLL-reduced basis and transformation matrix.\n\n        Performs the Lenstra–Lenstra–Lovász (LLL) basis reduction algorithm.\n\n        The implementation is provided by :class:`~DomainMatrix`. See\n        :meth:`~DomainMatrix.lll_transform` for more details.\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix\n        >>> M = Matrix([[1, 0, 0, 0, -20160],\n        ...             [0, 1, 0, 0, 33768],\n        ...             [0, 0, 1, 0, 39578],\n        ...             [0, 0, 0, 1, 47757]])\n        >>> B, T = M.lll_transform()\n        >>> B\n        Matrix([\n        [ 10, -3,  -2,  8,  -4],\n        [  3, -9,   8,  1, -11],\n        [ -3, 13,  -9, -3,  -9],\n        [-12, -7, -11,  9,  -1]])\n        >>> T\n        Matrix([\n        [ 10, -3,  -2,  8],\n        [  3, -9,   8,  1],\n        [ -3, 13,  -9, -3],\n        [-12, -7, -11,  9]])\n\n        The transformation matrix maps the original basis to the LLL-reduced\n        basis:\n\n        >>> T * M == B\n        True\n\n        See Also\n        ========\n\n        lll\n        sympy.polys.matrices.domainmatrix.DomainMatrix.lll_transform\n        \"\"\"\n        delta = QQ.from_sympy(_sympify(delta))\n        dM = self._rep.convert_to(ZZ)\n        basis, transform = dM.lll_transform(delta=delta)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/ddm.py",
+          "relative_path": "sympy/polys/matrices/ddm.py",
+          "line": 913,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        return ddm_lll_transform(A, delta=delta)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/sdm.py",
+          "relative_path": "sympy/polys/matrices/sdm.py",
+          "line": 1267,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        \"\"\"\n        Returns the LLL-reduced basis and transformation matrix.\n        \"\"\"\n        reduced, transform = A.to_dfm_or_ddm().lll_transform(delta=delta)\n        return reduced.to_sdm(), transform.to_sdm()\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/_dfm.py",
+          "relative_path": "sympy/polys/matrices/_dfm.py",
+          "line": 821,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(self, delta=0.75):\n        \"\"\"Compute LLL-reduced basis and transform using FLINT.\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix\n        >>> M = Matrix([[1, 2, 3], [4, 5, 6]]).to_DM().to_dfm()\n        >>> M_lll, T = M.lll_transform()\n        >>> M_lll\n        [[2, 1, 0], [-1, 1, 3]]\n        >>> T\n        [[-2, 1], [3, -1]]\n        >>> T.matmul(M) == M_lll\n        True\n\n        See Also\n        ========\n\n        sympy.polys.matrices.domainmatrix.DomainMatrix.lll\n            Higher level interface to compute LLL-reduced basis.\n        lll\n            Compute LLL-reduced basis without transform matrix.\n        \"\"\"\n        if self.domain != ZZ:\n            raise DMDomainError(\"ZZ expected, got %s\" % self.domain)\n        elif self.rows > self.cols:\n            raise DMShapeError(\"Matrix must not have more rows than columns.\")\n\n        rep, T = self._lll(transform=True, delta=delta)\n        basis = self._new_rep(rep)\n        T_dfm = self._new(T, (self.rows, self.rows), self.domain)\n        return basis, T_dfm\n\n\n# Avoid circular imports"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 3611,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def lll_transform(A, delta=QQ(3, 4)):\n        \"\"\"\n        Performs the Lenstra–Lenstra–Lovász (LLL) basis reduction algorithm\n        and returns the reduced basis and transformation matrix.\n\n        Explanation\n        ===========\n\n        Parameters, algorithm and basis are the same as for :meth:`lll` except that\n        the return value is a tuple `(B, T)` with `B` the reduced basis and\n        `T` a transformation matrix. The original basis `A` is transformed to\n        `B` with `T*A == B`. If only `B` is needed then :meth:`lll` should be\n        used as it is a little faster.\n\n        Examples\n        ========\n\n        >>> from sympy.polys.domains import ZZ, QQ\n        >>> from sympy.polys.matrices import DM\n        >>> X = DM([[1, 0, 0, 0, -20160],\n        ...         [0, 1, 0, 0, 33768],\n        ...         [0, 0, 1, 0, 39578],\n        ...         [0, 0, 0, 1, 47757]], ZZ)\n        >>> B, T = X.lll_transform(delta=QQ(5, 6))\n        >>> T * X == B\n        True\n\n        See also\n        ========\n\n        lll\n\n        \"\"\"\n        reduced, transform = A.rep.lll_transform(delta=delta)\n        return DomainMatrix.from_rep(reduced), DomainMatrix.from_rep(transform)\n\n"
+        }
+      ]
+    }
+  ]
+}

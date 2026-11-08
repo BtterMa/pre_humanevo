@@ -1,0 +1,122 @@
+{
+  "instance_id": "8cd251027157",
+  "code": "def is_isomorphism_possible(a, b):\n    \"\"\"Returns `True` if there is a chance for isomorphism.\"\"\"\n    mp_a = a.minpoly\n    mp_b = b.minpoly\n\n    # A necessary condition: same degree of minimal polynomial.\n    if mp_a.degree() != mp_b.degree():\n        return False\n\n    # A stronger quick check used before attempting explicit construction.\n    if mp_a.discriminant() != mp_b.discriminant():\n        return False\n\n    return True",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "8cd251027157_16295",
+      "score": 0.41325199604034424,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Checks if a permutation is even.\n\nExamples\n========\n\n>>> from sympy.combinatorics.permutations import Permutation\n>>> p = Permutation([0, 1, 2, 3])\n>>> p.is_even\nTrue\n>>> p = Permutation([3, 2, 1, 0])\n>>> p.is_even\nTrue\n\nSee Also\n========\n\nis_odd",
+      "signature": "Permutation.is_even(self)",
+      "package": "sympy.combinatorics.permutations",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/combinatorics/permutations.py",
+      "frequency": 2,
+      "source_code": "def is_even(self):\n        \"\"\"\n        Checks if a permutation is even.\n\n        Examples\n        ========\n\n        >>> from sympy.combinatorics.permutations import Permutation\n        >>> p = Permutation([0, 1, 2, 3])\n        >>> p.is_even\n        True\n        >>> p = Permutation([3, 2, 1, 0])\n        >>> p.is_even\n        True\n\n        See Also\n        ========\n\n        is_odd\n        \"\"\"\n        return not self.is_odd"
+    },
+    {
+      "api_id": "8cd251027157_11379",
+      "score": 0.3961586356163025,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IsomorphismFailed` is a custom exception type used to signal that an attempted isomorphism operation (in a polynomial-related context) could not be completed; it exists purely as a semantic error marker by subclassing `BasePolynomialError`, defines no methods or fields of its own, takes the standard exception initialization inputs (e.g., optional message/args), and produces no direct output or side effects beyond being raised/caught to control error handling flow.",
+      "signature": "IsomorphismFailed pass",
+      "package": "sympy.polys.polyerrors",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polyerrors.py",
+      "frequency": 2,
+      "source_code": "class IsomorphismFailed(BasePolynomialError):\n    pass"
+    },
+    {
+      "api_id": "8cd251027157_10771",
+      "score": 0.38659757375717163,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if ``f`` is zero or has only one term.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x\n\n>>> Poly(3*x**2, x).is_monomial\nTrue\n>>> Poly(3*x**2 + 1, x).is_monomial\nFalse",
+      "signature": "Poly.is_monomial(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polytools.py",
+      "frequency": 3,
+      "source_code": "def is_monomial(f):\n        \"\"\"\n        Returns ``True`` if ``f`` is zero or has only one term.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> Poly(3*x**2, x).is_monomial\n        True\n        >>> Poly(3*x**2 + 1, x).is_monomial\n        False\n\n        \"\"\"\n        return f.rep.is_monomial"
+    },
+    {
+      "api_id": "8cd251027157_10776",
+      "score": 0.3865188658237457,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if ``f`` is a cyclotomic polnomial.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x\n\n>>> f = x**16 + x**14 - x**10 + x**8 - x**6 + x**2 + 1\n\n>>> Poly(f).is_cyclotomic\nFalse\n\n>>> g = x**16 + x**14 - x**10 - x**8 - x**6 + x**2 + 1\n\n>>> Poly(g).is_cyclotomic\nTrue",
+      "signature": "Poly.is_cyclotomic(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polytools.py",
+      "frequency": 2,
+      "source_code": "def is_cyclotomic(f):\n        \"\"\"\n        Returns ``True`` if ``f`` is a cyclotomic polnomial.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> f = x**16 + x**14 - x**10 + x**8 - x**6 + x**2 + 1\n\n        >>> Poly(f).is_cyclotomic\n        False\n\n        >>> g = x**16 + x**14 - x**10 - x**8 - x**6 + x**2 + 1\n\n        >>> Poly(g).is_cyclotomic\n        True\n\n        \"\"\"\n        return f.rep.is_cyclotomic"
+    },
+    {
+      "api_id": "8cd251027157_16300",
+      "score": 0.38303396105766296,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns True if the Permutation is an identity permutation.\n\nExamples\n========\n\n>>> from sympy.combinatorics.permutations import Permutation\n>>> p = Permutation([])\n>>> p.is_Identity\nTrue\n>>> p = Permutation([[0], [1], [2]])\n>>> p.is_Identity\nTrue\n>>> p = Permutation([0, 1, 2])\n>>> p.is_Identity\nTrue\n>>> p = Permutation([0, 2, 1])\n>>> p.is_Identity\nFalse\n\nSee Also\n========\n\norder",
+      "signature": "Permutation.is_Identity(self)",
+      "package": "sympy.combinatorics.permutations",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/combinatorics/permutations.py",
+      "frequency": 2,
+      "source_code": "def is_Identity(self):\n        \"\"\"\n        Returns True if the Permutation is an identity permutation.\n\n        Examples\n        ========\n\n        >>> from sympy.combinatorics.permutations import Permutation\n        >>> p = Permutation([])\n        >>> p.is_Identity\n        True\n        >>> p = Permutation([[0], [1], [2]])\n        >>> p.is_Identity\n        True\n        >>> p = Permutation([0, 1, 2])\n        >>> p.is_Identity\n        True\n        >>> p = Permutation([0, 2, 1])\n        >>> p.is_Identity\n        False\n\n        See Also\n        ========\n\n        order\n        \"\"\"\n        af = self.array_form\n        return not af or all(i == af[i] for i in range(self.size))"
+    },
+    {
+      "api_id": "8cd251027157_16532",
+      "score": 0.3733724355697632,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Create (if possible) a group homomorphism from the group ``domain``\nto the group ``codomain`` defined by the images of the domain's\ngenerators ``gens``. ``gens`` and ``images`` can be either lists or tuples\nof equal sizes. If ``gens`` is a proper subset of the group's generators,\nthe unspecified generators will be mapped to the identity. If the\nimages are not specified, a trivial homomorphism will be created.\n\nIf the given images of the generators do not define a homomorphism,\nan exception is raised.\n\nIf ``check`` is ``False``, do not check whether the given images actually\ndefine a homomorphism.",
+      "signature": "def homomorphism(domain, codomain, gens, images = (), check = True)",
+      "package": "sympy.combinatorics.homomorphisms",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/combinatorics/homomorphisms.py",
+      "frequency": 4,
+      "source_code": "def homomorphism(domain, codomain, gens, images=(), check=True):\n    '''\n    Create (if possible) a group homomorphism from the group ``domain``\n    to the group ``codomain`` defined by the images of the domain's\n    generators ``gens``. ``gens`` and ``images`` can be either lists or tuples\n    of equal sizes. If ``gens`` is a proper subset of the group's generators,\n    the unspecified generators will be mapped to the identity. If the\n    images are not specified, a trivial homomorphism will be created.\n\n    If the given images of the generators do not define a homomorphism,\n    an exception is raised.\n\n    If ``check`` is ``False``, do not check whether the given images actually\n    define a homomorphism.\n\n    '''\n    if not isinstance(domain, (PermutationGroup, FpGroup, FreeGroup)):\n        raise TypeError(\"The domain must be a group\")\n    if not isinstance(codomain, (PermutationGroup, FpGroup, FreeGroup)):\n        raise TypeError(\"The codomain must be a group\")\n\n    generators = domain.generators\n    if not all(g in generators for g in gens):\n        raise ValueError(\"The supplied generators must be a subset of the domain's generators\")\n    if not all(g in codomain for g in images):\n        raise ValueError(\"The images must be elements of the codomain\")\n\n    if images and len(images) != len(gens):\n        raise ValueError(\"The number of images must be equal to the number of generators\")\n\n    gens = list(gens)\n    images = list(images)\n\n    images.extend([codomain.identity]*(len(generators)-len(images)))\n    gens.extend([g for g in generators if g not in gens])\n    images = dict(zip(gens,images))\n\n    if check and not _check_homomorphism(domain, codomain, images):\n        raise ValueError(\"The given images do not define a homomorphism\")\n    return GroupHomomorphism(domain, codomain, images)"
+    },
+    {
+      "api_id": "8cd251027157_10768",
+      "score": 0.3585706949234009,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if ``f`` is an element of the ground domain.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x, y\n\n>>> Poly(x, x).is_ground\nFalse\n>>> Poly(2, x).is_ground\nTrue\n>>> Poly(y, x).is_ground\nTrue",
+      "signature": "Poly.is_ground(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polytools.py",
+      "frequency": 5,
+      "source_code": "def is_ground(f):\n        \"\"\"\n        Returns ``True`` if ``f`` is an element of the ground domain.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x, y\n\n        >>> Poly(x, x).is_ground\n        False\n        >>> Poly(2, x).is_ground\n        True\n        >>> Poly(y, x).is_ground\n        True\n\n        \"\"\"\n        return f.rep.is_ground"
+    },
+    {
+      "api_id": "8cd251027157_17943",
+      "score": 0.351113498210907,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if n == a * a for some integer a, else False.\nIf n is suspected of *not* being a square then this is a\nquick method of confirming that it is not.\n\nExamples\n========\n\n>>> from sympy.ntheory.primetest import is_square\n>>> is_square(25)\nTrue\n>>> is_square(2)\nFalse\n\nReferences\n==========\n\n[1]  http://mersenneforum.org/showpost.php?p=110896\n\nSee Also\n========\nsympy.core.power.integer_nthroot",
+      "signature": "def is_square(n, prep = True)",
+      "package": "sympy.ntheory.primetest",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/ntheory/primetest.py",
+      "frequency": 3,
+      "source_code": "def is_square(n, prep=True):\n    \"\"\"Return True if n == a * a for some integer a, else False.\n    If n is suspected of *not* being a square then this is a\n    quick method of confirming that it is not.\n\n    Examples\n    ========\n\n    >>> from sympy.ntheory.primetest import is_square\n    >>> is_square(25)\n    True\n    >>> is_square(2)\n    False\n\n    References\n    ==========\n\n    [1]  http://mersenneforum.org/showpost.php?p=110896\n\n    See Also\n    ========\n    sympy.core.power.integer_nthroot\n    \"\"\"\n    if prep:\n        n = as_int(n)\n        if n < 0:\n            return False\n        if n in (0, 1):\n            return True\n    m = n & 127\n    if not ((m*0x8bc40d7d) & (m*0xa1e2f5d1) & 0x14020a):\n        m = n % 63\n        if not ((m*0x3d491df7) & (m*0xc824a9f9) & 0x10f14008):\n            from sympy.core.power import integer_nthroot\n            return integer_nthroot(n, 2)[1]\n    return False"
+    },
+    {
+      "api_id": "8cd251027157_7577",
+      "score": 0.33970776200294495,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True (all True), False (any False) or None.\n\nExamples\n========\n\n>>> from sympy.core.logic import fuzzy_and\n>>> from sympy import Dummy\n\nIf you had a list of objects to test the commutivity of\nand you want the fuzzy_and logic applied, passing an\niterator will allow the commutativity to only be computed\nas many times as necessary. With this list, False can be\nreturned after analyzing the first symbol:\n\n>>> syms = [Dummy(commutative=False), Dummy()]\n>>> fuzzy_and(s.is_commutative for s in syms)\nFalse\n\nThat False would require less work than if a list of pre-computed\nitems was sent:\n\n>>> fuzzy_and([s.is_commutative for s in syms])\nFalse",
+      "signature": "def fuzzy_and(args)",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/core/logic.py",
+      "frequency": 9,
+      "source_code": "def fuzzy_and(args):\n    \"\"\"Return True (all True), False (any False) or None.\n\n    Examples\n    ========\n\n    >>> from sympy.core.logic import fuzzy_and\n    >>> from sympy import Dummy\n\n    If you had a list of objects to test the commutivity of\n    and you want the fuzzy_and logic applied, passing an\n    iterator will allow the commutativity to only be computed\n    as many times as necessary. With this list, False can be\n    returned after analyzing the first symbol:\n\n    >>> syms = [Dummy(commutative=False), Dummy()]\n    >>> fuzzy_and(s.is_commutative for s in syms)\n    False\n\n    That False would require less work than if a list of pre-computed\n    items was sent:\n\n    >>> fuzzy_and([s.is_commutative for s in syms])\n    False\n    \"\"\"\n\n    rv = True\n    for ai in args:\n        ai = fuzzy_bool(ai)\n        if ai is False:\n            return False\n        if rv:  # this will stop updating if a None is ever trapped\n            rv = ai\n    return rv"
+    },
+    {
+      "api_id": "8cd251027157_10774",
+      "score": 0.33887195587158203,
+      "matched_api_need": "def is_isomorphism_possible(a, b)\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns `True` if there is a chance for isomorphism.\\n\\n\\nParameters:\\n    a : object\\n        An object with a `minpoly` attribute.\\n    b : object\\n        An object with a `minpoly` attribute.\\n\\n\\n Raises:\\n\\n\\n Returns:\\n    bool\\n        Returns `True` if there is a chance for isomorphism; otherwise, `False`.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if ``f`` is a univariate polynomial.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x, y\n\n>>> Poly(x**2 + x + 1, x).is_univariate\nTrue\n>>> Poly(x*y**2 + x*y + 1, x, y).is_univariate\nFalse\n>>> Poly(x*y**2 + x*y + 1, x).is_univariate\nTrue\n>>> Poly(x**2 + x + 1, x, y).is_univariate\nFalse",
+      "signature": "Poly.is_univariate(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.10/sympy/polys/polytools.py",
+      "frequency": 8,
+      "source_code": "def is_univariate(f):\n        \"\"\"\n        Returns ``True`` if ``f`` is a univariate polynomial.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x, y\n\n        >>> Poly(x**2 + x + 1, x).is_univariate\n        True\n        >>> Poly(x*y**2 + x*y + 1, x, y).is_univariate\n        False\n        >>> Poly(x*y**2 + x*y + 1, x).is_univariate\n        True\n        >>> Poly(x**2 + x + 1, x, y).is_univariate\n        False\n\n        \"\"\"\n        return len(f.gens) == 1"
+    }
+  ]
+}

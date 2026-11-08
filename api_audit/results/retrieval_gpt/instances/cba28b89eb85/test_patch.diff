@@ -1,0 +1,93 @@
+diff --git a/sympy/codegen/tests/test_numpy_nodes.py b/sympy/codegen/tests/test_numpy_nodes.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/codegen/tests/test_numpy_nodes.py
+@@ -0,0 +1,23 @@
++from itertools import product
++from sympy import symbols, exp, log
++from sympy.codegen.numpy_nodes import logaddexp
++
++x, y, z = symbols('x y z')
++
++def test_logaddexp():
++    lae_xy = logaddexp(x, y)
++    ref_xy = log(exp(x) + exp(y))
++    for wrt, deriv_order in product([x, y, z], range(0, 3)):
++        assert (
++            lae_xy.diff(wrt, deriv_order) -
++            ref_xy.diff(wrt, deriv_order)
++        ).rewrite(log).simplify() == 0
++
++    one_third_e = 1*exp(1)/3
++    two_thirds_e = 2*exp(1)/3
++    logThirdE = log(one_third_e)
++    logTwoThirdsE = log(two_thirds_e)
++    lae_sum_to_e = logaddexp(logThirdE, logTwoThirdsE)
++    assert lae_sum_to_e.rewrite(log) == 1
++    assert lae_sum_to_e.simplify() == 1
++    assert logaddexp(2, 3).simplify() == logaddexp(2, 3)  # cannot simplify with 2, 3
+diff --git a/sympy/codegen/tests/test_rewriting.py b/sympy/codegen/tests/test_rewriting.py
+--- a/sympy/codegen/tests/test_rewriting.py
++++ b/sympy/codegen/tests/test_rewriting.py
+@@ -3,9 +3,10 @@
+ from sympy.printing.ccode import ccode
+ from sympy.codegen.matrix_nodes import MatrixSolve
+ from sympy.codegen.cfunctions import log2, exp2, expm1, log1p
++from sympy.codegen.numpy_nodes import logaddexp
+ from sympy.codegen.rewriting import (
+     optimize, log2_opt, exp2_opt, expm1_opt, log1p_opt, optims_c99,
+-    create_expand_pow_optimization, matinv_opt
++    create_expand_pow_optimization, matinv_opt, logaddexp_opt
+ )
+ from sympy.testing.pytest import XFAIL
+ 
+@@ -182,3 +183,12 @@ def test_matsolve():
+     with assuming(Q.fullrank(A)):
+         assert optimize(A**(-1) * x, [matinv_opt]) == MatrixSolve(A, x)
+         assert optimize(A**(-1) * x + x, [matinv_opt]) == MatrixSolve(A, x) + x
++
++
++def test_logaddexp_opt():
++    x, y = map(Symbol, 'x y'.split())
++    expr1 = log(exp(x) + exp(y))
++    opt1 = optimize(expr1, [logaddexp_opt])
++    assert logaddexp(x, y) - opt1 == 0
++    assert logaddexp(y, x) - opt1 == 0
++    assert opt1.rewrite(log) == expr1
+diff --git a/sympy/core/tests/test_args.py b/sympy/core/tests/test_args.py
+--- a/sympy/core/tests/test_args.py
++++ b/sympy/core/tests/test_args.py
+@@ -452,6 +452,11 @@ def test_sympy__codegen__fnodes__product_():
+     assert _test_args(product_('arr'))
+ 
+ 
++def test_sympy__codegen__numpy_nodes__logaddexp():
++    from sympy.codegen.numpy_nodes import logaddexp
++    assert _test_args(logaddexp(x, y))
++
++
+ @XFAIL
+ def test_sympy__combinatorics__graycode__GrayCode():
+     from sympy.combinatorics.graycode import GrayCode
+diff --git a/sympy/printing/tests/test_numpy.py b/sympy/printing/tests/test_numpy.py
+--- a/sympy/printing/tests/test_numpy.py
++++ b/sympy/printing/tests/test_numpy.py
+@@ -6,6 +6,7 @@
+ from sympy.abc import x, i, j, a, b, c, d
+ from sympy.core import Pow
+ from sympy.codegen.matrix_nodes import MatrixSolve
++from sympy.codegen.numpy_nodes import logaddexp
+ from sympy.codegen.cfunctions import log1p, expm1, hypot, log10, exp2, log2, Sqrt
+ from sympy.codegen.array_utils import (CodegenArrayTensorProduct, CodegenArrayDiagonal,
+                                        CodegenArrayPermuteDims, CodegenArrayElementwiseAdd, parse_matrix_expression)
+@@ -30,6 +31,10 @@ def test_numpy_piecewise_regression():
+         'numpy.select([numpy.less(x, 0),True], [1,0], default=numpy.nan)'
+     assert printer.module_imports == {'numpy': {'select', 'less', 'nan'}}
+ 
++def test_numpy_logaddexp():
++    lae = logaddexp(a, b)
++    assert NumPyPrinter().doprint(lae) == 'numpy.logaddexp(a, b)'
++
+ 
+ def test_sum():
+     if not np:

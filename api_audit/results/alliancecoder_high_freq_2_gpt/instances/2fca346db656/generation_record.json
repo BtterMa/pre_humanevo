@@ -1,0 +1,122 @@
+{
+  "instance_id": "2fca346db656",
+  "code": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field):\n    lhs_expr = self.quote_name(lhs_table) + \".\" + self.quote_name(lhs_field)\n    rhs_expr = self.quote_name(rhs_table) + \".\" + self.quote_name(rhs_field)\n\n    lhs_type = self._get_column_type(lhs_table, lhs_field)\n    rhs_type = self._get_column_type(rhs_table, rhs_field)\n\n    if lhs_type and rhs_type and lhs_type != rhs_type:\n        # Prefer casting RHS to LHS type to preserve left-side index usage.\n        rhs_expr = f\"CAST({rhs_expr} AS {lhs_type})\"\n\n    return lhs_expr, rhs_expr",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "2fca346db656_4755",
+      "score": 0.41841796040534973,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the source expressions used by the lookup for query reconstruction or cloning. If the right-hand side is a direct value, it returns a one-element list containing only `lhs`; otherwise it returns a two-element list containing `lhs` and `rhs`. The method takes no arguments beyond `self`, produces a list of expression objects, and has no side effects.",
+      "signature": "Lookup.get_source_expressions(self)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/lookups.py",
+      "frequency": 3,
+      "source_code": "def get_source_expressions(self):\n        if self.rhs_is_direct_value():\n            return [self.lhs]\n        return [self.lhs, self.rhs]"
+    },
+    {
+      "api_id": "2fca346db656_4825",
+      "score": 0.39978039264678955,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Range.get_rhs_op(self, connection, rhs)` formats the SQL right-hand-side operator fragment for range comparisons by returning a string of the form `BETWEEN <rhs[0]> AND <rhs[1]>`; it ignores `self` and `connection` in this implementation, expects `rhs` to be an indexable two-item sequence (lower and upper bounds), and has no side effects beyond constructing and returning this SQL snippet.",
+      "signature": "Range.get_rhs_op(self, connection, rhs)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/lookups.py",
+      "frequency": 2,
+      "source_code": "def get_rhs_op(self, connection, rhs):\n        return \"BETWEEN %s AND %s\" % (rhs[0], rhs[1])"
+    },
+    {
+      "api_id": "2fca346db656_7259",
+      "score": 0.3578181862831116,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the SQL suffix used to support `ON CONFLICT` behavior for insert operations, but this base implementation always returns an empty string. It accepts the inserted `fields`, the conflict handling mode `on_conflict`, the columns to update in `update_fields`, and the conflict target columns in `unique_fields`, but ignores all of them and produces no SQL or side effects.",
+      "signature": "BaseDatabaseOperations.on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/backends/base/operations.py",
+      "frequency": 3,
+      "source_code": "def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):\n        return \"\""
+    },
+    {
+      "api_id": "2fca346db656_5346",
+      "score": 0.3218232989311218,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_compiler(using=None, connection=None, elide_empty=True)` constructs and returns a database-specific compiler instance for the query, used to translate it into executable SQL. It requires either a database alias (`using`) or an explicit `connection`; if both are missing it raises `ValueError`. When `using` is provided, it resolves the connection from `connections[using]` and then instantiates the compiler class selected by `connection.ops.compiler(self.compiler)`, passing the query object, resolved connection, alias, and `elide_empty` flag. It has no other side effects beyond connection lookup and object creation.",
+      "signature": "Query.get_compiler(self, using = None, connection = None, elide_empty = True)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/sql/query.py",
+      "frequency": 5,
+      "source_code": "def get_compiler(self, using=None, connection=None, elide_empty=True):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(\n            self, connection, using, elide_empty\n        )"
+    },
+    {
+      "api_id": "2fca346db656_7258",
+      "score": 0.3208696246147156,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseDatabaseOperations.insert_statement(on_conflict=None)` generates the leading SQL keyword fragment for insert queries, always returning the constant string `\"INSERT INTO\"` and not using the optional `on_conflict` argument in this base implementation. It has no side effects, performs no validation, and does not construct a full statement by itself, implying callers or subclasses must append table/values clauses and handle conflict behavior separately.",
+      "signature": "BaseDatabaseOperations.insert_statement(self, on_conflict = None)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def insert_statement(self, on_conflict=None):\n        return \"INSERT INTO\""
+    },
+    {
+      "api_id": "2fca346db656_3901",
+      "score": 0.3169170320034027,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get a QuerySet of the related model to objs via related fields.",
+      "signature": "Collector.related_objects(self, related_model, related_fields, objs)",
+      "package": "django.db.models.deletion",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/deletion.py",
+      "frequency": 2,
+      "source_code": "def related_objects(self, related_model, related_fields, objs):\n        \"\"\"\n        Get a QuerySet of the related model to objs via related fields.\n        \"\"\"\n        predicate = query_utils.Q.create(\n            [(f\"{related_field.name}__in\", objs) for related_field in related_fields],\n            connector=query_utils.Q.OR,\n        )\n        return related_model._base_manager.using(self.using).filter(predicate)"
+    },
+    {
+      "api_id": "2fca346db656_5340",
+      "score": 0.3168739974498749,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.__init__(model, alias_cols=True)` initializes a new query state container for a given `model`, setting up all core structures needed to build SQL, especially join and alias tracking: it stores the model, configures whether column references should be auto-qualified with aliases (`alias_cols`), creates empty maps for join aliases (`alias_map`), alias reference counts, external/outer-query aliases (`external_aliases`), table-to-alias mappings (`table_map`), and used aliases; it also initializes an empty `WhereNode` for conditions, plus empty dictionaries for annotations (alias → expression), extra SQL fragments (column alias → `(sql, params)`), and filtered relation metadata. It returns no value and has no external side effects beyond initializing instance attributes, with key constraint that alias bookkeeping is central for correct join construction and quoting.",
+      "signature": "Query.__init__(self, model, alias_cols = True)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/sql/query.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, model, alias_cols=True):\n        self.model = model\n        self.alias_refcount = {}\n        # alias_map is the most important data structure regarding joins.\n        # It's used for recording which joins exist in the query and what\n        # types they are. The key is the alias of the joined table (possibly\n        # the table name) and the value is a Join-like object (see\n        # sql.datastructures.Join for more information).\n        self.alias_map = {}\n        # Whether to provide alias to columns during reference resolving.\n        self.alias_cols = alias_cols\n        # Sometimes the query contains references to aliases in outer queries (as\n        # a result of split_exclude). Correct alias quoting needs to know these\n        # aliases too.\n        # Map external tables to whether they are aliased.\n        self.external_aliases = {}\n        self.table_map = {}  # Maps table names to list of aliases.\n        self.used_aliases = set()\n\n        self.where = WhereNode()\n        # Maps alias -> Annotation Expression.\n        self.annotations = {}\n        # These are for extensions. The contents are more or less appended\n        # verbatim to the appropriate clause.\n        self.extra = {}  # Maps col_alias -> (col_sql, params).\n\n        self._filtered_relations = {}"
+    },
+    {
+      "api_id": "2fca346db656_4751",
+      "score": 0.31066668033599854,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.__init__(lhs, rhs)` initializes a lookup expression by storing the left-hand side and right-hand side operands, then normalizing them via `get_prep_lookup()` (for `rhs`) and `get_prep_lhs()` (for `lhs`). It inspects the prepared `lhs` for `get_bilateral_transforms()` support and records any returned transforms; if bilateral transforms exist, it immediately guards against unsupported usage by raising `NotImplementedError` when the original `rhs` is a nested Django `Query` object (bilateral transforms on nested querysets are not implemented). The main side effects are mutating instance fields (`lhs`, `rhs`, `bilateral_transforms`) and potentially throwing that error under the noted constraint.",
+      "signature": "Lookup.__init__(self, lhs, rhs)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/lookups.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, lhs, rhs):\n        self.lhs, self.rhs = lhs, rhs\n        self.rhs = self.get_prep_lookup()\n        self.lhs = self.get_prep_lhs()\n        if hasattr(self.lhs, \"get_bilateral_transforms\"):\n            bilateral_transforms = self.lhs.get_bilateral_transforms()\n        else:\n            bilateral_transforms = []\n        if bilateral_transforms:\n            # Warn the user as soon as possible if they are trying to apply\n            # a bilateral transformation on a nested QuerySet: that won't work.\n            from django.db.models.sql.query import Query  # avoid circular import\n\n            if isinstance(rhs, Query):\n                raise NotImplementedError(\n                    \"Bilateral transformations on nested querysets are not implemented.\"\n                )\n        self.bilateral_transforms = bilateral_transforms"
+    },
+    {
+      "api_id": "2fca346db656_5044",
+      "score": 0.31049925088882446,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_sql` generates SQL for a cast expression by first determining the database-specific target type from `self.output_field.cast_db_type(connection)` and injecting it into `extra_context` under `db_type`, then delegating to the parent implementation (`super().as_sql(...)`) to produce the final SQL (and params) in the compiler’s expected format. Its key inputs are the query `compiler`, DB `connection`, and optional template context overrides; the main side effect is mutating `extra_context` to include/overwrite `db_type`, and it relies on `output_field` providing a valid cast type for the active backend.",
+      "signature": "Cast.as_sql(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/functions/comparison.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection, **extra_context):\n        extra_context[\"db_type\"] = self.output_field.cast_db_type(connection)\n        return super().as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "2fca346db656_4580",
+      "score": 0.30328017473220825,
+      "matched_api_need": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)\n\\\"\\\"\\\"Prepares a join on clause by ensuring the types of the fields match.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Prepare the join on clause for a SQL query. This method prepares the join on clause for a SQL query by ensuring that the types of the fields being joined match, and if not, casting one of them to match the other.\\n\\n\\nParameters:\\nlhs_table : str\\n    The name of the left-hand side table.\\nlhs_field : str\\n    The name of the field in the left-hand side table.\\nrhs_table : str\\n    The name of the right-hand side table.\\nrhs_field : str\\n    The name of the field in the right-hand side table.\\n\\n\\n Raises:\\nNone\\n\\n\\n Returns:\\ntuple\\n    A tuple containing the prepared expressions for the left-hand side and right-hand side of the join on clause.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Resolves a `RawSQL` expression against a query, mainly to detect and register references to parent model fields mentioned directly in the raw SQL text. If `query.model` is set, it scans each parent model’s local fields and, when a field’s column name appears case-insensitively in `self.sql`, calls `query.resolve_ref(...)` for that field before delegating to the base `resolve_expression`. Inputs include the owning `query` plus standard resolution flags (`allow_joins`, `reuse`, `summarize`, `for_save`); it returns the resolved expression from the superclass and may cause query-side reference resolution as a side effect.",
+      "signature": "RawSQL.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def resolve_expression(\n        self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False\n    ):\n        # Resolve parents fields used in raw SQL.\n        if query.model:\n            for parent in query.model._meta.get_parent_list():\n                for parent_field in parent._meta.local_fields:\n                    _, column_name = parent_field.get_attname_column()\n                    if column_name.lower() in self.sql.lower():\n                        query.resolve_ref(\n                            parent_field.name, allow_joins, reuse, summarize\n                        )\n                        break\n        return super().resolve_expression(\n            query, allow_joins, reuse, summarize, for_save\n        )"
+    }
+  ]
+}

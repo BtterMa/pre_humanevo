@@ -1,0 +1,122 @@
+{
+  "instance_id": "d6d824abba4a",
+  "code": "def timezone_constructor(tzname):\n    if settings.USE_DEPRECATED_PYTZ:\n        import pytz\n        try:\n            return pytz.timezone(tzname)\n        except pytz.UnknownTimeZoneError:\n            raise UnknownTimezoneException(tzname)\n    else:\n        try:\n            return zoneinfo.ZoneInfo(tzname)\n        except zoneinfo.ZoneInfoNotFoundError:\n            raise UnknownTimezoneException(tzname)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d6d824abba4a_1237",
+      "score": 0.49760788679122925,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.datetime.\n\nThis function supports time zone offsets. When the input contains one,\nthe output uses a timezone with a fixed offset from UTC.\n\nRaise ValueError if the input is well formatted but not a valid datetime.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_datetime(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_datetime(value):\n    \"\"\"Parse a string and return a datetime.datetime.\n\n    This function supports time zone offsets. When the input contains one,\n    the output uses a timezone with a fixed offset from UTC.\n\n    Raise ValueError if the input is well formatted but not a valid datetime.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.datetime.fromisoformat(value)\n    except ValueError:\n        if match := datetime_re.match(value):\n            kw = match.groupdict()\n            kw['microsecond'] = kw['microsecond'] and kw['microsecond'].ljust(6, '0')\n            tzinfo = kw.pop('tzinfo')\n            if tzinfo == 'Z':\n                tzinfo = utc\n            elif tzinfo is not None:\n                offset_mins = int(tzinfo[-2:]) if len(tzinfo) > 3 else 0\n                offset = 60 * int(tzinfo[1:3]) + offset_mins\n                if tzinfo[0] == '-':\n                    offset = -offset\n                tzinfo = get_fixed_timezone(offset)\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.datetime(**kw, tzinfo=tzinfo)"
+    },
+    {
+      "api_id": "d6d824abba4a_1236",
+      "score": 0.46662139892578125,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.time.\n\nThis function doesn't support time zone offsets.\n\nRaise ValueError if the input is well formatted but not a valid time.\nReturn None if the input isn't well formatted, in particular if it\ncontains an offset.",
+      "signature": "def parse_time(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_time(value):\n    \"\"\"Parse a string and return a datetime.time.\n\n    This function doesn't support time zone offsets.\n\n    Raise ValueError if the input is well formatted but not a valid time.\n    Return None if the input isn't well formatted, in particular if it\n    contains an offset.\n    \"\"\"\n    try:\n        # The fromisoformat() method takes time zone info into account and\n        # returns a time with a tzinfo component, if possible. However, there\n        # are no circumstances where aware datetime.time objects make sense, so\n        # remove the time zone offset.\n        return datetime.time.fromisoformat(value).replace(tzinfo=None)\n    except ValueError:\n        if match := time_re.match(value):\n            kw = match.groupdict()\n            kw['microsecond'] = kw['microsecond'] and kw['microsecond'].ljust(6, '0')\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.time(**kw)"
+    },
+    {
+      "api_id": "d6d824abba4a_7723",
+      "score": 0.36141955852508545,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.from_datetime(cls, dt)` is a class factory that converts a standard datetime-like object into an `Oracle_datetime` instance by directly copying its calendar and time fields. It expects `dt` to expose `year`, `month`, `day`, `hour`, `minute`, `second`, and `microsecond` attributes, and returns a newly constructed `Oracle_datetime` with those exact values. It performs no validation, timezone handling, normalization, or other side effects beyond instantiating and returning the object.",
+      "signature": "Oracle_datetime.from_datetime(cls, dt)",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/oracle/utils.py",
+      "frequency": 3,
+      "source_code": "def from_datetime(cls, dt):\n        return Oracle_datetime(\n            dt.year, dt.month, dt.day,\n            dt.hour, dt.minute, dt.second, dt.microsecond,\n        )"
+    },
+    {
+      "api_id": "d6d824abba4a_551",
+      "score": 0.305046409368515,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a template rendering `Context` by configuring rendering behavior flags (`autoescape`, `use_l10n`, and `use_tz`), setting default metadata (`template_name` to `\"unknown\"` and `template` to `None` until bound to the original template), and creating a fresh `RenderContext` for per-render state; it then delegates to the parent context/dict initializer with `dict_` (optional initial key-value data). The constructor’s side effects are instance attribute initialization and parent-state setup, with defaults of `autoescape=True` and localization/timezone options left unspecified (`None`) unless provided.",
+      "signature": "Context.__init__(self, dict_ = None, autoescape = True, use_l10n = None, use_tz = None)",
+      "package": "django.template.context",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/template/context.py",
+      "frequency": 8,
+      "source_code": "def __init__(self, dict_=None, autoescape=True, use_l10n=None, use_tz=None):\n        self.autoescape = autoescape\n        self.use_l10n = use_l10n\n        self.use_tz = use_tz\n        self.template_name = \"unknown\"\n        self.render_context = RenderContext()\n        # Set to the original template -- as opposed to extended or included\n        # templates -- during rendering, see bind_template.\n        self.template = None\n        super().__init__(dict_)"
+    },
+    {
+      "api_id": "d6d824abba4a_5815",
+      "score": 0.2957022488117218,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a date field with optional human-readable `verbose_name` and internal `name`, plus timestamping flags `auto_now` and `auto_now_add`. If either auto flag is enabled, it forces `editable=False` and `blank=True` in the field options before delegating to the parent initializer. The method stores the `auto_now`/`auto_now_add` settings on the instance and otherwise has no direct return value beyond object construction.",
+      "signature": "DateField.__init__(self, verbose_name = None, name = None, auto_now = False, auto_now_add = False, **kwargs)",
+      "package": "django.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/fields/__init__.py",
+      "frequency": 6,
+      "source_code": "def __init__(self, verbose_name=None, name=None, auto_now=False,\n                 auto_now_add=False, **kwargs):\n        self.auto_now, self.auto_now_add = auto_now, auto_now_add\n        if auto_now or auto_now_add:\n            kwargs['editable'] = False\n            kwargs['blank'] = True\n        super().__init__(verbose_name, name, **kwargs)"
+    },
+    {
+      "api_id": "d6d824abba4a_1235",
+      "score": 0.29427894949913025,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.date.\n\nRaise ValueError if the input is well formatted but not a valid date.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_date(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 3,
+      "source_code": "def parse_date(value):\n    \"\"\"Parse a string and return a datetime.date.\n\n    Raise ValueError if the input is well formatted but not a valid date.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.date.fromisoformat(value)\n    except ValueError:\n        if match := date_re.match(value):\n            kw = {k: int(v) for k, v in match.groupdict().items()}\n            return datetime.date(**kw)"
+    },
+    {
+      "api_id": "d6d824abba4a_6651",
+      "score": 0.29234471917152405,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Shorten an SQL identifier to a repeatable mangled version with the given\nlength.\n\nIf a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\ntruncate the table portion only.",
+      "signature": "def truncate_name(identifier, length = None, hash_len = 4)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/utils.py",
+      "frequency": 3,
+      "source_code": "def truncate_name(identifier, length=None, hash_len=4):\n    \"\"\"\n    Shorten an SQL identifier to a repeatable mangled version with the given\n    length.\n\n    If a quote stripped name contains a namespace, e.g. USERNAME\".\"TABLE,\n    truncate the table portion only.\n    \"\"\"\n    namespace, name = split_identifier(identifier)\n\n    if length is None or len(name) <= length:\n        return identifier\n\n    digest = names_digest(name, length=hash_len)\n    return '%s%s%s' % ('%s\".\"' % namespace if namespace else '', name[:length - hash_len], digest)"
+    },
+    {
+      "api_id": "d6d824abba4a_3283",
+      "score": 0.2888419032096863,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DateTimeField.prepare_value(self, value)` normalizes a field value before further form handling by converting timezone-aware `datetime.datetime` inputs into the current active timezone via `to_current_timezone`; for any non-`datetime` input, it returns the value unchanged. Its purpose is display/preparation consistency for datetime form values, with no visible side effects beyond producing the possibly converted value, and it only applies timezone conversion when the input is specifically a `datetime.datetime` instance.",
+      "signature": "DateTimeField.prepare_value(self, value)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/fields.py",
+      "frequency": 6,
+      "source_code": "def prepare_value(self, value):\n        if isinstance(value, datetime.datetime):\n            value = to_current_timezone(value)\n        return value"
+    },
+    {
+      "api_id": "d6d824abba4a_1003",
+      "score": 0.2835352420806885,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This `func(instance)` method is a placeholder/error path for a `cached_property` descriptor and exists to prevent use before proper descriptor initialization: if called, it immediately raises a `TypeError` stating that the `cached_property` cannot be used until `__set_name__()` has been called. Its only input is the target `instance`, it returns no value, and its only side effect is raising this exception, enforcing the constraint that descriptor name binding must occur before access.",
+      "signature": "cached_property.func(instance)",
+      "package": "django.utils.functional",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/functional.py",
+      "frequency": 2,
+      "source_code": "def func(instance):\n        raise TypeError(\n            'Cannot use cached_property instance without calling '\n            '__set_name__() on it.'\n        )"
+    },
+    {
+      "api_id": "d6d824abba4a_3696",
+      "score": 0.28121817111968994,
+      "matched_api_need": "def timezone_constructor(tzname)\n\\\"\\\"\\\"Constructs a timezone object using either the deprecated pytz module or the zoneinfo module depending on the configuration.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Construct a timezone object based on the given timezone name.\\n\\n\\nParameters:\\n    tzname : str\\n        The name of the timezone.\\n\\n\\nRaises:\\n    UnknownTimezoneException\\n        If the given timezone name is unknown or not supported.\\n\\n\\nReturns:\\n    timezone\\n        A timezone object corresponding to the given timezone name.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get a database connection by name, or the default database connection\nif no name is provided. This is a private API.",
+      "signature": "def get_connection(using = None)",
+      "package": "django.db.transaction",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/transaction.py",
+      "frequency": 2,
+      "source_code": "def get_connection(using=None):\n    \"\"\"\n    Get a database connection by name, or the default database connection\n    if no name is provided. This is a private API.\n    \"\"\"\n    if using is None:\n        using = DEFAULT_DB_ALIAS\n    return connections[using]"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "base_commit": "28e769dfe6a65bf604f5adc6a650ab47ba6b3bef",
+  "commit_sha": "d9881a025c15d87b2a7883ee50771117450ea90d",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Replace",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/functions/text.py",
+          "relative_path": "django/db/models/functions/text.py",
+          "line": 220,
+          "qualified_name": "Replace",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Replace(Func):\n    function = 'REPLACE'\n\n    def __init__(self, expression, text, replacement=Value(''), **extra):\n        super().__init__(expression, text, replacement, **extra)\n\n\nclass Reverse(Transform):\n    function = 'REVERSE'\n    lookup_name = 'reverse'\n\n    def as_oracle(self, compiler, connection, **extra_context):\n        # REVERSE in Oracle is undocumented and doesn't support multi-byte\n        # strings. Use a special subquery instead.\n        return super().as_sql(\n            compiler, connection,\n            template=(\n                '(SELECT LISTAGG(s) WITHIN GROUP (ORDER BY n DESC) FROM '\n                '(SELECT LEVEL n, SUBSTR(%(expressions)s, LEVEL, 1) s '\n                'FROM DUAL CONNECT BY LEVEL <= LENGTH(%(expressions)s)) '\n                'GROUP BY %(expressions)s)'\n            ),\n            **extra_context\n        )\n\n\nclass Right(Left):\n    function = 'RIGHT'\n\n    def get_substr(self):\n        return Substr(self.source_expressions[0], self.source_expressions[1] * Value(-1))\n\n\nclass RPad(LPad):\n    function = 'RPAD'\n\n\nclass RTrim(Transform):\n    function = 'RTRIM'\n    lookup_name = 'rtrim'\n\n\nclass SHA1(OracleHashMixin, PostgreSQLSHAMixin, Transform):\n    function = 'SHA1'\n    lookup_name = 'sha1'",
+          "constructors": [
+            {
+              "line": 223,
+              "signature": "def __init__(self, expression, text, replacement=Value(''), **extra)",
+              "excerpt": "    def __init__(self, expression, text, replacement=Value(''), **extra):\n        super().__init__(expression, text, replacement, **extra)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Value",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb624dbe56eb/batch_source/django-28e769dfe6a65bf604f5adc6a650ab47ba6b3bef/django/db/models/expressions.py",
+          "relative_path": "django/db/models/expressions.py",
+          "line": 647,
+          "qualified_name": "Value",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Value(Expression):\n    \"\"\"Represent a wrapped value as a node within an expression.\"\"\"\n    def __init__(self, value, output_field=None):\n        \"\"\"\n        Arguments:\n         * value: the value this expression represents. The value will be\n           added into the sql parameter list and properly quoted.\n\n         * output_field: an instance of the model field type that this\n           expression will return, such as IntegerField() or CharField().\n        \"\"\"\n        super().__init__(output_field=output_field)\n        self.value = value\n\n    def __repr__(self):\n        return \"{}({})\".format(self.__class__.__name__, self.value)\n\n    def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]\n\n    def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        c = super().resolve_expression(query, allow_joins, reuse, summarize, for_save)\n        c.for_save = for_save\n        return c\n\n    def get_group_by_cols(self, alias=None):\n        return []\n\n\nclass DurationValue(Value):",
+          "constructors": [
+            {
+              "line": 649,
+              "signature": "def __init__(self, value, output_field=None)",
+              "excerpt": "    def __init__(self, value, output_field=None):\n        \"\"\"\n        Arguments:\n         * value: the value this expression represents. The value will be\n           added into the sql parameter list and properly quoted.\n\n         * output_field: an instance of the model field type that this\n           expression will return, such as IntegerField() or CharField().\n        \"\"\"\n        super().__init__(output_field=output_field)\n        self.value = value"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

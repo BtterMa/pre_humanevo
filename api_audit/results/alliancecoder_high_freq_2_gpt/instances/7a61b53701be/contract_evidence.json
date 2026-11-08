@@ -1,0 +1,55 @@
+{
+  "base_commit": "9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+  "commit_sha": "85ac838d9e6975130b5c55299e9d7d1222a8e289",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "remove_index",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 342,
+          "qualified_name": "BaseDatabaseSchemaEditor.remove_index",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def remove_index(self, model, index):\n        \"\"\"Remove an index from a model.\"\"\"\n        self.execute(index.remove_sql(model, self))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/postgresql/schema.py",
+          "relative_path": "django/db/backends/postgresql/schema.py",
+          "line": 168,
+          "qualified_name": "DatabaseSchemaEditor.remove_index",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def remove_index(self, model, index, concurrently=False):\n        self.execute(index.remove_sql(model, self, concurrently=concurrently))\n"
+        }
+      ]
+    },
+    {
+      "symbol": "add_index",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 338,
+          "qualified_name": "BaseDatabaseSchemaEditor.add_index",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def add_index(self, model, index):\n        \"\"\"Add an index on a model.\"\"\"\n        self.execute(index.create_sql(model, self), params=None)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/postgresql/schema.py",
+          "relative_path": "django/db/backends/postgresql/schema.py",
+          "line": 165,
+          "qualified_name": "DatabaseSchemaEditor.add_index",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def add_index(self, model, index, concurrently=False):\n        self.execute(index.create_sql(model, self, concurrently=concurrently), params=None)\n"
+        }
+      ]
+    }
+  ]
+}

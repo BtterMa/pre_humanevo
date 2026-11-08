@@ -1,0 +1,22 @@
+{
+  "base_commit": "6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf",
+  "commit_sha": "ab8f5ce7f46593b0d7217ea75c1c919fa51b1ea7",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_stringify_exception",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_source/pytest-6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf/src/_pytest/_code/code.py",
+          "relative_path": "src/_pytest/_code/code.py",
+          "line": 700,
+          "qualified_name": "ExceptionInfo._stringify_exception",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _stringify_exception(self, exc: BaseException) -> str:\n        return \"\\n\".join(\n            [\n                str(exc),\n                *getattr(exc, \"__notes__\", []),\n            ]\n        )\n"
+        }
+      ]
+    }
+  ]
+}

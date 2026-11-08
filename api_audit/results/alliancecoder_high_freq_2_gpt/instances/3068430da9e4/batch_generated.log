@@ -1,0 +1,66 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/runs/1792820276565767755_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        52815506
+hash randomization: off
+
+sympy/polys/numberfields/tests/test_isomorphism.py[2] 
+test_field_isomorphism_pslq ok
+test_field_isomorphism E                                                  [FAIL]
+
+sympy/polys/numberfields/tests/test_minpoly.py[4] 
+test_minimal_polynomial ok
+test_minimal_polynomial_issue_19732 ok
+test_minimal_polynomial_hi_prec ok
+test_minimal_polynomial_sq ok                                               [OK]
+
+sympy/polys/numberfields/tests/test_numbers.py[5] 
+test_to_number_field E
+test_AlgebraicNumber ok
+test_to_algebraic_integer ok
+test_IntervalPrinter ok
+test_isolate ok                                                           [FAIL]
+
+sympy/utilities/tests/test_lambdify.py[1] 
+test_special_printers ok                                                    [OK]
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/physics/quantum/matrixutils.py:43: DeprecationWarning: Please use `spmatrix` from the `scipy.sparse` namespace, the `scipy.sparse.base` namespace is deprecated.
+  scipy_sparse_matrix = sparse.base.spmatrix  # type: ignore
+sympy/utilities/tests/test_pickling.py[1] 
+test_core_numbers ok                                                        [OK]
+
+
+________________________________________________________________________________
+__ sympy/polys/numberfields/tests/test_isomorphism.py:test_field_isomorphism ___
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/tests/test_isomorphism.py", line 69, in test_field_isomorphism
+    assert field_isomorphism( I*sqrt(3), I*sqrt(3)/2) == [ 2, 0]
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/isomorphism.py", line 160, in field_isomorphism
+    return field_isomorphism_factor(a, b)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/isomorphism.py", line 100, in field_isomorphism_factor
+    ext = b.ext
+AttributeError: 'AlgebraicNumber' object has no attribute 'ext'
+________________________________________________________________________________
+_____ sympy/polys/numberfields/tests/test_numbers.py:test_to_number_field ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/tests/test_numbers.py", line 28, in test_to_number_field
+    raises(IsomorphismFailed, lambda: to_number_field(sqrt(2), sqrt(3)))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/testing/pytest.py", line 101, in raises
+    code()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/tests/test_numbers.py", line 28, in <lambda>
+    raises(IsomorphismFailed, lambda: to_number_field(sqrt(2), sqrt(3)))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/numbers.py", line 37, in to_number_field
+    coeffs = field_isomorphism(root, theta)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/isomorphism.py", line 160, in field_isomorphism
+    return field_isomorphism_factor(a, b)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3068430da9e4/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/numberfields/isomorphism.py", line 100, in field_isomorphism_factor
+    ext = b.ext
+AttributeError: 'AlgebraicNumber' object has no attribute 'ext'
+
+=========== tests finished: 11 passed, 2 exceptions, in 8.09 seconds ===========
+DO *NOT* COMMIT!

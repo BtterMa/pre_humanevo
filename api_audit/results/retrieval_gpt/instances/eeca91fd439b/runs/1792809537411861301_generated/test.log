@@ -1,0 +1,51 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/runs/1792809537411861301_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-0.9
+......FF......                                                           [100%]
+=================================== FAILURES ===================================
+_ test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True] _
+pvlib/iotools/solcast.py:159: in get_solcast_historic
+    response = requests.get(url, params=params, **kwargs)
+../../../.venv/lib/python3.9/site-packages/requests/api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+../../../.venv/lib/python3.9/site-packages/requests/api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+E   TypeError: request() got an unexpected keyword argument 'period'
+
+During handling of the above exception, another exception occurred:
+pvlib/tests/iotools/test_solcast.py:233: in test_get_solcast_historic
+    function(**params, map_variables=map_variables)[0],
+pvlib/iotools/solcast.py:163: in get_solcast_historic
+    raise requests.HTTPError(str(exc))
+E   requests.exceptions.HTTPError: request() got an unexpected keyword argument 'period'
+_ test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False] _
+pvlib/iotools/solcast.py:159: in get_solcast_historic
+    response = requests.get(url, params=params, **kwargs)
+../../../.venv/lib/python3.9/site-packages/requests/api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+../../../.venv/lib/python3.9/site-packages/requests/api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+E   TypeError: request() got an unexpected keyword argument 'period'
+
+During handling of the above exception, another exception occurred:
+pvlib/tests/iotools/test_solcast.py:242: in test_get_solcast_historic
+    function(**params, map_variables=map_variables)[0],
+pvlib/iotools/solcast.py:163: in get_solcast_historic
+    raise requests.HTTPError(str(exc))
+E   requests.exceptions.HTTPError: request() got an unexpected keyword argument 'period'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/iotools/test_solcast.py::test__get_solcast[live/radiation_and_weather-params0-1234-json_response0]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_solcast2pvlib[in_df0-out_df0]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-True]
+PASSED pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-False]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_forecast]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_live]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_tmy]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_historic]
+FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]
+FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]
+2 failed, 12 passed in 0.34s

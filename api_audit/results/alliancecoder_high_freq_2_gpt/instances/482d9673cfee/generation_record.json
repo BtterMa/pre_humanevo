@@ -1,0 +1,122 @@
+{
+  "instance_id": "482d9673cfee",
+  "code": "def _check_callback(self):\n    from django.core.checks import Error\n    from django.urls.resolvers import _path\n\n    if self._callback_str and not self._callback_str.startswith((\"django.views.\", \"django.contrib.\")):\n        if not callable(self.callback):\n            return [Error(\n                \"Your URL pattern %s has an invalid view, pass %s instead of %s.\"\n                % (\n                    self.pattern.describe(),\n                    self.callback.__class__.__name__,\n                    self.callback,\n                ),\n                id=\"urls.E008\",\n            )]\n        if not self.name and self._callback_str == \"django.views.generic.base.RedirectView\":\n            return [Error(\n                \"Your URL pattern %s uses RedirectView without a name. \"\n                \"This means it cannot be reversed.\"\n                % self.pattern.describe(),\n                id=\"urls.E009\",\n            )]\n    elif not callable(self.callback):\n        return [Error(\n            \"Your URL pattern %s has an invalid view, pass %s instead of %s.\"\n            % (\n                self.pattern.describe(),\n                self.callback.__class__.__name__,\n                self.callback,\n            ),\n            id=\"urls.E008\",\n        )]\n\n    if isinstance(self.pattern, _path) and not self._is_endpoint and self.pattern._route.endswith(\"$\"):\n        return [Error(\n            \"Your URL pattern {} uses include with a route ending with a '$'. \"\n            \"Remove the dollar from the route to avoid problems including URLs.\"\n            .format(self.pattern.describe()),\n            id=\"urls.W001\",\n        )]\n\n    return []",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "482d9673cfee_8405",
+      "score": 0.3344113528728485,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IncorrectLookupParameters` is a custom exception type used to signal that lookup-related arguments or parameters are invalid for an operation. It takes the standard `Exception` inputs (typically an optional error message), produces no return value, and its primary side effect is interrupting normal control flow when raised so callers can catch and handle parameter-validation failures specifically. No additional fields, methods, or constraints are defined beyond normal Python exception behavior.",
+      "signature": "IncorrectLookupParameters pass",
+      "package": "django.contrib.admin.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/contrib/admin/options.py",
+      "frequency": 3,
+      "source_code": "class IncorrectLookupParameters(Exception):\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_3648",
+      "score": 0.33081161975860596,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IntegrityError` is a custom exception type used to signal database integrity violations, defined as a subclass of `DatabaseError` with no additional fields or methods. Its purpose is to let callers catch and distinguish integrity-related failures (such as constraint violations) from other database errors via exception type matching. It takes the standard exception constructor inputs inherited from its base class, produces no return value, and has no side effects beyond normal exception propagation.",
+      "signature": "IntegrityError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/utils.py",
+      "frequency": 7,
+      "source_code": "class IntegrityError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_1822",
+      "score": 0.30483826994895935,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ImproperlyConfigured` is a custom exception type (subclass of Python’s `Exception`) used to signal that a Django application or environment is set up incorrectly. It has no custom methods or fields, so callers typically raise it with an explanatory message string and catch it where configuration validation occurs; its only effect is standard exception propagation to indicate configuration errors.",
+      "signature": "ImproperlyConfigured pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/core/exceptions.py",
+      "frequency": 62,
+      "source_code": "class ImproperlyConfigured(Exception):\n    \"\"\"Django is somehow improperly configured\"\"\"\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_14",
+      "score": 0.30414074659347534,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Resolver404` is a custom exception class used to signal URL resolution failures; it exists as a semantic subtype of Django’s `Http404` with no added methods, fields, or behavior. It takes the same constructor inputs as `Http404` (typically an optional message), produces no return value, and its side effect is control-flow interruption via exception raising so callers or middleware can handle “not found” routing errors specifically.",
+      "signature": "Resolver404 pass",
+      "package": "django.urls.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/urls/exceptions.py",
+      "frequency": 4,
+      "source_code": "class Resolver404(Http404):\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_1412",
+      "score": 0.2931092083454132,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`check_for_language(lang_code)` is a thin wrapper that delegates directly to `_trans.check_for_language` to validate or inspect support for a given language identifier; its only explicit input is `lang_code`, and it returns exactly whatever the underlying translator object returns (e.g., a support indicator, normalized language info, or an error/exception behavior), with no additional processing, state changes, or side effects visible in this function itself.",
+      "signature": "def check_for_language(lang_code)",
+      "package": "django.utils.translation",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/translation/__init__.py",
+      "frequency": 2,
+      "source_code": "def check_for_language(lang_code):\n    return _trans.check_for_language(lang_code)"
+    },
+    {
+      "api_id": "482d9673cfee_4349",
+      "score": 0.28103452920913696,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the stored reference name as a quoted SQL identifier using the database connection’s `quote_name` operation. It takes a SQL compiler and connection, but only uses the connection; it produces a `(sql, params)` tuple where `sql` is the quoted `self.refs` value and `params` is an empty list. This is a pure formatting method with no side effects, and it relies on `self.refs` being a valid identifier-like value accepted by the backend’s quoting rules.",
+      "signature": "Ref.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.quote_name(self.refs), []"
+    },
+    {
+      "api_id": "482d9673cfee_15",
+      "score": 0.27691444754600525,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NoReverseMatch` is a custom exception type used to signal that a reverse lookup operation (typically resolving a route, URL pattern, or named mapping back to a concrete path/value) has failed; it takes whatever standard `Exception` inputs are provided when raised, produces no return value, and has no built-in behavior or side effects beyond serving as a distinct error class for callers to catch and handle explicitly.",
+      "signature": "NoReverseMatch pass",
+      "package": "django.urls.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/urls/exceptions.py",
+      "frequency": 6,
+      "source_code": "class NoReverseMatch(Exception):\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_435",
+      "score": 0.27430659532546997,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Escape a value for use in a URL.\n\nThe ``safe`` parameter determines the characters which should not be\nescaped by Python's quote() function. If not provided, use the default safe\ncharacters (but an empty string can be provided when *all* characters\nshould be escaped).",
+      "signature": "def urlencode(value, safe = None)",
+      "package": "django.template.defaultfilters",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/template/defaultfilters.py",
+      "frequency": 2,
+      "source_code": "def urlencode(value, safe=None):\n    \"\"\"\n    Escape a value for use in a URL.\n\n    The ``safe`` parameter determines the characters which should not be\n    escaped by Python's quote() function. If not provided, use the default safe\n    characters (but an empty string can be provided when *all* characters\n    should be escaped).\n    \"\"\"\n    kwargs = {}\n    if safe is not None:\n        kwargs['safe'] = safe\n    return quote(value, **kwargs)"
+    },
+    {
+      "api_id": "482d9673cfee_7909",
+      "score": 0.26335516571998596,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Http404` is a custom exception type used to signal that a requested HTTP resource was not found (404 condition). It takes the same optional constructor inputs as a normal Python `Exception` (e.g., an error message), returns no value, and is intended to be raised and caught as control flow for not-found handling in web request logic. It has no additional methods, fields, or side effects beyond standard exception behavior.",
+      "signature": "Http404 pass",
+      "package": "django.http.response",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/http/response.py",
+      "frequency": 17,
+      "source_code": "class Http404(Exception):\n    pass"
+    },
+    {
+      "api_id": "482d9673cfee_1819",
+      "score": 0.2602143883705139,
+      "matched_api_need": "def _check_callback(self)\n\\\"\\\"\\\"Check if the callback associated with the URL pattern is valid.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check the callback associated with the URL pattern.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    list\\n        A list of Error objects indicating any issues found with the callback.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PermissionDenied` is a custom exception class used to signal that a user attempted an action they are not authorized to perform. It takes no special inputs beyond normal exception construction, produces no return value, and has no side effects; its purpose is purely to be raised and caught by permission-checking code when access is denied.",
+      "signature": "PermissionDenied pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/core/exceptions.py",
+      "frequency": 3,
+      "source_code": "class PermissionDenied(Exception):\n    \"\"\"The user did not have permission to do that\"\"\"\n    pass"
+    }
+  ]
+}

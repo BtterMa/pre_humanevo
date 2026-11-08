@@ -1,0 +1,52 @@
+{
+  "base_commit": "737542390af27616d93f86cd418e2d7f3e874b27",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "get_database_version",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/031b4af5197e/batch_source/django-737542390af27616d93f86cd418e2d7f3e874b27/django/db/backends/base/base.py",
+          "relative_path": "django/db/backends/base/base.py",
+          "line": 189,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_database_version(self):\n        \"\"\"Return a tuple of the database's version.\"\"\"\n        raise NotImplementedError(\n            \"subclasses of BaseDatabaseWrapper may require a get_database_version() \"\n            \"method.\"\n        )\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/031b4af5197e/batch_source/django-737542390af27616d93f86cd418e2d7f3e874b27/django/db/backends/mysql/base.py",
+          "relative_path": "django/db/backends/mysql/base.py",
+          "line": 203,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_database_version(self):\n        return self.mysql_version\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/031b4af5197e/batch_source/django-737542390af27616d93f86cd418e2d7f3e874b27/django/db/backends/oracle/base.py",
+          "relative_path": "django/db/backends/oracle/base.py",
+          "line": 242,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_database_version(self):\n        return self.oracle_version\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/031b4af5197e/batch_source/django-737542390af27616d93f86cd418e2d7f3e874b27/django/db/backends/sqlite3/base.py",
+          "relative_path": "django/db/backends/sqlite3/base.py",
+          "line": 162,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_database_version(self):\n        return self.Database.sqlite_version_info\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/031b4af5197e/batch_source/django-737542390af27616d93f86cd418e2d7f3e874b27/django/db/backends/postgresql/base.py",
+          "relative_path": "django/db/backends/postgresql/base.py",
+          "line": 156,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_database_version(self):\n        \"\"\"\n        Return a tuple of the database's version.\n        E.g. for pg_version 120004, return (12, 4).\n        \"\"\"\n        return divmod(self.pg_version, 10000)\n"
+        }
+      ]
+    }
+  ]
+}

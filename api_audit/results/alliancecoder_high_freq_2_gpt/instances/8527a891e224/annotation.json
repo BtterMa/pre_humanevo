@@ -1,0 +1,122 @@
+{
+  "instance_id": "8527a891e224",
+  "generation_line": 14,
+  "repo": "astropy/astropy",
+  "base_commit": "fe3486171d866c758d27470f0100c92f1d4c2f84",
+  "function_name": "def _filter_non_finite(self, x, y, z=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 8,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "一维分支只返回 x,y，调用方要求 x,y,None；同时遗漏 AstropyUserWarning 和因变量过滤要求。普通返回协议/功能遗漏。"
+  ],
+  "limitations": [],
+  "review_note": "一维分支只返回 x,y，调用方要求 x,y,None；同时遗漏 AstropyUserWarning 和因变量过滤要求。普通返回协议/功能遗漏。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.874,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819914116502456_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_source/astropy-fe3486171d866c758d27470f0100c92f1d4c2f84",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819914116502456_gold/test.log",
+      "selection": [
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_error"
+          ]
+        ],
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_filter_1D"
+          ]
+        ],
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_filter_2D"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819914116502456_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "12 passed, 154 deselected in 0.67s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.626,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819916005279117_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_source/astropy-fe3486171d866c758d27470f0100c92f1d4c2f84",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819916005279117_generated/test.log",
+      "selection": [
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_error"
+          ]
+        ],
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_filter_1D"
+          ]
+        ],
+        [
+          "astropy/modeling/tests/test_fitters.py",
+          [
+            "test_non_finite_filter_2D"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/runs/1792819916005279117_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[LevMarLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[TRFLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[LMLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_1D[DogBoxLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[LevMarLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[TRFLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[LMLSQFitter]",
+        "FAILED astropy/modeling/tests/test_fitters.py::test_non_finite_filter_2D[DogBoxLSQFitter]"
+      ],
+      "test_summary_lines": [
+        "8 failed, 4 passed, 154 deselected in 1.33s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8527a891e224/batch_meta.json"
+  }
+}

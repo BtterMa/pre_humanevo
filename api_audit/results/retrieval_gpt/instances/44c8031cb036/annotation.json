@@ -1,0 +1,207 @@
+{
+  "instance_id": "44c8031cb036",
+  "generation_line": 53,
+  "repo": "django/django",
+  "base_commit": "4652f1f0aa459a7b980441d629648707c32e36bf",
+  "function_name": "async def get_response_async(self, request)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 7,
+  "generated_target_calls": 3,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "在未初始化 middleware_chain 的静态文件异步处理器中，错误调用基类 get_response。",
+      "api": "BaseHandler.get_response",
+      "code_location": "generated.py",
+      "api_availability": "同一历史补丁构造的目标项目代码；见 batch_gold_module.py 与 task.json",
+      "evidence": "仅在 Http404 分支通过 response_for_exception 构造响应后，相同3项测试通过；见 batch_exception_response_only.log。",
+      "failed_tests_log": "batch_generated.log",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/generated.py",
+          "line": 13,
+          "text": "    response = super().get_response(request)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810531908193899_generated/test.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "在未初始化 middleware_chain 的静态文件异步处理器中，错误调用基类 get_response。",
+  "limitations": [],
+  "execution_evidence": "instances/44c8031cb036/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.199,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/runs/1792810530685165808_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810530685165808_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810530685165808_gold/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 7,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810530685165808_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.058s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.899,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/runs/1792810531908193899_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810531908193899_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810531908193899_generated/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/runs/1792810531908193899_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.029s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "exception_response_only": {
+      "returncode": 0,
+      "seconds": 0.831,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_launch_exception_response_only.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_launch_exception_response_only.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_exception_response_only.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 4,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.036s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.231,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_gold.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 7,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.058s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.799,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_generated.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 3,
+      "observed_failure_mentions": [
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.029s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/44c8031cb036/batch_meta.json"
+  }
+}

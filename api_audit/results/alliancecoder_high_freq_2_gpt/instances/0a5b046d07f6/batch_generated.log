@@ -1,0 +1,108 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820192764568486_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ TestPerc.test_int_k ______________________________
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'percentile'
+
+The above exception was the direct cause of the following exception:
+tests/_stats/test_order.py:34: in test_int_k
+    assert_array_equal(res["percentile"], percentiles)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'percentile'
+_____________________________ TestPerc.test_list_k _____________________________
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'percentile'
+
+The above exception was the direct cause of the following exception:
+tests/_stats/test_order.py:43: in test_list_k
+    assert_array_equal(res["percentile"], percentiles)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'percentile'
+__________________________ TestPerc.test_orientation ___________________________
+tests/_stats/test_order.py:52: in test_orientation
+    assert_array_equal(res["x"], np.percentile(df["x"], [0, 50, 100]))
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (30,), (3,) mismatch)
+E    x: array([ 96.666667,  86.666667,  16.666667,  60.      ,  90.      ,
+E           56.666667,   6.666667,  83.333333, 100.      ,  66.666667,
+E           33.333333,  80.      ,  26.666667,  40.      ,  30.      ,...
+E    y: array([-2.266657, -0.090583,  1.466518])
+_____________________________ TestPerc.test_method _____________________________
+tests/_stats/test_order.py:65: in test_method
+    assert_array_equal(res["y"], expected)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (30,), (5,) mismatch)
+E    x: array([ 96.666667,  86.666667,  16.666667,  60.      ,  90.      ,
+E           56.666667,   6.666667,  83.333333, 100.      ,  66.666667,
+E           33.333333,  80.      ,  26.666667,  40.      ,  30.      ,...
+E    y: array([-2.266657, -0.838704, -0.113788,  0.162029,  1.466518])
+____________________________ TestPerc.test_grouped _____________________________
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3802: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:138: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:165: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5745: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:5753: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'percentile'
+
+The above exception was the direct cause of the following exception:
+tests/_stats/test_order.py:75: in test_grouped
+    assert_array_equal(res_x["percentile"], k)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/frame.py:3807: in __getitem__
+    indexer = self.columns.get_loc(key)
+../../../../../../.venv/lib/python3.9/site-packages/pandas/core/indexes/base.py:3804: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'percentile'
+____________________________ TestPerc.test_with_na _____________________________
+tests/_stats/test_order.py:87: in test_with_na
+    assert_array_equal(res["y"], expected)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (30,), (2,) mismatch)
+E    x: array([       nan,        nan,        nan,        nan,        nan,
+E                 nan,   8.333333,  91.666667, 100.      ,  70.833333,
+E           37.5     ,  87.5     ,  29.166667,  45.833333,  33.333333,...
+E    y: array([-1.424878,  0.414346])
+=========================== short test summary info ============================
+FAILED tests/_stats/test_order.py::TestPerc::test_int_k - KeyError: 'percentile'
+FAILED tests/_stats/test_order.py::TestPerc::test_list_k - KeyError: 'percent...
+FAILED tests/_stats/test_order.py::TestPerc::test_orientation - AssertionError: 
+FAILED tests/_stats/test_order.py::TestPerc::test_method - AssertionError: 
+FAILED tests/_stats/test_order.py::TestPerc::test_grouped - KeyError: 'percen...
+FAILED tests/_stats/test_order.py::TestPerc::test_with_na - AssertionError: 
+6 failed in 2.86s

@@ -1,0 +1,62 @@
+{
+  "base_commit": "a0fa401b0a3db402a4ad740f14674560aba78f19",
+  "commit_sha": "e69a6e9ea6eba3f6e08df141fb0470acb351f079",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "orient",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py",
+          "relative_path": "sympy/physics/vector/frame.py",
+          "line": 1112,
+          "qualified_name": "ReferenceFrame.orient",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def orient(self, parent, rot_type, amounts, rot_order=''):\n        \"\"\"Sets the orientation of this reference frame relative to another\n        (parent) reference frame.\n\n        .. note:: It is now recommended to use the ``.orient_axis,\n           .orient_body_fixed, .orient_space_fixed, .orient_quaternion``\n           methods for the different rotation types.\n\n        Parameters\n        ==========\n\n        parent : ReferenceFrame\n            Reference frame that this reference frame will be rotated relative\n            to.\n        rot_type : str\n            The method used to generate the direction cosine matrix. Supported\n            methods are:\n\n            - ``'Axis'``: simple rotations about a single common axis\n            - ``'DCM'``: for setting the direction cosine matrix directly\n            - ``'Body'``: three successive rotations about new intermediate\n              axes, also called \"Euler and Tait-Bryan angles\"\n            - ``'Space'``: three successive rotations about the parent\n              frames' unit vectors\n            - ``'Quaternion'``: rotations defined by four parameters which\n              result in a singularity free direction cosine matrix\n\n        amounts :\n            Expressions defining the rotation angles or direction cosine\n            matrix. These must match the ``rot_type``. See examples below for\n            details. The input types are:\n\n            - ``'Axis'``: 2-tuple (expr/sym/func, Vector)\n            - ``'DCM'``: Matrix, shape(3,3)\n            - ``'Body'``: 3-tuple of expressions, symbols, or functions\n            - ``'Space'``: 3-tuple of expressions, symbols, or functions\n            - ``'Quaternion'``: 4-tuple of expressions, symbols, or\n              functions\n\n        rot_order : str or int, optional\n            If applicable, the order of the successive of rotations. The string\n            ``'123'`` and integer ``123`` are equivalent, for example. Required\n            for ``'Body'`` and ``'Space'``.\n\n        Warns"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/geometry/entity.py",
+          "relative_path": "sympy/geometry/entity.py",
+          "line": 192,
+          "qualified_name": "orient",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                       orient=\"auto\" markerUnits=\"strokeWidth\">\n                    <path d=\"M2,2 L2,6 L6,4\" style=\"fill: #000000;\" />\n                </marker>\n                <marker id=\"markerReverseArrow\" markerWidth=\"13\" markerHeight=\"13\" refx=\"6\" refy=\"4\"\n                       orient=\"auto\" markerUnits=\"strokeWidth\">\n                    <path d=\"M6,2 L6,6 L2,4\" style=\"fill: #000000;\" />\n                </marker>\n            </defs>'''\n\n        # Establish SVG canvas that will fit all the data + small space\n        xmin, ymin, xmax, ymax = map(N, bounds)\n        if xmin == xmax and ymin == ymax:\n            # This is a point; buffer using an arbitrary size\n            xmin, ymin, xmax, ymax = xmin - .5, ymin -.5, xmax + .5, ymax + .5\n        else:\n            # Expand bounds by a fraction of the data ranges\n            expand = 0.1  # or 10%; this keeps arrowheads in view (R plots use 4%)\n            widest_part = max([xmax - xmin, ymax - ymin])\n            expand_amount = widest_part * expand\n            xmin -= expand_amount\n            ymin -= expand_amount\n            xmax += expand_amount\n            ymax += expand_amount\n        dx = xmax - xmin\n        dy = ymax - ymin\n        width = min([max([100., dx]), 300])\n        height = min([max([100., dy]), 300])\n\n        scale_factor = 1. if max(width, height) == 0 else max(dx, dy) / max(width, height)\n        try:\n            svg = self._svg(scale_factor)\n        except (NotImplementedError, TypeError):\n            # if we have no SVG representation, return None so IPython\n            # will fall back to the next representation\n            return None\n\n        view_box = \"{} {} {} {}\".format(xmin, ymin, dx, dy)\n        transform = \"matrix(1,0,0,-1,0,{})\".format(ymax + ymin)\n        svg_top = svg_top.format(view_box, width, height)\n\n        return svg_top + (\n            '<g transform=\"{}\">{}</g></svg>'\n            ).format(transform, svg)\n\n    def _svg(self, scale_factor=1., fill_color=\"#66cc99\"):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/geometry/entity.py",
+          "relative_path": "sympy/geometry/entity.py",
+          "line": 196,
+          "qualified_name": "orient",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                       orient=\"auto\" markerUnits=\"strokeWidth\">\n                    <path d=\"M6,2 L6,6 L2,4\" style=\"fill: #000000;\" />\n                </marker>\n            </defs>'''\n\n        # Establish SVG canvas that will fit all the data + small space\n        xmin, ymin, xmax, ymax = map(N, bounds)\n        if xmin == xmax and ymin == ymax:\n            # This is a point; buffer using an arbitrary size\n            xmin, ymin, xmax, ymax = xmin - .5, ymin -.5, xmax + .5, ymax + .5\n        else:\n            # Expand bounds by a fraction of the data ranges\n            expand = 0.1  # or 10%; this keeps arrowheads in view (R plots use 4%)\n            widest_part = max([xmax - xmin, ymax - ymin])\n            expand_amount = widest_part * expand\n            xmin -= expand_amount\n            ymin -= expand_amount\n            xmax += expand_amount\n            ymax += expand_amount\n        dx = xmax - xmin\n        dy = ymax - ymin\n        width = min([max([100., dx]), 300])\n        height = min([max([100., dy]), 300])\n\n        scale_factor = 1. if max(width, height) == 0 else max(dx, dy) / max(width, height)\n        try:\n            svg = self._svg(scale_factor)\n        except (NotImplementedError, TypeError):\n            # if we have no SVG representation, return None so IPython\n            # will fall back to the next representation\n            return None\n\n        view_box = \"{} {} {} {}\".format(xmin, ymin, dx, dy)\n        transform = \"matrix(1,0,0,-1,0,{})\".format(ymax + ymin)\n        svg_top = svg_top.format(view_box, width, height)\n\n        return svg_top + (\n            '<g transform=\"{}\">{}</g></svg>'\n            ).format(transform, svg)\n\n    def _svg(self, scale_factor=1., fill_color=\"#66cc99\"):\n        \"\"\"Returns SVG path element for the GeometryEntity.\n\n        Parameters\n        =========="
+        }
+      ]
+    },
+    {
+      "symbol": "SphericalJoint",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/mechanics/joint.py",
+          "relative_path": "sympy/physics/mechanics/joint.py",
+          "line": 1712,
+          "qualified_name": "SphericalJoint",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class SphericalJoint(Joint):\n    \"\"\"Spherical (Ball-and-Socket) Joint.\n\n    .. image:: SphericalJoint.svg\n        :align: center\n        :width: 600\n\n    Explanation\n    ===========\n\n    A spherical joint is defined such that the child body is free to rotate in\n    any direction, without allowing a translation of the ``child_point``. As can\n    also be seen in the image, the ``parent_point`` and ``child_point`` are\n    fixed on top of each other, i.e. the ``joint_point``. This rotation is\n    defined using the :func:`parent_interframe.orient(child_interframe,\n    rot_type, amounts, rot_order)\n    <sympy.physics.vector.frame.ReferenceFrame.orient>` method. The default\n    rotation consists of three relative rotations, i.e. body-fixed rotations.\n    Based on the direction cosine matrix following from these rotations, the\n    angular velocity is computed based on the generalized coordinates and\n    generalized speeds.\n\n    Parameters\n    ==========\n\n    name : string\n        A unique name for the joint.\n    parent : Body\n        The parent body of joint.\n    child : Body\n        The child body of joint.\n    coordinates: iterable of dynamicsymbols, optional\n        Generalized coordinates of the joint.\n    speeds : iterable of dynamicsymbols, optional\n        Generalized speeds of joint.\n    parent_point : Point or Vector, optional\n        Attachment point where the joint is fixed to the parent body. If a\n        vector is provided, then the attachment point is computed by adding the\n        vector to the body's mass center. The default value is the parent's mass\n        center.\n    child_point : Point or Vector, optional\n        Attachment point where the joint is fixed to the child body. If a\n        vector is provided, then the attachment point is computed by adding the\n        vector to the body's mass center. The default value is the child's mass\n        center.",
+          "constructors": [
+            {
+              "line": 1916,
+              "signature": "def __init__(self, name, parent, child, coordinates=None, speeds=None, parent_point=None, child_point=None, parent_interframe=None, child_interframe=None, rot_type='BODY', amounts=None, rot_order=123)",
+              "excerpt": "    def __init__(self, name, parent, child, coordinates=None, speeds=None,\n                 parent_point=None, child_point=None, parent_interframe=None,\n                 child_interframe=None, rot_type='BODY', amounts=None,\n                 rot_order=123):\n        self._rot_type = rot_type\n        self._amounts = amounts\n        self._rot_order = rot_order\n        super().__init__(name, parent, child, coordinates, speeds,\n                         parent_point, child_point,\n                         parent_interframe=parent_interframe,\n                         child_interframe=child_interframe)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

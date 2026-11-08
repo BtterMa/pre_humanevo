@@ -1,0 +1,44 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "PrimeIdeal",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/41e521adf8ae/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py",
+          "relative_path": "sympy/polys/numberfields/primes.py",
+          "line": 42,
+          "qualified_name": "PrimeIdeal",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class PrimeIdeal(IntegerPowerable):\n    r\"\"\"\n    A prime ideal in a ring of algebraic integers.\n    \"\"\"\n\n    def __init__(self, ZK, p, alpha, f, e=None):\n        \"\"\"\n        Parameters\n        ==========\n\n        ZK : :py:class:`~.Submodule`\n            The maximal order where this ideal lives.\n        p : int\n            The rational prime this ideal divides.\n        alpha : :py:class:`~.PowerBasisElement`\n            Such that the ideal is equal to ``p*ZK + alpha*ZK``.\n        f : int\n            The inertia degree.\n        e : int, ``None``, optional\n            The ramification index, if already known. If ``None``, we will\n            compute it here.\n\n        \"\"\"\n        _check_formal_conditions_for_maximal_order(ZK)\n        self.ZK = ZK\n        self.p = p\n        self.alpha = alpha\n        self.f = f\n        self._test_factor = None\n        self.e = e if e is not None else self.valuation(p * ZK)\n\n    def pretty(self, field_gen=None, just_gens=False):\n        \"\"\"\n        Print a representation of this prime ideal.\n\n        Examples\n        ========\n\n        >>> from sympy import cyclotomic_poly, QQ\n        >>> from sympy.abc import x, zeta\n        >>> T = cyclotomic_poly(7, x)\n        >>> K = QQ.algebraic_field((T, zeta))\n        >>> P = K.primes_above(11)\n        >>> print(P[0].pretty())\n        [ (11, x**3 + 5*x**2 + 4*x - 1) e=1, f=3 ]",
+          "constructors": [
+            {
+              "line": 47,
+              "signature": "def __init__(self, ZK, p, alpha, f, e=None)",
+              "excerpt": "    def __init__(self, ZK, p, alpha, f, e=None):\n        \"\"\"\n        Parameters\n        ==========\n\n        ZK : :py:class:`~.Submodule`\n            The maximal order where this ideal lives.\n        p : int\n            The rational prime this ideal divides.\n        alpha : :py:class:`~.PowerBasisElement`\n            Such that the ideal is equal to ``p*ZK + alpha*ZK``.\n        f : int\n            The inertia degree.\n        e : int, ``None``, optional\n            The ramification index, if already known. If ``None``, we will\n            compute it here.\n\n        \"\"\"\n        _check_formal_conditions_for_maximal_order(ZK)\n        self.ZK = ZK\n        self.p = p\n        self.alpha = alpha\n        self.f = f\n        self._test_factor = None\n        self.e = e if e is not None else self.valuation(p * ZK)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "_two_elt_rep",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/41e521adf8ae/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/primes.py",
+          "relative_path": "sympy/polys/numberfields/primes.py",
+          "line": 471,
+          "qualified_name": "_two_elt_rep",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _two_elt_rep(gens, ZK, p, f=None, Np=None):\n    r\"\"\"\n    Given a set of *ZK*-generators of a prime ideal, compute a set of just two\n    *ZK*-generators for the same ideal, one of which is *p* itself.\n\n    Parameters\n    ==========\n\n    gens : list of :py:class:`PowerBasisElement`\n        Generators for the prime ideal over *ZK*, the ring of integers of the\n        field $K$.\n\n    ZK : :py:class:`~.Submodule`\n        The maximal order in $K$.\n\n    p : int\n        The rational prime divided by the prime ideal.\n\n    f : int, optional\n        The inertia degree of the prime ideal, if known.\n\n    Np : int, optional\n        The norm $p^f$ of the prime ideal, if known.\n        NOTE: There is no reason to supply both *f* and *Np*. Either one will\n        save us from having to compute the norm *Np* ourselves. If both are known,\n        *Np* is preferred since it saves one exponentiation.\n\n    Returns\n    =======\n\n    :py:class:`~.PowerBasisElement` representing a single algebraic integer\n    alpha such that the prime ideal is equal to ``p*ZK + alpha*ZK``.\n\n    References\n    ==========\n\n    .. [1] Cohen, H. *A Course in Computational Algebraic Number Theory.*\n    (See Algorithm 4.7.10.)\n\n    \"\"\"\n    _check_formal_conditions_for_maximal_order(ZK)\n    pb = ZK.parent\n    T = pb.T\n    # Detect the special cases in which either (a) all generators are multiples\n    # of p, or (b) there are no generators (so `all` is vacuously true):"
+        }
+      ]
+    }
+  ]
+}

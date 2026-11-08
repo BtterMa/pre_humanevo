@@ -1,0 +1,141 @@
+{
+  "instance_id": "fa2b7af0a811",
+  "generation_line": 190,
+  "repo": "sympy/sympy",
+  "base_commit": "8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a",
+  "function_name": "def dup_bernoulli(n, K)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 14,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "伯努利数递推采用 B1=+1/2，与目标多项式要求的 -1/2 约定不符，负阶边界也错误。dup_integrate/dup_mul_ground 参数有效，普通数学约定错误。"
+  ],
+  "limitations": [],
+  "review_note": "伯努利数递推采用 B1=+1/2，与目标多项式要求的 -1/2 约定不符，负阶边界也错误。dup_integrate/dup_mul_ground 参数有效，普通数学约定错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.815,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820405646115161_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820405646115161_gold/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_bernoulli_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_bernoulli_c_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_genocchi_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_euler_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_andre_poly"
+          ]
+        ]
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820405646115161_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 5 passed, in 0.42 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.75,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820407464386381_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820407464386381_generated/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_bernoulli_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_bernoulli_c_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_genocchi_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_euler_poly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_appellseqs.py",
+          [
+            "test_andre_poly"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/runs/1792820407464386381_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/tests/test_appellseqs.py:test_bernoulli_poly",
+        "sympy/polys/tests/test_appellseqs.py:test_bernoulli_c_poly",
+        "sympy/polys/tests/test_appellseqs.py:test_genocchi_poly"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 2 passed, 3 failed, in 0.35 seconds =============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/fa2b7af0a811/batch_meta.json"
+  }
+}

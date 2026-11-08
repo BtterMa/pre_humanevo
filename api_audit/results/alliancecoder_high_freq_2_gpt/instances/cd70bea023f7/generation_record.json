@@ -1,0 +1,122 @@
+{
+  "instance_id": "cd70bea023f7",
+  "code": "def remove_constraint(self, model, constraint):\n    \"\"\"Remove a constraint from a model, with special handling for UniqueConstraints.\"\"\"\n    sql = constraint.remove_sql(model, self)\n    if sql:\n        self.execute(sql)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "cd70bea023f7_7072",
+      "score": 0.43797221779823303,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseDatabaseSchemaEditor._field_should_be_indexed(model, field)` is a boolean helper that decides whether a model field should get a regular database index: it returns `True` only when the field explicitly has `db_index=True` and is **not** marked `unique`; otherwise it returns `False`. It takes a model and field object as inputs (the model is unused in this logic), has no side effects, and enforces the constraint that unique fields are excluded from normal indexing (presumably because uniqueness already implies its own index behavior).",
+      "signature": "BaseDatabaseSchemaEditor._field_should_be_indexed(self, model, field)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 2,
+      "source_code": "def _field_should_be_indexed(self, model, field):\n        return field.db_index and not field.unique"
+    },
+    {
+      "api_id": "cd70bea023f7_7046",
+      "score": 0.430798202753067,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Remove a constraint from a model.",
+      "signature": "BaseDatabaseSchemaEditor.remove_constraint(self, model, constraint)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 2,
+      "source_code": "def remove_constraint(self, model, constraint):\n        \"\"\"Remove a constraint from a model.\"\"\"\n        sql = constraint.remove_sql(model, self)\n        if sql:\n            self.execute(sql)"
+    },
+    {
+      "api_id": "cd70bea023f7_8562",
+      "score": 0.38402581214904785,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "A required foreign key field on `LogEntry` linking each entry to a single user (`settings.AUTH_USER_MODEL`) with `CASCADE` deletion behavior, meaning the log entry is removed if the referenced user is deleted; it serves to identify who the entry belongs to and stores no custom output beyond the related user reference.",
+      "signature": "LogEntry.user",
+      "package": "django.contrib.admin.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/admin/models.py",
+      "frequency": 9,
+      "source_code": "user = models.ForeignKey(\n        settings.AUTH_USER_MODEL,\n        models.CASCADE,\n        verbose_name=_(\"user\"),\n    )"
+    },
+    {
+      "api_id": "cd70bea023f7_4006",
+      "score": 0.32464730739593506,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.condition` stores the optional predicate/expression used to make a uniqueness constraint conditional (e.g., a partial unique constraint), assigning the provided `condition` value directly to the instance field (`self.condition = condition`). Its key input is the `condition` argument, and its effect is purely state mutation on the `UniqueConstraint` object with no validation, transformation, return value, or other side effects visible in this code.",
+      "signature": "UniqueConstraint.condition",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 5,
+      "source_code": "self.condition = condition"
+    },
+    {
+      "api_id": "cd70bea023f7_7054",
+      "score": 0.31461578607559204,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Allow a field's type, uniqueness, nullability, default, column,\nconstraints, etc. to be modified.\n`old_field` is required to compute the necessary changes.\nIf `strict` is True, raise errors if the old column does not match\n`old_field` precisely.",
+      "signature": "BaseDatabaseSchemaEditor.alter_field(self, model, old_field, new_field, strict = False)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 3,
+      "source_code": "def alter_field(self, model, old_field, new_field, strict=False):\n        \"\"\"\n        Allow a field's type, uniqueness, nullability, default, column,\n        constraints, etc. to be modified.\n        `old_field` is required to compute the necessary changes.\n        If `strict` is True, raise errors if the old column does not match\n        `old_field` precisely.\n        \"\"\"\n        if not self._field_should_be_altered(old_field, new_field):\n            return\n        # Ensure this field is even column-based\n        old_db_params = old_field.db_parameters(connection=self.connection)\n        old_type = old_db_params[\"type\"]\n        new_db_params = new_field.db_parameters(connection=self.connection)\n        new_type = new_db_params[\"type\"]\n        if (old_type is None and old_field.remote_field is None) or (\n            new_type is None and new_field.remote_field is None\n        ):\n            raise ValueError(\n                \"Cannot alter field %s into %s - they do not properly define \"\n                \"db_type (are you using a badly-written custom field?)\"\n                % (old_field, new_field),\n            )\n        elif (\n            old_type is None\n            and new_type is None\n            and (\n                old_field.remote_field.through\n                and new_field.remote_field.through\n                and old_field.remote_field.through._meta.auto_created\n                and new_field.remote_field.through._meta.auto_created\n            )\n        ):\n            return self._alter_many_to_many(model, old_field, new_field, strict)\n        elif (\n            old_type is None\n            and new_type is None\n            and (\n                old_field.remote_field.through\n                and new_field.remote_field.through\n                and not old_field.remote_field.through._meta.auto_created\n                and not new_field.remote_field.through._meta.auto_created\n            )\n        ):\n            # Both sides have through models; this is a no-op.\n            return\n        elif old_type is None or new_type is None:\n            raise ValueError(\n                \"Cannot alter field %s into %s - they are not compatible types \"\n                \"(you cannot alter to or from M2M fields, or add or remove \"\n                \"through= on M2M fields)\" % (old_field, new_field)\n            )\n\n        self._alter_field(\n            model,\n            old_field,\n            new_field,\n            old_type,\n            new_type,\n            old_db_params,\n            new_db_params,\n            strict,\n        )"
+    },
+    {
+      "api_id": "cd70bea023f7_1862",
+      "score": 0.3125682771205902,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldDoesNotExist` is a custom exception type used to signal that a requested model field cannot be found. It takes the standard `Exception` inputs (typically an optional error message), has no special methods or state, and produces no side effects beyond normal exception propagation; its primary constraint is semantic use—raise it specifically for missing/nonexistent model fields so callers can catch this case distinctly.",
+      "signature": "FieldDoesNotExist pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/core/exceptions.py",
+      "frequency": 35,
+      "source_code": "class FieldDoesNotExist(Exception):\n    \"\"\"The requested model field does not exist\"\"\"\n\n    pass"
+    },
+    {
+      "api_id": "cd70bea023f7_4005",
+      "score": 0.28875893354415894,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.fields` stores the set of model field names that participate in a uniqueness rule, converting the provided `fields` input into an immutable tuple (`self.fields = tuple(fields)`) at assignment time. Its purpose is to preserve the exact field sequence for defining or validating a composite unique constraint, with the key input being an iterable of field identifiers. The main effect is internal state initialization (no external side effects shown), and an important constraint is that `fields` must be iterable; after conversion, the stored value is fixed-size and order-preserving.",
+      "signature": "UniqueConstraint.fields",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 8,
+      "source_code": "self.fields = tuple(fields)"
+    },
+    {
+      "api_id": "cd70bea023f7_7053",
+      "score": 0.28490278124809265,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Remove a field from a model. Usually involves deleting a column,\nbut for M2Ms may involve deleting a table.",
+      "signature": "BaseDatabaseSchemaEditor.remove_field(self, model, field)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 2,
+      "source_code": "def remove_field(self, model, field):\n        \"\"\"\n        Remove a field from a model. Usually involves deleting a column,\n        but for M2Ms may involve deleting a table.\n        \"\"\"\n        # Special-case implicit M2M tables\n        if field.many_to_many and field.remote_field.through._meta.auto_created:\n            return self.delete_model(field.remote_field.through)\n        # It might not actually have a column behind it\n        if field.db_parameters(connection=self.connection)[\"type\"] is None:\n            return\n        # Drop any FK constraints, MySQL requires explicit deletion\n        if field.remote_field:\n            fk_names = self._constraint_names(model, [field.column], foreign_key=True)\n            for fk_name in fk_names:\n                self.execute(self._delete_fk_sql(model, fk_name))\n        # Delete the column\n        sql = self.sql_delete_column % {\n            \"table\": self.quote_name(model._meta.db_table),\n            \"column\": self.quote_name(field.column),\n        }\n        self.execute(sql)\n        # Reset connection if required\n        if self.connection.features.connection_persists_old_columns:\n            self.connection.close()\n        # Remove all deferred statements referencing the deleted column.\n        for sql in list(self.deferred_sql):\n            if isinstance(sql, Statement) and sql.references_column(\n                model._meta.db_table, field.column\n            ):\n                self.deferred_sql.remove(sql)"
+    },
+    {
+      "api_id": "cd70bea023f7_4010",
+      "score": 0.280407190322876,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.expressions` stores the set of expressions that define a uniqueness constraint, normalizing them at initialization into an immutable tuple. Each provided item from the `expressions` input is kept as-is if it is already an expression object, but plain string items are converted into expression references via `F(...)`, so column-name strings can be used directly. The resulting value is assigned to `self.expressions`, and its tuple form enforces stable ordering and non-mutability after creation.",
+      "signature": "UniqueConstraint.expressions",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/constraints.py",
+      "frequency": 4,
+      "source_code": "self.expressions = tuple(\n            F(expression) if isinstance(expression, str) else expression\n            for expression in expressions\n        )"
+    },
+    {
+      "api_id": "cd70bea023f7_3859",
+      "score": 0.2737314701080322,
+      "matched_api_need": "def remove_constraint(self, model, constraint)\n\\\"\\\"\\\"Remove a constraint from a model, with special handling for UniqueConstraints.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Remove a constraint from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the constraint should be removed.\\n    constraint : Constraint\\n        The constraint to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Add 'objs' to the collection of objects to be deleted.  If the call is\nthe result of a cascade, 'source' should be the model that caused it,\nand 'nullable' should be set to True if the relation can be null.\n\nReturn a list of all objects that were not already collected.",
+      "signature": "Collector.add(self, objs, source = None, nullable = False, reverse_dependency = False)",
+      "package": "django.db.models.deletion",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/deletion.py",
+      "frequency": 8,
+      "source_code": "def add(self, objs, source=None, nullable=False, reverse_dependency=False):\n        \"\"\"\n        Add 'objs' to the collection of objects to be deleted.  If the call is\n        the result of a cascade, 'source' should be the model that caused it,\n        and 'nullable' should be set to True if the relation can be null.\n\n        Return a list of all objects that were not already collected.\n        \"\"\"\n        if not objs:\n            return []\n        new_objs = []\n        model = objs[0].__class__\n        instances = self.data[model]\n        for obj in objs:\n            if obj not in instances:\n                new_objs.append(obj)\n        instances.update(new_objs)\n        # Nullable relationships can be ignored -- they are nulled out before\n        # deleting, and therefore do not affect the order in which objects have\n        # to be deleted.\n        if source is not None and not nullable:\n            self.add_dependency(source, model, reverse_dependency=reverse_dependency)\n        return new_objs"
+    }
+  ]
+}

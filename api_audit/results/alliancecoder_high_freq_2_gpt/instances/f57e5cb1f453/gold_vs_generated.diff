@@ -1,0 +1,89 @@
+--- reference
++++ generated
+@@ -1,49 +1,46 @@
+ def ddm_idet(a, K):
+-    """a  <--  echelon(a); return det"""
+-    # Fraction-free Gaussian elimination
+-    # https://www.math.usm.edu/perry/Research/Thesis_DRL.pdf
++    """Transforms a matrix into echelon form and returns its determinant."""
+ 
+-    # a is (m x n)
+     m = len(a)
+     if not m:
+         return K.one
+     n = len(a[0])
++    if m != n:
++        raise ValueError("Determinant of non-square matrix")
+ 
+-    is_field = K.is_Field
+-    # uf keeps track of the effect of row swaps and multiplies
++    d = K.one
+     uf = K.one
+-    for j in range(n-1):
+-        # if zero on the diagonal need to swap
+-        if not a[j][j]:
+-            for l in range(j+1, n):
+-                if a[l][j]:
+-                    a[j], a[l] = a[l], a[j]
+-                    uf = -uf
+-                    break
+-            else:
+-                # unable to swap: det = 0
+-                return K.zero
+-        for i in range(j+1, n):
+-            if a[i][j]:
+-                if not is_field:
+-                    d = K.gcd(a[j][j], a[i][j])
+-                    b = a[j][j] // d
+-                    c = a[i][j] // d
+-                else:
+-                    b = a[j][j]
+-                    c = a[i][j]
+-                # account for multiplying row i by b
+-                uf = b * uf
+-                for k in range(j+1, n):
+-                    a[i][k] = b*a[i][k] - c*a[j][k]
++    sign = K.one
++    k = 0
+ 
+-    # triangular det is product of diagonal
+-    prod = K.one
+-    for i in range(n):
+-        prod = prod * a[i][i]
+-    # incorporate swaps and multiplies
+-    if not is_field:
+-        D = prod // uf
+-    else:
+-        D = prod / uf
+-    return D
++    for i in range(m):
++        ip = None
++        for r in range(i, m):
++            if a[r][i] != K.zero:
++                ip = r
++                break
++
++        if ip is None:
++            return K.zero
++
++        if ip != i:
++            a[i], a[ip] = a[ip], a[i]
++            sign = -sign
++
++        pivot = a[i][i]
++
++        for r in range(i + 1, m):
++            ar_i = a[r][i]
++            if ar_i == K.zero:
++                continue
++            row_r = a[r]
++            row_i = a[i]
++            for c in range(i + 1, n):
++                row_r[c] = K.exquo(pivot * row_r[c] - ar_i * row_i[c], d)
++            row_r[i] = K.zero
++
++        d = pivot
++        uf = pivot
++        k += 1
++
++    return sign * uf

@@ -1,0 +1,384 @@
+diff --git a/django/conf/__init__.py b/django/conf/__init__.py
+--- a/django/conf/__init__.py
++++ b/django/conf/__init__.py
+@@ -21,6 +21,13 @@
+ 
+ ENVIRONMENT_VARIABLE = "DJANGO_SETTINGS_MODULE"
+ 
++# RemovedInDjango50Warning
++USE_DEPRECATED_PYTZ_DEPRECATED_MSG = (
++    'The USE_DEPRECATED_PYTZ setting, and support for pytz timezones is '
++    'deprecated in favor of the stdlib zoneinfo module. Please update your '
++    'code to use zoneinfo and remove the USE_DEPRECATED_PYTZ setting.'
++)
++
+ USE_L10N_DEPRECATED_MSG = (
+     'The USE_L10N setting is deprecated. Starting with Django 5.0, localized '
+     'formatting of data will always be enabled. For example Django will '
+@@ -196,6 +203,9 @@ def __init__(self, settings_module):
+                 category=RemovedInDjango50Warning,
+             )
+ 
++        if self.is_overridden('USE_DEPRECATED_PYTZ'):
++            warnings.warn(USE_DEPRECATED_PYTZ_DEPRECATED_MSG, RemovedInDjango50Warning)
++
+         if hasattr(time, 'tzset') and self.TIME_ZONE:
+             # When we can, attempt to validate the timezone. If we can't find
+             # this file, no check happens and it's harmless.
+@@ -245,6 +255,8 @@ def __setattr__(self, name, value):
+         if name == 'USE_L10N':
+             warnings.warn(USE_L10N_DEPRECATED_MSG, RemovedInDjango50Warning)
+         super().__setattr__(name, value)
++        if name == 'USE_DEPRECATED_PYTZ':
++            warnings.warn(USE_DEPRECATED_PYTZ_DEPRECATED_MSG, RemovedInDjango50Warning)
+ 
+     def __delattr__(self, name):
+         self._deleted.add(name)
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -43,6 +43,11 @@ def gettext_noop(s):
+ # If you set this to True, Django will use timezone-aware datetimes.
+ USE_TZ = False
+ 
++# RemovedInDjango50Warning: It's a transitional setting helpful in migrating
++# from pytz tzinfo to ZoneInfo(). Set True to continue using pytz tzinfo
++# objects during the Django 4.x release cycle.
++USE_DEPRECATED_PYTZ = False
++
+ # Language code for this installation. All choices can be found here:
+ # http://www.i18nguy.com/unicode/language-identifiers.html
+ LANGUAGE_CODE = 'en-us'
+diff --git a/django/contrib/admin/templatetags/admin_list.py b/django/contrib/admin/templatetags/admin_list.py
+--- a/django/contrib/admin/templatetags/admin_list.py
++++ b/django/contrib/admin/templatetags/admin_list.py
+@@ -1,5 +1,6 @@
+ import datetime
+ 
++from django.conf import settings
+ from django.contrib.admin.templatetags.admin_urls import add_preserved_filters
+ from django.contrib.admin.utils import (
+     display_for_field, display_for_value, get_fields_from_path,
+@@ -328,7 +329,7 @@ def date_hierarchy(cl):
+         field = get_fields_from_path(cl.model, field_name)[-1]
+         if isinstance(field, models.DateTimeField):
+             dates_or_datetimes = 'datetimes'
+-            qs_kwargs = {'is_dst': True}
++            qs_kwargs = {'is_dst': True} if settings.USE_DEPRECATED_PYTZ else {}
+         else:
+             dates_or_datetimes = 'dates'
+             qs_kwargs = {}
+diff --git a/django/db/backends/base/base.py b/django/db/backends/base/base.py
+--- a/django/db/backends/base/base.py
++++ b/django/db/backends/base/base.py
+@@ -6,7 +6,10 @@
+ from collections import deque
+ from contextlib import contextmanager
+ 
+-import pytz
++try:
++    import zoneinfo
++except ImportError:
++    from backports import zoneinfo
+ 
+ from django.conf import settings
+ from django.core.exceptions import ImproperlyConfigured
+@@ -23,6 +26,14 @@
+ NO_DB_ALIAS = '__no_db__'
+ 
+ 
++# RemovedInDjango50Warning
++def timezone_constructor(tzname):
++    if settings.USE_DEPRECATED_PYTZ:
++        import pytz
++        return pytz.timezone(tzname)
++    return zoneinfo.ZoneInfo(tzname)
++
++
+ class BaseDatabaseWrapper:
+     """Represent a database connection."""
+     # Mapping of Field objects to their column types.
+@@ -135,7 +146,7 @@ def timezone(self):
+         elif self.settings_dict['TIME_ZONE'] is None:
+             return timezone.utc
+         else:
+-            return pytz.timezone(self.settings_dict['TIME_ZONE'])
++            return timezone_constructor(self.settings_dict['TIME_ZONE'])
+ 
+     @cached_property
+     def timezone_name(self):
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -14,12 +14,12 @@
+ from itertools import chain
+ from sqlite3 import dbapi2 as Database
+ 
+-import pytz
+-
+ from django.core.exceptions import ImproperlyConfigured
+ from django.db import IntegrityError
+ from django.db.backends import utils as backend_utils
+-from django.db.backends.base.base import BaseDatabaseWrapper
++from django.db.backends.base.base import (
++    BaseDatabaseWrapper, timezone_constructor,
++)
+ from django.utils import timezone
+ from django.utils.asyncio import async_unsafe
+ from django.utils.dateparse import parse_datetime, parse_time
+@@ -431,7 +431,7 @@ def _sqlite_datetime_parse(dt, tzname=None, conn_tzname=None):
+     except (TypeError, ValueError):
+         return None
+     if conn_tzname:
+-        dt = dt.replace(tzinfo=pytz.timezone(conn_tzname))
++        dt = dt.replace(tzinfo=timezone_constructor(conn_tzname))
+     if tzname is not None and tzname != conn_tzname:
+         sign_index = tzname.find('+') + tzname.find('-') + 1
+         if sign_index > -1:
+@@ -441,7 +441,7 @@ def _sqlite_datetime_parse(dt, tzname=None, conn_tzname=None):
+                 hours, minutes = offset.split(':')
+                 offset_delta = datetime.timedelta(hours=int(hours), minutes=int(minutes))
+                 dt += offset_delta if sign == '+' else -offset_delta
+-        dt = timezone.localtime(dt, pytz.timezone(tzname))
++        dt = timezone.localtime(dt, timezone_constructor(tzname))
+     return dt
+ 
+ 
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -67,7 +67,7 @@ def serialize(self):
+         imports = ["import datetime"]
+         if self.value.tzinfo is not None:
+             imports.append("from django.utils.timezone import utc")
+-        return repr(self.value).replace('<UTC>', 'utc'), set(imports)
++        return repr(self.value).replace('datetime.timezone.utc', 'utc'), set(imports)
+ 
+ 
+ class DecimalSerializer(BaseSerializer):
+diff --git a/django/db/models/functions/datetime.py b/django/db/models/functions/datetime.py
+--- a/django/db/models/functions/datetime.py
++++ b/django/db/models/functions/datetime.py
+@@ -188,7 +188,9 @@ class TruncBase(TimezoneMixin, Transform):
+     kind = None
+     tzinfo = None
+ 
+-    def __init__(self, expression, output_field=None, tzinfo=None, is_dst=None, **extra):
++    # RemovedInDjango50Warning: when the deprecation ends, remove is_dst
++    # argument.
++    def __init__(self, expression, output_field=None, tzinfo=None, is_dst=timezone.NOT_PASSED, **extra):
+         self.tzinfo = tzinfo
+         self.is_dst = is_dst
+         super().__init__(expression, output_field=output_field, **extra)
+@@ -264,7 +266,9 @@ def convert_value(self, value, expression, connection):
+ 
+ class Trunc(TruncBase):
+ 
+-    def __init__(self, expression, kind, output_field=None, tzinfo=None, is_dst=None, **extra):
++    # RemovedInDjango50Warning: when the deprecation ends, remove is_dst
++    # argument.
++    def __init__(self, expression, kind, output_field=None, tzinfo=None, is_dst=timezone.NOT_PASSED, **extra):
+         self.kind = kind
+         super().__init__(
+             expression, output_field=output_field, tzinfo=tzinfo,
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -916,7 +916,9 @@ def dates(self, field_name, kind, order='ASC'):
+             'datefield', flat=True
+         ).distinct().filter(plain_field__isnull=False).order_by(('-' if order == 'DESC' else '') + 'datefield')
+ 
+-    def datetimes(self, field_name, kind, order='ASC', tzinfo=None, is_dst=None):
++    # RemovedInDjango50Warning: when the deprecation ends, remove is_dst
++    # argument.
++    def datetimes(self, field_name, kind, order='ASC', tzinfo=None, is_dst=timezone.NOT_PASSED):
+         """
+         Return a list of datetime objects representing all available
+         datetimes for the given field_name, scoped to 'kind'.
+diff --git a/django/templatetags/tz.py b/django/templatetags/tz.py
+--- a/django/templatetags/tz.py
++++ b/django/templatetags/tz.py
+@@ -1,13 +1,37 @@
+ from datetime import datetime, tzinfo
+ 
+-import pytz
++try:
++    import zoneinfo
++except ImportError:
++    from backports import zoneinfo
+ 
++from django.conf import settings
+ from django.template import Library, Node, TemplateSyntaxError
+ from django.utils import timezone
+ 
+ register = Library()
+ 
+ 
++# RemovedInDjango50Warning: shim to allow catching the exception in the calling
++# scope if pytz is not installed.
++class UnknownTimezoneException(BaseException):
++    pass
++
++
++# RemovedInDjango50Warning
++def timezone_constructor(tzname):
++    if settings.USE_DEPRECATED_PYTZ:
++        import pytz
++        try:
++            return pytz.timezone(tzname)
++        except pytz.UnknownTimeZoneError:
++            raise UnknownTimezoneException
++    try:
++        return zoneinfo.ZoneInfo(tzname)
++    except zoneinfo.ZoneInfoNotFoundError:
++        raise UnknownTimezoneException
++
++
+ # HACK: datetime instances cannot be assigned new attributes. Define a subclass
+ # in order to define new attributes in do_timezone().
+ class datetimeobject(datetime):
+@@ -61,8 +85,8 @@ def do_timezone(value, arg):
+         tz = arg
+     elif isinstance(arg, str):
+         try:
+-            tz = pytz.timezone(arg)
+-        except pytz.UnknownTimeZoneError:
++            tz = timezone_constructor(arg)
++        except UnknownTimezoneException:
+             return ''
+     else:
+         return ''
+diff --git a/django/utils/timezone.py b/django/utils/timezone.py
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -3,13 +3,21 @@
+ """
+ 
+ import functools
++import sys
++import warnings
++
++try:
++    import zoneinfo
++except ImportError:
++    from backports import zoneinfo
++
+ from contextlib import ContextDecorator
+ from datetime import datetime, timedelta, timezone, tzinfo
+ 
+-import pytz
+ from asgiref.local import Local
+ 
+ from django.conf import settings
++from django.utils.deprecation import RemovedInDjango50Warning
+ 
+ __all__ = [
+     'utc', 'get_fixed_timezone',
+@@ -20,14 +28,11 @@
+     'is_aware', 'is_naive', 'make_aware', 'make_naive',
+ ]
+ 
++# RemovedInDjango50Warning: sentinel for deprecation of is_dst parameters.
++NOT_PASSED = object()
+ 
+-# UTC time zone as a tzinfo instance.
+-utc = pytz.utc
+ 
+-_PYTZ_BASE_CLASSES = (pytz.tzinfo.BaseTzInfo, pytz._FixedOffset)
+-# In releases prior to 2018.4, pytz.UTC was not a subclass of BaseTzInfo
+-if not isinstance(pytz.UTC, pytz._FixedOffset):
+-    _PYTZ_BASE_CLASSES = _PYTZ_BASE_CLASSES + (type(pytz.UTC),)
++utc = timezone.utc
+ 
+ 
+ def get_fixed_timezone(offset):
+@@ -49,7 +54,10 @@ def get_default_timezone():
+ 
+     This is the time zone defined by settings.TIME_ZONE.
+     """
+-    return pytz.timezone(settings.TIME_ZONE)
++    if settings.USE_DEPRECATED_PYTZ:
++        import pytz
++        return pytz.timezone(settings.TIME_ZONE)
++    return zoneinfo.ZoneInfo(settings.TIME_ZONE)
+ 
+ 
+ # This function exists for consistency with get_current_timezone_name
+@@ -94,7 +102,11 @@ def activate(timezone):
+     if isinstance(timezone, tzinfo):
+         _active.value = timezone
+     elif isinstance(timezone, str):
+-        _active.value = pytz.timezone(timezone)
++        if settings.USE_DEPRECATED_PYTZ:
++            import pytz
++            _active.value = pytz.timezone(timezone)
++        else:
++            _active.value = zoneinfo.ZoneInfo(timezone)
+     else:
+         raise ValueError("Invalid timezone: %r" % timezone)
+ 
+@@ -229,8 +241,17 @@ def is_naive(value):
+     return value.utcoffset() is None
+ 
+ 
+-def make_aware(value, timezone=None, is_dst=None):
++def make_aware(value, timezone=None, is_dst=NOT_PASSED):
+     """Make a naive datetime.datetime in a given time zone aware."""
++    if is_dst is NOT_PASSED:
++        is_dst = None
++    else:
++        warnings.warn(
++            'The is_dst argument to make_aware(), used by the Trunc() '
++            'database functions and QuerySet.datetimes(), is deprecated as it '
++            'has no effect with zoneinfo time zones.',
++            RemovedInDjango50Warning,
++        )
+     if timezone is None:
+         timezone = get_current_timezone()
+     if _is_pytz_zone(timezone):
+@@ -255,13 +276,45 @@ def make_naive(value, timezone=None):
+     return value.astimezone(timezone).replace(tzinfo=None)
+ 
+ 
++_PYTZ_IMPORTED = False
++
++
++def _pytz_imported():
++    """
++    Detects whether or not pytz has been imported without importing pytz.
++
++    Copied from pytz_deprecation_shim with thanks to Paul Ganssle.
++    """
++    global _PYTZ_IMPORTED
++
++    if not _PYTZ_IMPORTED and "pytz" in sys.modules:
++        _PYTZ_IMPORTED = True
++
++    return _PYTZ_IMPORTED
++
++
+ def _is_pytz_zone(tz):
+     """Checks if a zone is a pytz zone."""
++    # See if pytz was already imported rather than checking
++    # settings.USE_DEPRECATED_PYTZ to *allow* manually passing a pytz timezone,
++    # which some of the test cases (at least) rely on.
++    if not _pytz_imported():
++        return False
++
++    # If tz could be pytz, then pytz is needed here.
++    import pytz
++
++    _PYTZ_BASE_CLASSES = (pytz.tzinfo.BaseTzInfo, pytz._FixedOffset)
++    # In releases prior to 2018.4, pytz.UTC was not a subclass of BaseTzInfo
++    if not isinstance(pytz.UTC, pytz._FixedOffset):
++        _PYTZ_BASE_CLASSES = _PYTZ_BASE_CLASSES + (type(pytz.UTC),)
++
+     return isinstance(tz, _PYTZ_BASE_CLASSES)
+ 
+ 
+ def _datetime_ambiguous_or_imaginary(dt, tz):
+     if _is_pytz_zone(tz):
++        import pytz
+         try:
+             tz.utcoffset(dt)
+         except (pytz.AmbiguousTimeError, pytz.NonExistentTimeError):

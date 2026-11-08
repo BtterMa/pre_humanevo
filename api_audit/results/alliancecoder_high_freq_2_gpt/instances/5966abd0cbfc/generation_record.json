@@ -1,0 +1,122 @@
+{
+  "instance_id": "5966abd0cbfc",
+  "code": "def ddm_irref_den(a, K):\n    \"\"\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\"\"\"\n    m = len(a)\n    n = len(a[0]) if m else 0\n    zero = K.zero\n    one = K.one\n\n    d = one\n    pivots = []\n    i = 0\n\n    for j in range(n):\n        if i >= m:\n            break\n\n        ip = None\n        for k in range(i, m):\n            if a[k][j] != zero:\n                ip = k\n                break\n        if ip is None:\n            continue\n\n        if ip != i:\n            a[i], a[ip] = a[ip], a[i]\n\n        aij = a[i][j]\n\n        # Eliminate all other rows in column j using fraction-free updates.\n        for k in range(m):\n            if k == i:\n                continue\n            akj = a[k][j]\n            if akj == zero:\n                continue\n            rowk = a[k]\n            rowi = a[i]\n            for l in range(n):\n                rowk[l] = (aij * rowk[l] - akj * rowi[l]) / d\n\n        d = aij\n        pivots.append(j)\n        i += 1\n\n    # Scale to make pivots equal to common denominator d and clear non-pivots in pivot rows.\n    if pivots:\n        for r, c in enumerate(pivots):\n            piv = a[r][c]\n            if piv != d:\n                row = a[r]\n                for l in range(n):\n                    row[l] = (d * row[l]) / piv\n            row = a[r]\n            for l in range(n):\n                if l == c:\n                    row[l] = d\n                elif l in pivots:\n                    row[l] = zero\n\n        for r in range(len(pivots), m):\n            for l in range(n):\n                a[r][l] = zero\n    else:\n        d = one\n\n    return d, pivots",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "5966abd0cbfc_13615",
+      "score": 0.46832379698753357,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns reduced-row echelon form and list of pivots for the :py:class:`~.SDM`\n\nExamples\n========\n\n>>> from sympy import QQ\n>>> from sympy.polys.matrices.sdm import SDM\n>>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n>>> A.rref()\n({0: {0: 1, 1: 2}}, [0])",
+      "signature": "SDM.rref(A)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 2,
+      "source_code": "def rref(A):\n        \"\"\"\n\n        Returns reduced-row echelon form and list of pivots for the :py:class:`~.SDM`\n\n        Examples\n        ========\n\n        >>> from sympy import QQ\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)\n        >>> A.rref()\n        ({0: {0: 1, 1: 2}}, [0])\n\n        \"\"\"\n        B, pivots, _ = sdm_irref(A)\n        return A.new(B, A.shape, A.domain), pivots"
+    },
+    {
+      "api_id": "5966abd0cbfc_13392",
+      "score": 0.39734596014022827,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DDM.zeros(cls, shape, domain)` constructs and returns a new dense domain matrix initialized entirely with the additive identity of the provided domain, primarily for creating zero-filled matrices of a given size. It takes `shape` as a 2-tuple `(m, n)` for row and column counts and `domain` (which must expose `zero`), builds `m` rows each containing `n` copies of `domain.zero`, and returns a `DDM` instance with that data, shape, and domain; it has no external side effects beyond allocation, and it assumes `shape` is exactly two dimensions and compatible with `DDM` construction.",
+      "signature": "DDM.zeros(cls, shape, domain)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 2,
+      "source_code": "def zeros(cls, shape, domain):\n        z = domain.zero\n        m, n = shape\n        rowslist = ([z] * n for _ in range(m))\n        return DDM(rowslist, shape, domain)"
+    },
+    {
+      "api_id": "5966abd0cbfc_13431",
+      "score": 0.37925010919570923,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ddm_lll_transform(x, delta=QQ(3, 4))` is a thin wrapper around the internal LLL routine that computes an LLL-reduced form of the input matrix-like object `x` and also returns the associated transformation data (because `return_transform=True` is forced). Its primary inputs are `x` and the Lovász parameter `delta` (defaulting to the rational value `3/4`), and it delegates all core behavior to `_ddm_lll`; therefore, output structure and any side effects/errors follow `_ddm_lll` exactly, with the key constraint that this API always requests and returns the transformation alongside the reduction rather than a reduced result alone.",
+      "signature": "def ddm_lll_transform(x, delta = QQ(3, 4))",
+      "package": "sympy.polys.matrices.lll",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/lll.py",
+      "frequency": 2,
+      "source_code": "def ddm_lll_transform(x, delta=QQ(3, 4)):\n    return _ddm_lll(x, delta=delta, return_transform=True)"
+    },
+    {
+      "api_id": "5966abd0cbfc_13430",
+      "score": 0.37860220670700073,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ddm_lll(x, delta=QQ(3, 4))` is a thin wrapper around an internal LLL routine that computes and returns only the LLL-reduced form of the input matrix-like object `x`, using Lovász parameter `delta` (default `3/4` as an exact rational) to control reduction strength; it calls `_ddm_lll(..., return_transform=False)` and extracts index `0`, so any transformation/unimodular matrix or auxiliary data produced internally is intentionally discarded, and behavior/validity constraints are inherited from `_ddm_lll` (notably that `x` and `delta` must be acceptable to that routine).",
+      "signature": "def ddm_lll(x, delta = QQ(3, 4))",
+      "package": "sympy.polys.matrices.lll",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/lll.py",
+      "frequency": 2,
+      "source_code": "def ddm_lll(x, delta=QQ(3, 4)):\n    return _ddm_lll(x, delta=delta, return_transform=False)[0]"
+    },
+    {
+      "api_id": "5966abd0cbfc_13408",
+      "score": 0.37409600615501404,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DDM.rmul(a, b)` returns a new object equal to `a` right-multiplied by scalar/factor `b` by first creating a copy of `a`, applying in-place right multiplication (`ddm_irmul`) to that copy, and returning it. Its purpose is to provide a non-mutating multiply operation: input `a` is preserved, while the copied result is modified. Key inputs are the DDM-like structure `a` (must support `.copy()`) and multiplier `b` (must be valid for `ddm_irmul`); output is the multiplied copy, with side effects limited to internal mutation of the temporary copy only.",
+      "signature": "DDM.rmul(a, b)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 3,
+      "source_code": "def rmul(a, b):\n        c = a.copy()\n        ddm_irmul(c, b)\n        return c"
+    },
+    {
+      "api_id": "5966abd0cbfc_13612",
+      "score": 0.3721469044685364,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the negative of a :py:class:`~.SDM` matrix\n\nExamples\n========\n\n>>> from sympy import ZZ\n>>> from sympy.polys.matrices.sdm import SDM\n>>> A = SDM({0:{1: ZZ(2)}, 1:{0:ZZ(1)}}, (2, 2), ZZ)\n>>> A.neg()\n{0: {1: -2}, 1: {0: -1}}",
+      "signature": "SDM.neg(A)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 3,
+      "source_code": "def neg(A):\n        \"\"\"\n\n        Returns the negative of a :py:class:`~.SDM` matrix\n\n        Examples\n        ========\n\n        >>> from sympy import ZZ\n        >>> from sympy.polys.matrices.sdm import SDM\n        >>> A = SDM({0:{1: ZZ(2)}, 1:{0:ZZ(1)}}, (2, 2), ZZ)\n        >>> A.neg()\n        {0: {1: -2}, 1: {0: -1}}\n\n        \"\"\"\n        Csdm = unop_dict(A, neg)\n        return A.new(Csdm, A.shape, A.domain)"
+    },
+    {
+      "api_id": "5966abd0cbfc_19052",
+      "score": 0.3597467541694641,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the residual mod m such that it is within half of the modulus.\n\n>>> from sympy.ntheory.modular import symmetric_residue\n>>> symmetric_residue(1, 6)\n1\n>>> symmetric_residue(4, 6)\n-2",
+      "signature": "def symmetric_residue(a, m)",
+      "package": "sympy.ntheory.modular",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/ntheory/modular.py",
+      "frequency": 2,
+      "source_code": "def symmetric_residue(a, m):\n    \"\"\"Return the residual mod m such that it is within half of the modulus.\n\n    >>> from sympy.ntheory.modular import symmetric_residue\n    >>> symmetric_residue(1, 6)\n    1\n    >>> symmetric_residue(4, 6)\n    -2\n    \"\"\"\n    if a <= m // 2:\n        return a\n    return a - m"
+    },
+    {
+      "api_id": "5966abd0cbfc_13576",
+      "score": 0.35445213317871094,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SDM.__init__(elemsdict, shape, domain)` constructs a sparse-domain matrix from a dictionary of nonzero entries, storing the data via the parent `dict` initializer and recording matrix dimensions and algebraic domain. It expects `shape` as `(m, n)` and sets `self.shape`, `self.rows`, and `self.cols` accordingly, and saves `domain` to `self.domain`. It validates that every stored row index key in `elemsdict` is within `0 <= r < m`, and every column index present in each row-mapping value is within `0 <= c < n`; if either check fails, it raises `DMBadInputError` with “Row out of range” or “Column out of range”.",
+      "signature": "SDM.__init__(self, elemsdict, shape, domain)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 11,
+      "source_code": "def __init__(self, elemsdict, shape, domain):\n        super().__init__(elemsdict)\n        self.shape = self.rows, self.cols = m, n = shape\n        self.domain = domain\n\n        if not all(0 <= r < m for r in self):\n            raise DMBadInputError(\"Row out of range\")\n        if not all(0 <= c < n for row in self.values() for c in row):\n            raise DMBadInputError(\"Column out of range\")"
+    },
+    {
+      "api_id": "5966abd0cbfc_13394",
+      "score": 0.3515966534614563,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DDM.eye(cls, size, domain)` is a class-level constructor that creates an identity matrix in the DDM representation for a given algebraic domain: it takes an integer `size` and a `domain` object (used for its multiplicative identity via `domain.one`), allocates a `size x size` zero matrix with `cls.zeros((size, size), domain)`, sets each diagonal entry `ddm[i][i]` to that domain-specific one, and returns the resulting square matrix; its only side effect is internal mutation of the newly created matrix during construction, and it assumes `size` is a valid nonnegative dimension and that `domain` provides a valid `one` element compatible with the matrix storage.",
+      "signature": "DDM.eye(cls, size, domain)",
+      "package": "sympy.polys.matrices.ddm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/ddm.py",
+      "frequency": 2,
+      "source_code": "def eye(cls, size, domain):\n        one = domain.one\n        ddm = cls.zeros((size, size), domain)\n        for i in range(size):\n            ddm[i][i] = one\n        return ddm"
+    },
+    {
+      "api_id": "5966abd0cbfc_13608",
+      "score": 0.34076789021492004,
+      "matched_api_need": "def ddm_irref_den(a, K)\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix in place and return the denominator of the RREF and a list of pivot columns.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Compute the fraction-free reduced row echelon form (RREF) of a matrix.\nModifies the input matrix in place and returns a tuple containing the denominator of the RREF and a list of the pivot columns.\\n\\n\\nParameters:\\na : list\\n    The input matrix.\\nK : domain\\n    The domain of the matrix.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\ntuple\\n    A tuple containing the denominator of the RREF and a list of pivot column indices.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SDM.rmul(A, b)` performs scalar right-multiplication of a sparse/distributed matrix-like `SDM` object by applying `b * aij` to every stored entry in `A`. It takes an existing matrix `A` and a multiplier `b`, builds a transformed internal mapping via `unop_dict`, and returns a **new** `SDM` instance with the same shape and domain as `A` (leaving `A` unchanged). The method assumes `b` is compatible with multiplication against each element value and preserves structural metadata (`shape`, `domain`) while only changing element magnitudes.",
+      "signature": "SDM.rmul(A, b)",
+      "package": "sympy.polys.matrices.sdm",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.13/sympy/polys/matrices/sdm.py",
+      "frequency": 2,
+      "source_code": "def rmul(A, b):\n        Csdm = unop_dict(A, lambda aij: b*aij)\n        return A.new(Csdm, A.shape, A.domain)"
+    }
+  ]
+}

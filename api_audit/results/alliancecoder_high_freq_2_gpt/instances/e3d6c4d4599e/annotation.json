@@ -1,0 +1,118 @@
+{
+  "instance_id": "e3d6c4d4599e",
+  "generation_line": 89,
+  "repo": "django/django",
+  "base_commit": "68ef274bc505cd44f305c03cbf84cf08826200a8",
+  "function_name": "def _check_db_table_comment(cls, databases)",
+  "review_status": "passed_not_further_audited",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 36,
+  "generated_target_calls": 36,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.517,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820132719654652_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820132719654652_gold/test.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 36,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820132719654652_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.056s",
+        "OK (skipped=10)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 1.479,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820134252864328_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820134252864328_generated/test.log",
+      "selection": [
+        "inspectdb.tests.InspectDBTestCase.test_db_comments",
+        "introspection.tests.IntrospectionTests.test_db_comments",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment",
+        "invalid_models_tests.test_models.DbTableCommentTests.test_db_table_comment_required_db_features",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment",
+        "invalid_models_tests.test_ordinary_fields.DbCommentTests.test_db_comment_required_db_features",
+        "invalid_models_tests.test_relative_fields.RelativeFieldTests.test_many_to_many_with_useless_options",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove",
+        "migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes",
+        "migrations.test_operations.OperationTests.test_alter_model_table_comment",
+        "schema.tests.SchemaTests.test_add_db_comment_charfield",
+        "schema.tests.SchemaTests.test_add_db_comment_and_default_charfield",
+        "schema.tests.SchemaTests.test_alter_db_comment",
+        "schema.tests.SchemaTests.test_alter_db_comment_foreign_key",
+        "schema.tests.SchemaTests.test_alter_field_type_preserve_comment",
+        "schema.tests.SchemaTests.test_db_comment_table",
+        "schema.tests.SchemaTests.test_db_comments_from_abstract_model"
+      ],
+      "target_calls": 36,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/runs/1792820134252864328_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 19 tests in 0.064s",
+        "OK (skipped=10)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/e3d6c4d4599e/batch_meta.json"
+  }
+}

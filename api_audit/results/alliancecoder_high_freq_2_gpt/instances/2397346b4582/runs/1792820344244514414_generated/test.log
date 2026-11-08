@@ -1,0 +1,43 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/runs/1792820344244514414_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        10353246
+hash randomization: off
+
+sympy/solvers/ode/tests/test_lie_group.py[9] 
+test_heuristic1 ok
+test_heuristic3 Slow w
+test_heuristic_function_sum ok
+test_heuristic_abaco2_similar ok
+test_heuristic_abaco2_unique_unknown ok
+test_heuristic_linear ok
+test_kamke f
+test_user_infinitesimals E
+test_lie_group_issue15219 f                                               [FAIL]
+
+
+________________________________ slowest tests _________________________________
+sympy/solvers/ode/tests/test_lie_group.py::test_heuristic1 - Took 10.533 seconds
+________________________________________________________________________________
+______ sympy/solvers/ode/tests/test_lie_group.py:test_user_infinitesimals ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/tests/test_lie_group.py", line 141, in test_user_infinitesimals
+    assert dsolve(eq, hint='lie_group', **infinitesimals) == sol
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py", line 638, in dsolve
+    return _helper_simplify(eq, hint, hints, simplify, ics=ics)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py", line 667, in _helper_simplify
+    sols = solvefunc.get_general_solution()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/single.py", line 296, in get_general_solution
+    return self._get_general_solution(simplify_flag=simplify)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2397346b4582/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/single.py", line 2900, in _get_general_solution
+    match = self.r
+AttributeError: 'LieGroup' object has no attribute 'r'
+
+ tests finished: 5 passed, 1 skipped, 2 expected to fail, 1 exceptions, 
+in 33.52 seconds 
+DO *NOT* COMMIT!

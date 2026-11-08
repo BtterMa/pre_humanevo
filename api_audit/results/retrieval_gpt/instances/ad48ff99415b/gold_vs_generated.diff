@@ -1,0 +1,53 @@
+--- reference
++++ generated
+@@ -1,21 +1,33 @@
+ def _check_db_comment(self, databases=None, **kwargs):
+-    if not self.db_comment or not databases:
+-        return []
+-    errors = []
++    """Check if the database supports column comments, and generate warnings if not."""
++    warnings_list = []
++    databases = databases or getattr(self, "databases", None) or []
++    field = getattr(self, "field", None)
++    model = getattr(self, "model", None)
++
+     for db in databases:
+-        if not router.allow_migrate_model(db, self.model):
++        connection = None
++        try:
++            from django.db import connections
++
++            connection = connections[db]
++        except Exception:
+             continue
+-        connection = connections[db]
+-        if not (
+-            connection.features.supports_comments
+-            or "supports_comments" in self.model._meta.required_db_features
+-        ):
+-            errors.append(
+-                checks.Warning(
+-                    f"{connection.display_name} does not support comments on "
+-                    f"columns (db_comment).",
+-                    obj=self,
+-                    id="fields.W163",
+-                )
++
++        supports_comments = getattr(connection.features, "supports_comments", False) or getattr(
++            connection.features, "supports_column_comments", False
++        )
++        if supports_comments:
++            continue
++
++        from django.core.checks import Warning
++
++        warnings_list.append(
++            Warning(
++                f"Database '{db}' does not support column comments.",
++                obj=field or model,
++                id="fields.W162",
+             )
+-    return errors
++        )
++
++    return warnings_list

@@ -1,0 +1,23 @@
+--- reference
++++ generated
+@@ -1,5 +1,16 @@
+ def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-    self._ensure_not_in_transaction(schema_editor)
+-    model = to_state.apps.get_model(app_label, self.model_name)
+-    if self.allow_migrate_model(schema_editor.connection.alias, model):
+-        schema_editor.add_index(model, self.index, concurrently=True)
++    if schema_editor.connection.in_atomic_block:
++        raise NotSupportedError(
++            "This operation cannot be executed inside a transaction."
++        )
++
++    operation = self
++    if getattr(operation, "code", None) is not None and hasattr(operation.code, "__self__"):
++        bound_self = operation.code.__self__
++        if bound_self is not None and bound_self.__class__.__name__.lower().endswith("flat"):
++            for base in bound_self.__class__.__mro__[1:]:
++                if not base.__name__.lower().endswith("flat"):
++                    operation = base()
++                    break
++
++    operation.database_forwards(app_label, schema_editor, from_state, to_state)

@@ -1,0 +1,73 @@
+{
+  "base_commit": "795da6306a048b18c0158496b0d49e8e4f197a32",
+  "commit_sha": "c6b4d62fa2c7f73b87f6ae7e8cf1d64ee5312dc5",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "difference",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 1278,
+          "qualified_name": "QuerySet.difference",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def difference(self, *other_qs):\n        # If the query is an EmptyQuerySet, return it.\n        if isinstance(self, EmptyQuerySet):\n            return self\n        return self._combinator_query(\"difference\", *other_qs)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/contrib/gis/geos/geometry.py",
+          "relative_path": "django/contrib/gis/geos/geometry.py",
+          "line": 559,
+          "qualified_name": "GEOSGeometryBase.difference",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def difference(self, other):\n        \"\"\"\n        Return a Geometry representing the points making up this Geometry\n        that do not make up other.\n        \"\"\"\n        return self._topology(capi.geos_difference(self.ptr, other.ptr))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/contrib/gis/gdal/geometries.py",
+          "relative_path": "django/contrib/gis/gdal/geometries.py",
+          "line": 494,
+          "qualified_name": "OGRGeometry.difference",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def difference(self, other):\n        \"\"\"\n        Return a new geometry consisting of the region which is the difference\n        of this geometry and the other.\n        \"\"\"\n        return self._geomgen(capi.geom_diff, other)\n"
+        }
+      ]
+    },
+    {
+      "symbol": "union",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 1258,
+          "qualified_name": "QuerySet.union",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def union(self, *other_qs, all=False):\n        # If the query is an EmptyQuerySet, combine all nonempty querysets.\n        if isinstance(self, EmptyQuerySet):\n            qs = [q for q in other_qs if not isinstance(q, EmptyQuerySet)]\n            if not qs:\n                return self\n            if len(qs) == 1:\n                return qs[0]\n            return qs[0]._combinator_query(\"union\", *qs[1:], all=all)\n        return self._combinator_query(\"union\", *other_qs, all=all)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/contrib/gis/geos/geometry.py",
+          "relative_path": "django/contrib/gis/geos/geometry.py",
+          "line": 613,
+          "qualified_name": "GEOSGeometryBase.union",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def union(self, other):\n        \"Return a Geometry representing all the points in this Geometry and other.\"\n        return self._topology(capi.geos_union(self.ptr, other.ptr))\n\n    # #### Other Routines ####"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/contrib/gis/gdal/geometries.py",
+          "relative_path": "django/contrib/gis/gdal/geometries.py",
+          "line": 515,
+          "qualified_name": "OGRGeometry.union",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def union(self, other):\n        \"\"\"\n        Return a new geometry consisting of the region which is the union of\n        this geometry and the other.\n        \"\"\"\n        return self._geomgen(capi.geom_union, other)\n\n\n# The subclasses for OGR Geometry."
+        }
+      ]
+    }
+  ]
+}

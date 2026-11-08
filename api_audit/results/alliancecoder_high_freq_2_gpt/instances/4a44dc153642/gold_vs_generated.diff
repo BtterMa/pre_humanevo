@@ -1,0 +1,83 @@
+--- reference
++++ generated
+@@ -1,50 +1,38 @@
+ def _result_as_distribution(self, result, out, ncore_out=None, axis=None):
+-    """Turn result into a distribution.
+-
+-    If no output is given, it will create a Distribution from the array,
+-    If an output is given, it should be fine as is.
+-
+-    Parameters
+-    ----------
+-    result : ndarray or tuple thereof
+-        Array(s) which need to be turned into Distribution.
+-    out : Distribution, tuple of Distribution or None
+-        Possible output |Distribution|. Should be `None` or a tuple if result
+-        is a tuple.
+-    ncore_out: int or tuple thereof
+-        The number of core dimensions for the output array for a gufunc.  This
+-        is used to determine which axis should be used for the samples.
+-    axis: int or None
+-        The axis a gufunc operated on.  Used only if ``ncore_out`` is given.
+-
+-    Returns
+-    -------
+-    out : Distribution
+-    """
+-    if isinstance(result, (tuple, list)):
++    if isinstance(result, tuple):
+         if out is None:
+             out = (None,) * len(result)
++        elif not isinstance(out, tuple):
++            raise TypeError("if result is a tuple, out should be None or a tuple")
++        if len(out) != len(result):
++            raise ValueError("out tuple should have same length as result tuple")
++
+         if ncore_out is None:
+             ncore_out = (None,) * len(result)
+-        # Some np.linalg functions return namedtuple, which is handy to access
+-        # elements by name, but cannot be directly initialized with an iterator.
+-        result_cls = getattr(result, "_make", result.__class__)
+-        return result_cls(
+-            self._result_as_distribution(result_, out_, axis=axis, ncore_out=ncore)
+-            for (result_, out_, ncore) in zip(result, out, ncore_out)
++        elif not isinstance(ncore_out, tuple):
++            ncore_out = (ncore_out,) * len(result)
++        elif len(ncore_out) != len(result):
++            raise ValueError("ncore_out tuple should have same length as result tuple")
++
++        return tuple(
++            self._result_as_distribution(res, o, nco, axis=axis)
++            for res, o, nco in zip(result, out, ncore_out)
+         )
+ 
+-    if out is None:
+-        # Turn the result into a Distribution if needed.
+-        if not isinstance(result, Distribution) and getattr(result, "shape", ()):
+-            if ncore_out is not None:
+-                result = np.moveaxis(
+-                    result, normalize_axis_index(axis, result.ndim) - ncore_out, -1
+-                )
+-            return Distribution(result)
+-        else:
+-            return result
++    if out is not None:
++        return out
++
++    if ncore_out is None:
++        return Distribution(result)
++
++    if axis is None:
++        sample_axis = result.ndim - ncore_out - 1
+     else:
+-        # TODO: remove this sanity check once test cases are more complete.
+-        assert isinstance(out, Distribution)
+-        return out
++        sample_axis = axis if axis >= 0 else result.ndim + axis
++        if ncore_out:
++            sample_axis += ncore_out
++
++    if sample_axis != result.ndim - 1:
++        result = np.moveaxis(result, sample_axis, -1)
++
++    return Distribution(result)

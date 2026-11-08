@@ -1,0 +1,121 @@
+{
+  "instance_id": "c75de23d89df",
+  "generation_line": 137,
+  "repo": "sympy/sympy",
+  "base_commit": "b425652464523e13ba3f52c69422b0d1170db36f",
+  "function_name": "def plot_contour(*args, **kwargs)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 1,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "suspected",
+      "api": "plot_factory / check_arguments",
+      "root_cause": "疑似使用其他版本的绘图 API。",
+      "evidence": "参考通过后生成 ImportError plot_factory；未通过删除导入/整函数换金标来强行确认后续独立数量。",
+      "api_symbols": [
+        "check_arguments",
+        "ContourSeries",
+        "Plot"
+      ],
+      "code_needles": [
+        "plot_factory",
+        "check_arguments(args, 2"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/generated.py",
+          "line": 19,
+          "text": "    from sympy.plotting.plot import check_arguments, plot_factory"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/generated.py",
+          "line": 25,
+          "text": "    args = check_arguments(args, 2, 2, **kwargs)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/generated.py",
+          "line": 32,
+          "text": "    plots = plot_factory(*series, **kwargs)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/contract_evidence.json",
+      "failed_tests": [
+        "sympy/plotting/tests/test_plot.py:test_matplotlib"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820808050340661_generated/test.log",
+      "local_fix_and_retest": null,
+      "experiments": []
+    }
+  ],
+  "other_errors": [
+    "模块导入/版本名称错误；参数解包与 show 行为仍待验证。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "使用该历史源码中不存在的 plot_factory 与 plot_contour 模块，原测试在导入阶段失败；后续 check_arguments 的新版本调用也有疑点。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 183.355,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.env36/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820639643725512_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820639643725512_gold/test.log",
+      "selection": [],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820639643725512_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================= tests finished: 3 passed, in 181.66 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 11.024,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.env36/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820808050340661_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_source/sympy-b425652464523e13ba3f52c69422b0d1170db36f",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820808050340661_generated/test.log",
+      "selection": [],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/runs/1792820808050340661_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/plotting/tests/test_plot.py:test_matplotlib"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 9.99 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c75de23d89df/batch_meta.json"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "instance_id": "2fca346db656",
+  "generation_line": 31,
+  "repo": "django/django",
+  "base_commit": "594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+  "function_name": "def prepare_join_on_clause(self, lhs_table, lhs_field, rhs_table, rhs_field)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 12,
+  "generated_target_calls": 1,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DatabaseOperations.quote_name",
+      "root_cause": "将 Field 对象当作标识符字符串传给 quote_name。",
+      "code_location": "generated.py",
+      "api_availability": "base_commit 加任务 patch/test_patch 的历史源码；可用性逐项见 contract_evidence.json。",
+      "evidence": "quoted_field_arguments_only：原 quote_name/startswith 错误消失，变为 str.as_sql；原测试未通过，不能把全部函数数量定为1。",
+      "failed_tests_log": "见 batch_execution.json 中 generated.log 的准确路径",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/generated.py",
+          "line": 3,
+          "text": "    lhs_expr = f\"{self.quote_name(lhs_table)}.{self.quote_name(lhs_field)}\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/generated.py",
+          "line": 4,
+          "text": "    rhs_expr = f\"{self.quote_name(rhs_table)}.{self.quote_name(rhs_field)}\""
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808749526289856_generated/test.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    "错误返回 SQL 字符串、冗余 introspection 路径尚未完整隔离。"
+  ],
+  "review_note": "quote_name 要求字段名字符串，实际传入 Field 对象；改为 .column 后该 AttributeError 消失，但返回字符串而非表达式继续导致 as_sql 错误。尚未完成整个函数归因。",
+  "limitations": [
+    "仍有未隔离的错误或分类边界；主计数为 null，confirmed 项仅作为下限。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/2fca346db656/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 11.178,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/runs/1792808740821432421_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808740821432421_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808740821432421_gold/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 12,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808740821432421_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 9 tests in 0.066s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.733,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/runs/1792808749526289856_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808749526289856_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808749526289856_generated/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792808749526289856_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "quoted_field_arguments_only": {
+      "returncode": 1,
+      "seconds": 1.903,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/runs/1792809185389128857_quoted_field_arguments_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792809185389128857_quoted_field_arguments_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_source/django-594fcc2b7427f7baf2cf1a2d7cd2be61467df0c3",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792809185389128857_quoted_field_arguments_only/test.log",
+      "selection": [
+        "backends.base.test_operations.SimpleDatabaseOperationTests.test_prepare_join_on_clause",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_same_type",
+        "backends.postgresql.test_operations.PostgreSQLOperationsTests.test_prepare_join_on_clause_different_types",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_get_reverse_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_foreign_object_rel_get_joining_columns_warning",
+        "foreign_object.tests.GetJoiningDeprecationTests.test_join_get_joining_columns_warning",
+        "generic_relations_regress.tests.GenericRelationTests.test_charlink_filter",
+        "generic_relations_regress.tests.GenericRelationTests.test_textlink_filter"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/runs/1792809185389128857_quoted_field_arguments_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/2fca346db656/batch_meta.json"
+  }
+}

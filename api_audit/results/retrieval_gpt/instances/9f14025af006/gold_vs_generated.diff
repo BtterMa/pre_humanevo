@@ -1,0 +1,13 @@
+--- reference
++++ generated
+@@ -1,7 +1,5 @@
+ def _ensure_not_in_transaction(self, schema_editor):
++    """Ensure that the operation is not executed inside a transaction block."""
+     if schema_editor.connection.in_atomic_block:
+-        raise NotSupportedError(
+-            'The %s operation cannot be executed inside a transaction '
+-            '(set atomic = False on the migration).'
+-            % self.__class__.__name__
+-        )
++        from django.db.utils import NotSupportedError
++        raise NotSupportedError("This operation cannot be performed inside a transaction block.")

@@ -1,0 +1,298 @@
+{
+  "instance_id": "535fa30d7e25",
+  "generation_line": 22,
+  "repo": "astropy/astropy",
+  "base_commit": "c660b079b6472920662ca4a0c731751a0342448c",
+  "function_name": "def read_html_table(filename, index=None, *, move_to_meta=False, cosmology=None, latex_names=True, **kwargs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 344,
+  "generated_target_calls": 312,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "没有把 LaTeX 列名映射回参数名，导致 from_table 报未使用参数；还遗漏单位启用上下文和 format 验证。没有传不支持的关键字，API 调用本身可用，当前是输入预处理功能遗漏。"
+  ],
+  "limitations": [],
+  "review_note": "没有把 LaTeX 列名映射回参数名，导致 from_table 报未使用参数；还遗漏单位启用上下文和 format 验证。没有传不支持的关键字，API 调用本身可用，当前是输入预处理功能遗漏。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 7.819,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819935040228734_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819935040228734_gold/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/io/tests/test_.py",
+          [
+            "test_expected_readwrite_io"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_bad_index"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_failed_cls"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_cls"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_table_instance"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_rename_html_table_columns"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_subclass_partial_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_mutlirow"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "TestReadWriteHTML",
+            "test_rename_direct_html_table_columns"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "ReadWriteTestMixin",
+            "test_readwrite_complete_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "ReadWriteTestMixin",
+            "test_readwrite_from_subclass_complete_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "TestCosmologyReadWrite",
+            "test_write_methods_have_explicit_kwarg_overwrite"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "TestCosmologyReadWrite",
+            "test_readwrite_reader_class_mismatch"
+          ]
+        ]
+      ],
+      "target_calls": 344,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819935040228734_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "228 passed, 699 deselected in 6.04s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 8.819,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819942861126335_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819942861126335_generated/test.log",
+      "selection": [
+        [
+          "astropy/cosmology/io/tests/test_.py",
+          [
+            "test_expected_readwrite_io"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_bad_index"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_failed_cls"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_to_html_table_cls"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_table_instance"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_rename_html_table_columns"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_subclass_partial_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "ReadWriteHTMLTestMixin",
+            "test_readwrite_html_mutlirow"
+          ]
+        ],
+        [
+          "astropy/cosmology/io/tests/test_html.py",
+          [
+            "TestReadWriteHTML",
+            "test_rename_direct_html_table_columns"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "ReadWriteTestMixin",
+            "test_readwrite_complete_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "ReadWriteTestMixin",
+            "test_readwrite_from_subclass_complete_info"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "TestCosmologyReadWrite",
+            "test_write_methods_have_explicit_kwarg_overwrite"
+          ]
+        ],
+        [
+          "astropy/cosmology/tests/test_connect.py",
+          [
+            "TestCosmologyReadWrite",
+            "test_readwrite_reader_class_mismatch"
+          ]
+        ]
+      ],
+      "target_calls": 312,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/runs/1792819942861126335_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo0]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo0-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo0]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo1]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo1-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo1]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo2]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo2-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo2]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo3]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo3-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo3]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo4]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo4-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo4]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo5]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo5-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo5]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo6]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo6-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo6]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_html_table_columns[cosmo7]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_readwrite_html_subclass_partial_info[cosmo7-True]",
+        "FAILED astropy/cosmology/io/tests/test_html.py::TestReadWriteHTML::test_rename_direct_html_table_columns[cosmo7]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[Planck13]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[Planck13-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[Planck15]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[Planck15-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[Planck18]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[Planck18-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[WMAP1]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[WMAP1-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[WMAP3]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[WMAP3-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[WMAP5]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[WMAP5-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[WMAP7]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[WMAP7-True]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_rename_html_table_columns[WMAP9]",
+        "FAILED astropy/cosmology/tests/test_connect.py::TestCosmologyReadWrite::test_readwrite_html_subclass_partial_info[WMAP9-True]"
+      ],
+      "test_summary_lines": [
+        "40 failed, 188 passed, 699 deselected in 6.81s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/535fa30d7e25/batch_meta.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "9537f32ec759",
+  "code": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]:\n    if value is None:\n        return None\n    return str(value)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "9537f32ec759_352",
+      "score": 0.5672731995582581,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC._serialize(self, value, attr, obj, **kwargs)` is an abstract serialization hook intended to be implemented by concrete field classes: it receives the field’s raw `value`, its attribute name `attr`, and the parent object `obj` (plus extensible keyword args), and should return the serialized representation used in output; in this base class it has no implementation and always raises `NotImplementedError`, so calling it directly is invalid and subclasses must override it.",
+      "signature": "FieldABC._serialize(self, value, attr, obj, **kwargs)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/base.py",
+      "frequency": 3,
+      "source_code": "def _serialize(self, value, attr, obj, **kwargs):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "9537f32ec759_353",
+      "score": 0.43938830494880676,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC._deserialize(self, value, attr, data, **kwargs)` is an abstract deserialization hook for a field type, intended to convert an input `value` into the field’s internal Python representation during loading; it takes the raw value plus field name/metadata (`attr`, `data`) and optional keyword arguments, and should return the deserialized value or raise an error on invalid input. In this base class it has no behavior and always raises `NotImplementedError`, so subclasses must override it to provide concrete conversion logic and any validation side effects.",
+      "signature": "FieldABC._deserialize(self, value, attr, data, **kwargs)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "def _deserialize(self, value, attr, data, **kwargs):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "9537f32ec759_354",
+      "score": 0.3711758553981781,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SchemaABC.dump(self, obj, *, many: Optional[bool] = None)` is an abstract serialization API placeholder intended to convert `obj` (optionally treating it as a collection when `many=True`) into a dumped representation, but in this base class it has no implementation and immediately raises `NotImplementedError`. Key input is the object to serialize plus an optional keyword-only `many` flag; there is no return value here because calling it directly always fails, so subclasses must override it to provide actual dumping behavior and expected output/side effects.",
+      "signature": "SchemaABC.dump(self, obj)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/base.py",
+      "frequency": 5,
+      "source_code": "def dump(self, obj, *, many: typing.Optional[bool] = None):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "9537f32ec759_125",
+      "score": 0.2655949592590332,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.__init__` initializes a new error-tracking container for serialization workflows by creating an empty `errors` dictionary on the instance; it takes no inputs beyond `self`, returns no value, and its only side effect is setting up mutable state (`self.errors = {}`) where later serialization errors can be recorded, with no validation, defaults, or other constraints evident.",
+      "signature": "ErrorStore.__init__(self)",
+      "package": "src.marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/error_store.py",
+      "frequency": 4,
+      "source_code": "def __init__(self):\n        #: Dictionary of errors stored during serialization\n        self.errors = {}"
+    },
+    {
+      "api_id": "9537f32ec759_134",
+      "score": 0.25373369455337524,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.__init__` constructs a validation exception object that captures structured error context for schema/field validation failures: it accepts a `message` (string/bytes, list, or dict), `field_name` (defaulting to `SCHEMA`), optional original `data`, optional partially accepted `valid_data`, and arbitrary extra keyword metadata. The initializer normalizes `message` into `self.messages` only when it is a string/bytes (wrapping it in a one-item list), otherwise preserving the provided list/dict as-is; it then stores `field_name`, `data`, `valid_data`, and `kwargs` on the instance, and finally calls the base exception constructor with the original `message` value, so the exception text remains tied to that raw input.",
+      "signature": "ValidationError.__init__(self, message, field_name = SCHEMA, data = None, valid_data = None, **kwargs)",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/exceptions.py",
+      "frequency": 46,
+      "source_code": "def __init__(\n        self,\n        message: typing.Union[str, typing.List, typing.Dict],\n        field_name: str = SCHEMA,\n        data: typing.Optional[\n            typing.Union[\n                typing.Mapping[str, typing.Any],\n                typing.Iterable[typing.Mapping[str, typing.Any]],\n            ]\n        ] = None,\n        valid_data: typing.Optional[\n            typing.Union[\n                typing.List[typing.Dict[str, typing.Any]],\n                typing.Dict[str, typing.Any],\n            ]\n        ] = None,\n        **kwargs\n    ):\n        self.messages = [message] if isinstance(message, (str, bytes)) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        super().__init__(message)"
+    },
+    {
+      "api_id": "9537f32ec759_537",
+      "score": 0.24844297766685486,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if ``obj`` is a collection type, e.g list, tuple, queryset.",
+      "signature": "def is_collection(obj) -> bool",
+      "package": "src.marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/utils.py",
+      "frequency": 7,
+      "source_code": "def is_collection(obj) -> bool:\n    \"\"\"Return True if ``obj`` is a collection type, e.g list, tuple, queryset.\"\"\"\n    return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)"
+    },
+    {
+      "api_id": "9537f32ec759_560",
+      "score": 0.2437983751296997,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a Schema instance from a Schema class or instance.\n\n:param type|Schema cls_or_instance: Marshmallow Schema class or instance.",
+      "signature": "def resolve_field_instance(cls_or_instance)",
+      "package": "src.marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "def resolve_field_instance(cls_or_instance):\n    \"\"\"Return a Schema instance from a Schema class or instance.\n\n    :param type|Schema cls_or_instance: Marshmallow Schema class or instance.\n    \"\"\"\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance"
+    },
+    {
+      "api_id": "9537f32ec759_137",
+      "score": 0.18634852766990662,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`StringNotCollectionError` is a custom exception type used to signal a type-validation failure when code expects a collection (typically a list) of strings but receives a single string instead. It takes the standard exception constructor inputs (optional message/args) and produces no return value, with the side effect of interrupting normal flow when raised. By inheriting from both `MarshmallowError` and `TypeError`, it can be caught either as a Marshmallow validation error or as a Python type error, making it suitable for schema/serialization layers that enforce “list of strings” constraints.",
+      "signature": "StringNotCollectionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/exceptions.py",
+      "frequency": 2,
+      "source_code": "class StringNotCollectionError(MarshmallowError, TypeError):\n    \"\"\"Raised when a string is passed when a list of strings is expected.\"\"\""
+    },
+    {
+      "api_id": "9537f32ec759_138",
+      "score": 0.17676055431365967,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldInstanceResolutionError` is a custom exception type used during schema/field resolution to signal invalid schema inputs: it should be raised when code expects something instantiable as a schema but receives a value that is neither a `Schema` class nor a `Schema` instance. It takes normal exception construction inputs (message/args), produces no return value, and its main side effect is interrupting control flow with an error that is both a `MarshmallowError` and a `TypeError`, allowing callers to catch it under either error hierarchy.",
+      "signature": "FieldInstanceResolutionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/exceptions.py",
+      "frequency": 4,
+      "source_code": "class FieldInstanceResolutionError(MarshmallowError, TypeError):\n    \"\"\"Raised when schema to instantiate is neither a Schema class nor an instance.\"\"\""
+    },
+    {
+      "api_id": "9537f32ec759_132",
+      "score": 0.17586740851402283,
+      "matched_api_need": "def _serialize(self, value, attr, obj, **kwargs) -> typing.Optional[str]\n\\\"\\\"\\\"Serialize the given value based on the specified attributes and options.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Serialize the value of the field for output in the specified format.\\n\\n\\nParameters:\\n    value : typing.Any\\n        The value of the field.\\n    attr : str\\n        The name of the attribute containing the value.\\n    obj : typing.Any\\n        The object the value belongs to.\\n    **kwargs\\n        Additional keyword arguments.\\n\\n\\nReturns:\\n    typing.Optional[str]\\n        The serialized value as a string, or None if the value is None.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.valid_data` is an instance attribute that stores the subset of input data considered valid at the time a validation error is raised, allowing callers to inspect partially validated content alongside failure details. It takes a single value (`valid_data`) and assigns it directly with no transformation or checks, so accepted type/structure is unconstrained by this line and depends on upstream validation logic; the only side effect is setting object state (`self.valid_data`).",
+      "signature": "ValidationError.valid_data",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.10/src/marshmallow/exceptions.py",
+      "frequency": 5,
+      "source_code": "self.valid_data = valid_data"
+    }
+  ]
+}

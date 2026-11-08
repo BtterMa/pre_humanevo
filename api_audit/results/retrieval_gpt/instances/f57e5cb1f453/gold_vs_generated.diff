@@ -1,0 +1,91 @@
+--- reference
++++ generated
+@@ -1,49 +1,43 @@
+ def ddm_idet(a, K):
+-    """a  <--  echelon(a); return det"""
+-    # Fraction-free Gaussian elimination
+-    # https://www.math.usm.edu/perry/Research/Thesis_DRL.pdf
++    """Transforms a matrix into echelon form and returns its determinant."""
++    n = len(a)
++    if n == 0:
++        return K.one if hasattr(K, "one") else 1
+ 
+-    # a is (m x n)
+-    m = len(a)
+-    if not m:
+-        return K.one
+-    n = len(a[0])
++    m = len(a[0]) if n else 0
++    if n != m:
++        raise ValueError("determinant is defined for square matrices only")
+ 
+-    is_field = K.is_Field
+-    # uf keeps track of the effect of row swaps and multiplies
+-    uf = K.one
+-    for j in range(n-1):
+-        # if zero on the diagonal need to swap
+-        if not a[j][j]:
+-            for l in range(j+1, n):
+-                if a[l][j]:
+-                    a[j], a[l] = a[l], a[j]
+-                    uf = -uf
+-                    break
+-            else:
+-                # unable to swap: det = 0
+-                return K.zero
+-        for i in range(j+1, n):
+-            if a[i][j]:
+-                if not is_field:
+-                    d = K.gcd(a[j][j], a[i][j])
+-                    b = a[j][j] // d
+-                    c = a[i][j] // d
+-                else:
+-                    b = a[j][j]
+-                    c = a[i][j]
+-                # account for multiplying row i by b
+-                uf = b * uf
+-                for k in range(j+1, n):
+-                    a[i][k] = b*a[i][k] - c*a[j][k]
++    for row in a:
++        if len(row) != m:
++            raise ValueError("inconsistent row size in matrix")
+ 
+-    # triangular det is product of diagonal
+-    prod = K.one
+-    for i in range(n):
+-        prod = prod * a[i][i]
+-    # incorporate swaps and multiplies
+-    if not is_field:
+-        D = prod // uf
+-    else:
+-        D = prod / uf
+-    return D
++    det_sign = K.one if hasattr(K, "one") else 1
++    prev = K.one if hasattr(K, "one") else 1
++
++    for k in range(n - 1):
++        pivot_row = k
++        while pivot_row < n and a[pivot_row][k] == 0:
++            pivot_row += 1
++
++        if pivot_row == n:
++            return K.zero if hasattr(K, "zero") else 0
++
++        if pivot_row != k:
++            a[k], a[pivot_row] = a[pivot_row], a[k]
++            det_sign = -det_sign
++
++        pivot = a[k][k]
++
++        for i in range(k + 1, n):
++            for j in range(k + 1, n):
++                num = a[i][j] * pivot - a[i][k] * a[k][j]
++                if k > 0:
++                    num = K.exquo(num, prev) if hasattr(K, "exquo") else num // prev
++                a[i][j] = num
++            a[i][k] = K.zero if hasattr(K, "zero") else 0
++
++        prev = pivot
++
++    det = a[n - 1][n - 1]
++    return det_sign * det

@@ -1,0 +1,57 @@
+diff --git a/tests/constraints/tests.py b/tests/constraints/tests.py
+--- a/tests/constraints/tests.py
++++ b/tests/constraints/tests.py
+@@ -73,7 +73,7 @@ def test_database_constraint(self):
+         with self.assertRaises(IntegrityError):
+             Product.objects.create(name='Invalid', price=10, discounted_price=20)
+ 
+-    @skipUnlessDBFeature('supports_table_check_constraints')
++    @skipUnlessDBFeature('supports_table_check_constraints', 'can_introspect_check_constraints')
+     def test_name(self):
+         constraints = get_constraints(Product._meta.db_table)
+         for expected_name in (
+@@ -83,7 +83,7 @@ def test_name(self):
+             with self.subTest(expected_name):
+                 self.assertIn(expected_name, constraints)
+ 
+-    @skipUnlessDBFeature('supports_table_check_constraints')
++    @skipUnlessDBFeature('supports_table_check_constraints', 'can_introspect_check_constraints')
+     def test_abstract_name(self):
+         constraints = get_constraints(ChildModel._meta.db_table)
+         self.assertIn('constraints_childmodel_adult', constraints)
+diff --git a/tests/introspection/tests.py b/tests/introspection/tests.py
+--- a/tests/introspection/tests.py
++++ b/tests/introspection/tests.py
+@@ -237,7 +237,10 @@ def assertDetails(details, cols, primary_key=False, unique=False, index=False, c
+             'article_email_pub_date_uniq',
+             'email_pub_date_idx',
+         }
+-        if connection.features.supports_column_check_constraints:
++        if (
++            connection.features.supports_column_check_constraints and
++            connection.features.can_introspect_check_constraints
++        ):
+             custom_constraints.add('up_votes_gte_0_check')
+             assertDetails(constraints['up_votes_gte_0_check'], ['up_votes'], check=True)
+         assertDetails(constraints['article_email_pub_date_uniq'], ['article_id', 'email', 'pub_date'], unique=True)
+diff --git a/tests/schema/tests.py b/tests/schema/tests.py
+--- a/tests/schema/tests.py
++++ b/tests/schema/tests.py
+@@ -1556,7 +1556,7 @@ class Meta:
+         # Ensure the m2m table is still there.
+         self.assertEqual(len(self.column_classes(LocalM2M)), 1)
+ 
+-    @skipUnlessDBFeature('supports_column_check_constraints')
++    @skipUnlessDBFeature('supports_column_check_constraints', 'can_introspect_check_constraints')
+     def test_check_constraints(self):
+         """
+         Tests creating/deleting CHECK constraints
+@@ -1586,7 +1586,7 @@ def test_check_constraints(self):
+         if not any(details['columns'] == ['height'] and details['check'] for details in constraints.values()):
+             self.fail("No check constraint for height found")
+ 
+-    @skipUnlessDBFeature('supports_column_check_constraints')
++    @skipUnlessDBFeature('supports_column_check_constraints', 'can_introspect_check_constraints')
+     def test_remove_field_check_does_not_remove_meta_constraints(self):
+         with connection.schema_editor() as editor:
+             editor.create_model(Author)

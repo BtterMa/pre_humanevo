@@ -1,0 +1,23 @@
+--- reference
++++ generated
+@@ -1,5 +1,16 @@
+ async def get_response_async(self, request):
+-    try:
+-        return await sync_to_async(self.serve)(request)
+-    except Http404 as e:
+-        return await sync_to_async(response_for_exception)(request, e)
++    """Asynchronously retrieves a response for a given request. If an Http404 exception occurs during processing, returns a response for that exception asynchronously."""
++    from django.http import Http404
++
++    if self._should_handle(request.path):
++        try:
++            response = self.serve(request)
++            if hasattr(response, "__await__"):
++                response = await response
++            return response
++        except Http404:
++            pass
++    response = super().get_response(request)
++    if hasattr(response, "__await__"):
++        response = await response
++    return response

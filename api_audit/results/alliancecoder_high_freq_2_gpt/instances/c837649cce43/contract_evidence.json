@@ -1,0 +1,136 @@
+{
+  "base_commit": "f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+  "commit_sha": "f387d024fc75569d2a4a338bfda76cc2f328f627",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "as_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 658,
+          "qualified_name": "SQLCompiler.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def as_sql(self, with_limits=True, with_col_aliases=False):\n        \"\"\"\n        Create the SQL for this query. Return the SQL string and list of\n        parameters.\n\n        If 'with_limits' is False, any limit/offset information is not included\n        in the query.\n        \"\"\"\n        refcounts_before = self.query.alias_refcount.copy()\n        try:\n            extra_select, order_by, group_by = self.pre_sql_setup(\n                with_col_aliases=with_col_aliases,\n            )\n            for_update_part = None\n            # Is a LIMIT/OFFSET clause needed?\n            with_limit_offset = with_limits and (\n                self.query.high_mark is not None or self.query.low_mark\n            )\n            combinator = self.query.combinator\n            features = self.connection.features\n            if combinator:\n                if not getattr(features, \"supports_select_{}\".format(combinator)):\n                    raise NotSupportedError(\n                        \"{} is not supported on this database backend.\".format(\n                            combinator\n                        )\n                    )\n                result, params = self.get_combinator_sql(\n                    combinator, self.query.combinator_all\n                )\n            elif self.qualify:\n                result, params = self.get_qualify_sql()\n                order_by = None\n            else:\n                distinct_fields, distinct_params = self.get_distinct()\n                # This must come after 'select', 'ordering', and 'distinct'\n                # (see docstring of get_from_clause() for details).\n                from_, f_params = self.get_from_clause()\n                try:\n                    where, w_params = (\n                        self.compile(self.where) if self.where is not None else (\"\", [])\n                    )\n                except EmptyResultSet:\n                    if self.elide_empty:\n                        raise"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 1641,
+          "qualified_name": "SQLInsertCompiler.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self):\n        # We don't need quote_name_unless_alias() here, since these are all\n        # going to be column names (so we can avoid the extra overhead).\n        qn = self.connection.ops.quote_name\n        opts = self.query.get_meta()\n        insert_statement = self.connection.ops.insert_statement(\n            on_conflict=self.query.on_conflict,\n        )\n        result = [\"%s %s\" % (insert_statement, qn(opts.db_table))]\n        fields = self.query.fields or [opts.pk]\n        result.append(\"(%s)\" % \", \".join(qn(f.column) for f in fields))\n\n        if self.query.fields:\n            value_rows = [\n                [\n                    self.prepare_value(field, self.pre_save_val(field, obj))\n                    for field in fields\n                ]\n                for obj in self.query.objs\n            ]\n        else:\n            # An empty object.\n            value_rows = [\n                [self.connection.ops.pk_default_value()] for _ in self.query.objs\n            ]\n            fields = [None]\n\n        # Currently the backends just accept values when generating bulk\n        # queries and generate their own placeholders. Doing that isn't\n        # necessary and it should be possible to use placeholders and\n        # expressions in bulk inserts too.\n        can_bulk = (\n            not self.returning_fields and self.connection.features.has_bulk_insert\n        )\n\n        placeholder_rows, param_rows = self.assemble_as_sql(fields, value_rows)\n\n        on_conflict_suffix_sql = self.connection.ops.on_conflict_suffix_sql(\n            fields,\n            self.query.on_conflict,\n            self.query.update_fields,\n            self.query.unique_fields,\n        )\n        if (\n            self.returning_fields"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 1798,
+          "qualified_name": "SQLDeleteCompiler.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self):\n        \"\"\"\n        Create the SQL for this query. Return the SQL string and list of\n        parameters.\n        \"\"\"\n        if self.single_alias and not self.contains_self_reference_subquery:\n            return self._as_sql(self.query)\n        innerq = self.query.clone()\n        innerq.__class__ = Query\n        innerq.clear_select_clause()\n        pk = self.query.model._meta.pk\n        innerq.select = [pk.get_col(self.query.get_initial_alias())]\n        outerq = Query(self.query.model)\n        if not self.connection.features.update_can_self_select:\n            # Force the materialization of the inner query to allow reference\n            # to the target table on MySQL.\n            sql, params = innerq.get_compiler(connection=self.connection).as_sql()\n            innerq = RawSQL(\"SELECT * FROM (%s) subquery\" % sql, params)\n        outerq.add_filter(\"pk__in\", innerq)\n        return self._as_sql(outerq)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 1821,
+          "qualified_name": "SQLUpdateCompiler.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self):\n        \"\"\"\n        Create the SQL for this query. Return the SQL string and list of\n        parameters.\n        \"\"\"\n        self.pre_sql_setup()\n        if not self.query.values:\n            return \"\", ()\n        qn = self.quote_name_unless_alias\n        values, update_params = [], []\n        for field, model, val in self.query.values:\n            if hasattr(val, \"resolve_expression\"):\n                val = val.resolve_expression(\n                    self.query, allow_joins=False, for_save=True\n                )\n                if val.contains_aggregate:\n                    raise FieldError(\n                        \"Aggregate functions are not allowed in this query \"\n                        \"(%s=%r).\" % (field.name, val)\n                    )\n                if val.contains_over_clause:\n                    raise FieldError(\n                        \"Window expressions are not allowed in this query \"\n                        \"(%s=%r).\" % (field.name, val)\n                    )\n            elif hasattr(val, \"prepare_database_save\"):\n                if field.remote_field:\n                    val = field.get_db_prep_save(\n                        val.prepare_database_save(field),\n                        connection=self.connection,\n                    )\n                else:\n                    raise TypeError(\n                        \"Tried to update field %s with a model instance, %r. \"\n                        \"Use a value compatible with %s.\"\n                        % (field, val, field.__class__.__name__)\n                    )\n            else:\n                val = field.get_db_prep_save(val, connection=self.connection)\n\n            # Getting the placeholder for the field.\n            if hasattr(field, \"get_placeholder\"):\n                placeholder = field.get_placeholder(val, self, self.connection)\n            else:\n                placeholder = \"%s\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 1972,
+          "qualified_name": "SQLAggregateCompiler.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self):\n        \"\"\"\n        Create the SQL for this query. Return the SQL string and list of\n        parameters.\n        \"\"\"\n        sql, params = [], []\n        for annotation in self.query.annotation_select.values():\n            ann_sql, ann_params = self.compile(annotation)\n            ann_sql, ann_params = annotation.select_format(self, ann_sql, ann_params)\n            sql.append(ann_sql)\n            params.extend(ann_params)\n        self.col_count = len(self.query.annotation_select)\n        sql = \", \".join(sql)\n        params = tuple(params)\n\n        inner_query_sql, inner_query_params = self.query.inner_query.get_compiler(\n            self.using,\n            elide_empty=self.elide_empty,\n        ).as_sql(with_col_aliases=True)\n        sql = \"SELECT %s FROM (%s) subquery\" % (sql, inner_query_sql)\n        params = params + inner_query_params\n        return sql, params\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 223,
+          "qualified_name": "BuiltinLookup.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        lhs_sql, params = self.process_lhs(compiler, connection)\n        rhs_sql, rhs_params = self.process_rhs(compiler, connection)\n        params.extend(rhs_params)\n        rhs_sql = self.get_rhs_op(connection, rhs_sql)\n        return \"%s %s\" % (lhs_sql, rhs_sql), params\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 343,
+          "qualified_name": "Exact.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        # Avoid comparison against direct rhs if lhs is a boolean value. That\n        # turns \"boolfield__exact=True\" into \"WHERE boolean_field\" instead of\n        # \"WHERE boolean_field = True\" when allowed.\n        if (\n            isinstance(self.rhs, bool)\n            and getattr(self.lhs, \"conditional\", False)\n            and connection.ops.conditional_expression_supported_in_where_clause(\n                self.lhs\n            )\n        ):\n            lhs_sql, params = self.process_lhs(compiler, connection)\n            template = \"%s\" if self.rhs else \"NOT %s\"\n            return template % lhs_sql, params\n        return super().as_sql(compiler, connection)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 457,
+          "qualified_name": "In.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        max_in_list_size = connection.ops.max_in_list_size()\n        if (\n            self.rhs_is_direct_value()\n            and max_in_list_size\n            and len(self.rhs) > max_in_list_size\n        ):\n            return self.split_parameter_list_as_sql(compiler, connection)\n        return super().as_sql(compiler, connection)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 566,
+          "qualified_name": "IsNull.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        if not isinstance(self.rhs, bool):\n            raise ValueError(\n                \"The QuerySet value for an isnull lookup must be True or False.\"\n            )\n        sql, params = compiler.compile(self.lhs)\n        if self.rhs:\n            return \"%s IS NULL\" % sql, params\n        else:\n            return \"%s IS NOT NULL\" % sql, params\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 583,
+          "qualified_name": "Regex.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        if self.lookup_name in connection.operators:\n            return super().as_sql(compiler, connection)\n        else:\n            lhs, lhs_params = self.process_lhs(compiler, connection)\n            rhs, rhs_params = self.process_rhs(compiler, connection)\n            sql_template = connection.ops.regex_lookup(self.lookup_name)\n            return sql_template % (lhs, rhs), lhs_params + rhs_params\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/lookups.py",
+          "relative_path": "django/db/models/lookups.py",
+          "line": 616,
+          "qualified_name": "YearLookup.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        # Avoid the extract operation if the rhs is a direct value to allow\n        # indexes to be used.\n        if self.rhs_is_direct_value():\n            # Skip the extract part by directly using the originating field,\n            # that is self.lhs.lhs.\n            lhs_sql, params = self.process_lhs(compiler, connection, self.lhs.lhs)\n            rhs_sql, _ = self.process_rhs(compiler, connection)\n            rhs_sql = self.get_direct_rhs_sql(connection, rhs_sql)\n            start, finish = self.year_lookup_bounds(connection, self.rhs)\n            params.extend(self.get_bound_params(start, finish))\n            return \"%s %s\" % (lhs_sql, rhs_sql), params\n        return super().as_sql(compiler, connection)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 1174,
+          "qualified_name": "Query.as_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def as_sql(self, compiler, connection):\n        # Some backends (e.g. Oracle) raise an error when a subquery contains\n        # unnecessary ORDER BY clause.\n        if (\n            self.subquery\n            and not connection.features.ignores_unnecessary_order_by_in_subqueries\n        ):\n            self.clear_ordering(force=False)\n            for query in self.combined_queries:\n                query.clear_ordering(force=False)\n        sql, params = self.get_compiler(connection=connection).as_sql()\n        if self.subquery:\n            sql = \"(%s)\" % sql\n        return sql, params\n"
+        }
+      ]
+    },
+    {
+      "symbol": "get_qualify_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278/django/db/models/sql/compiler.py",
+          "relative_path": "django/db/models/sql/compiler.py",
+          "line": 590,
+          "qualified_name": "SQLCompiler.get_qualify_sql",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_qualify_sql(self):\n        where_parts = []\n        if self.where:\n            where_parts.append(self.where)\n        if self.having:\n            where_parts.append(self.having)\n        inner_query = self.query.clone()\n        inner_query.subquery = True\n        inner_query.where = inner_query.where.__class__(where_parts)\n        # Augment the inner query with any window function references that\n        # might have been masked via values() and alias(). If any masked\n        # aliases are added they'll be masked again to avoid fetching\n        # the data in the `if qual_aliases` branch below.\n        select = {\n            expr: alias for expr, _, alias in self.get_select(with_col_aliases=True)[0]\n        }\n        qual_aliases = set()\n        replacements = {}\n        expressions = list(self.qualify.leaves())\n        while expressions:\n            expr = expressions.pop()\n            if select_alias := (select.get(expr) or replacements.get(expr)):\n                replacements[expr] = select_alias\n            elif isinstance(expr, Lookup):\n                expressions.extend(expr.get_source_expressions())\n            else:\n                num_qual_alias = len(qual_aliases)\n                select_alias = f\"qual{num_qual_alias}\"\n                qual_aliases.add(select_alias)\n                inner_query.add_annotation(expr, select_alias)\n                replacements[expr] = select_alias\n        self.qualify = self.qualify.replace_expressions(\n            {expr: Ref(alias, expr) for expr, alias in replacements.items()}\n        )\n        inner_query_compiler = inner_query.get_compiler(\n            self.using, elide_empty=self.elide_empty\n        )\n        inner_sql, inner_params = inner_query_compiler.as_sql(\n            # The limits must be applied to the outer query to avoid pruning\n            # results too eagerly.\n            with_limits=False,\n            # Force unique aliasing of selected columns to avoid collisions\n            # and make rhs predicates referencing easier.\n            with_col_aliases=True,\n        )"
+        }
+      ]
+    }
+  ]
+}

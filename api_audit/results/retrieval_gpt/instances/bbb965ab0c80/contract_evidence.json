@@ -1,0 +1,20 @@
+{
+  "base_commit": "33eecfa7405ea997669f8edb61c596c3f295c793",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "clear_restricted_objects_from_set",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bbb965ab0c80/batch_source/django-33eecfa7405ea997669f8edb61c596c3f295c793/django/db/models/deletion.py",
+          "relative_path": "django/db/models/deletion.py",
+          "line": 144,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def clear_restricted_objects_from_set(self, model, objs):\n        if model in self.restricted_objects:\n            self.restricted_objects[model] = {\n                field: items - objs\n                for field, items in self.restricted_objects[model].items()\n            }\n"
+        }
+      ]
+    }
+  ]
+}

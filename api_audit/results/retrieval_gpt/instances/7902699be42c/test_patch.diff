@@ -1,0 +1,254 @@
+diff --git a/astropy/uncertainty/tests/test_containers.py b/astropy/uncertainty/tests/test_containers.py
+--- a/astropy/uncertainty/tests/test_containers.py
++++ b/astropy/uncertainty/tests/test_containers.py
+@@ -6,10 +6,47 @@
+ from numpy.testing import assert_array_equal
+ 
+ import astropy.units as u
+-from astropy.coordinates import Angle, EarthLocation, Latitude, Longitude
++from astropy.coordinates import (
++    Angle,
++    CartesianDifferential,
++    CartesianRepresentation,
++    EarthLocation,
++    Latitude,
++    Longitude,
++    SkyCoord,
++    SphericalDifferential,
++    SphericalRepresentation,
++)
++from astropy.coordinates.representation import (
++    DIFFERENTIAL_CLASSES,
++    REPRESENTATION_CLASSES,
++)
++from astropy.coordinates.tests.test_representation import (
++    components_allclose,
++    representation_equal,
++)
+ from astropy.uncertainty import Distribution
+ 
+ 
++def assert_representation_equal(rep1, rep2):
++    assert np.all(representation_equal(rep1, rep2))
++
++
++def assert_representation_allclose(rep1, rep2):
++    result = True
++    if type(rep1) is not type(rep2):
++        return False
++    if getattr(rep1, "_differentials", False):
++        if rep1._differentials.keys() != rep2._differentials.keys():
++            return False
++        for key, diff1 in rep1._differentials.items():
++            result &= components_allclose(diff1, rep2._differentials[key])
++    elif getattr(rep2, "_differentials", False):
++        return False
++
++    return np.all(result & components_allclose(rep1, rep2))
++
++
+ class TestAngles:
+     @classmethod
+     def setup_class(cls):
+@@ -93,3 +130,100 @@ def test_earthlocation_geodetic_distribution(self):
+ 
+         assert isinstance(deloc.x, Distribution)
+         assert_array_equal(np.median(eloc.x, axis=1), deloc.x.pdf_median())
++
++
++class TestRepresentation:
++    @classmethod
++    def setup_class(cls):
++        cls.lon = Distribution(np.linspace(0.0, 360 * u.deg, 10, endpoint=False))
++        cls.lat = Angle([-45.0, 0.0, 45.0], u.deg)
++        cls.r = 6000 * u.km  # Sort of OK for Geodetic representations.
++        cls.sph = SphericalRepresentation(
++            cls.lon.distribution, cls.lat[:, np.newaxis], cls.r
++        )
++        cls.dsph = SphericalRepresentation(cls.lon, cls.lat, cls.r)
++
++    def get_distribution(self, rep):
++        return rep._apply(lambda x: getattr(x, "distribution", x[..., np.newaxis]))
++
++    def test_cartesian(self):
++        dcart = self.dsph.to_cartesian()
++        cart = self.sph.to_cartesian()
++        assert isinstance(dcart.x, Distribution)
++        assert_array_equal(dcart.x.distribution, cart.x)
++        assert_array_equal(dcart.y.distribution, cart.y)
++        assert_array_equal(dcart.z.distribution, cart.z)
++
++    def test_cartesian_roundtrip(self):
++        roundtrip = SphericalRepresentation.from_cartesian(self.dsph.to_cartesian())
++        assert_representation_allclose(self.get_distribution(roundtrip), self.sph)
++
++    @pytest.mark.parametrize("rep_cls", REPRESENTATION_CLASSES.values())
++    def test_other_reps(self, rep_cls):
++        drep = self.dsph.represent_as(rep_cls)
++        rep = self.sph.represent_as(rep_cls)
++        assert_representation_equal(self.get_distribution(drep), rep)
++
++
++class TestRepresentationWithDifferential(TestRepresentation):
++    @classmethod
++    def setup_class(cls):
++        super().setup_class()
++        cls.d_lon = Distribution(np.ones(10) << u.deg / u.hour)
++        cls.d_lat = np.ones(cls.lat.shape) << u.deg / u.hour
++        cls.d_r = 1 * u.m / u.s
++        cls.d_sph = SphericalDifferential(
++            cls.d_lon.distribution, cls.d_lat[:, np.newaxis], cls.d_r
++        )
++        cls.dd_sph = SphericalDifferential(cls.d_lon, cls.d_lat, cls.d_r)
++        cls.sph = cls.sph.with_differentials({"s": cls.d_sph})
++        cls.dsph = cls.dsph.with_differentials({"s": cls.dd_sph})
++
++    def test_cartesian(self):
++        dcart = self.dsph.represent_as(CartesianRepresentation, CartesianDifferential)
++        cart = self.sph.represent_as(CartesianRepresentation, CartesianDifferential)
++        assert isinstance(dcart.x, Distribution)
++        assert_array_equal(dcart.x.distribution, cart.x)
++        assert_array_equal(dcart.y.distribution, cart.y)
++        assert_array_equal(dcart.z.distribution, cart.z)
++        assert "s" in dcart._differentials
++        dd_cart = dcart._differentials["s"]
++        d_cart = cart._differentials["s"]
++        assert_array_equal(dd_cart.d_x.distribution, d_cart.d_x)
++        assert_array_equal(dd_cart.d_y.distribution, d_cart.d_y)
++        assert_array_equal(dd_cart.d_z.distribution, d_cart.d_z)
++
++    def test_cartesian_roundtrip(self):
++        roundtrip = self.dsph.represent_as(
++            CartesianRepresentation, CartesianDifferential
++        ).represent_as(SphericalRepresentation, SphericalDifferential)
++        assert_representation_allclose(self.get_distribution(roundtrip), self.sph)
++
++    @pytest.mark.parametrize("diff_cls", DIFFERENTIAL_CLASSES.values())
++    def test_other_reps(self, diff_cls):
++        repr_cls = diff_cls.base_representation
++        drep = self.dsph.represent_as(repr_cls, diff_cls)
++        rep = self.sph.represent_as(repr_cls, diff_cls)
++        assert_representation_equal(self.get_distribution(drep), rep)
++
++
++class TestSkyCoord:
++    @classmethod
++    def setup_class(cls):
++        cls.ra = Distribution(np.linspace(0.0, 360 * u.deg, 10, endpoint=False))
++        cls.dec = Angle([-45.0, 0.0, 45.0], u.deg)
++        cls.dsc = SkyCoord(cls.ra, cls.dec)
++        cls.sc = SkyCoord(cls.ra.distribution, cls.dec[:, np.newaxis])
++
++    def test_init(self):
++        assert isinstance(self.dsc.ra, Distribution)
++        assert not isinstance(self.dsc.dec, Distribution)
++
++    @pytest.mark.parametrize("frame", ["fk5", "galactic"])
++    def test_convert(self, frame):
++        dconv = self.dsc.transform_to(frame)
++        conv = self.sc.transform_to(frame)
++        # Coordinate names are different for FK5 and galactic, so
++        # just get them from the representation.
++        assert_array_equal(dconv.data.lon.distribution, conv.data.lon)
++        assert_array_equal(dconv.data.lat.distribution, conv.data.lat)
+diff --git a/astropy/uncertainty/tests/test_functions.py b/astropy/uncertainty/tests/test_functions.py
+new file mode 100644
+--- /dev/null
++++ b/astropy/uncertainty/tests/test_functions.py
+@@ -0,0 +1,96 @@
++# Licensed under a 3-clause BSD style license - see LICENSE.rst
++"""Test numpy functions and ufuncs on Distribution.
++
++The tests here are fairly detailed but do not aim for complete
++coverage.  Complete coverage of all numpy functions will be done
++in test_function_helpers.
++
++TODO: start test_function_helpers once more functions are supported.
++"""
++import numpy as np
++from numpy.testing import assert_array_equal
++
++from astropy import units as u
++from astropy.uncertainty import Distribution
++
++
++class ArraySetup:
++    @classmethod
++    def setup_class(self):
++        self.a = (
++            np.array([[[0.0]], [[10.0]]])
++            + np.array([[0.0], [1.0], [2.0]])
++            + np.arange(4.0) / 10.0
++        )
++        self.b = -(np.arange(3.0, 6.0)[:, np.newaxis] + np.arange(4.0) / 10.0)
++        self.da = Distribution(self.a)
++        self.db = Distribution(self.b)
++        self.c = np.array([[200.0], [300.0]])
++
++
++class QuantitySetup(ArraySetup):
++    @classmethod
++    def setup_class(self):
++        super().setup_class()
++        self.a <<= u.m
++        self.b <<= u.km
++        self.da <<= u.m
++        self.db <<= u.km
++        self.c <<= u.Mm
++
++
++class TestConcatenation(ArraySetup):
++    def test_concatenate(self):
++        # Concatenate needs consistent shapes.
++        db = self.db[np.newaxis]
++        concat_a_b = np.concatenate((self.da, db), axis=0)
++        expected_distr = np.concatenate((self.a, self.b[np.newaxis]), axis=0)
++        assert_array_equal(concat_a_b.distribution, expected_distr)
++
++    def test_concatenate_not_all_distribution(self):
++        concat_c_a = np.concatenate((self.c, self.da), axis=1)
++        assert isinstance(concat_c_a, Distribution)
++        c_bcst = np.broadcast_to(
++            self.c[..., np.newaxis], self.c.shape + (self.da.n_samples,), subok=True
++        )
++
++        expected_distr = np.concatenate((c_bcst, self.a), axis=1)
++        assert_array_equal(concat_c_a.distribution, expected_distr)
++
++
++class TestQuantityDistributionConcatenation(TestConcatenation, QuantitySetup):
++    pass
++
++
++class TestBroadcast(ArraySetup):
++    def test_broadcast_to(self):
++        shape = self.da.shape
++        ba = np.broadcast_to(self.db, shape, subok=True)
++        assert ba.shape == shape
++        expected_distr = np.broadcast_to(self.b, self.a.shape, subok=True)
++        assert_array_equal(ba.distribution, expected_distr)
++
++    def test_broadcast_arrays(self):
++        bda, bdb, bdc = np.broadcast_arrays(self.da, self.db, self.c, subok=True)
++        assert type(bda) is type(bdb) is type(self.da)
++        assert type(bdc) is type(self.c)
++        ba, bb = np.broadcast_arrays(self.a, self.b, subok=True)
++        bc = np.broadcast_to(self.c, self.da.shape, subok=True)
++        assert_array_equal(bda.distribution, ba)
++        assert_array_equal(bdb.distribution, bb)
++        assert_array_equal(bdc, bc)
++
++    def test_broadcast_arrays_subok_false(self):
++        # subok affects ndarray subclasses but not distribution itself.
++        bda, bdb, bdc = np.broadcast_arrays(self.da, self.db, self.c, subok=False)
++        assert type(bda.distribution) is type(bdb.distribution) is np.ndarray
++        assert type(bdc) is np.ndarray
++        ba, bb = np.broadcast_arrays(self.a, self.b, subok=False)
++        bc = np.broadcast_to(self.c, self.da.shape, subok=False)
++        assert_array_equal(bda.distribution, ba)
++        assert_array_equal(bdb.distribution, bb)
++        assert_array_equal(bdc, bc)
++
++
++class TestQuantityDistributionBroadcast(TestBroadcast, QuantitySetup):
++    pass

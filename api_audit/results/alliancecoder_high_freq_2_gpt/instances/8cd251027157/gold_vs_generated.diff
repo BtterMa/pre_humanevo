@@ -1,0 +1,40 @@
+--- reference
++++ generated
+@@ -1,29 +1,14 @@
+ def is_isomorphism_possible(a, b):
+-    """Returns `True` if there is a chance for isomorphism. """
+-    n = a.minpoly.degree()
+-    m = b.minpoly.degree()
++    """Returns `True` if there is a chance for isomorphism."""
++    mp_a = a.minpoly
++    mp_b = b.minpoly
+ 
+-    if m % n != 0:
++    # A necessary condition: same degree of minimal polynomial.
++    if mp_a.degree() != mp_b.degree():
+         return False
+ 
+-    if n == m:
+-        return True
+-
+-    da = a.minpoly.discriminant()
+-    db = b.minpoly.discriminant()
+-
+-    i, k, half = 1, m//n, db//2
+-
+-    while True:
+-        p = sieve[i]
+-        P = p**k
+-
+-        if P > half:
+-            break
+-
+-        if ((da % p) % 2) and not (db % P):
+-            return False
+-
+-        i += 1
++    # A stronger quick check used before attempting explicit construction.
++    if mp_a.discriminant() != mp_b.discriminant():
++        return False
+ 
+     return True

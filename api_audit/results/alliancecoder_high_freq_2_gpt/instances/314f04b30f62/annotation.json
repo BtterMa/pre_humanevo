@@ -1,0 +1,452 @@
+{
+  "instance_id": "314f04b30f62",
+  "generation_line": 197,
+  "repo": "sympy/sympy",
+  "base_commit": "e27ef417a02e7ec61b234236b1160e054f74dd89",
+  "function_name": "def choose_domain(self, **opts)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 11,
+  "generated_target_calls": 2,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "construct_domain",
+      "root_cause": "参数形状错误，输入应为展平的 SymPy 系数序列。",
+      "evidence": "construct_domain_flat_arguments 消除 list.is_Rational，转为 from_sympy 不存在。",
+      "api_symbols": [
+        "construct_domain"
+      ],
+      "code_needles": [
+        "construct_domain(data"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/generated.py",
+          "line": 4,
+          "text": "    domain, elements = construct_domain(data, **opts)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...",
+        "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820431952003637_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/controls.json",
+      "experiments": [
+        {
+          "stage": "construct_domain_flat_arguments",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/construct_domain_flat_arguments.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821903170951967_construct_domain_flat_arguments/test.log",
+          "failures": [
+            "FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...",
+            "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DomainMatrix.from_flat_nz",
+      "root_cause": "使用该类型没有的 from_sympy 重建接口。",
+      "evidence": "construct_domain_and_rebuild 改用保存元数据的 from_flat_nz，原10项测试通过（11次目标调用）。",
+      "api_symbols": [
+        "from_flat_nz"
+      ],
+      "code_needles": [
+        "self.from_sympy"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/generated.py",
+          "line": 5,
+          "text": "    return self.from_sympy(elements, domain)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...",
+        "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820431952003637_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/controls.json",
+      "experiments": [
+        {
+          "stage": "construct_domain_and_rebuild",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/construct_domain_and_rebuild.py",
+          "returncode": 0,
+          "target_calls": 11,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821905924066690_construct_domain_and_rebuild/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "两个独立接口错误：construct_domain 接收到嵌套系数列表；修正后又调用 DomainMatrix 没有的 from_sympy。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.5,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820429444083611_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820429444083611_gold/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_rep_domain"
+          ]
+        ],
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_to_DM"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_choose_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_flat_nz"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_clear_denoms"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820429444083611_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 10 passed in 0.79s =============================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.88,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820431952003637_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820431952003637_generated/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_rep_domain"
+          ]
+        ],
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_to_DM"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_choose_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_flat_nz"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_clear_denoms"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792820431952003637_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...",
+        "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain"
+      ],
+      "test_summary_lines": [
+        "========================= 2 failed, 8 passed in 1.10s =========================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "construct_domain_flat_arguments": {
+      "returncode": 1,
+      "seconds": 2.742,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821903170951967_construct_domain_flat_arguments/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821903170951967_construct_domain_flat_arguments/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_rep_domain"
+          ]
+        ],
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_to_DM"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_choose_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_flat_nz"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_clear_denoms"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821903170951967_construct_domain_flat_arguments/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...",
+        "FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain"
+      ],
+      "test_summary_lines": [
+        "========================= 2 failed, 8 passed in 1.06s =========================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/construct_domain_flat_arguments.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "construct_domain_and_rebuild": {
+      "returncode": 0,
+      "seconds": 2.41,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821905924066690_construct_domain_and_rebuild/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821905924066690_construct_domain_and_rebuild/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_rep_domain"
+          ]
+        ],
+        [
+          "sympy/matrices/tests/test_domains.py",
+          [
+            "test_Matrix_to_DM"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_choose_domain"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_flat_nz"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_flat"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_dok"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_clear_denoms"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821905924066690_construct_domain_and_rebuild/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 10 passed in 0.75s =============================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/construct_domain_and_rebuild.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_meta.json"
+  }
+}

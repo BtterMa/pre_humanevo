@@ -1,0 +1,61 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b7a56873cd77/runs/1792819943922007994_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e
+Creating test database for alias 'default' ('test_he_b7a56873cd77')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/b7a56873cd77/batch_source/django-78f163a4fb3937aca2e71786fbdd51a0ef39629e/django'
+Importing application inspectdb
+Importing application invalid_models_tests
+Importing application admin_docs
+Importing application postgres_tests
+Found 5 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_docs, auth, contenttypes, inspectdb, invalid_models_tests, messages, sessions, staticfiles
+  Apply all migrations: admin, postgres_tests, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table inspectdb_people
+    Creating table inspectdb_message
+    Creating table inspectdb_peopledata
+    Creating table inspectdb_peoplemoredata
+    Creating table inspectdb_foreignkeytofield
+    Creating table inspectdb_digitsincolumnname
+    Creating table inspectdb_special.table name
+    Creating table inspectdb_columntypes
+    Creating table inspectdb_jsonfieldcolumntype
+    Creating table inspectdb_charfielddbcollation
+    Creating table inspectdb_textfielddbcollation
+    Creating table inspectdb_charfieldunlimited
+    Creating table inspectdb_uniquetogether
+    Creating table inspectdb_funcuniqueconstraint
+    Creating table inspectdb_dbcomment
+    Creating table admin_docs_company
+    Creating table admin_docs_group
+    Creating table admin_docs_family
+    Creating table admin_docs_person
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying postgres_tests.0001_setup_extensions... OK
+  Applying postgres_tests.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (6 silenced).
+test_char_field_unlimited (inspectdb.tests.InspectDBTestCase) ... ok
+test_missing_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_field_checks (postgres_tests.test_array.TestChecks) ... ok
+test_nested_field_checks (postgres_tests.test_array.TestChecks)
+Nested ArrayFields are permitted. ... ok
+test_char_fields (admin_docs.test_views.TestFieldType) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.043s
+
+OK
+Destroying test database for alias 'default' ('test_he_b7a56873cd77')...

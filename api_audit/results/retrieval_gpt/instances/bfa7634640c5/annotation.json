@@ -1,0 +1,108 @@
+{
+  "instance_id": "bfa7634640c5",
+  "generation_line": 159,
+  "repo": "sympy/sympy",
+  "base_commit": "4b940337dad8cc133a088192a06238fa3a235dff",
+  "function_name": "def pole_zero_numerical_data(system)",
+  "review_status": "unresolved_reference_failure",
+  "reference_test_status": 1,
+  "generated_test_status": "not_run",
+  "reference_target_calls": 7,
+  "generated_target_calls": null,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "review_note": "参考 pole_zero、impulse、step、ramp 数值断言本身失败；依赖/数值根因尚未解决，生成函数未在有效参考对照下归因。",
+  "limitations": [
+    "参考 pole_zero、impulse、step、ramp 数值断言本身失败；依赖/数值根因尚未解决，生成函数未在有效参考对照下归因。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/bfa7634640c5/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 1,
+      "seconds": 10.764,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_gold.log",
+      "selection": [
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_errors"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_pole_zero"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_bode"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_bode",
+            "test_bode_data"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_impulse_response"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_step_response"
+          ]
+        ],
+        [
+          "sympy/physics/control/tests/test_control_plots.py",
+          [
+            "test_ramp_response"
+          ]
+        ]
+      ],
+      "target_calls": 7,
+      "observed_failure_mentions": [
+        "sympy/physics/control/tests/test_control_plots.py:test_pole_zero",
+        "sympy/physics/control/tests/test_control_plots.py:test_impulse_response",
+        "sympy/physics/control/tests/test_control_plots.py:test_step_response",
+        "sympy/physics/control/tests/test_control_plots.py:test_ramp_response"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 2 passed, 4 failed, in 8.30 seconds =============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bfa7634640c5/batch_meta.json"
+  }
+}

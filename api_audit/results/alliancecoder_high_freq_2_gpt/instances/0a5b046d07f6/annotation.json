@@ -1,0 +1,168 @@
+{
+  "instance_id": "0a5b046d07f6",
+  "generation_line": 126,
+  "repo": "mwaskom/seaborn",
+  "base_commit": "c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+  "function_name": "def _percentile(self, data: DataFrame, var: str) -> DataFrame",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 8,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把计算指定分位点误写成每条观测的百分位排名，缺少 percentile 列且输出长度错误。NumPy/pandas 计算与数据结构语义错误。"
+  ],
+  "limitations": [],
+  "review_note": "把计算指定分位点误写成每条观测的百分位排名，缺少 percentile 列且输出长度错误。NumPy/pandas 计算与数据结构语义错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.047,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820190707181046_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820190707181046_gold/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_int_k"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_list_k"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_orientation"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_method"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_grouped"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_with_na"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820190707181046_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "6 passed in 1.19s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.734,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820192764568486_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_source/seaborn-c412ddf1fede5d8882a6c230826c1d8fbbf61911",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820192764568486_generated/test.log",
+      "selection": [
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_int_k"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_list_k"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_orientation"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_method"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_grouped"
+          ]
+        ],
+        [
+          "tests/_stats/test_order.py",
+          [
+            "TestPerc",
+            "test_with_na"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/runs/1792820192764568486_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/_stats/test_order.py::TestPerc::test_int_k - KeyError: 'percentile'",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_list_k - KeyError: 'percent...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_orientation - AssertionError:",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_method - AssertionError:",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_grouped - KeyError: 'percen...",
+        "FAILED tests/_stats/test_order.py::TestPerc::test_with_na - AssertionError:"
+      ],
+      "test_summary_lines": [
+        "6 failed in 2.86s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/0a5b046d07f6/batch_meta.json"
+  }
+}

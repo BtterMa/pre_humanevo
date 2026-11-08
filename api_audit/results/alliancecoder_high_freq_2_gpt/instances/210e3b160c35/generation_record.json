@@ -1,0 +1,122 @@
+{
+  "instance_id": "210e3b160c35",
+  "code": "def _get_matrix(self, expr, sparse=False):\n    if sparse:\n        data = [\"%s: %s\" % (self._print(k), self._print(v))\n                for k, v in sorted(expr.todok().items(), key=lambda kv: (kv[0][0], kv[0][1]))]\n        body = \"{%s}\" % \", \".join(data)\n        return \"SparseMatrix(%d, %d, %s)\" % (expr.rows, expr.cols, body)\n    rows = [\"[%s]\" % \", \".join(self._print(expr[i, j]) for j in range(expr.cols))\n            for i in range(expr.rows)]\n    return \"Matrix(%d, %d, [%s])\" % (expr.rows, expr.cols, \", \".join(rows))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "210e3b160c35_4837",
+      "score": 0.4340725839138031,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return function name of `x` (if defined) else the `type(x)`.\nIf short is True and there is a shorter alias for the result,\nreturn the alias.\n\nExamples\n========\n\n>>> from sympy.utilities.misc import func_name\n>>> from sympy import Matrix\n>>> from sympy.abc import x\n>>> func_name(Matrix.eye(3))\n'MutableDenseMatrix'\n>>> func_name(x < 1)\n'StrictLessThan'\n>>> func_name(x < 1, short=True)\n'Lt'\n\nSee Also\n========\nsympy.core.compatibility get_function_name",
+      "signature": "def func_name(x, short = False)",
+      "package": "sympy.utilities.misc",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/utilities/misc.py",
+      "frequency": 4,
+      "source_code": "def func_name(x, short=False):\n    \"\"\"Return function name of `x` (if defined) else the `type(x)`.\n    If short is True and there is a shorter alias for the result,\n    return the alias.\n\n    Examples\n    ========\n\n    >>> from sympy.utilities.misc import func_name\n    >>> from sympy import Matrix\n    >>> from sympy.abc import x\n    >>> func_name(Matrix.eye(3))\n    'MutableDenseMatrix'\n    >>> func_name(x < 1)\n    'StrictLessThan'\n    >>> func_name(x < 1, short=True)\n    'Lt'\n\n    See Also\n    ========\n    sympy.core.compatibility get_function_name\n    \"\"\"\n    alias = {\n    'GreaterThan': 'Ge',\n    'StrictGreaterThan': 'Gt',\n    'LessThan': 'Le',\n    'StrictLessThan': 'Lt',\n    'Equality': 'Eq',\n    'Unequality': 'Ne',\n    }\n    typ = type(x)\n    if str(typ).startswith(\"<type '\"):\n        typ = str(typ).split(\"'\")[1].split(\"'\")[0]\n    elif str(typ).startswith(\"<class '\"):\n        typ = str(typ).split(\"'\")[1].split(\"'\")[0]\n    rv = getattr(getattr(x, 'func', x), '__name__', typ)\n    if '.' in rv:\n        rv = rv.split('.')[-1]\n    if short:\n        rv = alias.get(rv, rv)\n    return rv"
+    },
+    {
+      "api_id": "210e3b160c35_12460",
+      "score": 0.4337434768676758,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatrixExpr.is_symbol` is a class-level boolean flag on matrix expression objects that indicates whether an instance should be treated as a scalar symbol, and in this implementation it is always set to `False`, meaning matrix expressions are explicitly not considered symbols for symbolic-type checks; it takes no inputs, produces no computed return value by itself, has no side effects, and serves as a fixed type/property constraint used by other logic that branches on symbolic vs non-symbolic behavior.",
+      "signature": "MatrixExpr.is_symbol",
+      "package": "sympy.matrices.expressions.matexpr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/expressions/matexpr.py",
+      "frequency": 5,
+      "source_code": "is_symbol = False"
+    },
+    {
+      "api_id": "210e3b160c35_5225",
+      "score": 0.4127177596092224,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns printer's representation for expr (as a string)",
+      "signature": "Printer.doprint(self, expr)",
+      "package": "sympy.printing.printer",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/printing/printer.py",
+      "frequency": 5,
+      "source_code": "def doprint(self, expr):\n        \"\"\"Returns printer's representation for expr (as a string)\"\"\"\n        return self._str(self._print(expr))"
+    },
+    {
+      "api_id": "210e3b160c35_11872",
+      "score": 0.4026016592979431,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Fast algorithm for solving a lower-triangular system,\nexploiting the sparsity of the given matrix.",
+      "signature": "SparseMatrix._lower_triangular_solve(self, rhs)",
+      "package": "sympy.matrices.sparse",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/sparse.py",
+      "frequency": 2,
+      "source_code": "def _lower_triangular_solve(self, rhs):\n        \"\"\"Fast algorithm for solving a lower-triangular system,\n        exploiting the sparsity of the given matrix.\n        \"\"\"\n        rows = [[] for i in range(self.rows)]\n        for i, j, v in self.row_list():\n            if i > j:\n                rows[i].append((j, v))\n        X = rhs.as_mutable().copy()\n        for j in range(rhs.cols):\n            for i in range(rhs.rows):\n                for u, v in rows[i]:\n                    X[i, j] -= v*X[u, j]\n                X[i, j] /= self[i, i]\n        return self._new(X)"
+    },
+    {
+      "api_id": "210e3b160c35_6655",
+      "score": 0.39903947710990906,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the expression as a string.\n\nFor large expressions where speed is a concern, use the setting\norder='none'. If abbrev=True setting is used then units are printed in\nabbreviated form.\n\nExamples\n========\n\n>>> from sympy import symbols, Eq, sstr\n>>> a, b = symbols('a b')\n>>> sstr(Eq(a + b, 0))\n'Eq(a + b, 0)'",
+      "signature": "def sstr(expr, **settings)",
+      "package": "sympy.printing.str",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/printing/str.py",
+      "frequency": 14,
+      "source_code": "def sstr(expr, **settings):\n    \"\"\"Returns the expression as a string.\n\n    For large expressions where speed is a concern, use the setting\n    order='none'. If abbrev=True setting is used then units are printed in\n    abbreviated form.\n\n    Examples\n    ========\n\n    >>> from sympy import symbols, Eq, sstr\n    >>> a, b = symbols('a b')\n    >>> sstr(Eq(a + b, 0))\n    'Eq(a + b, 0)'\n    \"\"\"\n\n    p = StrPrinter(settings)\n    s = p.doprint(expr)\n\n    return s"
+    },
+    {
+      "api_id": "210e3b160c35_11874",
+      "score": 0.39242470264434814,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Fast algorithm for solving an upper-triangular system,\nexploiting the sparsity of the given matrix.",
+      "signature": "SparseMatrix._upper_triangular_solve(self, rhs)",
+      "package": "sympy.matrices.sparse",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/sparse.py",
+      "frequency": 2,
+      "source_code": "def _upper_triangular_solve(self, rhs):\n        \"\"\"Fast algorithm for solving an upper-triangular system,\n        exploiting the sparsity of the given matrix.\n        \"\"\"\n        rows = [[] for i in range(self.rows)]\n        for i, j, v in self.row_list():\n            if i < j:\n                rows[i].append((j, v))\n        X = rhs.as_mutable().copy()\n        for j in range(rhs.cols):\n            for i in reversed(range(rhs.rows)):\n                for u, v in reversed(rows[i]):\n                    X[i, j] -= v*X[u, j]\n                X[i, j] /= self[i, i]\n        return self._new(X)"
+    },
+    {
+      "api_id": "210e3b160c35_12523",
+      "score": 0.38193660974502563,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatrixElement.__new__(cls, name, n, m)` constructs a symbolic matrix-entry expression or resolves directly to a concrete entry when possible: it sympifies row/column indices `n` and `m`, and if `name` is an actual `MatrixBase` instance and both indices are integers, it immediately returns the indexed element `name[n, m]`; otherwise, if `name` is a string it is converted to a `Symbol`, then sympified, and a new `MatrixElement` expression is created via `Expr.__new__(cls, name, n, m)`. The method’s key side effect is eager evaluation for concrete matrices with integer indices, while non-integer/symbolic indices preserve a symbolic `MatrixElement`; no explicit bounds checking is done here beyond what matrix indexing itself enforces.",
+      "signature": "MatrixElement.__new__(cls, name, n, m)",
+      "package": "sympy.matrices.expressions.matexpr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/expressions/matexpr.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, name, n, m):\n        n, m = map(_sympify, (n, m))\n        from sympy import MatrixBase\n        if isinstance(name, (MatrixBase,)):\n            if n.is_Integer and m.is_Integer:\n                return name[n, m]\n        if isinstance(name, string_types):\n            name = Symbol(name)\n        name = _sympify(name)\n        obj = Expr.__new__(cls, name, n, m)\n        return obj"
+    },
+    {
+      "api_id": "210e3b160c35_7560",
+      "score": 0.3782014846801758,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Expand an expression using hints.\n\nSee the docstring of the expand() function in sympy.core.function for\nmore information.",
+      "signature": "Expr.expand(self, deep = True, modulus = None, power_base = True, power_exp = True, mul = True, log = True, multinomial = True, basic = True, **hints)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/expr.py",
+      "frequency": 23,
+      "source_code": "def expand(self, deep=True, modulus=None, power_base=True, power_exp=True,\n            mul=True, log=True, multinomial=True, basic=True, **hints):\n        \"\"\"\n        Expand an expression using hints.\n\n        See the docstring of the expand() function in sympy.core.function for\n        more information.\n\n        \"\"\"\n        from sympy.simplify.radsimp import fraction\n\n        hints.update(power_base=power_base, power_exp=power_exp, mul=mul,\n           log=log, multinomial=multinomial, basic=basic)\n\n        expr = self\n        if hints.pop('frac', False):\n            n, d = [a.expand(deep=deep, modulus=modulus, **hints)\n                    for a in fraction(self)]\n            return n/d\n        elif hints.pop('denom', False):\n            n, d = fraction(self)\n            return n/d.expand(deep=deep, modulus=modulus, **hints)\n        elif hints.pop('numer', False):\n            n, d = fraction(self)\n            return n.expand(deep=deep, modulus=modulus, **hints)/d\n\n        # Although the hints are sorted here, an earlier hint may get applied\n        # at a given node in the expression tree before another because of how\n        # the hints are applied.  e.g. expand(log(x*(y + z))) -> log(x*y +\n        # x*z) because while applying log at the top level, log and mul are\n        # applied at the deeper level in the tree so that when the log at the\n        # upper level gets applied, the mul has already been applied at the\n        # lower level.\n\n        # Additionally, because hints are only applied once, the expression\n        # may not be expanded all the way.   For example, if mul is applied\n        # before multinomial, x*(x + 1)**2 won't be expanded all the way.  For\n        # now, we just use a special case to make multinomial run before mul,\n        # so that at least polynomials will be expanded all the way.  In the\n        # future, smarter heuristics should be applied.\n        # TODO: Smarter heuristics\n\n        def _expand_hint_key(hint):\n            \"\"\"Make multinomial come before mul\"\"\"\n            if hint == 'mul':\n                return 'mulz'\n            return hint\n\n        for hint in sorted(hints.keys(), key=_expand_hint_key):\n            use_hint = hints[hint]\n            if use_hint:\n                hint = '_eval_expand_' + hint\n                expr, hit = Expr._expand_hint(expr, hint, deep=deep, **hints)\n\n        while True:\n            was = expr\n            if hints.get('multinomial', False):\n                expr, _ = Expr._expand_hint(\n                    expr, '_eval_expand_multinomial', deep=deep, **hints)\n            if hints.get('mul', False):\n                expr, _ = Expr._expand_hint(\n                    expr, '_eval_expand_mul', deep=deep, **hints)\n            if hints.get('log', False):\n                expr, _ = Expr._expand_hint(\n                    expr, '_eval_expand_log', deep=deep, **hints)\n            if expr == was:\n                break\n\n        if modulus is not None:\n            modulus = sympify(modulus)\n\n            if not modulus.is_Integer or modulus <= 0:\n                raise ValueError(\n                    \"modulus must be a positive integer, got %s\" % modulus)\n\n            terms = []\n\n            for term in Add.make_args(expr):\n                coeff, tail = term.as_coeff_Mul(rational=True)\n\n                coeff %= modulus\n\n                if coeff:\n                    terms.append(coeff*tail)\n\n            expr = Add(*terms)\n\n        return expr"
+    },
+    {
+      "api_id": "210e3b160c35_12293",
+      "score": 0.3737257719039917,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Inverse.__new__(cls, mat, exp=S(-1))` constructs a symbolic matrix-inverse expression node, mainly validating and normalizing inputs before creating the object. It sympifies `mat`, requires that it is a matrix (`mat.is_Matrix`) and specifically square (`mat.is_square`), raising `TypeError` for non-matrix input and `ShapeError` for non-square matrices. The `exp` argument defaults to `-1` and is retained primarily for structural consistency (`inverse.func(*inverse.args) == inverse`) rather than computation. On success it returns a new `Basic`-derived `Inverse` instance with arguments `(mat, exp)` and performs no numerical inversion or other side effects.",
+      "signature": "Inverse.__new__(cls, mat, exp = S(-1))",
+      "package": "sympy.matrices.expressions.inverse",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/expressions/inverse.py",
+      "frequency": 4,
+      "source_code": "def __new__(cls, mat, exp=S(-1)):\n        # exp is there to make it consistent with\n        # inverse.func(*inverse.args) == inverse\n        mat = _sympify(mat)\n        if not mat.is_Matrix:\n            raise TypeError(\"mat should be a matrix\")\n        if not mat.is_square:\n            raise ShapeError(\"Inverse of non-square matrix %s\" % mat)\n        return Basic.__new__(cls, mat, exp)"
+    },
+    {
+      "api_id": "210e3b160c35_22440",
+      "score": 0.3690933287143707,
+      "matched_api_need": "def _get_matrix(self, expr, sparse=False)\n\\\"\\\"\\\"Return a string representation of a matrix, specifying whether it is sparse or rectangular.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return a string representation of the given matrix.\\n\\n\\nParameters:\\n    expr : Matrix\\n        The matrix to be converted to a string.\\n    sparse : bool, optional\\n        If True, the matrix is treated as sparse. Default is False.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A string representation of the matrix, including its storage type.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Creates an AST node for a function call to Fortran's \"reshape(...)\"\n\nParameters\n==========\n\nsource : Symbol or String\nshape : ArrayExpr",
+      "signature": "def reshape(source, shape, pad = None, order = None)",
+      "package": "sympy.codegen.fnodes",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/codegen/fnodes.py",
+      "frequency": 2,
+      "source_code": "def reshape(source, shape, pad=None, order=None):\n    \"\"\" Creates an AST node for a function call to Fortran's \"reshape(...)\"\n\n    Parameters\n    ==========\n\n    source : Symbol or String\n    shape : ArrayExpr\n    \"\"\"\n    return FunctionCall(\n        'reshape',\n        [_printable(source), _printable(shape)] +\n        ([_printable(pad)] if pad else []) +\n        ([_printable(order)] if pad else [])\n    )"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fa2b7af0a811/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        61719912
+hash randomization: off
+
+sympy/polys/tests/test_appellseqs.py[5] 
+test_bernoulli_poly F
+test_bernoulli_c_poly F
+test_genocchi_poly F
+test_euler_poly ok
+test_andre_poly ok                                                        [FAIL]
+
+
+________________________________________________________________________________
+___________ sympy/polys/tests/test_appellseqs.py:test_bernoulli_poly ___________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a/sympy/polys/tests/test_appellseqs.py", line 11, in test_bernoulli_poly
+    assert bernoulli_poly(1, x, polys=True) == Poly(x - Q(1,2))
+AssertionError
+________________________________________________________________________________
+__________ sympy/polys/tests/test_appellseqs.py:test_bernoulli_c_poly __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a/sympy/polys/tests/test_appellseqs.py", line 39, in test_bernoulli_c_poly
+    assert 2**8 * bernoulli_poly(8, (x+1)/2).expand() == bernoulli_c_poly(8, x)
+AssertionError
+________________________________________________________________________________
+___________ sympy/polys/tests/test_appellseqs.py:test_genocchi_poly ____________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fa2b7af0a811/batch_source/sympy-8e65a427a9cd0d0c54f1afaf16ad8c0f4c3f539a/sympy/polys/tests/test_appellseqs.py", line 57, in test_genocchi_poly
+    assert 2 * (bernoulli_poly(8, x) - bernoulli_c_poly(8, x)) == genocchi_poly(8, x)
+AssertionError
+
+============= tests finished: 2 passed, 3 failed, in 0.37 seconds ==============
+DO *NOT* COMMIT!

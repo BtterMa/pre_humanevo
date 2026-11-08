@@ -1,0 +1,150 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django'
+Importing application migrations
+Found 7 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_rename_index (migrations.test_operations.OperationTests) ... ERROR
+test_rename_index_arguments (migrations.test_operations.OperationTests) ... ok
+test_rename_index_unnamed_index (migrations.test_operations.OperationTests) ... FAIL
+test_rename_index_unknown_unnamed_index (migrations.test_operations.OperationTests) ... ok
+test_rename_index_state_forwards (migrations.test_operations.OperationTests) ... ok
+test_rename_index_state_forwards_unnamed_index (migrations.test_operations.OperationTests) ... ok
+test_rename_index (migrations.test_optimizer.OptimizerTests) ... ok
+
+======================================================================
+ERROR: test_rename_index (migrations.test_operations.OperationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/sqlite3/base.py", line 357, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: no such index: pony_pink_idx
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/tests/migrations/test_operations.py", line 2935, in test_rename_index
+    operation.database_backwards(app_label, editor, new_state, project_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/migrations/operations/models.py", line 987, in database_backwards
+    return self.database_forwards(app_label, schema_editor, to_state, from_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/migrations/operations/models.py", line 966, in database_forwards
+    schema_editor.rename_index(model, old_index, new_index)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/base/schema.py", line 503, in rename_index
+    self.remove_index(model, old_index)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/base/schema.py", line 494, in remove_index
+    self.execute(index.remove_sql(model, self))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/base/schema.py", line 198, in execute
+    cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 103, in execute
+    return super().execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/sqlite3/base.py", line 357, in execute
+    return Database.Cursor.execute(self, query, params)
+django.db.utils.OperationalError: no such index: pony_pink_idx
+
+======================================================================
+FAIL: test_rename_index_unnamed_index (migrations.test_operations.OperationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/tests/migrations/test_operations.py", line 2989, in test_rename_index_unnamed_index
+    operation.database_backwards(app_label, editor, new_state, project_state)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eb1e33e8a81b/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/test/testcases.py", line 98, in __exit__
+    self.test_case.assertEqual(
+AssertionError: 13 != 0 : 13 queries executed, 0 expected
+Captured queries were:
+1. SELECT sql FROM sqlite_master WHERE type='table' and name="test_rninui_pony"
+2. PRAGMA table_info("test_rninui_pony")
+3. 
+            SELECT sql
+            FROM sqlite_master
+            WHERE type = 'table' AND name = 'test_rninui_pony'
+        
+4. 
+                    SELECT sql
+                    FROM sqlite_master
+                    WHERE
+                        type = 'table' AND
+                        name = 'test_rninui_pony' AND
+                        sql LIKE '%json_valid("id")%'
+                
+5. 
+                    SELECT sql
+                    FROM sqlite_master
+                    WHERE
+                        type = 'table' AND
+                        name = 'test_rninui_pony' AND
+                        sql LIKE '%json_valid("pink")%'
+                
+6. 
+                    SELECT sql
+                    FROM sqlite_master
+                    WHERE
+                        type = 'table' AND
+                        name = 'test_rninui_pony' AND
+                        sql LIKE '%json_valid("weight")%'
+                
+7. PRAGMA index_list("test_rninui_pony")
+8. SELECT sql FROM sqlite_master WHERE type='index' AND name="new_pony_test_idx"
+9. PRAGMA index_info("new_pony_test_idx")
+10. PRAGMA table_info("test_rninui_pony")
+11. PRAGMA foreign_key_list("test_rninui_pony")
+12. DROP INDEX "new_pony_test_idx"
+13. CREATE INDEX "new_pony_test_idx" ON "test_rninui_pony" ("weight", "pink")
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.150s
+
+FAILED (failures=1, errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...

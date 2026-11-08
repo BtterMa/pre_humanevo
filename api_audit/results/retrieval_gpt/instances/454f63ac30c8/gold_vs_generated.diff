@@ -1,0 +1,8 @@
+--- reference
++++ generated
+@@ -1,3 +1,3 @@
+ def _resolve_output_field(self):
+-    source = self.get_source_expressions()[0]
+-    return source.output_field
++    """Resolve the output field for the expression."""
++    return getattr(self, "output_field", None)

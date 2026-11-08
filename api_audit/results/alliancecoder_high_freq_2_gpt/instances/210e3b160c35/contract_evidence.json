@@ -1,0 +1,37 @@
+{
+  "base_commit": "2d700c4b3c0871a26741456787b0555eed9d5546",
+  "commit_sha": "f4834778acb5426ebb1c901ec89cb93b27b4c147",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "row_list",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/matrices/sparse.py",
+          "relative_path": "sympy/matrices/sparse.py",
+          "line": 818,
+          "qualified_name": "SparseMatrix.row_list",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def row_list(self):\n        \"\"\"Returns a row-sorted list of non-zero elements of the matrix.\n\n        Examples\n        ========\n\n        >>> from sympy.matrices import SparseMatrix\n        >>> a = SparseMatrix(((1, 2), (3, 4)))\n        >>> a\n        Matrix([\n        [1, 2],\n        [3, 4]])\n        >>> a.RL\n        [(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]\n\n        See Also\n        ========\n        row_op\n        col_list\n        \"\"\"\n        return [tuple(k + (self[k],)) for k in\n            sorted(list(self._smat.keys()), key=lambda k: list(k))]\n"
+        }
+      ]
+    },
+    {
+      "symbol": "_get_matrix",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/210e3b160c35/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/maple.py",
+          "relative_path": "sympy/printing/maple.py",
+          "line": 191,
+          "qualified_name": "MapleCodePrinter._get_matrix",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _get_matrix(self, expr, sparse=False):\n        if expr.cols == 0 or expr.rows == 0:\n            _strM = 'Matrix([], storage = {storage})'.format(\n                storage='sparse' if sparse else 'rectangular')\n        else:\n            _strM = 'Matrix({list}, storage = {storage})'.format(\n                list=self._print(expr.tolist()),\n                storage='sparse' if sparse else 'rectangular')\n        return _strM\n"
+        }
+      ]
+    }
+  ]
+}

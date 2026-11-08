@@ -1,0 +1,210 @@
+{
+  "base_commit": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "zeros",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/common.py",
+          "relative_path": "sympy/matrices/common.py",
+          "line": 1090,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def zeros(kls, rows, cols=None, **kwargs):\n        \"\"\"Returns a matrix of zeros.\n\n        Args\n        ====\n\n        rows : rows of the matrix\n        cols : cols of the matrix (if None, cols=rows)\n\n        kwargs\n        ======\n        cls : class of the returned matrix\n        \"\"\"\n        if cols is None:\n            cols = rows\n        klass = kwargs.get('cls', kls)\n        rows, cols = as_int(rows), as_int(cols)\n\n        return klass._eval_zeros(rows, cols)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/dense.py",
+          "relative_path": "sympy/matrices/dense.py",
+          "line": 1293,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def zeros(*args, **kwargs):\n    \"\"\"Returns a matrix of zeros with ``rows`` rows and ``cols`` columns;\n    if ``cols`` is omitted a square matrix will be returned.\n\n    See Also\n    ========\n\n    ones\n    eye\n    diag\n    \"\"\"\n\n    if 'c' in kwargs:\n        kwargs['cols'] = kwargs.pop('c')\n\n    return Matrix.zeros(*args, **kwargs)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/polys/polyroots.py",
+          "relative_path": "sympy/polys/polyroots.py",
+          "line": 976,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = {}\n    else:\n        zeros = {S.Zero: k}\n\n    coeff, f = preprocess_roots(f)\n\n    if auto and f.get_domain().is_Ring:\n        f = f.to_field()\n\n    rescale_x = None\n    translate_x = None\n\n    result = {}\n\n    if not f.is_ground:\n        dom = f.get_domain()\n        if not dom.is_Exact and dom.is_Numerical:\n            for r in f.nroots():\n                _update_dict(result, r, 1)\n        elif f.degree() == 1:\n            result[roots_linear(f)[0]] = 1\n        elif f.length() == 2:\n            roots_fun = roots_quadratic if f.degree() == 2 else roots_binomial\n            for r in roots_fun(f):\n                _update_dict(result, r, 1)\n        else:\n            _, factors = Poly(f.as_expr()).factor_list()\n            if len(factors) == 1 and f.degree() == 2:\n                for r in roots_quadratic(f):\n                    _update_dict(result, r, 1)\n            else:\n                if len(factors) == 1 and factors[0][1] == 1:\n                    if f.get_domain().is_EX:\n                        res = to_rational_coeffs(f)\n                        if res:\n                            if res[0] is None:\n                                translate_x, f = res[2:]\n                            else:\n                                rescale_x, f = res[1], res[-1]\n                            result = roots(f)\n                            if not result:\n                                for currentroot in _try_decompose(f):\n                                    _update_dict(result, currentroot, 1)\n                        else:\n                            for r in _try_heuristics(f):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/polys/polyroots.py",
+          "relative_path": "sympy/polys/polyroots.py",
+          "line": 978,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = {S.Zero: k}\n\n    coeff, f = preprocess_roots(f)\n\n    if auto and f.get_domain().is_Ring:\n        f = f.to_field()\n\n    rescale_x = None\n    translate_x = None\n\n    result = {}\n\n    if not f.is_ground:\n        dom = f.get_domain()\n        if not dom.is_Exact and dom.is_Numerical:\n            for r in f.nroots():\n                _update_dict(result, r, 1)\n        elif f.degree() == 1:\n            result[roots_linear(f)[0]] = 1\n        elif f.length() == 2:\n            roots_fun = roots_quadratic if f.degree() == 2 else roots_binomial\n            for r in roots_fun(f):\n                _update_dict(result, r, 1)\n        else:\n            _, factors = Poly(f.as_expr()).factor_list()\n            if len(factors) == 1 and f.degree() == 2:\n                for r in roots_quadratic(f):\n                    _update_dict(result, r, 1)\n            else:\n                if len(factors) == 1 and factors[0][1] == 1:\n                    if f.get_domain().is_EX:\n                        res = to_rational_coeffs(f)\n                        if res:\n                            if res[0] is None:\n                                translate_x, f = res[2:]\n                            else:\n                                rescale_x, f = res[1], res[-1]\n                            result = roots(f)\n                            if not result:\n                                for currentroot in _try_decompose(f):\n                                    _update_dict(result, currentroot, 1)\n                        else:\n                            for r in _try_heuristics(f):\n                                _update_dict(result, r, 1)\n                    else:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/polys/polyroots.py",
+          "relative_path": "sympy/polys/polyroots.py",
+          "line": 1074,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = []\n\n        for zero in ordered(result):\n            zeros.extend([zero]*result[zero])\n\n        return zeros\n\n\ndef root_factors(f, *gens, **args):\n    \"\"\"\n    Returns all factors of a univariate polynomial.\n\n    Examples\n    ========\n\n    >>> from sympy.abc import x, y\n    >>> from sympy.polys.polyroots import root_factors\n\n    >>> root_factors(x**2 - y, x)\n    [x - sqrt(y), x + sqrt(y)]\n\n    \"\"\"\n    args = dict(args)\n    filter = args.pop('filter', None)\n\n    F = Poly(f, *gens, **args)\n\n    if not F.is_Poly:\n        return [f]\n\n    if F.is_multivariate:\n        raise ValueError('multivariate polynomials are not supported')\n\n    x = F.gens[0]\n\n    zeros = roots(F, filter=filter)\n\n    if not zeros:\n        factors = [F]\n    else:\n        factors, N = [], 0\n\n        for r, n in ordered(zeros.items()):\n            factors, N = factors + [Poly(x - r, x)]*n, N + n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/polys/polyroots.py",
+          "relative_path": "sympy/polys/polyroots.py",
+          "line": 1109,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    zeros = roots(F, filter=filter)\n\n    if not zeros:\n        factors = [F]\n    else:\n        factors, N = [], 0\n\n        for r, n in ordered(zeros.items()):\n            factors, N = factors + [Poly(x - r, x)]*n, N + n\n\n        if N < F.degree():\n            G = reduce(lambda p, q: p*q, factors)\n            factors.append(F.quo(G))\n\n    if not isinstance(f, Poly):\n        factors = [ f.as_expr() for f in factors ]\n\n    return factors"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/solvers/polysys.py",
+          "relative_path": "sympy/solvers/polysys.py",
+          "line": 232,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            zeros = list(roots(system[0], gens[-1]).keys())\n            return [(zero,) for zero in zeros]\n\n        basis = groebner(system, gens, polys=True)\n\n        if len(basis) == 1 and basis[0].is_ground:\n            if not entry:\n                return []\n            else:\n                return None\n\n        univariate = list(filter(_is_univariate, basis))\n\n        if len(univariate) == 1:\n            f = univariate.pop()\n        else:\n            raise NotImplementedError(filldedent('''\n                only zero-dimensional systems supported\n                (finite number of solutions)\n                '''))\n\n        gens = f.gens\n        gen = gens[-1]\n\n        zeros = list(roots(f.ltrim(gen)).keys())\n\n        if not zeros:\n            return []\n\n        if len(basis) == 1:\n            return [(zero,) for zero in zeros]\n\n        solutions = []\n\n        for zero in zeros:\n            new_system = []\n            new_gens = gens[:-1]\n\n            for b in basis[:-1]:\n                eq = _subs_root(b, gen, zero)\n\n                if eq is not S.Zero:\n                    new_system.append(eq)\n\n            for solution in _solve_reduced_system(new_system, new_gens):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/solvers/polysys.py",
+          "relative_path": "sympy/solvers/polysys.py",
+          "line": 256,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = list(roots(f.ltrim(gen)).keys())\n\n        if not zeros:\n            return []\n\n        if len(basis) == 1:\n            return [(zero,) for zero in zeros]\n\n        solutions = []\n\n        for zero in zeros:\n            new_system = []\n            new_gens = gens[:-1]\n\n            for b in basis[:-1]:\n                eq = _subs_root(b, gen, zero)\n\n                if eq is not S.Zero:\n                    new_system.append(eq)\n\n            for solution in _solve_reduced_system(new_system, new_gens):\n                solutions.append(solution + (zero,))\n\n        if solutions and len(solutions[0]) != len(gens):\n            raise NotImplementedError(filldedent('''\n                only zero-dimensional systems supported\n                (finite number of solutions)\n                '''))\n        return solutions\n\n    try:\n        result = _solve_reduced_system(polys, opt.gens, entry=True)\n    except CoercionFailed:\n        raise NotImplementedError\n\n    if result is not None:\n        return sorted(result, key=default_sort_key)\n    else:\n        return None\n\n\ndef solve_triangulated(polys, *gens, **args):\n    \"\"\"\n    Solve a polynomial system using Gianni-Kalkbrenner algorithm.\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/solvers/polysys.py",
+          "relative_path": "sympy/solvers/polysys.py",
+          "line": 354,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    zeros = f.ground_roots()\n    solutions = set([])\n\n    for zero in zeros:\n        solutions.add(((zero,), dom))\n\n    var_seq = reversed(gens[:-1])\n    vars_seq = postfixes(gens[1:])\n\n    for var, vars in zip(var_seq, vars_seq):\n        _solutions = set([])\n\n        for values, dom in solutions:\n            H, mapping = [], list(zip(vars, values))\n\n            for g in G:\n                _vars = (var,) + vars\n\n                if g.has_only_gens(*_vars) and g.degree(var) != 0:\n                    h = g.ltrim(var).eval(dict(mapping))\n\n                    if g.degree(var) == h.degree():\n                        H.append(h)\n\n            p = min(H, key=lambda h: h.degree())\n            zeros = p.ground_roots()\n\n            for zero in zeros:\n                if not zero.is_Rational:\n                    dom_zero = dom.algebraic_field(zero)\n                else:\n                    dom_zero = dom\n\n                _solutions.add(((zero,) + values, dom_zero))\n\n        solutions = _solutions\n\n    solutions = list(solutions)\n\n    for i, (solution, _) in enumerate(solutions):\n        solutions[i] = solution\n\n    return sorted(solutions, key=default_sort_key)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/solvers/polysys.py",
+          "relative_path": "sympy/solvers/polysys.py",
+          "line": 379,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            zeros = p.ground_roots()\n\n            for zero in zeros:\n                if not zero.is_Rational:\n                    dom_zero = dom.algebraic_field(zero)\n                else:\n                    dom_zero = dom\n\n                _solutions.add(((zero,) + values, dom_zero))\n\n        solutions = _solutions\n\n    solutions = list(solutions)\n\n    for i, (solution, _) in enumerate(solutions):\n        solutions[i] = solution\n\n    return sorted(solutions, key=default_sort_key)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/reductions.py",
+          "relative_path": "sympy/matrices/reductions.py",
+          "line": 223,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = [iszerofunc(x) for x in M]\n\n        if False in zeros:\n            return 1\n\n    if M.rows == 2 and M.cols == 2:\n        zeros = [iszerofunc(x) for x in M]\n\n        if not False in zeros and not None in zeros:\n            return 0\n\n        d = M.det()\n\n        if iszerofunc(d) and False in zeros:\n            return 1\n        if iszerofunc(d) is False:\n            return 2\n\n    mat, _       = _permute_complexity_right(M, iszerofunc=iszerofunc)\n    _, pivots, _ = _row_reduce(mat, iszerofunc, simpfunc, normalize_last=True,\n            normalize=False, zero_above=False)\n\n    return len(pivots)\n\n\ndef _rref(M, iszerofunc=_iszero, simplify=False, pivots=True,\n        normalize_last=True):\n    \"\"\"Return reduced row-echelon form of matrix and indices of pivot vars.\n\n    Parameters\n    ==========\n\n    iszerofunc : Function\n        A function used for detecting whether an element can\n        act as a pivot.  ``lambda x: x.is_zero`` is used by default.\n\n    simplify : Function\n        A function used to simplify elements when looking for a pivot.\n        By default SymPy's ``simplify`` is used.\n\n    pivots : True or False\n        If ``True``, a tuple containing the row-reduced matrix and a tuple\n        of pivot columns is returned.  If ``False`` just the row-reduced\n        matrix is returned.\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/reductions.py",
+          "relative_path": "sympy/matrices/reductions.py",
+          "line": 229,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        zeros = [iszerofunc(x) for x in M]\n\n        if not False in zeros and not None in zeros:\n            return 0\n\n        d = M.det()\n\n        if iszerofunc(d) and False in zeros:\n            return 1\n        if iszerofunc(d) is False:\n            return 2\n\n    mat, _       = _permute_complexity_right(M, iszerofunc=iszerofunc)\n    _, pivots, _ = _row_reduce(mat, iszerofunc, simpfunc, normalize_last=True,\n            normalize=False, zero_above=False)\n\n    return len(pivots)\n\n\ndef _rref(M, iszerofunc=_iszero, simplify=False, pivots=True,\n        normalize_last=True):\n    \"\"\"Return reduced row-echelon form of matrix and indices of pivot vars.\n\n    Parameters\n    ==========\n\n    iszerofunc : Function\n        A function used for detecting whether an element can\n        act as a pivot.  ``lambda x: x.is_zero`` is used by default.\n\n    simplify : Function\n        A function used to simplify elements when looking for a pivot.\n        By default SymPy's ``simplify`` is used.\n\n    pivots : True or False\n        If ``True``, a tuple containing the row-reduced matrix and a tuple\n        of pivot columns is returned.  If ``False`` just the row-reduced\n        matrix is returned.\n\n    normalize_last : True or False\n        If ``True``, no pivots are normalized to `1` until after all\n        entries above and below each pivot are zeroed.  This means the row\n        reduction algorithm is fraction free until the very last step.\n        If ``False``, the naive row reduction procedure is used where\n        each pivot is normalized to be `1` before row operations are"
+        }
+      ]
+    },
+    {
+      "symbol": "__setitem__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/plotting/plot.py",
+          "relative_path": "sympy/plotting/plot.py",
+          "line": 230,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, index, *args):\n        if len(args) == 1 and isinstance(args[0], BaseSeries):\n            self._series[index] = args\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/tensor/tensor.py",
+          "relative_path": "sympy/tensor/tensor.py",
+          "line": 576,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        \"\"\"\n        Set the components data of a tensor object/expression.\n\n        Components data are transformed to the all-contravariant form and stored\n        with the corresponding ``TensorHead`` object. If a ``TensorHead`` object\n        cannot be uniquely identified, it will raise an error.\n        \"\"\"\n        data = _TensorDataLazyEvaluator.parse_data(value)\n        self._check_permutations_on_data(key, data)\n\n        # TensorHead and TensorIndexType can be assigned data directly, while\n        # TensMul must first convert data to a fully contravariant form, and\n        # assign it to its corresponding TensorHead single component.\n        if not isinstance(key, (TensorHead, TensorIndexType)):\n            key, data = self._assign_data_to_tensor_expr(key, data)\n\n        if isinstance(key, TensorHead):\n            for dim, indextype in zip(data.shape, key.index_types):\n                if indextype.data is None:\n                    raise ValueError(\"index type {} has no components data\"\\\n                    \" associated (needed to raise/lower index)\".format(indextype))\n                if not indextype.dim.is_number:\n                    continue\n                if dim != indextype.dim:\n                    raise ValueError(\"wrong dimension of ndarray\")\n        self._substitutions_dict[key] = data\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/dense.py",
+          "relative_path": "sympy/matrices/dense.py",
+          "line": 126,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        raise NotImplementedError()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/dense.py",
+          "relative_path": "sympy/matrices/dense.py",
+          "line": 316,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        \"\"\"\n\n        Examples\n        ========\n\n        >>> from sympy import Matrix, I, zeros, ones\n        >>> m = Matrix(((1, 2+I), (3, 4)))\n        >>> m\n        Matrix([\n        [1, 2 + I],\n        [3,     4]])\n        >>> m[1, 0] = 9\n        >>> m\n        Matrix([\n        [1, 2 + I],\n        [9,     4]])\n        >>> m[1, 0] = [[0, 1]]\n\n        To replace row r you assign to position r*m where m\n        is the number of columns:\n\n        >>> M = zeros(4)\n        >>> m = M.cols\n        >>> M[3*m] = ones(1, m)*2; M\n        Matrix([\n        [0, 0, 0, 0],\n        [0, 0, 0, 0],\n        [0, 0, 0, 0],\n        [2, 2, 2, 2]])\n\n        And to replace column c you can assign to position c:\n\n        >>> M[2] = ones(m, 1)*4; M\n        Matrix([\n        [0, 0, 4, 0],\n        [0, 0, 4, 0],\n        [0, 0, 4, 0],\n        [2, 2, 4, 2]])\n        \"\"\"\n        rv = self._setitem(key, value)\n        if rv is not None:\n            i, j, value = rv\n            self._mat[i*self.cols + j] = value\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/core/containers.py",
+          "relative_path": "sympy/core/containers.py",
+          "line": 245,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        raise NotImplementedError(\"SymPy Dicts are Immutable\")\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/sparse.py",
+          "relative_path": "sympy/matrices/sparse.py",
+          "line": 274,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        raise NotImplementedError()\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/sparse.py",
+          "relative_path": "sympy/matrices/sparse.py",
+          "line": 685,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, value):\n        \"\"\"Assign value to position designated by key.\n\n        Examples\n        ========\n\n        >>> from sympy.matrices import SparseMatrix, ones\n        >>> M = SparseMatrix(2, 2, {})\n        >>> M[1] = 1; M\n        Matrix([\n        [0, 1],\n        [0, 0]])\n        >>> M[1, 1] = 2; M\n        Matrix([\n        [0, 1],\n        [0, 2]])\n        >>> M = SparseMatrix(2, 2, {})\n        >>> M[:, 1] = [1, 1]; M\n        Matrix([\n        [0, 1],\n        [0, 1]])\n        >>> M = SparseMatrix(2, 2, {})\n        >>> M[1, :] = [[1, 1]]; M\n        Matrix([\n        [0, 0],\n        [1, 1]])\n\n\n        To replace row r you assign to position r*m where m\n        is the number of columns:\n\n        >>> M = SparseMatrix(4, 4, {})\n        >>> m = M.cols\n        >>> M[3*m] = ones(1, m)*2; M\n        Matrix([\n        [0, 0, 0, 0],\n        [0, 0, 0, 0],\n        [0, 0, 0, 0],\n        [2, 2, 2, 2]])\n\n        And to replace column c you can assign to position c:\n\n        >>> M[2] = ones(m, 1)*4; M\n        Matrix([\n        [0, 0, 4, 0],"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/polys/rootoftools.py",
+          "relative_path": "sympy/polys/rootoftools.py",
+          "line": 91,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, k, v):\n        if not isinstance(k, PurePoly):\n            if not (isinstance(k, Expr) and len(k.free_symbols) == 1):\n                raise ValueError('expecting univariate expression')\n            k = PurePoly(k, expand=False)\n        self._dict[k] = v\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/immutable.py",
+          "relative_path": "sympy/matrices/immutable.py",
+          "line": 77,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, *args):\n        raise TypeError(\"Cannot set values of {}\".format(self.__class__))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/matrices/immutable.py",
+          "relative_path": "sympy/matrices/immutable.py",
+          "line": 176,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, *args):\n        raise TypeError(\"Cannot set values of ImmutableSparseMatrix\")\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/assumptions/sathandlers.py",
+          "relative_path": "sympy/assumptions/sathandlers.py",
+          "line": 274,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, key, item):\n        self.d[key] = frozenset(item)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/968076be2e38/batch_source/sympy-94fb720696f5f5d12bad8bc813699fd696afd2fb/sympy/plotting/pygletplot/plot.py",
+          "relative_path": "sympy/plotting/pygletplot/plot.py",
+          "line": 303,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __setitem__(self, i, args):\n        \"\"\"\n        Parses and adds a PlotMode to the function\n        list.\n        \"\"\"\n        if not (isinstance(i, (SYMPY_INTS, Integer)) and i >= 0):\n            raise ValueError(\"Function index must \"\n                             \"be an integer >= 0.\")\n\n        if isinstance(args, PlotObject):\n            f = args\n        else:\n            if (not is_sequence(args)) or isinstance(args, GeometryEntity):\n                args = [args]\n            if len(args) == 0:\n                return  # no arguments given\n            kwargs = dict(bounds_callback=self.adjust_all_bounds)\n            f = PlotMode(*args, **kwargs)\n\n        if f:\n            self._render_lock.acquire()\n            self._functions[i] = f\n            self._render_lock.release()\n        else:\n            raise ValueError(\"Failed to parse '%s'.\"\n                    % ', '.join(str(a) for a in args))\n"
+        }
+      ]
+    }
+  ]
+}

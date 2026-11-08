@@ -1,0 +1,13 @@
+--- reference
++++ generated
+@@ -2,7 +2,8 @@
+     if not connection.features.has_native_uuid_field:
+         from django.db.models.functions import Replace
+         if self.rhs_is_direct_value():
+-            self.rhs = Value(self.rhs)
+-        self.rhs = Replace(self.rhs, Value('-'), Value(''), output_field=CharField())
++            self.rhs = [str(value).replace('-', '') if value is not None else None for value in self.rhs]
++        else:
++            self.rhs = Replace(self.rhs, '-', '')
+     rhs, params = super().process_rhs(qn, connection)
+     return rhs, params

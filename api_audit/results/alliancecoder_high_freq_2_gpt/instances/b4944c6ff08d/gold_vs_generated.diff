@@ -1,0 +1,17 @@
+--- reference
++++ generated
+@@ -1,10 +1,5 @@
+ def conditional_expression_supported_in_where_clause(self, expression):
+-    """
+-    Oracle supports only EXISTS(...) or filters in the WHERE clause, others
+-    must be compared with True.
+-    """
+-    if isinstance(expression, Exists):
+-        return True
+-    if isinstance(expression, ExpressionWrapper) and isinstance(expression.expression, Q):
+-        return True
+-    return False
++    from django.db.models import Exists
++    from django.db.models.lookups import Lookup
++
++    return isinstance(expression, (Exists, Lookup))

@@ -1,0 +1,83 @@
+{
+  "instance_id": "4a8596a7790b",
+  "generation_line": 62,
+  "repo": "sympy/sympy",
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "function_name": "def is_sq_maxrank_HNF(dm)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "把上三角HNF误判为仅允许对角矩阵，并遗漏整数域、正对角与余项范围等条件，属于HNF判定算法错误。"
+    }
+  ],
+  "review_note": "把上三角HNF误判为仅允许对角矩阵，并遗漏整数域、正对角与余项范围等条件，属于HNF判定算法错误。",
+  "limitations": [],
+  "execution_evidence": "instances/4a8596a7790b/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 5.614,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4a8596a7790b/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_gold.log",
+      "target_calls": 6,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 77 passed, in 3.07 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 5.216,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4a8596a7790b/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_generated.log",
+      "target_calls": 4,
+      "observed_failure_mentions": [
+        "sympy/polys/numberfields/tests/test_modules.py:test_is_HNF"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 76 passed, 1 failed, in 3.28 seconds ============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/4a8596a7790b/batch_meta.json"
+  }
+}

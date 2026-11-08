@@ -1,0 +1,647 @@
+{
+  "instance_id": "8d27ba37c5d8",
+  "generation_line": 120,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "398783521383e7f0d9897da679e8c12061024f30",
+  "function_name": "def _resolve_msg_to_reason(func_name: str, reason: str, msg: Optional[str] = None) -> str",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 12,
+  "api_misuse_count": 1,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "pytest.fail / UsageError",
+      "root_cause": "将参数使用错误报告成测试断言失败，违反调用方期望的错误协议。",
+      "evidence": "usage_error_api 修正错误接口后仅剩警告文本测试；warning_and_usage_apis 最终通过。",
+      "api_symbols": [
+        "fail",
+        "UsageError"
+      ],
+      "code_needles": [
+        "fail(f"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/generated.py",
+          "line": 7,
+          "text": "            fail(f\"Passing both `reason` and `msg` to {func_name} is not permitted.\")"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/contract_evidence.json",
+      "failed_tests": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - Fai...",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820184581687862_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/controls.json",
+      "experiments": [
+        {
+          "stage": "usage_error_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/usage_error_api.py",
+          "returncode": 1,
+          "target_calls": 8,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821203581728727_usage_error_api/test.log",
+          "failures": [
+            "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+            "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+            "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+            "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+            "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+            "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+            "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "warning_and_usage_apis",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/warning_and_usage_apis.py",
+          "returncode": 0,
+          "target_calls": 6,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821206022285920_warning_and_usage_apis/test.log",
+          "failures": [
+            "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+            "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+            "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+            "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+            "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py..."
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "KEYWORD_MSG_ARG.format / UnformattedWarning.format",
+      "root_cause": "手工警告模板不符合项目统一消息约定。",
+      "evidence": "warning_format_api 消除弃用警告测试失败，仍保留 fail/skip 互斥参数错误；两处修复后原11项测试通过。",
+      "api_symbols": [
+        "KEYWORD_MSG_ARG",
+        "UnformattedWarning"
+      ],
+      "code_needles": [
+        "PytestDeprecationWarning("
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/generated.py",
+          "line": 12,
+          "text": "            PytestDeprecationWarning("
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/contract_evidence.json",
+      "failed_tests": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - Fai...",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820184581687862_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/controls.json",
+      "experiments": [
+        {
+          "stage": "warning_format_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/warning_format_api.py",
+          "returncode": 1,
+          "target_calls": 10,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821201090826773_warning_format_api/test.log",
+          "failures": [
+            "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+            "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - Fai...",
+            "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+            "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+            "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+            "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+            "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "两个独立问题：错误使用 fail 表示调用错误；手工弃用警告重写没有复用项目格式化接口。两条对照分别保留另一错误，合并后通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.52,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820182057054832_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820182057054832_gold/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820182057054832_gold/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "11 passed, 126 deselected in 2.00s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.582,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820184581687862_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820184581687862_generated/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 12,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792820184581687862_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - Fai...",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 skipped in 0.01s ==============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "4 failed, 7 passed, 126 deselected in 2.16s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "warning_format_api": {
+      "returncode": 1,
+      "seconds": 2.484,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821201090826773_warning_format_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821201090826773_warning_format_api/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821201090826773_warning_format_api/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - Fai...",
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "test_summary_lines": [
+        "========================= 1 failed, 1 warning in 0.05s =========================",
+        "============================== 1 skipped in 0.01s ==============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "2 failed, 9 passed, 126 deselected in 2.01s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/warning_format_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "usage_error_api": {
+      "returncode": 1,
+      "seconds": 2.435,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821203581728727_usage_error_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821203581728727_usage_error_api/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821203581728727_usage_error_api/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated"
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "2 failed, 9 passed, 126 deselected in 1.96s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/usage_error_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "warning_and_usage_apis": {
+      "returncode": 0,
+      "seconds": 2.481,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821206022285920_warning_and_usage_apis/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821206022285920_warning_and_usage_apis/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/runs/1792821206022285920_warning_and_usage_apis/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "11 passed, 126 deselected in 1.96s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/warning_and_usage_apis.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8d27ba37c5d8/batch_meta.json"
+  }
+}

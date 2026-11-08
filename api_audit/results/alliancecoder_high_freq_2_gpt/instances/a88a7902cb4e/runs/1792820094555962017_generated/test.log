@@ -1,0 +1,42 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django'
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/runs/1792820094555962017_generated/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 571, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 291, in django_tests
+    state = setup(verbosity, test_labels, parallel, start_at, start_after)
+  File "tests/runtests.py", line 191, in setup
+    django.setup()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/apps/registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/apps/config.py", line 116, in create
+    mod = import_module(mod_path)
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/contrib/contenttypes/apps.py", line 9, in <module>
+    from .management import (
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/contrib/contenttypes/management/__init__.py", line 2, in <module>
+    from django.db import (
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/db/migrations/__init__.py", line 1, in <module>
+    from .migration import Migration, swappable_dependency  # NOQA
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/a88a7902cb4e/batch_source/django-798835112d81b852efaae0e067af389c733cd1b3/django/db/migrations/migration.py", line 194
+    return "initial" if self.initial else "auto_%s" % self._timestamp()}
+                                                                       ^
+SyntaxError: unmatched '}'

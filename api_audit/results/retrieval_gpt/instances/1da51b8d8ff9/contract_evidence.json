@@ -1,0 +1,42 @@
+{
+  "base_commit": "fdc3d9dcaf87fb0a1350154561053faa331c3b69",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "get_model",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/1da51b8d8ff9/batch_source/django-fdc3d9dcaf87fb0a1350154561053faa331c3b69/django/apps/config.py",
+          "relative_path": "django/apps/config.py",
+          "line": 257,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_model(self, model_name, require_ready=True):\n        \"\"\"\n        Return the model with the given case-insensitive model_name.\n\n        Raise LookupError if no model exists with this name.\n        \"\"\"\n        if require_ready:\n            self.apps.check_models_ready()\n        else:\n            self.apps.check_apps_ready()\n        try:\n            return self.models[model_name.lower()]\n        except KeyError:\n            raise LookupError(\n                \"App '%s' doesn't have a '%s' model.\" % (self.label, model_name))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/1da51b8d8ff9/batch_source/django-fdc3d9dcaf87fb0a1350154561053faa331c3b69/django/apps/registry.py",
+          "relative_path": "django/apps/registry.py",
+          "line": 186,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_model(self, app_label, model_name=None, require_ready=True):\n        \"\"\"\n        Return the model matching the given app_label and model_name.\n\n        As a shortcut, app_label may be in the form <app_label>.<model_name>.\n\n        model_name is case-insensitive.\n\n        Raise LookupError if no application exists with this label, or no\n        model exists with this name in the application. Raise ValueError if\n        called with a single argument that doesn't contain exactly one dot.\n        \"\"\"\n        if require_ready:\n            self.check_models_ready()\n        else:\n            self.check_apps_ready()\n\n        if model_name is None:\n            app_label, model_name = app_label.split('.')\n\n        app_config = self.get_app_config(app_label)\n\n        if not require_ready and app_config.models is None:\n            app_config.import_models()\n\n        return app_config.get_model(model_name, require_ready=require_ready)\n"
+        }
+      ]
+    },
+    {
+      "symbol": "AdminSite",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/1da51b8d8ff9/batch_source/django-fdc3d9dcaf87fb0a1350154561053faa331c3b69/django/contrib/admin/sites.py",
+          "relative_path": "django/contrib/admin/sites.py",
+          "line": 33,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class AdminSite:\n    \"\"\"\n    An AdminSite object encapsulates an instance of the Django admin application, ready\n    to be hooked in to your URLconf. Models are registered with the AdminSite using the\n    register() method, and the get_urls() method can then be used to access Django view\n    functions that present a full admin interface for the collection of registered\n    models.\n    \"\"\"\n\n    # Text to put at the end of each page's <title>.\n    site_title = gettext_lazy('Django site admin')\n\n    # Text to put in each page's <h1>.\n    site_header = gettext_lazy('Django administration')\n\n    # Text to put at the top of the admin index page.\n    index_title = gettext_lazy('Site administration')\n\n    # URL for the \"View site\" link at the top of each admin page.\n    site_url = '/'\n\n    enable_nav_sidebar = True\n\n    empty_value_display = '-'\n\n    login_form = None\n    index_template = None\n    app_index_template = None\n    login_template = None\n    logout_template = None\n    password_change_template = None\n    password_change_done_template = None\n\n    def __init__(self, name='admin'):\n        self._registry = {}  # model_class class -> admin_class instance\n        self.name = name\n        self._actions = {'delete_selected': actions.delete_selected}\n        self._global_actions = self._actions.copy()\n        all_sites.add(self)\n\n    def check(self, app_configs):\n        \"\"\"\n        Run the system checks on all ModelAdmins, except if they aren't\n        customized at all.\n        \"\"\""
+        }
+      ]
+    }
+  ]
+}

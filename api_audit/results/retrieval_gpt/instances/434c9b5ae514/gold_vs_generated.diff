@@ -1,0 +1,122 @@
+--- reference
++++ generated
+@@ -1,40 +1,80 @@
+ def validate(self, model, instance, exclude=None, using=DEFAULT_DB_ALIAS):
+-    queryset = model._default_manager.using(using)
+-    replacement_map = instance._get_field_value_map(
+-        meta=model._meta, exclude=exclude
+-    )
+-    lookups = []
+-    for idx, (expression, operator) in enumerate(self.expressions):
+-        if isinstance(expression, str):
+-            expression = F(expression)
+-        if isinstance(expression, F):
+-            if exclude and expression.name in exclude:
+-                return
+-            rhs_expression = replacement_map.get(expression.name, expression)
+-        else:
+-            rhs_expression = expression.replace_references(replacement_map)
+-            if exclude:
+-                for expr in rhs_expression.flatten():
+-                    if isinstance(expr, F) and expr.name in exclude:
+-                        return
+-        # Remove OpClass because it only has sense during the constraint
+-        # creation.
+-        if isinstance(expression, OpClass):
+-            expression = expression.get_source_expressions()[0]
+-        if isinstance(rhs_expression, OpClass):
+-            rhs_expression = rhs_expression.get_source_expressions()[0]
+-        lookup = PostgresOperatorLookup(lhs=expression, rhs=rhs_expression)
+-        lookup.postgres_operator = operator
+-        lookups.append(lookup)
+-    queryset = queryset.filter(*lookups)
+-    model_class_pk = instance._get_pk_val(model._meta)
+-    if not instance._state.adding and model_class_pk is not None:
+-        queryset = queryset.exclude(pk=model_class_pk)
+-    if not self.condition:
+-        if queryset.exists():
+-            raise ValidationError(self.get_violation_error_message())
+-    else:
+-        if (self.condition & Exists(queryset.filter(self.condition))).check(
+-            replacement_map, using=using
+-        ):
+-            raise ValidationError(self.get_violation_error_message())
++    exclude = set(exclude or [])
++    errors = []
++
++    # Skip validation if excluded fields make this constraint unverifiable.
++    if getattr(self, "fields", None):
++        if any(field in exclude for field in self.fields):
++            return
++    if getattr(self, "include", None):
++        if any(field in exclude for field in self.include):
++            return
++
++    # Build queryset for constraint scope.
++    queryset = model._default_manager.using(using).all()
++
++    # Apply conditional constraint scope if present.
++    if getattr(self, "condition", None) is not None:
++        queryset = queryset.filter(self.condition)
++
++    # Build conflict filter from fields / expressions.
++    lookup = {}
++    has_null = False
++
++    if getattr(self, "fields", None):
++        for field_name in self.fields:
++            value = getattr(instance, field_name, None)
++            if value is None:
++                has_null = True
++                break
++            lookup[field_name] = value
++
++    if not has_null and getattr(self, "expressions", None):
++        for expression in self.expressions:
++            # Compare expression value from DB for candidate rows against current instance value.
++            # Resolve instance-side value for simple F() expressions when possible.
++            expr_name = getattr(expression, "name", None)
++            if expr_name and expr_name not in exclude:
++                value = getattr(instance, expr_name, None)
++                if value is None:
++                    has_null = True
++                    break
++                lookup[expr_name] = value
++            else:
++                # Fallback for non-trivial expressions: cannot reliably evaluate in Python.
++                # Use annotation compare where possible.
++                alias = "__constraint_expr__%s" % len(lookup)
++                queryset = queryset.annotate(**{alias: expression})
++                try:
++                    value = expression.resolve_expression(
++                        queryset.query, allow_joins=True, reuse=None, summarize=False, for_save=False
++                    )
++                except Exception:
++                    return
++                lookup[alias] = value
++
++    # SQL unique constraints allow multiple NULLs; skip conflict check if any nullable component is NULL.
++    if has_null:
++        return
++
++    if lookup:
++        queryset = queryset.filter(**lookup)
++
++    # Exclude self during updates.
++    pk_name = instance._meta.pk.attname
++    pk_value = getattr(instance, pk_name, None)
++    if pk_value is not None:
++        queryset = queryset.exclude(**{pk_name: pk_value})
++
++    if queryset.exists():
++        name = getattr(self, "name", None) or "constraint"
++        raise ValidationError(
++            {
++                "__all__": [
++                    ValidationError(
++                        f'Constraint "{name}" is violated.',
++                        code="constraint",
++                    )
++                ]
++            }
++        )

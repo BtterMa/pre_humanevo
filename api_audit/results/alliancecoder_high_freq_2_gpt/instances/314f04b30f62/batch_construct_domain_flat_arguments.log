@@ -1,0 +1,76 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/runs/1792821903170951967_construct_domain_flat_arguments/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4.4, pluggy-1.6.0 -- /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python
+cachedir: .pytest_cache
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/314f04b30f62/batch_source/sympy-e27ef417a02e7ec61b234236b1160e054f74dd89
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+sympy/matrices/tests/test_domains.py::test_Matrix_rep_domain PASSED      [ 10%]
+sympy/matrices/tests/test_domains.py::test_Matrix_to_DM FAILED           [ 20%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain FAILED [ 30%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_flat_nz PASSED [ 40%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_Matrix PASSED [ 50%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_flat PASSED [ 60%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_from_list_flat PASSED [ 70%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_to_dok PASSED [ 80%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_from_dok PASSED [ 90%]
+sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_clear_denoms PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_Matrix_to_DM _______________________________
+
+    def test_Matrix_to_DM():
+    
+        M = Matrix([[1, 2], [3, 4]])
+        assert M.to_DM() == DMs([[1, 2], [3, 4]], ZZ)
+        assert M.to_DM() is not M._rep
+>       assert M.to_DM(field=True) == DMs([[1, 2], [3, 4]], QQ)
+
+sympy/matrices/tests/test_domains.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sympy/matrices/repmatrix.py:130: in to_DM
+    rep_dom = rep.choose_domain(**kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DomainMatrix({0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}, (2, 2), ZZ)
+opts = {'field': True}, data = [1, 2, 3, 4]
+metadata = (((0, 0), (0, 1), (1, 0), (1, 1)), (2, 2)), domain = QQ
+elements = [MPQ(1,1), MPQ(2,1), MPQ(3,1), MPQ(4,1)]
+
+    def choose_domain(self, **opts):
+        data, metadata = self.to_sympy().to_flat_nz()
+        domain, elements = construct_domain(data, **opts)
+>       return self.from_sympy(elements, domain)
+E       AttributeError: 'DomainMatrix' object has no attribute 'from_sympy'
+
+sympy/polys/matrices/domainmatrix.py:440: AttributeError
+_______________________ test_DomainMatrix_choose_domain ________________________
+
+    def test_DomainMatrix_choose_domain():
+        A = [[1, 2], [3, 0]]
+>       assert DM(A, QQ).choose_domain() == DM(A, ZZ)
+
+sympy/polys/matrices/tests/test_domainmatrix.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DomainMatrix([[1, 2], [3, 0]], (2, 2), QQ), opts = {}
+data = [1, 2, 3, 0], metadata = (2, 2), domain = ZZ, elements = [1, 2, 3, 0]
+
+    def choose_domain(self, **opts):
+        data, metadata = self.to_sympy().to_flat_nz()
+        domain, elements = construct_domain(data, **opts)
+>       return self.from_sympy(elements, domain)
+E       AttributeError: 'DomainMatrix' object has no attribute 'from_sympy'
+
+sympy/polys/matrices/domainmatrix.py:440: AttributeError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/matrices/tests/test_domains.py::test_Matrix_to_DM - AttributeErr...
+FAILED sympy/polys/matrices/tests/test_domainmatrix.py::test_DomainMatrix_choose_domain
+========================= 2 failed, 8 passed in 1.06s ==========================

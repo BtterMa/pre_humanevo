@@ -1,0 +1,160 @@
+{
+  "instance_id": "7a61b53701be",
+  "generation_line": 108,
+  "repo": "django/django",
+  "base_commit": "9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+  "function_name": "def database_backwards(self, app_label, schema_editor, from_state, to_state)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "RemoveIndexConcurrently.database_forwards; SchemaEditor.add_index",
+      "root_cause": "反向迁移中调用正向删除操作，状态及动作方向错误。",
+      "code_location": "generated.py",
+      "api_availability": "base_commit 加任务 patch/test_patch 的历史源码；可用性逐项见 contract_evidence.json。",
+      "evidence": "restore_index_operation_only 退出码0，目标调用1次；原生成失败。",
+      "failed_tests_log": "见 batch_execution.json 中 generated.log 的准确路径",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/generated.py",
+          "line": 30,
+          "text": "    self.database_forwards(app_label, schema_editor, from_state, to_state)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+        "FAILED (errors=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808756263773741_generated/test.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [],
+  "review_note": "RemoveIndexConcurrently 的反向操作调用正向删除接口，恢复索引时应 add_index。只改这一操作片段，保留原事务检查，测试通过。",
+  "limitations": [],
+  "execution_evidence": "instances/7a61b53701be/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.691,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/runs/1792808752567779914_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808752567779914_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808752567779914_gold/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808752567779914_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.313s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.596,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/runs/1792808756263773741_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808756263773741_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808756263773741_generated/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792808756263773741_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_remove (postgres_tests.test_operations.RemoveIndexConcurrentlyTests)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.277s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "restore_index_operation_only": {
+      "returncode": 0,
+      "seconds": 3.229,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/runs/1792809185389516207_restore_index_operation_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792809185389516207_restore_index_operation_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792809185389516207_restore_index_operation_only/test.log",
+      "selection": [
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_other_index_type",
+        "postgres_tests.test_operations.AddIndexConcurrentlyTests.test_add_with_options",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_requires_atomic_false",
+        "postgres_tests.test_operations.RemoveIndexConcurrentlyTests.test_remove"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/runs/1792809185389516207_restore_index_operation_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 6 tests in 0.256s",
+        "OK"
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/7a61b53701be/batch_meta.json"
+  }
+}

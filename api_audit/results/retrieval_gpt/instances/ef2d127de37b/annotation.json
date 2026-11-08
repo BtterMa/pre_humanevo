@@ -1,0 +1,136 @@
+{
+  "instance_id": "ef2d127de37b",
+  "generation_line": 191,
+  "repo": "astropy/astropy",
+  "base_commit": "2f29cfdaadfbf76cf0193e06e332de66f6675b8e",
+  "function_name": "def outer(a, b, /)",
+  "review_status": "unresolved_environment",
+  "reference_test_status": 1,
+  "generated_test_status": "not_run",
+  "reference_target_calls": 0,
+  "generated_target_calls": null,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "review_note": "任务针对当时开发中的 NumPy 2 接口：NumPy1.23/1.26 不收集新增 linalg.outer 测试；为精确源码重编扩展并使用 NumPy2.0.2 后，参考模块又因 np.product 已被移除而不能导入。未添加兼容别名或改测试制造通过。",
+  "limitations": [
+    "任务针对当时开发中的 NumPy 2 接口：NumPy1.23/1.26 不收集新增 linalg.outer 测试；为精确源码重编扩展并使用 NumPy2.0.2 后，参考模块又因 np.product 已被移除而不能导入。未添加兼容别名或改测试制造通过。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/ef2d127de37b/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 1,
+      "seconds": 0.557,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311_np2/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ef2d127de37b/runs/1792809613808342595_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311_np2/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/runs/1792809613808342595_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/ef2d127de37b/batch_source/astropy-2f29cfdaadfbf76cf0193e06e332de66f6675b8e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/batch_source/astropy-2f29cfdaadfbf76cf0193e06e332de66f6675b8e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/runs/1792809613808342595_gold/test.log",
+      "selection": [
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestCopyAndCreation",
+            "test_astype"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestSetOpsFunctions",
+            "test_unique_all"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestSetOpsFunctions",
+            "test_unique_counts"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestSetOpsFunctions",
+            "test_unique_inverse"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestSetOpsFunctions",
+            "test_unique_values"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestLinAlg",
+            "test_linalg_cross"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestLinAlg",
+            "test_linalg_outer"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestLinAlg",
+            "test_svdvals"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestLinAlg",
+            "test_linalg_tensordot"
+          ]
+        ],
+        [
+          "astropy/units/tests/test_quantity_non_ufuncs.py",
+          [
+            "TestLinAlg",
+            "test_matmul"
+          ]
+        ],
+        [
+          "astropy/utils/masked/tests/test_function_helpers.py",
+          [
+            "TestCopyAndCreation",
+            "test_astype"
+          ]
+        ]
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/runs/1792809613808342595_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/ef2d127de37b/batch_meta.json"
+  }
+}

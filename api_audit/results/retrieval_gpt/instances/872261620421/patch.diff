@@ -1,0 +1,58 @@
+diff --git a/django/db/backends/mysql/features.py b/django/db/backends/mysql/features.py
+--- a/django/db/backends/mysql/features.py
++++ b/django/db/backends/mysql/features.py
+@@ -48,8 +48,6 @@ class DatabaseFeatures(BaseDatabaseFeatures):
+         END;
+     """
+     db_functions_convert_bytes_to_str = True
+-    # Alias MySQL's TRADITIONAL to TEXT for consistency with other backends.
+-    supported_explain_formats = {'JSON', 'TEXT', 'TRADITIONAL'}
+     # Neither MySQL nor MariaDB support partial indexes.
+     supports_partial_indexes = False
+ 
+@@ -119,6 +117,19 @@ def needs_explain_extended(self):
+         # EXTENDED is deprecated (and not required) in MySQL 5.7.
+         return not self.connection.mysql_is_mariadb and self.connection.mysql_version < (5, 7)
+ 
++    @cached_property
++    def supports_explain_analyze(self):
++        return self.connection.mysql_is_mariadb or self.connection.mysql_version >= (8, 0, 18)
++
++    @cached_property
++    def supported_explain_formats(self):
++        # Alias MySQL's TRADITIONAL to TEXT for consistency with other
++        # backends.
++        formats = {'JSON', 'TEXT', 'TRADITIONAL'}
++        if not self.connection.mysql_is_mariadb and self.connection.mysql_version >= (8, 0, 16):
++            formats.add('TREE')
++        return formats
++
+     @cached_property
+     def supports_transactions(self):
+         """
+diff --git a/django/db/backends/mysql/operations.py b/django/db/backends/mysql/operations.py
+--- a/django/db/backends/mysql/operations.py
++++ b/django/db/backends/mysql/operations.py
+@@ -296,11 +296,19 @@ def explain_query_prefix(self, format=None, **options):
+         # Alias MySQL's TRADITIONAL to TEXT for consistency with other backends.
+         if format and format.upper() == 'TEXT':
+             format = 'TRADITIONAL'
++        elif not format and 'TREE' in self.connection.features.supported_explain_formats:
++            # Use TREE by default (if supported) as it's more informative.
++            format = 'TREE'
++        analyze = options.pop('analyze', False)
+         prefix = super().explain_query_prefix(format, **options)
+-        if format:
++        if analyze and self.connection.features.supports_explain_analyze:
++            # MariaDB uses ANALYZE instead of EXPLAIN ANALYZE.
++            prefix = 'ANALYZE' if self.connection.mysql_is_mariadb else prefix + ' ANALYZE'
++        if format and not (analyze and not self.connection.mysql_is_mariadb):
++            # Only MariaDB supports the analyze option with formats.
+             prefix += ' FORMAT=%s' % format
+-        if self.connection.features.needs_explain_extended and format is None:
+-            # EXTENDED and FORMAT are mutually exclusive options.
++        if self.connection.features.needs_explain_extended and not analyze and format is None:
++            # ANALYZE, EXTENDED, and FORMAT are mutually exclusive options.
+             prefix += ' EXTENDED'
+         return prefix
+ 

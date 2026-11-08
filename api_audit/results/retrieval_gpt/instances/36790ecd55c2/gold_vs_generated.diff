@@ -1,0 +1,142 @@
+--- reference
++++ generated
+@@ -1,99 +1,50 @@
+ def apply_load(self, order, load):
+-    """
+-    This method adds load to the cable.
++    """This method adds load to the cable."""
++    from sympy import sympify
+ 
+-    Parameters
+-    ==========
++    order = sympify(order)
+ 
+-    order : Integer
+-        The order of the applied load.
++    if order not in (-1, 0):
++        raise ValueError("Order must be -1 for point loads or 0 for distributed loads")
+ 
+-            - For point loads, order = -1
+-            - For distributed load, order = 0
++    if order == -1:
++        if len(load) != 5:
++            raise ValueError("Point load must be a tuple of (label, x, y, magnitude, direction)")
++        label, x, y, magnitude, direction = load
++        label = sympify(label)
++        x = sympify(x)
++        y = sympify(y)
++        magnitude = sympify(magnitude)
++        direction = sympify(direction)
+ 
+-    load : tuple
++        if magnitude <= 0:
++            raise ValueError("Magnitude of load must be positive")
+ 
+-        * For point loads, load is of the form (label, x, y, magnitude, direction), where:
++        if not hasattr(self, "_point_loads"):
++            self._point_loads = {}
+ 
+-        label : String or symbol
+-            The label of the load
++        if label in self._point_loads:
++            raise ValueError("A point load with the same label already exists")
+ 
+-        x : Sympifyable
+-            The x coordinate of the position of the load
+-
+-        y : Sympifyable
+-            The y coordinate of the position of the load
+-
+-        magnitude : Sympifyable
+-            The magnitude of the load. It must always be positive
+-
+-        direction : Sympifyable
+-            The angle, in degrees, that the load vector makes with the horizontal
+-            in the counter-clockwise direction. It takes the values 0 to 360,
+-            inclusive.
+-
+-
+-        * For uniformly distributed load, load is of the form (label, magnitude)
+-
+-        label : String or symbol
+-            The label of the load
+-
+-        magnitude : Sympifyable
+-            The magnitude of the load. It must always be positive
+-
+-    Examples
+-    ========
+-
+-    For a point load of magnitude 12 units inclined at 30 degrees with the horizontal:
+-
+-    >>> from sympy.physics.continuum_mechanics.cable import Cable
+-    >>> c = Cable(('A', 0, 10), ('B', 10, 10))
+-    >>> c.apply_load(-1, ('Z', 5, 5, 12, 30))
+-    >>> c.loads
+-    {'distributed': {}, 'point_load': {'Z': [12, 30]}}
+-    >>> c.loads_position
+-    {'Z': [5, 5]}
+-
+-
+-    For a uniformly distributed load of magnitude 9 units:
+-
+-    >>> from sympy.physics.continuum_mechanics.cable import Cable
+-    >>> c = Cable(('A', 0, 10), ('B', 10, 10))
+-    >>> c.apply_load(0, ('X', 9))
+-    >>> c.loads
+-    {'distributed': {'X': 9}, 'point_load': {}}
+-    """
+-    if order == -1:
+-        if len(self._loads["distributed"]) != 0:
+-            raise ValueError("Distributed load already exists")
+-
+-        label = load[0]
+-        if label in self._loads["point_load"]:
+-            raise ValueError("Label already exists")
+-
+-        x = sympify(load[1])
+-        y = sympify(load[2])
+-
+-        if x > self._right_support[0] or x < self._left_support[0]:
+-            raise ValueError("The load should be positioned between the supports")
+-
+-        magnitude = sympify(load[3])
+-        direction = sympify(load[4])
+-
+-        self._loads["point_load"][label] = [magnitude, direction]
+-        self._loads_position[label] = [x, y]
+-
+-    elif order == 0:
+-        if len(self._loads_position) != 0:
+-            raise ValueError("Point load(s) already exist")
+-
+-        label = load[0]
+-        if label in self._loads["distributed"]:
+-            raise ValueError("Label already exists")
+-
+-        magnitude = sympify(load[1])
+-
+-        self._loads["distributed"][label] = magnitude
++        self._point_loads[label] = (x, y, magnitude, direction)
+ 
+     else:
+-        raise ValueError("Order should be either -1 or 0")
++        if len(load) != 2:
++            raise ValueError("Distributed load must be a tuple of (label, magnitude)")
++        label, magnitude = load
++        label = sympify(label)
++        magnitude = sympify(magnitude)
++
++        if magnitude <= 0:
++            raise ValueError("Magnitude of load must be positive")
++
++        if not hasattr(self, "_distributed_load"):
++            self._distributed_load = None
++
++        if self._distributed_load is not None:
++            raise ValueError("A distributed load already exists")
++
++        if hasattr(self, "_point_loads") and self._point_loads:
++            raise ValueError("A point load already exists")
++
++        self._distributed_load = (label, magnitude)

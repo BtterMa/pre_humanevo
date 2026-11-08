@@ -1,0 +1,44 @@
+{
+  "base_commit": "3e8695add7a25c8d70aeba7d6137496df02863fd",
+  "commit_sha": "915f276e0121e633865874e789f2ffb969f1895e",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_ConvertArrayToIndexed",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/conv_array_to_indexed.py",
+          "relative_path": "sympy/tensor/array/expressions/conv_array_to_indexed.py",
+          "line": 15,
+          "qualified_name": "_ConvertArrayToIndexed",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class _ConvertArrayToIndexed:\n\n    def __init__(self):\n        self.count_dummies: int = 0\n\n    def do_convert(self, expr, indices):\n        if isinstance(expr, ArrayTensorProduct):\n            cumul = list(accumulate([0] + [get_rank(arg) for arg in expr.args]))\n            indices_grp = [indices[cumul[i]:cumul[i+1]] for i in range(len(expr.args))]\n            return Mul.fromiter(self.do_convert(arg, ind) for arg, ind in zip(expr.args, indices_grp))\n        if isinstance(expr, ArrayContraction):\n            new_indices = [None for i in range(get_rank(expr.expr))]\n            limits = []\n            bottom_shape = get_shape(expr.expr)\n            for contraction_index_grp in expr.contraction_indices:\n                d = Dummy(f\"d{self.count_dummies}\")\n                self.count_dummies += 1\n                dim = bottom_shape[contraction_index_grp[0]]\n                limits.append((d, 0, dim-1))\n                for i in contraction_index_grp:\n                    new_indices[i] = d\n            j = 0\n            for i in range(len(new_indices)):\n                if new_indices[i] is None:\n                    new_indices[i] = indices[j]\n                    j += 1\n            newexpr = self.do_convert(expr.expr, new_indices)\n            return Sum(newexpr, *limits)\n        if isinstance(expr, ArrayDiagonal):\n            new_indices = [None for i in range(get_rank(expr.expr))]\n            ind_pos = expr._push_indices_down(expr.diagonal_indices, list(range(len(indices))), get_rank(expr))\n            for i, index in zip(ind_pos, indices):\n                if isinstance(i, collections.abc.Iterable):\n                    for j in i:\n                        new_indices[j] = index\n                else:\n                    new_indices[i] = index\n            newexpr = self.do_convert(expr.expr, new_indices)\n            return newexpr\n        if isinstance(expr, PermuteDims):\n            permuted_indices = _apply_permutation_to_list(expr.permutation, indices)\n            return self.do_convert(expr.expr, permuted_indices)\n        if isinstance(expr, ArrayAdd):\n            return Add.fromiter(self.do_convert(arg, indices) for arg in expr.args)\n        if isinstance(expr, _ArrayExpr):",
+          "constructors": [
+            {
+              "line": 17,
+              "signature": "def __init__(self)",
+              "excerpt": "    def __init__(self):\n        self.count_dummies: int = 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "_get_array_element_or_slice",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/array_expressions.py",
+          "relative_path": "sympy/tensor/array/expressions/array_expressions.py",
+          "line": 1941,
+          "qualified_name": "_get_array_element_or_slice",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _get_array_element_or_slice(expr, indices):\n    return ArrayElement(expr, indices)"
+        }
+      ]
+    }
+  ]
+}

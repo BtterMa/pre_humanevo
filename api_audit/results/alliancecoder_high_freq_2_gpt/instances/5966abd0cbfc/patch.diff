@@ -1,0 +1,1589 @@
+diff --git a/sympy/matrices/determinant.py b/sympy/matrices/determinant.py
+--- a/sympy/matrices/determinant.py
++++ b/sympy/matrices/determinant.py
+@@ -476,7 +476,7 @@ def _cofactor_matrix(M, method="berkowitz"):
+     minor_submatrix
+     """
+ 
+-    if not M.is_square or M.rows < 1:
++    if not M.is_square:
+         raise NonSquareMatrixError()
+ 
+     return M._new(M.rows, M.cols,
+diff --git a/sympy/polys/matrices/_typing.py b/sympy/polys/matrices/_typing.py
+--- a/sympy/polys/matrices/_typing.py
++++ b/sympy/polys/matrices/_typing.py
+@@ -5,6 +5,10 @@
+ 
+ 
+ class RingElement(Protocol):
++    """A ring element.
++
++    Must support ``+``, ``-``, ``*``, ``**`` and ``-``.
++    """
+     def __add__(self: T, other: T, /) -> T: ...
+     def __sub__(self: T, other: T, /) -> T: ...
+     def __mul__(self: T, other: T, /) -> T: ...
+diff --git a/sympy/polys/matrices/ddm.py b/sympy/polys/matrices/ddm.py
+--- a/sympy/polys/matrices/ddm.py
++++ b/sympy/polys/matrices/ddm.py
+@@ -76,6 +76,7 @@ class takes care of copying etc and also stores a Domain object associated
+         ddm_irmul,
+         ddm_imatmul,
+         ddm_irref,
++        ddm_irref_den,
+         ddm_idet,
+         ddm_iinv,
+         ddm_ilu_split,
+@@ -306,6 +307,26 @@ def to_ddm(self):
+         return self
+ 
+     def to_sdm(self):
++        """
++        Convert to a :class:`~.SDM`.
++
++        Examples
++        ========
++
++        >>> from sympy.polys.matrices.ddm import DDM
++        >>> from sympy import QQ
++        >>> A = DDM([[1, 2], [3, 4]], (2, 2), QQ)
++        >>> A.to_sdm()
++        {0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}
++        >>> type(A.to_sdm())
++        <class 'sympy.polys.matrices.sdm.SDM'>
++
++        See Also
++        ========
++
++        SDM
++        sympy.polys.matrices.sdm.SDM.to_ddm
++        """
+         return SDM.from_list(self, self.shape, self.domain)
+ 
+     def convert_to(self, K):
+@@ -543,13 +564,38 @@ def scc(a):
+         return a.to_sdm().scc()
+ 
+     def rref(a):
+-        """Reduced-row echelon form of a and list of pivots"""
++        """Reduced-row echelon form of a and list of pivots.
++
++        See Also
++        ========
++
++        sympy.polys.matrices.domainmatrix.DomainMatrix.rref
++            Higher level interface to this function.
++        sympy.polys.matrices.dense.ddm_irref
++            The underlying algorithm.
++        """
+         b = a.copy()
+         K = a.domain
+         partial_pivot = K.is_RealField or K.is_ComplexField
+         pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+         return b, pivots
+ 
++    def rref_den(a):
++        """Reduced-row echelon form of a with denominator and list of pivots
++
++        See Also
++        ========
++
++        sympy.polys.matrices.domainmatrix.DomainMatrix.rref_den
++            Higher level interface to this function.
++        sympy.polys.matrices.dense.ddm_irref_den
++            The underlying algorithm.
++        """
++        b = a.copy()
++        K = a.domain
++        denom, pivots = ddm_irref_den(b, K)
++        return b, denom, pivots
++
+     def nullspace(a):
+         rref, pivots = a.rref()
+         rows, cols = a.shape
+diff --git a/sympy/polys/matrices/dense.py b/sympy/polys/matrices/dense.py
+--- a/sympy/polys/matrices/dense.py
++++ b/sympy/polys/matrices/dense.py
+@@ -45,7 +45,10 @@
+ from sympy.polys.matrices._typing import RingElement
+ 
+ 
++#: Type variable for the elements of the matrix
+ T = TypeVar('T')
++
++#: Type variable for the elements of the matrix that are in a ring
+ R = TypeVar('R', bound=RingElement)
+ 
+ 
+@@ -69,19 +72,21 @@ def ddm_isub(a: list[list[R]], b: Sequence[Sequence[R]]) -> None:
+ 
+ 
+ def ddm_ineg(a: list[list[R]]) -> None:
+-    """a  <--  -a"""
++    """a <-- -a"""
+     for ai in a:
+         for j, aij in enumerate(ai):
+             ai[j] = -aij
+ 
+ 
+ def ddm_imul(a: list[list[R]], b: R) -> None:
++    """a <-- a*b"""
+     for ai in a:
+         for j, aij in enumerate(ai):
+             ai[j] = aij * b
+ 
+ 
+ def ddm_irmul(a: list[list[R]], b: R) -> None:
++    """a <-- b*a"""
+     for ai in a:
+         for j, aij in enumerate(ai):
+             ai[j] = b * aij
+@@ -99,7 +104,77 @@ def ddm_imatmul(
+ 
+ 
+ def ddm_irref(a, _partial_pivot=False):
+-    """a  <--  rref(a)"""
++    """In-place reduced row echelon form of a matrix.
++
++    Compute the reduced row echelon form of $a$. Modifies $a$ in place and
++    returns a list of the pivot columns.
++
++    Uses naive Gauss-Jordan elimination in the ground domain which must be a
++    field.
++
++    This routine is only really suitable for use with simple field domains like
++    :ref:`GF(p)`, :ref:`QQ` and :ref:`QQ(a)` although even for :ref:`QQ` with
++    larger matrices it is possibly more efficient to use fraction free
++    approaches.
++
++    This method is not suitable for use with rational function fields
++    (:ref:`K(x)`) because the elements will blowup leading to costly gcd
++    operations. In this case clearing denominators and using fraction free
++    approaches is likely to be more efficient.
++
++    For inexact numeric domains like :ref:`RR` and :ref:`CC` pass
++    ``_partial_pivot=True`` to use partial pivoting to control rounding errors.
++
++    Examples
++    ========
++
++    >>> from sympy.polys.matrices.dense import ddm_irref
++    >>> from sympy import QQ
++    >>> M = [[QQ(1), QQ(2), QQ(3)], [QQ(4), QQ(5), QQ(6)]]
++    >>> pivots = ddm_irref(M)
++    >>> M
++    [[1, 0, -1], [0, 1, 2]]
++    >>> pivots
++    [0, 1]
++
++    See Also
++    ========
++
++    sympy.polys.matrices.domainmatrix.DomainMatrix.rref
++        Higher level interface to this routine.
++    ddm_irref_den
++        The fraction free version of this routine.
++    sdm_irref
++        A sparse version of this routine.
++
++    References
++    ==========
++
++    .. [1] https://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form
++    """
++    # We compute aij**-1 below and then use multiplication instead of division
++    # in the innermost loop. The domain here is a field so either operation is
++    # defined. There are significant performance differences for some domains
++    # though. In the case of e.g. QQ or QQ(x) inversion is free but
++    # multiplication and division have the same cost so it makes no difference.
++    # In cases like GF(p), QQ<sqrt(2)>, RR or CC though multiplication is
++    # faster than division so reusing a precomputed inverse for many
++    # multiplications can be a lot faster. The biggest win is QQ<a> when
++    # deg(minpoly(a)) is large.
++    #
++    # With domains like QQ(x) this can perform badly for other reasons.
++    # Typically the initial matrix has simple denominators and the
++    # fraction-free approach with exquo (ddm_irref_den) will preserve that
++    # property throughout. The method here causes denominator blowup leading to
++    # expensive gcd reductions in the intermediate expressions. With many
++    # generators like QQ(x,y,z,...) this is extremely bad.
++    #
++    # TODO: Use a nontrivial pivoting strategy to control intermediate
++    # expression growth. Rearranging rows and/or columns could defer the most
++    # complicated elements until the end. If the first pivot is a
++    # complicated/large element then the first round of reduction will
++    # immediately introduce expression blowup across the whole matrix.
++
+     # a is (m x n)
+     m = len(a)
+     if not m:
+@@ -160,8 +235,233 @@ def ddm_irref(a, _partial_pivot=False):
+     return pivots
+ 
+ 
++def ddm_irref_den(a, K):
++    """a  <--  rref(a); return (den, pivots)
++
++    Compute the fraction-free reduced row echelon form (RREF) of $a$. Modifies
++    $a$ in place and returns a tuple containing the denominator of the RREF and
++    a list of the pivot columns.
++
++    Explanation
++    ===========
++
++    The algorithm used is the fraction-free version of Gauss-Jordan elimination
++    described as FFGJ in [1]_. Here it is modified to handle zero or missing
++    pivots and to avoid redundant arithmetic.
++
++    The domain $K$ must support exact division (``K.exquo``) but does not need
++    to be a field. This method is suitable for most exact rings and fields like
++    :ref:`ZZ`, :ref:`QQ` and :ref:`QQ(a)`. In the case of :ref:`QQ` or
++    :ref:`K(x)` it might be more efficient to clear denominators and use
++    :ref:`ZZ` or :ref:`K[x]` instead.
++
++    For inexact domains like :ref:`RR` and :ref:`CC` use ``ddm_irref`` instead.
++
++    Examples
++    ========
++
++    >>> from sympy.polys.matrices.dense import ddm_irref_den
++    >>> from sympy import ZZ, Matrix
++    >>> M = [[ZZ(1), ZZ(2), ZZ(3)], [ZZ(4), ZZ(5), ZZ(6)]]
++    >>> den, pivots = ddm_irref_den(M, ZZ)
++    >>> M
++    [[-3, 0, 3], [0, -3, -6]]
++    >>> den
++    -3
++    >>> pivots
++    [0, 1]
++    >>> Matrix(M).rref()[0]
++    Matrix([
++    [1, 0, -1],
++    [0, 1,  2]])
++
++    See Also
++    ========
++
++    ddm_irref
++        A version of this routine that uses field division.
++    sdm_irref
++        A sparse version of :func:`ddm_irref`.
++    sympy.polys.matrices.domainmatrix.DomainMatrix.rref_den
++        Higher level interface.
++
++    References
++    ==========
++
++    .. [1] Fraction-free algorithms for linear and polynomial equations.
++        George C. Nakos , Peter R. Turner , Robert M. Williams.
++        https://dl.acm.org/doi/10.1145/271130.271133
++    """
++    #
++    # A simpler presentation of this algorithm is given in [1]:
++    #
++    # Given an n x n matrix A and n x 1 matrix b:
++    #
++    #   for i in range(n):
++    #       if i != 0:
++    #           d = a[i-1][i-1]
++    #       for j in range(n):
++    #           if j == i:
++    #               continue
++    #           b[j] = a[i][i]*b[j] - a[j][i]*b[i]
++    #           for k in range(n):
++    #               a[j][k] = a[i][i]*a[j][k] - a[j][i]*a[i][k]
++    #               if i != 0:
++    #                   a[j][k] /= d
++    #
++    # Our version here is a bit more complicated because:
++    #
++    #  1. We use row-swaps to avoid zero pivots.
++    #  2. We allow for some columns to be missing pivots.
++    #  3. We avoid a lot of redundant arithmetic.
++    #
++    # TODO: Use a non-trivial pivoting strategy. Even just row swapping makes a
++    # big difference to performance if e.g. the upper-left entry of the matrix
++    # is a huge polynomial.
++
++    # a is (m x n)
++    m = len(a)
++    if not m:
++        return K.one, []
++    n = len(a[0])
++
++    d = None
++    pivots = []
++    no_pivots = []
++
++    # i, j will be the row and column indices of the current pivot
++    i = 0
++    for j in range(n):
++        # next pivot?
++        aij = a[i][j]
++
++        # swap rows if zero
++        if not aij:
++            for ip in range(i+1, m):
++                aij = a[ip][j]
++                # row-swap
++                if aij:
++                    a[i], a[ip] = a[ip], a[i]
++                    break
++            else:
++                # go to next column
++                no_pivots.append(j)
++                continue
++
++        # Now aij is the pivot and i,j are the row and column. We need to clear
++        # the column above and below but we also need to keep track of the
++        # denominator of the RREF which means also multiplying everything above
++        # and to the left by the current pivot aij and dividing by d (which we
++        # multiplied everything by in the previous iteration so this is an
++        # exact division).
++        #
++        # First handle the upper left corner which is usually already diagonal
++        # with all diagonal entries equal to the current denominator but there
++        # can be other non-zero entries in any column that has no pivot.
++
++        # Update previous pivots in the matrix
++        if pivots:
++            pivot_val = aij * a[0][pivots[0]]
++            # Divide out the common factor
++            if d is not None:
++                pivot_val = K.exquo(pivot_val, d)
++
++            # Could defer this until the end but it is pretty cheap and
++            # helps when debugging.
++            for ip, jp in enumerate(pivots):
++                a[ip][jp] = pivot_val
++
++        # Update columns without pivots
++        for jnp in no_pivots:
++            for ip in range(i):
++                aijp = a[ip][jnp]
++                if aijp:
++                    aijp *= aij
++                    if d is not None:
++                        aijp = K.exquo(aijp, d)
++                    a[ip][jnp] = aijp
++
++        # Eliminate above, below and to the right as in ordinary division free
++        # Gauss-Jordan elmination except also dividing out d from every entry.
++
++        for jp, aj in enumerate(a):
++
++            # Skip the current row
++            if jp == i:
++                continue
++
++            # Eliminate to the right in all rows
++            for kp in range(j+1, n):
++                ajk = aij * aj[kp] - aj[j] * a[i][kp]
++                if d is not None:
++                    ajk = K.exquo(ajk, d)
++                aj[kp] = ajk
++
++            # Set to zero above and below the pivot
++            aj[j] = K.zero
++
++        # next row
++        pivots.append(j)
++        i += 1
++
++        # no more rows left?
++        if i >= m:
++            break
++
++        if not K.is_one(aij):
++            d = aij
++        else:
++            d = None
++
++    if not pivots:
++        denom = K.one
++    else:
++        denom = a[0][pivots[0]]
++
++    return denom, pivots
++
++
+ def ddm_idet(a, K):
+-    """a  <--  echelon(a); return det"""
++    """a  <--  echelon(a); return det
++
++    Explanation
++    ===========
++
++    Compute the determinant of $a$ using the Bareiss fraction-free algorithm.
++    The matrix $a$ is modified in place. Its diagonal elements are the
++    determinants of the leading principal minors. The determinant of $a$ is
++    returned.
++
++    The domain $K$ must support exact division (``K.exquo``). This method is
++    suitable for most exact rings and fields like :ref:`ZZ`, :ref:`QQ` and
++    :ref:`QQ(a)` but not for inexact domains like :ref:`RR` and :ref:`CC`.
++
++    Examples
++    ========
++
++    >>> from sympy import ZZ
++    >>> from sympy.polys.matrices.ddm import ddm_idet
++    >>> a = [[ZZ(1), ZZ(2), ZZ(3)], [ZZ(4), ZZ(5), ZZ(6)], [ZZ(7), ZZ(8), ZZ(9)]]
++    >>> a
++    [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
++    >>> ddm_idet(a, ZZ)
++    0
++    >>> a
++    [[1, 2, 3], [4, -3, -6], [7, -6, 0]]
++    >>> [a[i][i] for i in range(len(a))]
++    [1, -3, 0]
++
++    See Also
++    ========
++
++    sympy.polys.matrices.domainmatrix.DomainMatrix.det
++
++    References
++    ==========
++
++    .. [1] https://en.wikipedia.org/wiki/Bareiss_algorithm
++    .. [2] https://www.math.usm.edu/perry/Research/Thesis_DRL.pdf
++    """
+     # Bareiss algorithm
+     # https://www.math.usm.edu/perry/Research/Thesis_DRL.pdf
+ 
+@@ -195,6 +495,33 @@ def ddm_idet(a, K):
+ 
+ 
+ def ddm_iinv(ainv, a, K):
++    """ainv  <--  inv(a)
++
++    Compute the inverse of a matrix $a$ over a field $K$ using Gauss-Jordan
++    elimination. The result is stored in $ainv$.
++
++    Uses division in the ground domain which should be an exact field.
++
++    Examples
++    ========
++
++    >>> from sympy.polys.matrices.ddm import ddm_iinv, ddm_imatmul
++    >>> from sympy import QQ
++    >>> a = [[QQ(1), QQ(2)], [QQ(3), QQ(4)]]
++    >>> ainv = [[None, None], [None, None]]
++    >>> ddm_iinv(ainv, a, QQ)
++    >>> ainv
++    [[-2, 1], [3/2, -1/2]]
++    >>> result = [[QQ(0), QQ(0)], [QQ(0), QQ(0)]]
++    >>> ddm_imatmul(result, a, ainv)
++    >>> result
++    [[1, 0], [0, 1]]
++
++    See Also
++    ========
++
++    ddm_irref: the underlying routine.
++    """
+     if not K.is_Field:
+         raise ValueError('Not a field')
+ 
+@@ -215,7 +542,35 @@ def ddm_iinv(ainv, a, K):
+ 
+ 
+ def ddm_ilu_split(L, U, K):
+-    """L, U  <--  LU(U)"""
++    """L, U  <--  LU(U)
++
++    Compute the LU decomposition of a matrix $L$ in place and store the lower
++    and upper triangular matrices in $L$ and $U$, respectively. Returns a list
++    of row swaps that were performed.
++
++    Uses division in the ground domain which should be an exact field.
++
++    Examples
++    ========
++
++    >>> from sympy.polys.matrices.ddm import ddm_ilu_split
++    >>> from sympy import QQ
++    >>> L = [[QQ(0), QQ(0)], [QQ(0), QQ(0)]]
++    >>> U = [[QQ(1), QQ(2)], [QQ(3), QQ(4)]]
++    >>> swaps = ddm_ilu_split(L, U, QQ)
++    >>> swaps
++    []
++    >>> L
++    [[0, 0], [3, 0]]
++    >>> U
++    [[1, 2], [0, -2]]
++
++    See Also
++    ========
++
++    ddm_ilu
++    ddm_ilu_solve
++    """
+     m = len(U)
+     if not m:
+         return []
+@@ -233,7 +588,54 @@ def ddm_ilu_split(L, U, K):
+ 
+ 
+ def ddm_ilu(a):
+-    """a  <--  LU(a)"""
++    """a  <--  LU(a)
++
++    Computes the LU decomposition of a matrix in place. Returns a list of
++    row swaps that were performed.
++
++    Uses division in the ground domain which should be an exact field.
++
++    This is only suitable for domains like :ref:`GF(p)`, :ref:`QQ`, :ref:`QQ_I`
++    and :ref:`QQ(a)`. With a rational function field like :ref:`K(x)` it is
++    better to clear denominators and use division-free algorithms. Pivoting is
++    used to avoid exact zeros but not for floating point accuracy so :ref:`RR`
++    and :ref:`CC` are not suitable (use :func:`ddm_irref` instead).
++
++    Examples
++    ========
++
++    >>> from sympy.polys.matrices.dense import ddm_ilu
++    >>> from sympy import QQ
++    >>> a = [[QQ(1, 2), QQ(1, 3)], [QQ(1, 4), QQ(1, 5)]]
++    >>> swaps = ddm_ilu(a)
++    >>> swaps
++    []
++    >>> a
++    [[1/2, 1/3], [1/2, 1/30]]
++
++    The same example using ``Matrix``:
++
++    >>> from sympy import Matrix, S
++    >>> M = Matrix([[S(1)/2, S(1)/3], [S(1)/4, S(1)/5]])
++    >>> L, U, swaps = M.LUdecomposition()
++    >>> L
++    Matrix([
++    [  1, 0],
++    [1/2, 1]])
++    >>> U
++    Matrix([
++    [1/2,  1/3],
++    [  0, 1/30]])
++    >>> swaps
++    []
++
++    See Also
++    ========
++
++    ddm_irref
++    ddm_ilu_solve
++    sympy.matrices.matrices.MatrixBase.LUdecomposition
++    """
+     m = len(a)
+     if not m:
+         return []
+@@ -261,7 +663,45 @@ def ddm_ilu(a):
+ 
+ 
+ def ddm_ilu_solve(x, L, U, swaps, b):
+-    """x  <--  solve(L*U*x = swaps(b))"""
++    """x  <--  solve(L*U*x = swaps(b))
++
++    Solve a linear system, $A*x = b$, given an LU factorization of $A$.
++
++    Uses division in the ground domain which must be a field.
++
++    Modifies $x$ in place.
++
++    Examples
++    ========
++
++    Compute the LU decomposition of $A$ (in place):
++
++    >>> from sympy import QQ
++    >>> from sympy.polys.matrices.dense import ddm_ilu, ddm_ilu_solve
++    >>> A = [[QQ(1), QQ(2)], [QQ(3), QQ(4)]]
++    >>> swaps = ddm_ilu(A)
++    >>> A
++    [[1, 2], [3, -2]]
++    >>> L = U = A
++
++    Solve the linear system:
++
++    >>> b = [[QQ(5)], [QQ(6)]]
++    >>> x = [[None], [None]]
++    >>> ddm_ilu_solve(x, L, U, swaps, b)
++    >>> x
++    [[-4], [9/2]]
++
++    See Also
++    ========
++
++    ddm_ilu
++        Compute the LU decomposition of a matrix in place.
++    ddm_ilu_split
++        Compute the LU decomposition of a matrix and separate $L$ and $U$.
++    sympy.polys.matrices.domainmatrix.DomainMatrix.lu_solve
++        Higher level interface to this function.
++    """
+     m = len(U)
+     if not m:
+         return
+@@ -309,6 +749,39 @@ def ddm_ilu_solve(x, L, U, swaps, b):
+ 
+ 
+ def ddm_berk(M, K):
++    """
++    Berkowitz algorithm for computing the characteristic polynomial.
++
++    Explanation
++    ===========
++
++    The Berkowitz algorithm is a division-free algorithm for computing the
++    characteristic polynomial of a matrix over any commutative ring using only
++    arithmetic in the coefficient ring.
++
++    Examples
++    ========
++
++    >>> from sympy import Matrix
++    >>> from sympy.polys.matrices.dense import ddm_berk
++    >>> from sympy.polys.domains import ZZ
++    >>> M = [[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]]
++    >>> ddm_berk(M, ZZ)
++    [[1], [-5], [-2]]
++    >>> Matrix(M).charpoly()
++    PurePoly(lambda**2 - 5*lambda - 2, lambda, domain='ZZ')
++
++    See Also
++    ========
++
++    sympy.polys.matrices.domainmatrix.DomainMatrix.charpoly
++        The high-level interface to this function.
++
++    References
++    ==========
++
++    .. [1] https://en.wikipedia.org/wiki/Samuelson%E2%80%93Berkowitz_algorithm
++    """
+     m = len(M)
+     if not m:
+         return [[K.one]]
+diff --git a/sympy/polys/matrices/domainmatrix.py b/sympy/polys/matrices/domainmatrix.py
+--- a/sympy/polys/matrices/domainmatrix.py
++++ b/sympy/polys/matrices/domainmatrix.py
+@@ -18,9 +18,15 @@
+ 
+ from ..constructor import construct_domain
+ 
+-from .exceptions import (DMNonSquareMatrixError, DMShapeError,
+-                         DMDomainError, DMFormatError, DMBadInputError,
+-                         DMNotAField)
++from .exceptions import (
++    DMFormatError,
++    DMBadInputError,
++    DMShapeError,
++    DMDomainError,
++    DMNotAField,
++    DMNonSquareMatrixError,
++    DMNonInvertibleMatrixError
++)
+ 
+ from .ddm import DDM
+ 
+@@ -37,15 +43,15 @@ def DM(rows, domain):
+     """Convenient alias for DomainMatrix.from_list
+ 
+     Examples
+-    =======
++    ========
+ 
+     >>> from sympy import ZZ
+     >>> from sympy.polys.matrices import DM
+     >>> DM([[1, 2], [3, 4]], ZZ)
+     DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
+ 
+-    See also
+-    =======
++    See Also
++    ========
+ 
+     DomainMatrix.from_list
+     """
+@@ -574,6 +580,56 @@ def to_dense(self):
+ 
+         return self.from_rep(SDM.to_ddm(self.rep))
+ 
++    def to_ddm(self):
++        """
++        Return a :class:`~.DDM` representation of *self*.
++
++        Examples
++        ========
++
++        >>> from sympy.polys.matrices import DomainMatrix
++        >>> from sympy import QQ
++        >>> A = DomainMatrix({0: {0: 1}, 1: {1: 2}}, (2, 2), QQ)
++        >>> ddm = A.to_ddm()
++        >>> ddm
++        [[1, 0], [0, 2]]
++        >>> type(ddm)
++        <class 'sympy.polys.matrices.ddm.DDM'>
++
++        See Also
++        ========
++
++        to_sdm
++        to_dense
++        sympy.polys.matrices.ddm.DDM.to_sdm
++        """
++        return self.rep.to_ddm()
++
++    def to_sdm(self):
++        """
++        Return a :class:`~.SDM` representation of *self*.
++
++        Examples
++        ========
++
++        >>> from sympy.polys.matrices import DomainMatrix
++        >>> from sympy import QQ
++        >>> A = DomainMatrix([[1, 0],[0, 2]], (2, 2), QQ)
++        >>> sdm = A.to_sdm()
++        >>> sdm
++        {0: {0: 1}, 1: {1: 2}}
++        >>> type(sdm)
++        <class 'sympy.polys.matrices.sdm.SDM'>
++
++        See Also
++        ========
++
++        to_ddm
++        to_sparse
++        sympy.polys.matrices.sdm.SDM.to_ddm
++        """
++        return self.rep.to_sdm()
++
+     @classmethod
+     def _unify_domain(cls, *matrices):
+         """Convert matrices to a common domain"""
+@@ -947,7 +1003,7 @@ def hstack(A, *B):
+ 
+         unify
+         """
+-        A, *B = A.unify(*B, fmt='dense')
++        A, *B = A.unify(*B, fmt=A.rep.fmt)
+         return DomainMatrix.from_rep(A.rep.hstack(*(Bk.rep for Bk in B)))
+ 
+     def vstack(A, *B):
+@@ -1288,6 +1344,9 @@ def __truediv__(A, lamda):
+         """ Method for Scalar Division"""
+         if isinstance(lamda, int) or ZZ.of_type(lamda):
+             lamda = DomainScalar(ZZ(lamda), ZZ)
++        elif A.domain.is_Field and lamda in A.domain:
++            K = A.domain
++            lamda = DomainScalar(K.convert(lamda), K)
+ 
+         if not isinstance(lamda, DomainScalar):
+             return NotImplemented
+@@ -1296,7 +1355,7 @@ def __truediv__(A, lamda):
+         if lamda.element == lamda.domain.zero:
+             raise ZeroDivisionError
+         if lamda.element == lamda.domain.one:
+-            return A.to_field()
++            return A
+ 
+         return A.mul(1 / lamda.element)
+ 
+@@ -1524,6 +1583,7 @@ def rref(self):
+         ========
+ 
+         convert_to, lu
++        rref_den
+ 
+         """
+         if not self.domain.is_Field:
+@@ -1531,6 +1591,54 @@ def rref(self):
+         rref_ddm, pivots = self.rep.rref()
+         return self.from_rep(rref_ddm), tuple(pivots)
+ 
++    def rref_den(self):
++        r"""
++        Returns reduced-row echelon form with denominator and list of pivots.
++
++        Returns
++        =======
++
++        (DomainMatrix, list)
++            reduced-row echelon form and list of pivots for the DomainMatrix
++
++        Raises
++        ======
++
++        ValueError
++            If the domain of DomainMatrix not a Field
++
++        Examples
++        ========
++
++        >>> from sympy import ZZ, QQ
++        >>> from sympy.polys.matrices import DomainMatrix
++        >>> A = DomainMatrix([
++        ...     [ZZ(2), ZZ(-1), ZZ(0)],
++        ...     [ZZ(-1), ZZ(2), ZZ(-1)],
++        ...     [ZZ(0), ZZ(0), ZZ(2)]], (3, 3), ZZ)
++
++        >>> A_rref, denom, pivots = A.rref_den()
++        >>> A_rref
++        DomainMatrix([[6, 0, 0], [0, 6, 0], [0, 0, 6]], (3, 3), ZZ)
++        >>> denom
++        6
++        >>> pivots
++        (0, 1, 2)
++        >>> A_rref.to_field() / denom
++        DomainMatrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]], (3, 3), QQ)
++        >>> A_rref.to_field() / denom == A.convert_to(QQ).rref()[0]
++        True
++
++        See Also
++        ========
++
++        convert_to, lu
++        rref
++
++        """
++        rref_ddm, denom, pivots = self.rep.rref_den()
++        return self.from_rep(rref_ddm), denom, tuple(pivots)
++
+     def columnspace(self):
+         r"""
+         Returns the columnspace for the DomainMatrix
+@@ -1660,19 +1768,19 @@ def inv(self):
+ 
+     def det(self):
+         r"""
+-        Returns the determinant of a Square DomainMatrix
++        Returns the determinant of a square :class:`DomainMatrix`.
+ 
+         Returns
+         =======
+ 
+-        S.Complexes
+-            determinant of Square DomainMatrix
++        determinant: DomainElement
++            Determinant of the matrix.
+ 
+         Raises
+         ======
+ 
+         ValueError
+-            If the domain of DomainMatrix not a Field
++            If the domain of DomainMatrix is not a Field
+ 
+         Examples
+         ========
+@@ -1692,6 +1800,613 @@ def det(self):
+             raise DMNonSquareMatrixError
+         return self.rep.det()
+ 
++    def adj_det(self):
++        """
++        Adjugate and determinant of a square :class:`DomainMatrix`.
++
++        Returns
++        =======
++
++        (adjugate, determinant) : (DomainMatrix, DomainScalar)
++            The adjugate matrix and determinant of this matrix.
++
++        Examples
++        ========
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([
++        ...     [ZZ(1), ZZ(2)],
++        ...     [ZZ(3), ZZ(4)]], ZZ)
++        >>> adjA, detA = A.adj_det()
++        >>> adjA
++        DomainMatrix([[4, -2], [-3, 1]], (2, 2), ZZ)
++        >>> detA
++        -2
++
++        See Also
++        ========
++
++        adjugate
++            Returns only the adjugate matrix.
++        det
++            Returns only the determinant.
++        inv_den
++            Returns a matrix/denominator pair representing the inverse matrix
++            but perhaps differing from the adjugate and determinant by a common
++            factor.
++        """
++        m, n = self.shape
++        I_m = self.eye((m, m), self.domain)
++        adjA, detA = self.solve_den_charpoly(I_m, check=False)
++        if self.rep.fmt == "dense":
++            adjA = adjA.to_dense()
++        return adjA, detA
++
++    def adjugate(self):
++        """
++        Adjugate of a square :class:`DomainMatrix`.
++
++        The adjugate matrix is the transpose of the cofactor matrix and is
++        related to the inverse by::
++
++            adj(A) = det(A) * A.inv()
++
++        Unlike the inverse matrix the adjugate matrix can be computed and
++        expressed without division or fractions in the ground domain.
++
++        Examples
++        ========
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], ZZ)
++        >>> A.adjugate()
++        DomainMatrix([[4, -2], [-3, 1]], (2, 2), ZZ)
++
++        Returns
++        =======
++
++        DomainMatrix
++            The adjugate matrix of this matrix with the same domain.
++
++        See Also
++        ========
++
++        adj_det
++        """
++        adjA, detA = self.adj_det()
++        return adjA
++
++    def inv_den(self, method=None):
++        """
++        Return the inverse as a :class:`DomainMatrix` with denominator.
++
++        Returns
++        =======
++
++        (inv, den) : (:class:`DomainMatrix`, :class:`~.DomainElement`)
++            The inverse matrix and its denominator.
++
++        This is more or less equivalent to :meth:`adj_det` except that ``inv``
++        and ``den`` are not guaranteed to be the adjugate and inverse. The
++        ratio ``inv/den`` is equivalent to ``adj/det`` but some factors
++        might be cancelled between ``inv`` and ``den``. In simple cases this
++        might just be a minus sign so that ``(inv, den) == (-adj, -det)`` but
++        factors more complicated than ``-1`` can also be cancelled.
++        Cancellation is not guaranteed to be complete so ``inv`` and ``den``
++        may not be on lowest terms. The denominator ``den`` will be zero if and
++        only if the determinant is zero.
++
++        If the actual adjugate and determinant are needed, use :meth:`adj_det`
++        instead. If the intention is to compute the inverse matrix or solve a
++        system of equations then :meth:`inv_den` is more efficient.
++
++        Examples
++        ========
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DomainMatrix
++        >>> A = DomainMatrix([
++        ...     [ZZ(2), ZZ(-1), ZZ(0)],
++        ...     [ZZ(-1), ZZ(2), ZZ(-1)],
++        ...     [ZZ(0), ZZ(0), ZZ(2)]], (3, 3), ZZ)
++        >>> Ainv, den = A.inv_den()
++        >>> den
++        6
++        >>> Ainv
++        DomainMatrix([[4, 2, 1], [2, 4, 2], [0, 0, 3]], (3, 3), ZZ)
++        >>> A * Ainv == den * A.eye(A.shape, A.domain).to_dense()
++        True
++
++        Parameters
++        ==========
++
++        method : str, optional
++            The method to use to compute the inverse. Can be one of ``None``,
++            ``'rref'`` or ``'charpoly'``. If ``None`` then the method is
++            chosen automatically (see :meth:`solve_den` for details).
++
++        See Also
++        ========
++
++        inv
++        det
++        adj_det
++        solve_den
++        """
++        I = self.eye(self.shape, self.domain)
++        return self.solve_den(I, method=method)
++
++    def solve_den(self, b, method=None):
++        """
++        Solve matrix equation $Ax = b$ without fractions in the ground domain.
++
++        Examples
++        ========
++
++        Solve a matrix equation over the integers:
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], ZZ)
++        >>> b = DM([[ZZ(5)], [ZZ(6)]], ZZ)
++        >>> xnum, xden = A.solve_den(b)
++        >>> xden
++        -2
++        >>> xnum
++        DomainMatrix([[8], [-9]], (2, 1), ZZ)
++        >>> A * xnum == xden * b
++        True
++
++        Solve a matrix equation over a polynomial ring:
++
++        >>> from sympy import ZZ
++        >>> from sympy.abc import x, y, z, a, b
++        >>> R = ZZ[x, y, z, a, b]
++        >>> M = DM([[x*y, x*z], [y*z, x*z]], R)
++        >>> b = DM([[a], [b]], R)
++        >>> M.to_Matrix()
++        Matrix([
++        [x*y, x*z],
++        [y*z, x*z]])
++        >>> b.to_Matrix()
++        Matrix([
++        [a],
++        [b]])
++        >>> xnum, xden = M.solve_den(b)
++        >>> xden
++        x**2*y*z - x*y*z**2
++        >>> xnum.to_Matrix()
++        Matrix([
++        [ a*x*z - b*x*z],
++        [-a*y*z + b*x*y]])
++        >>> M * xnum == xden * b
++        True
++
++        The solution can be expressed over a fraction field which will cancel
++        gcds between the denominator and the elements of the numerator:
++
++        >>> xsol = xnum.to_field() / xden
++        >>> xsol.to_Matrix()
++        Matrix([
++        [           (a - b)/(x*y - y*z)],
++        [(-a*z + b*x)/(x**2*z - x*z**2)]])
++        >>> (M * xsol).to_Matrix() == b.to_Matrix()
++        True
++
++        When solving a large system of equations this cancellation step might
++        be a lot slower than :func:`solve_den` itself. The solution can also be
++        expressed as a ``Matrix`` without attempting any polynomial
++        cancellation between the numerator and denominator giving a less
++        simplified result more quickly:
++
++        >>> xsol_uncancelled = xnum.to_Matrix() / xnum.domain.to_sympy(xden)
++        >>> xsol_uncancelled
++        Matrix([
++        [ (a*x*z - b*x*z)/(x**2*y*z - x*y*z**2)],
++        [(-a*y*z + b*x*y)/(x**2*y*z - x*y*z**2)]])
++        >>> from sympy import cancel
++        >>> cancel(xsol_uncancelled) == xsol.to_Matrix()
++        True
++
++        Parameters
++        ==========
++
++        self : :class:`DomainMatrix`
++            The ``m x n`` matrix $A$ in the equation $Ax = b$. Underdetermined
++            systems are not supported so ``m >= n``: $A$ should be square or
++            have more rows than columns.
++        b : :class:`DomainMatrix`
++            The ``n x m`` matrix $b$ for the rhs.
++        cp : list of :class:`~.DomainElement`, optional
++            The characteristic polynomial of the matrix $A$. If not given, it
++            will be computed using :meth:`charpoly`.
++        method: str, optional
++            The method to use for solving the system. Can be one of ``None``,
++            ``'charpoly'`` or ``'rref'``. If ``None`` (the default) then the
++            method will be chosen automatically.
++
++            The ``charpoly`` method uses :meth:`solve_den_charpoly` and can
++            only be used if the matrix is square. This method is division free
++            and can be used with any domain.
++
++            The ``rref`` method is fraction free but requires exact division
++            in the ground domain (``exquo``). This is also suitable for most
++            domains. This method can be used with overdetermined systems (more
++            equations than unknowns) but not underdetermined systems as a
++            unique solution is sought.
++
++        Returns
++        =======
++
++        (xnum, xden) : (DomainMatrix, DomainElement)
++            The solution of the equation $Ax = b$ as a pair consisting of an
++            ``n x m`` matrix numerator ``xnum`` and a scalar denominator
++            ``xden``.
++
++        The solution $x$ is given by ``x = xnum / xden``. The division free
++        invariant is ``A * xnum == xden * b``. If $A$ is square then the
++        denominator ``xden`` will be a divisor of the determinant $det(A)$.
++
++        Raises
++        ======
++
++        DMNonInvertibleMatrixError
++            If the system $Ax = b$ does not have a unique solution.
++
++        See Also
++        ========
++
++        solve_den_charpoly
++        solve_den_rref
++        inv_den
++        """
++        m, n = self.shape
++        bm, bn = b.shape
++
++        if m != bm:
++            raise DMShapeError("Matrix equation shape mismatch.")
++
++        if method is None:
++            method = 'rref'
++        elif method == 'charpoly' and m != n:
++            raise DMNonSquareMatrixError("method='charpoly' requires a square matrix.")
++
++        if method == 'charpoly':
++            xnum, xden = self.solve_den_charpoly(b)
++        elif method == 'rref':
++            xnum, xden = self.solve_den_rref(b)
++        else:
++            raise DMBadInputError("method should be 'rref' or 'charpoly'")
++
++        return xnum, xden
++
++    def solve_den_rref(self, b):
++        """
++        Solve matrix equation $Ax = b$ using fraction-free RREF
++
++        Solves the matrix equation $Ax = b$ for $x$ and returns the solution
++        as a numerator/denominator pair.
++
++        Examples
++        ========
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], ZZ)
++        >>> b = DM([[ZZ(5)], [ZZ(6)]], ZZ)
++        >>> xnum, xden = A.solve_den_rref(b)
++        >>> xden
++        -2
++        >>> xnum
++        DomainMatrix([[8], [-9]], (2, 1), ZZ)
++        >>> A * xnum == xden * b
++        True
++
++        See Also
++        ========
++
++        solve_den
++        solve_den_charpoly
++        """
++        A = self
++        m, n = A.shape
++        bm, bn = b.shape
++
++        if m != bm:
++            raise DMShapeError("Matrix equation shape mismatch.")
++
++        if m < n:
++            raise DMShapeError("Underdetermined matrix equation.")
++
++        Aaug = A.hstack(b)
++        Aaug_rref, denom, pivots = Aaug.rref_den()
++
++        # XXX: We check here if there are pivots after the last column. If
++        # there were than it possibly means that rref_den performed some
++        # unnecessary elimination. It would be better if rref methods had a
++        # parameter indicating how many columns should be used for elimination.
++        if len(pivots) != n or pivots and pivots[-1] >= n:
++            raise DMNonInvertibleMatrixError("Non-unique solution.")
++
++        xnum = Aaug_rref[:n, n:]
++        xden = denom
++
++        return xnum, xden
++
++    def solve_den_charpoly(self, b, cp=None, check=True):
++        """
++        Solve matrix equation $Ax = b$ using the characteristic polynomial.
++
++        This method solves the square matrix equation $Ax = b$ for $x$ using
++        the characteristic polynomial without any division or fractions in the
++        ground domain.
++
++        Examples
++        ========
++
++        Solve a matrix equation over the integers:
++
++        >>> from sympy import ZZ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[ZZ(1), ZZ(2)], [ZZ(3), ZZ(4)]], ZZ)
++        >>> b = DM([[ZZ(5)], [ZZ(6)]], ZZ)
++        >>> xnum, detA = A.solve_den_charpoly(b)
++        >>> detA
++        -2
++        >>> xnum
++        DomainMatrix([[8], [-9]], (2, 1), ZZ)
++        >>> A * xnum == detA * b
++        True
++
++        Parameters
++        ==========
++
++        self : DomainMatrix
++            The ``n x n`` matrix `A` in the equation `Ax = b`. Must be square
++            and invertible.
++        b : DomainMatrix
++            The ``n x m`` matrix `b` for the rhs.
++        cp : list, optional
++            The characteristic polynomial of the matrix `A` if known. If not
++            given, it will be computed using :meth:`charpoly`.
++        check : bool, optional
++            If ``True`` (the default) check that the determinant is not zero
++            and raise an error if it is. If ``False`` then if the determinant
++            is zero the return value will be equal to ``(A.adjugate()*b, 0)``.
++
++        Returns
++        =======
++
++        (xnum, detA) : (DomainMatrix, DomainElement)
++            The solution of the equation `Ax = b` as a matrix numerator and
++            scalar denominator pair. The denominator is equal to the
++            determinant of `A` and the numerator is ``adj(A)*b``.
++
++        The solution $x$ is given by ``x = xnum / detA``. The division free
++        invariant is ``A * xnum == detA * b``.
++
++        If ``b`` is the identity matrix, then ``xnum`` is the adjugate matrix
++        and we have ``A * adj(A) == detA * I``.
++
++        See Also
++        ========
++
++        solve_den
++            Main frontend for solving matrix equations with denominator.
++        solve_den_rref
++            Solve matrix equations using fraction-free RREF.
++        inv_den
++            Invert a matrix using the characteristic polynomial.
++        """
++        A, b = self.unify(b)
++        m, n = self.shape
++        mb, nb = b.shape
++
++        if m != n:
++            raise DMNonSquareMatrixError("Matrix must be square")
++
++        if mb != m:
++            raise DMShapeError("Matrix and vector must have the same number of rows")
++
++        f, detA = self.adj_poly_det(cp=cp)
++
++        if check and not detA:
++            raise DMNonInvertibleMatrixError("Matrix is not invertible")
++
++        # Compute adj(A)*b = det(A)*inv(A)*b using Horner's method without
++        # constructing inv(A) explicitly.
++        adjA_b = self.eval_poly_mul(f, b)
++
++        return (adjA_b, detA)
++
++    def adj_poly_det(self, cp=None):
++        """
++        Return the polynomial $p$ such that $p(A) = adj(A)$ and also the
++        determinant of $A$.
++
++        Examples
++        ========
++
++        >>> from sympy import QQ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[QQ(1), QQ(2)], [QQ(3), QQ(4)]], QQ)
++        >>> p, detA = A.adj_poly_det()
++        >>> p
++        [-1, 5]
++        >>> p_A = A.eval_poly(p)
++        >>> p_A
++        DomainMatrix([[4, -2], [-3, 1]], (2, 2), QQ)
++        >>> p[0]*A**1 + p[1]*A**0 == p_A
++        True
++        >>> p_A == A.adjugate()
++        True
++        >>> A * A.adjugate() == detA * A.eye(A.shape, A.domain).to_dense()
++        True
++
++        See Also
++        ========
++
++        adjugate
++        eval_poly
++        adj_det
++        """
++
++        # Cayley-Hamilton says that a matrix satisfies its own minimal
++        # polynomial
++        #
++        #   p[0]*A^n + p[1]*A^(n-1) + ... + p[n]*I = 0
++        #
++        # with p[0]=1 and p[n]=(-1)^n*det(A) or
++        #
++        #   det(A)*I = -(-1)^n*(p[0]*A^(n-1) + p[1]*A^(n-2) + ... + p[n-1]*A).
++        #
++        # Define a new polynomial f with f[i] = -(-1)^n*p[i] for i=0..n-1. Then
++        #
++        #   det(A)*I = f[0]*A^n + f[1]*A^(n-1) + ... + f[n-1]*A.
++        #
++        # Multiplying on the right by inv(A) gives
++        #
++        #   det(A)*inv(A) = f[0]*A^(n-1) + f[1]*A^(n-2) + ... + f[n-1].
++        #
++        # So adj(A) = det(A)*inv(A) = f(A)
++
++        A = self
++        m, n = self.shape
++
++        if m != n:
++            raise DMNonSquareMatrixError("Matrix must be square")
++
++        if cp is None:
++            cp = A.charpoly()
++
++        if len(cp) % 2:
++            # n is even
++            detA = cp[-1]
++            f = [-cpi for cpi in cp[:-1]]
++        else:
++            # n is odd
++            detA = -cp[-1]
++            f = cp[:-1]
++
++        return f, detA
++
++    def eval_poly(self, p):
++        """
++        Evaluate polynomial function of a matrix $p(A)$.
++
++        Examples
++        ========
++
++        >>> from sympy import QQ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[QQ(1), QQ(2)], [QQ(3), QQ(4)]], QQ)
++        >>> p = [QQ(1), QQ(2), QQ(3)]
++        >>> p_A = A.eval_poly(p)
++        >>> p_A
++        DomainMatrix([[12, 14], [21, 33]], (2, 2), QQ)
++        >>> p_A == p[0]*A**2 + p[1]*A + p[2]*A**0
++        True
++
++        See Also
++        ========
++
++        eval_poly_mul
++        """
++        A = self
++        m, n = A.shape
++
++        if m != n:
++            raise DMNonSquareMatrixError("Matrix must be square")
++
++        if not p:
++            return self.zeros(self.shape, self.domain)
++        elif len(p) == 1:
++            return p[0] * self.eye(self.shape, self.domain)
++
++        # Evaluate p(A) using Horner's method:
++        # XXX: Use Paterson-Stockmeyer method?
++        I = A.eye(A.shape, A.domain)
++        p_A = p[0] * I
++        for pi in p[1:]:
++            p_A = A*p_A + pi*I
++
++        return p_A
++
++    def eval_poly_mul(self, p, B):
++        r"""
++        Evaluate polynomial matrix product $p(A) \times B$.
++
++        Evaluate the polynomial matrix product $p(A) \times B$ using Horner's
++        method without creating the matrix $p(A)$ explicitly. If $B$ is a
++        column matrix then this method will only use matrix-vector multiplies
++        and no matrix-matrix multiplies are needed.
++
++        If $B$ is square or wide or if $A$ can be represented in a simpler
++        domain than $B$ then it might be faster to evaluate $p(A)$ explicitly
++        (see :func:`eval_poly`) and then multiply with $B$.
++
++        Examples
++        ========
++
++        >>> from sympy import QQ
++        >>> from sympy.polys.matrices import DM
++        >>> A = DM([[QQ(1), QQ(2)], [QQ(3), QQ(4)]], QQ)
++        >>> b = DM([[QQ(5)], [QQ(6)]], QQ)
++        >>> p = [QQ(1), QQ(2), QQ(3)]
++        >>> p_A_b = A.eval_poly_mul(p, b)
++        >>> p_A_b
++        DomainMatrix([[144], [303]], (2, 1), QQ)
++        >>> p_A_b == p[0]*A**2*b + p[1]*A*b + p[2]*b
++        True
++        >>> A.eval_poly_mul(p, b) == A.eval_poly(p)*b
++        True
++
++        See Also
++        ========
++
++        eval_poly
++        solve_den_charpoly
++        """
++        A = self
++        m, n = A.shape
++        mb, nb = B.shape
++
++        if m != n:
++            raise DMNonSquareMatrixError("Matrix must be square")
++
++        if mb != n:
++            raise DMShapeError("Matrices are not aligned")
++
++        if A.domain != B.domain:
++            raise DMDomainError("Matrices must have the same domain")
++
++        # Given a polynomial p(x) = p[0]*x^n + p[1]*x^(n-1) + ... + p[n-1]
++        # and matrices A and B we want to find
++        #
++        #   p(A)*B = p[0]*A^n*B + p[1]*A^(n-1)*B + ... + p[n-1]*B
++        #
++        # Factoring out A term by term we get
++        #
++        #   p(A)*B = A*(...A*(A*(A*(p[0]*B) + p[1]*B) + p[2]*B) + ...) + p[n-1]*B
++        #
++        # where each pair of brackets represents one iteration of the loop
++        # below starting from the innermost p[0]*B. If B is a column matrix
++        # then products like A*(...) are matrix-vector multiplies and products
++        # like p[i]*B are scalar-vector multiplies so there are no
++        # matrix-matrix multiplies.
++
++        if not p:
++            return B.zeros(B.shape, B.domain, fmt=B.rep.fmt)
++
++        p_A_B = p[0]*B
++
++        for p_i in p[1:]:
++            p_A_B = A*p_A_B + p_i*B
++
++        return p_A_B
++
+     def lu(self):
+         r"""
+         Returns Lower and Upper decomposition of the DomainMatrix
+@@ -1701,7 +2416,8 @@ def lu(self):
+ 
+         (L, U, exchange)
+             L, U are Lower and Upper decomposition of the DomainMatrix,
+-            exchange is the list of indices of rows exchanged in the decomposition.
++            exchange is the list of indices of rows exchanged in the
++            decomposition.
+ 
+         Raises
+         ======
+@@ -1717,8 +2433,13 @@ def lu(self):
+         >>> A = DomainMatrix([
+         ...    [QQ(1), QQ(-1)],
+         ...    [QQ(2), QQ(-2)]], (2, 2), QQ)
+-        >>> A.lu()
+-        (DomainMatrix([[1, 0], [2, 1]], (2, 2), QQ), DomainMatrix([[1, -1], [0, 0]], (2, 2), QQ), [])
++        >>> L, U, exchange = A.lu()
++        >>> L
++        DomainMatrix([[1, 0], [2, 1]], (2, 2), QQ)
++        >>> U
++        DomainMatrix([[1, -1], [0, 0]], (2, 2), QQ)
++        >>> exchange
++        []
+ 
+         See Also
+         ========
+@@ -1836,7 +2557,7 @@ def charpoly(self):
+     @classmethod
+     def eye(cls, shape, domain):
+         r"""
+-        Return identity matrix of size n
++        Return identity matrix of size n or shape (m, n).
+ 
+         Examples
+         ========
+diff --git a/sympy/polys/matrices/domainscalar.py b/sympy/polys/matrices/domainscalar.py
+--- a/sympy/polys/matrices/domainscalar.py
++++ b/sympy/polys/matrices/domainscalar.py
+@@ -104,6 +104,9 @@ def __pow__(self, n):
+     def __pos__(self):
+         return self.new(+self.element, self.domain)
+ 
++    def __neg__(self):
++        return self.new(-self.element, self.domain)
++
+     def __eq__(self, other):
+         if not isinstance(other, DomainScalar):
+             return NotImplemented
+diff --git a/sympy/polys/matrices/sdm.py b/sympy/polys/matrices/sdm.py
+--- a/sympy/polys/matrices/sdm.py
++++ b/sympy/polys/matrices/sdm.py
+@@ -812,6 +812,24 @@ def rref(A):
+         B, pivots, _ = sdm_irref(A)
+         return A.new(B, A.shape, A.domain), pivots
+ 
++    def rref_den(A):
++        """
++
++        Returns reduced-row echelon form and list of pivots for the :py:class:`~.SDM`
++
++        Examples
++        ========
++
++        >>> from sympy import QQ
++        >>> from sympy.polys.matrices.sdm import SDM
++        >>> A = SDM({0:{0:QQ(1), 1:QQ(2)}, 1:{0:QQ(2), 1:QQ(4)}}, (2, 2), QQ)
++        >>> A.rref()
++        ({0: {0: 1, 1: 2}}, [0])
++
++        """
++        B, denom, pivots = A.to_ddm().rref_den()
++        return A.new(B.to_sdm(), A.shape, A.domain), denom, pivots
++
+     def inv(A):
+         """
+ 
+@@ -1237,7 +1255,7 @@ def sdm_irref(A):
+     >>> pivots
+     [0, 1]
+ 
+-   The analogous calculation with :py:class:`~.Matrix` would be
++    The analogous calculation with :py:class:`~.MutableDenseMatrix` would be
+ 
+     >>> from sympy import Matrix
+     >>> M = Matrix([[1, 2], [3, 4]])
+@@ -1264,7 +1282,6 @@ def sdm_irref(A):
+     The elements of the matrix should support exact division with ``/``. For
+     example elements of any domain that is a field (e.g. ``QQ``) should be
+     fine. No attempt is made to handle inexact arithmetic.
+-
+     """
+     #
+     # Any zeros in the matrix are not stored at all so an element is zero if

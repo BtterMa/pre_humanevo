@@ -1,0 +1,437 @@
+diff --git a/sympy/core/add.py b/sympy/core/add.py
+--- a/sympy/core/add.py
++++ b/sympy/core/add.py
+@@ -5,7 +5,7 @@
+ from .parameters import global_parameters
+ from .logic import _fuzzy_group, fuzzy_or, fuzzy_not
+ from .singleton import S
+-from .operations import AssocOp
++from .operations import AssocOp, AssocOpDispatcher
+ from .cache import cacheit
+ from .numbers import ilcm, igcd
+ from .expr import Expr
+@@ -66,7 +66,6 @@ def _unevaluated_Add(*args):
+         newargs.insert(0, co)
+     return Add._from_args(newargs)
+ 
+-
+ class Add(Expr, AssocOp):
+ 
+     __slots__ = ()
+@@ -1127,6 +1126,7 @@ def __neg__(self):
+             return super().__neg__()
+         return Add(*[-i for i in self.args])
+ 
++add = AssocOpDispatcher('add')
+ 
+ from .mul import Mul, _keep_coeff, prod
+ from sympy.core.numbers import Rational
+diff --git a/sympy/core/expr.py b/sympy/core/expr.py
+--- a/sympy/core/expr.py
++++ b/sympy/core/expr.py
+@@ -163,6 +163,14 @@ def __eq__(self, other):
+     # something better and more powerful.  See issue 5510.
+     _op_priority = 10.0
+ 
++    @property
++    def _add_handler(self):
++        return Add
++
++    @property
++    def _mul_handler(self):
++        return Mul
++
+     def __pos__(self):
+         return self
+ 
+diff --git a/sympy/core/mul.py b/sympy/core/mul.py
+--- a/sympy/core/mul.py
++++ b/sympy/core/mul.py
+@@ -5,7 +5,7 @@
+ from .sympify import sympify
+ from .basic import Basic
+ from .singleton import S
+-from .operations import AssocOp
++from .operations import AssocOp, AssocOpDispatcher
+ from .cache import cacheit
+ from .logic import fuzzy_not, _fuzzy_group, fuzzy_and
+ from .compatibility import reduce
+@@ -1901,6 +1901,7 @@ def as_ordered_factors(self, order=None):
+     def _sorted_args(self):
+         return tuple(self.as_ordered_factors())
+ 
++mul = AssocOpDispatcher('mul')
+ 
+ def prod(a, start=1):
+     """Return product of elements of a. Start with int 1 so if only
+diff --git a/sympy/core/operations.py b/sympy/core/operations.py
+--- a/sympy/core/operations.py
++++ b/sympy/core/operations.py
+@@ -1,4 +1,6 @@
++from operator import attrgetter
+ from typing import Tuple
++from collections import defaultdict
+ 
+ from sympy.utilities.exceptions import SymPyDeprecationWarning
+ 
+@@ -9,6 +11,9 @@
+ from sympy.core.logic import fuzzy_and
+ from sympy.core.parameters import global_parameters
+ from sympy.utilities.iterables import sift
++from sympy.multipledispatch.dispatcher import (Dispatcher,
++    ambiguity_register_error_ignore_dup,
++    str_signature, RaiseNotImplementedError)
+ 
+ 
+ class AssocOp(Basic):
+@@ -21,6 +26,15 @@ class AssocOp(Basic):
+ 
+     This is an abstract base class, concrete derived classes must define
+     the attribute `identity`.
++
++    Parameters
++    ==========
++
++    *args :
++        Arguments which are operated
++
++    evaluate : bool, optional
++        Default is ``True``. If ``False``, do not evaluate the operation.
+     """
+ 
+     # for performance reason, we don't let is_commutative go to assumptions,
+@@ -32,7 +46,11 @@ class AssocOp(Basic):
+     @cacheit
+     def __new__(cls, *args, **options):
+         from sympy import Order
+-        args = list(map(_sympify, args))
++
++        # Allow faster processing by passing ``_sympify=False``, if all arguments
++        # are already sympified.
++        if options.get('_sympify', True):
++            args = list(map(_sympify, args))
+ 
+         # Disallow non-Expr args in Add/Mul
+         typ = cls._args_type
+@@ -504,3 +522,174 @@ def args(self):
+     @staticmethod
+     def _compare_pretty(a, b):
+         return (str(a) > str(b)) - (str(a) < str(b))
++
++
++class AssocOpDispatcher:
++    """
++    Handler dispatcher for associative operators
++
++    .. notes::
++       This approach is experimental, and can be replaced or deleted in the future.
++       See https://github.com/sympy/sympy/pull/19463.
++
++    Explanation
++    ===========
++
++    If arguments of different types are passed, the classes which handle the operation for each type
++    are collected. Then, a class which performs the operation is selected by recursive binary dispatching.
++    Dispatching relation can be registered by ``register_handlerclass`` method.
++
++    Priority registration is unordered. You cannot make ``A*B`` and ``B*A`` refer to
++    different handler classes. All logic dealing with the order of arguments must be implemented
++    in the handler class.
++
++    Examples
++    ========
++
++    >>> from sympy import Add, Expr, Symbol
++    >>> from sympy.core.add import add
++
++    >>> class NewExpr(Expr):
++    ...     @property
++    ...     def _add_handler(self):
++    ...         return NewAdd
++    >>> class NewAdd(NewExpr, Add):
++    ...     pass
++    >>> add.register_handlerclass((Add, NewAdd), NewAdd)
++
++    >>> a, b = Symbol('a'), NewExpr()
++    >>> add(a, b) == NewAdd(a, b)
++    True
++
++    """
++    def __init__(self, name, doc=None):
++        self.name = name
++        self.doc = doc
++        self.handlerattr = "_%s_handler" % name
++        self._handlergetter = attrgetter(self.handlerattr)
++        self._dispatcher = Dispatcher(name)
++
++    def __repr__(self):
++        return "<dispatched %s>" % self.name
++
++    def register_handlerclass(self, classes, typ, on_ambiguity=ambiguity_register_error_ignore_dup):
++        """
++        Register the handler class for two classes, in both straight and reversed order.
++
++        Paramteters
++        ===========
++
++        classes : tuple of two types
++            Classes who are compared with each other.
++
++        typ:
++            Class which is registered to represent *cls1* and *cls2*.
++            Handler method of *self* must be implemented in this class.
++        """
++        if not len(classes) == 2:
++            raise RuntimeError(
++                "Only binary dispatch is supported, but got %s types: <%s>." % (
++                len(classes), str_signature(classes)
++            ))
++        if len(set(classes)) == 1:
++            raise RuntimeError(
++                "Duplicate types <%s> cannot be dispatched." % str_signature(classes)
++            )
++        self._dispatcher.add(tuple(classes), typ, on_ambiguity=on_ambiguity)
++        self._dispatcher.add(tuple(reversed(classes)), typ, on_ambiguity=on_ambiguity)
++
++    @cacheit
++    def __call__(self, *args, **kwargs):
++        """
++        Parameters
++        ==========
++
++        *args :
++            Arguments which are operated
++        """
++        if kwargs.get('_sympify', True):
++            args = tuple(map(_sympify, args))
++        handlers = frozenset(map(self._handlergetter, args))
++
++        # If _sympify=True was passed, no need to sympify again so pass _sympify=False.
++        # If _sympify=False was passed, all args are already sympified so pass _sympify=False.
++        kwargs.update(_sympify=False)
++        return self.dispatch(handlers)(*args, **kwargs)
++
++    @cacheit
++    def dispatch(self, handlers):
++        """
++        Select the handler class, and return its handler method.
++        """
++
++        # Quick exit for the case where all handlers are same
++        if len(handlers) == 1:
++            h, = handlers
++            if not isinstance(h, type):
++                raise RuntimeError("Handler {!r} is not a type.".format(h))
++            return h
++
++        # Recursively select with registered binary priority
++        for i, typ in enumerate(handlers):
++
++            if not isinstance(typ, type):
++                raise RuntimeError("Handler {!r} is not a type.".format(typ))
++
++            if i == 0:
++                handler = typ
++            else:
++                prev_handler = handler
++                handler = self._dispatcher.dispatch(prev_handler, typ)
++
++                if not isinstance(handler, type):
++                    raise RuntimeError(
++                        "Dispatcher for {!r} and {!r} must return a type, but got {!r}".format(
++                        prev_handler, typ, handler
++                    ))
++
++        # return handler class
++        return handler
++
++    @property
++    def __doc__(self):
++        docs = [
++            "Multiply dispatched associative operator: %s" % self.name,
++            "Note that support for this is experimental, see the docs for :class:`AssocOpDispatcher` for details"
++        ]
++
++        if self.doc:
++            docs.append(self.doc)
++
++        s = "Registered handler classes\n"
++        s += '=' * len(s)
++        docs.append(s)
++
++        amb_sigs = []
++
++        typ_sigs = defaultdict(list)
++        for sigs in self._dispatcher.ordering[::-1]:
++            key = self._dispatcher.funcs[sigs]
++            typ_sigs[key].append(sigs)
++
++        for typ, sigs in typ_sigs.items():
++
++            sigs_str = ', '.join('<%s>' % str_signature(sig) for sig in sigs)
++
++            if isinstance(typ, RaiseNotImplementedError):
++                amb_sigs.append(sigs_str)
++                continue
++
++            s = 'Inputs: %s\n' % sigs_str
++            s += '-' * len(s) + '\n'
++            s += typ.__name__
++            docs.append(s)
++
++        if amb_sigs:
++            s = "Ambiguous handler classes\n"
++            s += '=' * len(s)
++            docs.append(s)
++
++            s = '\n'.join(amb_sigs)
++            docs.append(s)
++
++        return '\n\n'.join(docs)
+diff --git a/sympy/core/power.py b/sympy/core/power.py
+--- a/sympy/core/power.py
++++ b/sympy/core/power.py
+@@ -12,6 +12,7 @@
+ from .parameters import global_parameters
+ from sympy.utilities.iterables import sift
+ from sympy.utilities.exceptions import SymPyDeprecationWarning
++from sympy.multipledispatch import Dispatcher
+ 
+ from mpmath.libmp import sqrtrem as mpmath_sqrtrem
+ 
+@@ -1732,6 +1733,8 @@ def _eval_difference_delta(self, n, step):
+             new_e = e.subs(n, n + step)
+             return (b**(new_e - e) - 1) * self
+ 
++power = Dispatcher('power')
++power.add((object, object), Pow)
+ 
+ from .add import Add
+ from .numbers import Integer
+diff --git a/sympy/matrices/expressions/matadd.py b/sympy/matrices/expressions/matadd.py
+--- a/sympy/matrices/expressions/matadd.py
++++ b/sympy/matrices/expressions/matadd.py
+@@ -1,7 +1,8 @@
+ from sympy.core.compatibility import reduce
+-from operator import add
++import operator
+ 
+ from sympy.core import Add, Basic, sympify
++from sympy.core.add import add
+ from sympy.functions import adjoint
+ from sympy.matrices.common import ShapeError
+ from sympy.matrices.matrices import MatrixBase
+@@ -85,6 +86,7 @@ def _eval_derivative_matrix_lines(self, x):
+         add_lines = [arg._eval_derivative_matrix_lines(x) for arg in self.args]
+         return [j for i in add_lines for j in i]
+ 
++add.register_handlerclass((Add, MatAdd), MatAdd)
+ 
+ def validate(*args):
+     if not all(arg.is_Matrix for arg in args):
+@@ -127,7 +129,7 @@ def merge_explicit(matadd):
+     """
+     groups = sift(matadd.args, lambda arg: isinstance(arg, MatrixBase))
+     if len(groups[True]) > 1:
+-        return MatAdd(*(groups[False] + [reduce(add, groups[True])]))
++        return MatAdd(*(groups[False] + [reduce(operator.add, groups[True])]))
+     else:
+         return matadd
+ 
+diff --git a/sympy/matrices/expressions/matexpr.py b/sympy/matrices/expressions/matexpr.py
+--- a/sympy/matrices/expressions/matexpr.py
++++ b/sympy/matrices/expressions/matexpr.py
+@@ -78,6 +78,15 @@ def __new__(cls, *args, **kwargs):
+         return Basic.__new__(cls, *args, **kwargs)
+ 
+     # The following is adapted from the core Expr object
++
++    @property
++    def _add_handler(self):
++        return MatAdd
++
++    @property
++    def _mul_handler(self):
++        return MatMul
++
+     def __neg__(self):
+         return MatMul(S.NegativeOne, self).doit()
+ 
+diff --git a/sympy/matrices/expressions/matmul.py b/sympy/matrices/expressions/matmul.py
+--- a/sympy/matrices/expressions/matmul.py
++++ b/sympy/matrices/expressions/matmul.py
+@@ -1,5 +1,6 @@
+ from sympy import Number
+ from sympy.core import Mul, Basic, sympify, S
++from sympy.core.mul import mul
+ from sympy.functions import adjoint
+ from sympy.strategies import (rm_id, unpack, typed, flatten, exhaust,
+         do_one, new)
+@@ -207,6 +208,7 @@ def _eval_derivative_matrix_lines(self, x):
+ 
+         return lines
+ 
++mul.register_handlerclass((Mul, MatMul), MatMul)
+ 
+ def validate(*matrices):
+     """ Checks for valid shapes for args of MatMul """
+diff --git a/sympy/multipledispatch/dispatcher.py b/sympy/multipledispatch/dispatcher.py
+--- a/sympy/multipledispatch/dispatcher.py
++++ b/sympy/multipledispatch/dispatcher.py
+@@ -11,6 +11,8 @@ class MDNotImplementedError(NotImplementedError):
+     """ A NotImplementedError for multiple dispatch """
+ 
+ 
++### Functions for on_ambiguity
++
+ def ambiguity_warn(dispatcher, ambiguities):
+     """ Raise warning when ambiguity is detected
+ 
+@@ -28,6 +30,47 @@ def ambiguity_warn(dispatcher, ambiguities):
+     warn(warning_text(dispatcher.name, ambiguities), AmbiguityWarning)
+ 
+ 
++class RaiseNotImplementedError:
++    """Raise ``NotImplementedError`` when called."""
++
++    def __init__(self, dispatcher):
++        self.dispatcher = dispatcher
++
++    def __call__(self, *args, **kwargs):
++        types = tuple(type(a) for a in args)
++        raise NotImplementedError(
++            "Ambiguous signature for %s: <%s>" % (
++            self.dispatcher.name, str_signature(types)
++        ))
++
++def ambiguity_register_error_ignore_dup(dispatcher, ambiguities):
++    """
++    If super signature for ambiguous types is duplicate types, ignore it.
++    Else, register instance of ``RaiseNotImplementedError`` for ambiguous types.
++
++    Parameters
++    ----------
++    dispatcher : Dispatcher
++        The dispatcher on which the ambiguity was detected
++    ambiguities : set
++        Set of type signature pairs that are ambiguous within this dispatcher
++
++    See Also:
++        Dispatcher.add
++        ambiguity_warn
++    """
++    for amb in ambiguities:
++        signature = tuple(super_signature(amb))
++        if len(set(signature)) == 1:
++            continue
++        dispatcher.add(
++            signature, RaiseNotImplementedError(dispatcher),
++            on_ambiguity=ambiguity_register_error_ignore_dup
++        )
++
++###
++
++
+ _unresolved_dispatchers = set() # type: Set[Dispatcher]
+ _resolve = [True]
+ 

@@ -1,0 +1,304 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_get_srml _________________________________
+pvlib/tests/iotools/test_srml.py:83: in test_get_srml
+    file_data = srml.read_srml(url)
+pvlib/iotools/srml.py:67: in read_srml
+    tsv_data = pd.read_csv(filename, delimiter='\t')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:211: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:950: in read_csv
+    return _read(filepath_or_buffer, kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:605: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1442: in __init__
+    self._engine = self._make_engine(f, self.engine)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1735: in _make_engine
+    self.handles = get_handle(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:713: in get_handle
+    ioargs = _get_filepath_or_buffer(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:363: in _get_filepath_or_buffer
+    with urlopen(req_info) as req:
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:265: in urlopen
+    return urllib.request.urlopen(*args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:523: in open
+    response = meth(req, response)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:632: in http_response
+    response = self.parent.error(
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:561: in error
+    return self._call_chain(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:641: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+______________________ test_read_srml_month_from_solardat ______________________
+pvlib/tests/iotools/test_srml.py:94: in test_read_srml_month_from_solardat
+    file_data = srml.read_srml(url)
+pvlib/iotools/srml.py:67: in read_srml
+    tsv_data = pd.read_csv(filename, delimiter='\t')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:211: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:950: in read_csv
+    return _read(filepath_or_buffer, kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:605: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1442: in __init__
+    self._engine = self._make_engine(f, self.engine)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1735: in _make_engine
+    self.handles = get_handle(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:713: in get_handle
+    ioargs = _get_filepath_or_buffer(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:363: in _get_filepath_or_buffer
+    with urlopen(req_info) as req:
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:265: in urlopen
+    return urllib.request.urlopen(*args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:523: in open
+    response = meth(req, response)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:632: in http_response
+    response = self.parent.error(
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:561: in error
+    return self._call_chain(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:641: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+___________________________ test_15_minute_dt_index ____________________________
+pvlib/tests/iotools/test_srml.py:105: in test_15_minute_dt_index
+    data = srml.read_srml_month_from_solardat('TW', 2019, 4, 'RQ')
+pvlib/_deprecation.py:304: in wrapper
+    return func(*args, **kwargs)
+pvlib/iotools/srml.py:229: in read_srml_month_from_solardat
+    data = read_srml(url + file_name, map_variables=map_variables)
+pvlib/iotools/srml.py:67: in read_srml
+    tsv_data = pd.read_csv(filename, delimiter='\t')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:211: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:950: in read_csv
+    return _read(filepath_or_buffer, kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:605: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1442: in __init__
+    self._engine = self._make_engine(f, self.engine)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1735: in _make_engine
+    self.handles = get_handle(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:713: in get_handle
+    ioargs = _get_filepath_or_buffer(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:363: in _get_filepath_or_buffer
+    with urlopen(req_info) as req:
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:265: in urlopen
+    return urllib.request.urlopen(*args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:523: in open
+    response = meth(req, response)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:632: in http_response
+    response = self.parent.error(
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:561: in error
+    return self._call_chain(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:641: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+_____________________________ test_hourly_dt_index _____________________________
+pvlib/tests/iotools/test_srml.py:120: in test_hourly_dt_index
+    data = srml.read_srml_month_from_solardat('CD', 1986, 4, 'PH')
+pvlib/_deprecation.py:304: in wrapper
+    return func(*args, **kwargs)
+pvlib/iotools/srml.py:229: in read_srml_month_from_solardat
+    data = read_srml(url + file_name, map_variables=map_variables)
+pvlib/iotools/srml.py:67: in read_srml
+    tsv_data = pd.read_csv(filename, delimiter='\t')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:211: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:950: in read_csv
+    return _read(filepath_or_buffer, kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:605: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1442: in __init__
+    self._engine = self._make_engine(f, self.engine)
+../../../.venv/lib/python3.9/site-packages/pandas/io/parsers/readers.py:1735: in _make_engine
+    self.handles = get_handle(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:713: in get_handle
+    ioargs = _get_filepath_or_buffer(
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:363: in _get_filepath_or_buffer
+    with urlopen(req_info) as req:
+../../../.venv/lib/python3.9/site-packages/pandas/io/common.py:265: in urlopen
+    return urllib.request.urlopen(*args, **kwargs)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:523: in open
+    response = meth(req, response)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:632: in http_response
+    response = self.parent.error(
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:561: in error
+    return self._call_chain(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/urllib/request.py:641: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+_____________________________ test_get_srml_hourly _____________________________
+pvlib/tests/iotools/test_srml.py:133: in test_get_srml_hourly
+    data, meta = data, meta = srml.get_srml(station='CD', start='1986-04-01',
+pvlib/iotools/srml.py:315: in get_srml
+    data = pd.concat(dfs, axis='rows')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:368: in concat
+    op = _Concatenator(
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:425: in __init__
+    raise ValueError("No objects to concatenate")
+E   ValueError: No objects to concatenate
+_____________________________ test_get_srml_minute _____________________________
+pvlib/tests/iotools/test_srml.py:144: in test_get_srml_minute
+    data_get, meta = srml.get_srml(station='EU', start='2018-01-01',
+pvlib/iotools/srml.py:315: in get_srml
+    data = pd.concat(dfs, axis='rows')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:368: in concat
+    op = _Concatenator(
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:425: in __init__
+    raise ValueError("No objects to concatenate")
+E   ValueError: No objects to concatenate
+___________________ test_get_srml_nonexisting_month_warning ____________________
+pvlib/tests/iotools/test_srml.py:163: in test_get_srml_nonexisting_month_warning
+    data, meta = data, meta = srml.get_srml(
+pvlib/iotools/srml.py:315: in get_srml
+    data = pd.concat(dfs, axis='rows')
+../../../.venv/lib/python3.9/site-packages/pandas/util/_decorators.py:331: in wrapper
+    return func(*args, **kwargs)
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:368: in concat
+    op = _Concatenator(
+../../../.venv/lib/python3.9/site-packages/pandas/core/reshape/concat.py:425: in __init__
+    raise ValueError("No objects to concatenate")
+E   ValueError: No objects to concatenate
+=============================== warnings summary ===============================
+pvlib/tests/conftest.py:7
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/conftest.py:7: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import parse_version
+
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+../../../.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+pvlib/tests/iotools/test_srml.py:17
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:18
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:55
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:55: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:56
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:56: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:79
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:79: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:80
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:80: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:90
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:90: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:91
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:91: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:101
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:101: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:102
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:102: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:116
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:116: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:117
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:117: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:130
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:130: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:131
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:140
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:140: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:141
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:141: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py:157
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:157: PytestUnknownMarkWarning: Unknown pytest.mark.remote_data - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.remote_data
+
+pvlib/tests/iotools/test_srml.py:158
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/tests/iotools/test_srml.py:158: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.flaky(reruns=RERUNS, reruns_delay=RERUNS_DELAY)
+
+pvlib/tests/iotools/test_srml.py::test_get_srml_hourly
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/iotools/srml.py:313: UserWarning: The following file was not found: CDPH8604.txt
+    warnings.warn(f"The following file was not found: {f}")
+
+pvlib/tests/iotools/test_srml.py::test_get_srml_hourly
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/iotools/srml.py:313: UserWarning: The following file was not found: CDPH8605.txt
+    warnings.warn(f"The following file was not found: {f}")
+
+pvlib/tests/iotools/test_srml.py::test_get_srml_minute
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54/pvlib/iotools/srml.py:313: UserWarning: The following file was not found: EUPO1801.txt
+    warnings.warn(f"The following file was not found: {f}")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pvlib/tests/iotools/test_srml.py::test_get_srml - urllib.error.HTTPErr...
+FAILED pvlib/tests/iotools/test_srml.py::test_read_srml_month_from_solardat
+FAILED pvlib/tests/iotools/test_srml.py::test_15_minute_dt_index - urllib.err...
+FAILED pvlib/tests/iotools/test_srml.py::test_hourly_dt_index - urllib.error....
+FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_hourly - ValueError: N...
+FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_minute - ValueError: N...
+FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_nonexisting_month_warning
+7 failed, 27 warnings in 14.46s

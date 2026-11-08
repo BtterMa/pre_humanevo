@@ -9,6 +9,7 @@ Project-level code completion research scripts and the HumanEvo working code sna
 - `rubbish/`: earlier extraction scripts and research notes.
 - `VTK/extract.py`: VTK extraction script; the VTK source tree is excluded.
 - `project_search/`: project search notes.
+- `api_audit/`: Python function-completion API audit (two 200-instance rounds) with reports, per-instance evidence, scripts, inputs and run logs.
 
 Downloaded third-party source trees (Blender, OpenCV, VTK, OpenRA and others), virtual environments, compiled artifacts, archives and generated datasets are excluded. Dataset-dependent commands require the original local data. Local absolute paths may need adjustment.
 

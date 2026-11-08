@@ -1,0 +1,40 @@
+{
+  "base_commit": "9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71",
+  "commit_sha": "85ac838d9e6975130b5c55299e9d7d1222a8e289",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_create_index_sql",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/base/schema.py",
+          "relative_path": "django/db/backends/base/schema.py",
+          "line": 933,
+          "qualified_name": "BaseDatabaseSchemaEditor._create_index_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _create_index_sql(self, model, fields, *, name=None, suffix='', using='',\n                          db_tablespace=None, col_suffixes=(), sql=None, opclasses=(),\n                          condition=None):\n        \"\"\"\n        Return the SQL statement to create the index for one or several fields.\n        `sql` can be specified if the syntax differs from the standard (GIS\n        indexes, ...).\n        \"\"\"\n        tablespace_sql = self._get_index_tablespace_sql(model, fields, db_tablespace=db_tablespace)\n        columns = [field.column for field in fields]\n        sql_create_index = sql or self.sql_create_index\n        table = model._meta.db_table\n\n        def create_index_name(*args, **kwargs):\n            nonlocal name\n            if name is None:\n                name = self._create_index_name(*args, **kwargs)\n            return self.quote_name(name)\n\n        return Statement(\n            sql_create_index,\n            table=Table(table, self.quote_name),\n            name=IndexName(table, columns, suffix, create_index_name),\n            using=using,\n            columns=self._index_columns(table, columns, col_suffixes, opclasses),\n            extra=tablespace_sql,\n            condition=(' WHERE ' + condition) if condition else '',\n        )\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/db/backends/postgresql/schema.py",
+          "relative_path": "django/db/backends/postgresql/schema.py",
+          "line": 175,
+          "qualified_name": "DatabaseSchemaEditor._create_index_sql",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _create_index_sql(\n        self, model, fields, *, name=None, suffix='', using='',\n        db_tablespace=None, col_suffixes=(), sql=None, opclasses=(),\n        condition=None, concurrently=False,"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/aea92132c4cb/batch_source/django-9a88e43aeba6cc85ffb2a48a06c296ccf68e0d71/django/contrib/gis/db/backends/postgis/schema.py",
+          "relative_path": "django/contrib/gis/db/backends/postgis/schema.py",
+          "line": 20,
+          "qualified_name": "PostGISSchemaEditor._create_index_sql",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _create_index_sql(self, model, fields, **kwargs):\n        if len(fields) != 1 or not hasattr(fields[0], 'geodetic'):\n            return super()._create_index_sql(model, fields, **kwargs)\n\n        field = fields[0]\n        field_column = self.quote_name(field.column)\n\n        if field.geom_type == 'RASTER':\n            # For raster fields, wrap index creation SQL statement with ST_ConvexHull.\n            # Indexes on raster columns are based on the convex hull of the raster.\n            field_column = self.rast_index_wrapper % field_column\n        elif field.dim > 2 and not field.geography:\n            # Use \"nd\" ops which are fast on multidimensional cases\n            field_column = \"%s %s\" % (field_column, self.geom_index_ops_nd)\n\n        return self.sql_create_index % {\n            \"name\": self.quote_name('%s_%s_id' % (model._meta.db_table, field.column)),\n            \"table\": self.quote_name(model._meta.db_table),\n            \"using\": \"USING %s\" % self.geom_index_type,\n            \"columns\": field_column,\n            \"extra\": '',\n            \"condition\": '',\n        }\n"
+        }
+      ]
+    }
+  ]
+}

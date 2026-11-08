@@ -1,0 +1,122 @@
+{
+  "instance_id": "0b918943df09",
+  "code": "def as_postgresql(self, compiler, connection, **extra_context):\n    return super().as_sql(\n        compiler,\n        connection,\n        function='JSONB_BUILD_OBJECT',\n        **extra_context,\n    )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "0b918943df09_4733",
+      "score": 0.5213026404380798,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_oracle(self, compiler, connection, **extra_context)` generates Oracle-specific SQL for a cast expression: if the expression’s `output_field` internal type is `JSONField`, it avoids an unsupported explicit Oracle JSON cast by emitting `JSON_QUERY(<expression>, '$')` via `super().as_sql(...)`; otherwise it falls back to normal cast SQL generation through `self.as_sql(...)`. Inputs are the SQL compiler, DB connection, and optional SQL context overrides, and the method returns the SQL fragment (and params, via the underlying `as_sql` methods) with no side effects beyond SQL rendering behavior.",
+      "signature": "Cast.as_oracle(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/functions/comparison.py",
+      "frequency": 2,
+      "source_code": "def as_oracle(self, compiler, connection, **extra_context):\n        if self.output_field.get_internal_type() == 'JSONField':\n            # Oracle doesn't support explicit cast to JSON.\n            template = \"JSON_QUERY(%(expressions)s, '$')\"\n            return super().as_sql(compiler, connection, template=template, **extra_context)\n        return self.as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "0b918943df09_4288",
+      "score": 0.44555777311325073,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.as_sql(self, compiler, connection)` is a simple serializer for a raw SQL expression: it ignores `compiler` and `connection`, wraps the instance’s stored SQL fragment (`self.sql`) in parentheses, and returns a 2-tuple of `(sql_string, params)` where `params` is `self.params` for parameter binding. Its main purpose is to inject prewritten SQL into a larger query while preserving separate parameters; a key constraint is that it performs no validation, compilation, or backend-specific transformation beyond adding surrounding parentheses.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return '(%s)' % self.sql, self.params"
+    },
+    {
+      "api_id": "0b918943df09_4729",
+      "score": 0.43511074781417847,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_sql(self, compiler, connection, **extra_context)` generates SQL for a cast expression by first computing the target database type from `self.output_field.cast_db_type(connection)` and storing it in `extra_context['db_type']`, then delegating to the parent implementation to build the final SQL fragment. Its main purpose is to ensure backend-specific cast type information is injected before SQL compilation; key inputs are the SQL compiler, database connection, and optional context kwargs, and its output/side effect is the superclass SQL result (typically SQL string plus params) with `extra_context` mutated to include `db_type`.",
+      "signature": "Cast.as_sql(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/functions/comparison.py",
+      "frequency": 27,
+      "source_code": "def as_sql(self, compiler, connection, **extra_context):\n        extra_context['db_type'] = self.output_field.cast_db_type(connection)\n        return super().as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "0b918943df09_5007",
+      "score": 0.42132827639579773,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_compiler(using=None, connection=None)` builds and returns a compiler instance for the query, requiring at least one database context input: either a database alias (`using`) or an explicit `connection`. If both are omitted, it raises `ValueError(\"Need either using or connection\")`. When `using` is provided, it resolves the actual connection via `connections[using]` (effectively overriding/setting `connection`), then looks up the backend-specific compiler class through `connection.ops.compiler(self.compiler)` and instantiates it with `(self, connection, using)`.",
+      "signature": "Query.get_compiler(self, using = None, connection = None)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/sql/query.py",
+      "frequency": 5,
+      "source_code": "def get_compiler(self, using=None, connection=None):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(self, connection, using)"
+    },
+    {
+      "api_id": "0b918943df09_4458",
+      "score": 0.40242964029312134,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.process_rhs()` prepares and compiles the right-hand side of a lookup for SQL generation: it starts from `self.rhs`, and if bilateral transforms are enabled, it wraps direct literal RHS values in a `Value` tied to `self.lhs.output_field`, applies bilateral transforms, and resolves the result against `compiler.query`; then, if the resulting RHS object supports `as_sql`, it is compiled via `compiler.compile(value)`, otherwise it falls back to `self.get_db_prep_lookup(value, connection)` for DB-specific preparation. A key constraint is that when bilateral transforms are active, direct values intentionally skip immediate `get_db_prep_lookup()` so transformation happens first.",
+      "signature": "Lookup.process_rhs(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/lookups.py",
+      "frequency": 3,
+      "source_code": "def process_rhs(self, compiler, connection):\n        value = self.rhs\n        if self.bilateral_transforms:\n            if self.rhs_is_direct_value():\n                # Do not call get_db_prep_lookup here as the value will be\n                # transformed before being used for lookup\n                value = Value(value, output_field=self.lhs.output_field)\n            value = self.apply_bilateral_transforms(value)\n            value = value.resolve_expression(compiler.query)\n        if hasattr(value, 'as_sql'):\n            return compiler.compile(value)\n        else:\n            return self.get_db_prep_lookup(value, connection)"
+    },
+    {
+      "api_id": "0b918943df09_6774",
+      "score": 0.39448457956314087,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Combine a list of subexpressions into a single expression, using\nthe provided connecting operator. This is required because operators\ncan vary between backends (e.g., Oracle with %% and &) and between\nsubexpression types (e.g., date expressions).",
+      "signature": "BaseDatabaseOperations.combine_expression(self, connector, sub_expressions)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def combine_expression(self, connector, sub_expressions):\n        \"\"\"\n        Combine a list of subexpressions into a single expression, using\n        the provided connecting operator. This is required because operators\n        can vary between backends (e.g., Oracle with %% and &) and between\n        subexpression types (e.g., date expressions).\n        \"\"\"\n        conn = ' %s ' % connector\n        return conn.join(sub_expressions)"
+    },
+    {
+      "api_id": "0b918943df09_4282",
+      "score": 0.3703121542930603,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.as_sql(self, compiler, connection)` renders a literal value expression into SQL plus parameters, first verifying backend support via `connection.ops.check_expression_support(self)`. It reads `self.value` and, when an `output_field` is present, coerces the value to a DB-ready form using `get_db_prep_save()` if `self.for_save` is true, otherwise `get_db_prep_value()`. If that field defines `get_placeholder`, it returns that backend/field-specific placeholder along with a single-item params list `[val]`. Without a custom placeholder, `None` is emitted as the literal SQL `'NULL'` (to avoid backend issues like Oracle null typing), with no params; all other values use the generic `'%s'` placeholder and `[val]` as bound parameters.",
+      "signature": "Value.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 23,
+      "source_code": "def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]"
+    },
+    {
+      "api_id": "0b918943df09_4276",
+      "score": 0.3552972078323364,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.as_sql()` renders a SQL function/expression call by first validating backend support (`connection.ops.check_expression_support(self)`), compiling each item in `self.source_expressions` via `compiler.compile()` into SQL fragments and a flat parameter list, then interpolating those fragments into a format template. It merges context from `self.extra` and `**extra_context`, resolves `function` with precedence of explicit method argument over init-time extra over class default (`self.function`), and similarly resolves `template` and `arg_joiner` from explicit arguments then context then class defaults. It stores the joined argument SQL under both `expressions` and `field` keys and returns a tuple `(rendered_sql_string, params)`; side effects are limited to support checking and local context construction, with key constraints being the precedence rules and requirement that source expressions be compilable.",
+      "signature": "Func.as_sql(self, compiler, connection, function = None, template = None, arg_joiner = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 18,
+      "source_code": "def as_sql(self, compiler, connection, function=None, template=None, arg_joiner=None, **extra_context):\n        connection.ops.check_expression_support(self)\n        sql_parts = []\n        params = []\n        for arg in self.source_expressions:\n            arg_sql, arg_params = compiler.compile(arg)\n            sql_parts.append(arg_sql)\n            params.extend(arg_params)\n        data = {**self.extra, **extra_context}\n        # Use the first supplied value in this order: the parameter to this\n        # method, a value supplied in __init__()'s **extra (the value in\n        # `data`), or the value defined on the class.\n        if function is not None:\n            data['function'] = function\n        else:\n            data.setdefault('function', self.function)\n        template = template or data.get('template', self.template)\n        arg_joiner = arg_joiner or data.get('arg_joiner', self.arg_joiner)\n        data['expressions'] = data['field'] = arg_joiner.join(sql_parts)\n        return template % data, params"
+    },
+    {
+      "api_id": "0b918943df09_11539",
+      "score": 0.3483247756958008,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Transform.__init__(expression, srid, **extra)` constructs a geometry transform function call by registering two positional expressions—the input geometry/expression and a validated `srid` parameter (coerced/checked via `_handle_param(..., int)`)—and then delegating to the parent initializer. Its main purpose is to define a spatial transform to a target SRID while ensuring type-safe SRID handling. If the caller does not provide `output_field` in `extra`, it automatically sets one to `GeometryField(srid=srid)`, so downstream query construction treats the result as geometry in the target coordinate system; any provided `output_field` overrides this default.",
+      "signature": "Transform.__init__(self, expression, srid, **extra)",
+      "package": "django.contrib.gis.db.models.functions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/contrib/gis/db/models/functions.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, expression, srid, **extra):\n        expressions = [\n            expression,\n            self._handle_param(srid, 'srid', int),\n        ]\n        if 'output_field' not in extra:\n            extra['output_field'] = GeometryField(srid=srid)\n        super().__init__(*expressions, **extra)"
+    },
+    {
+      "api_id": "0b918943df09_6770",
+      "score": 0.34082549810409546,
+      "matched_api_need": "def as_postgresql(self, compiler, connection, **extra_context)\n\\\"\\\"\\\"Converts the SQL representation to PostgreSQL specific format using the JSONB_BUILD_OBJECT function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Return the SQL for converting the query to PostgreSQL JSONB format using the JSONB_BUILD_OBJECT function.\\n\\n\\nParameters:\\n\\ncompiler : Compiler\\n    The SQL compiler.\\nconnection : DatabaseWrapper\\n    The database connection.\\n**extra_context : dict\\n    Additional context for the conversion.\\n\\n\\nRaises:\\n\\n\\nReturns:\\n\\nstr\\n    The SQL for converting the query to PostgreSQL JSONB format.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a list of functions needed to convert field data.\n\nSome field types on some backends do not provide data in the correct\nformat, this is the hook for converter functions.",
+      "signature": "BaseDatabaseOperations.get_db_converters(self, expression)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def get_db_converters(self, expression):\n        \"\"\"\n        Return a list of functions needed to convert field data.\n\n        Some field types on some backends do not provide data in the correct\n        format, this is the hook for converter functions.\n        \"\"\"\n        return []"
+    }
+  ]
+}

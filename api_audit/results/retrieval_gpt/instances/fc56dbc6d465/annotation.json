@@ -1,0 +1,137 @@
+{
+  "instance_id": "fc56dbc6d465",
+  "generation_line": 199,
+  "repo": "sympy/sympy",
+  "base_commit": "822906143dee2c7951835697c463cb40115bf63e",
+  "function_name": "def vector_integrate(field, *region)",
+  "review_status": "coverage_inconclusive",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 0,
+  "generated_target_calls": 0,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "review_note": "补丁测试/已尝试的拓展范围没有观察到目标调用；不凭命令通过判断目标正确。完整计数为 null。",
+  "limitations": [
+    "补丁测试/已尝试的拓展范围没有观察到目标调用；不凭命令通过判断目标正确。完整计数为 null。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/fc56dbc6d465/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 11.163,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fc56dbc6d465/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fc56dbc6d465/batch_source/sympy-822906143dee2c7951835697c463cb40115bf63e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_source/sympy-822906143dee2c7951835697c463cb40115bf63e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_gold.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__vector__integrals__ParametricIntegral"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_lineintegrals"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_surfaceintegrals"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_volumeintegrals"
+          ]
+        ]
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_gold_coverage.json",
+      "launcher_snapshot": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_launch_gold.py",
+      "provenance_note": "命令为当时实际执行命令；日志与 launcher 已指向 before_broad 快照，避免随后拓展测试覆盖旧别名。",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 4 passed, in 8.14 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 8.649,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fc56dbc6d465/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/fc56dbc6d465/batch_source/sympy-822906143dee2c7951835697c463cb40115bf63e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_source/sympy-822906143dee2c7951835697c463cb40115bf63e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_generated.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__vector__integrals__ParametricIntegral"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_lineintegrals"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_surfaceintegrals"
+          ]
+        ],
+        [
+          "sympy/vector/tests/test_integrals.py",
+          [
+            "test_volumeintegrals"
+          ]
+        ]
+      ],
+      "target_calls": 0,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_generated_coverage.json",
+      "launcher_snapshot": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/before_broad/batch_launch_generated.py",
+      "provenance_note": "命令为当时实际执行命令；日志与 launcher 已指向 before_broad 快照，避免随后拓展测试覆盖旧别名。",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 4 passed, in 6.78 seconds ==================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/fc56dbc6d465/batch_meta.json"
+  }
+}

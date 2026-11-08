@@ -1,0 +1,46 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/41cfc0d1f2d1/batch_source/django-601ffb0da3a8c3900164b356c585650c00d238b0/django'
+Importing application force_insert_update
+Found 8 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, force_insert_update, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table force_insert_update_counter
+    Creating table force_insert_update_inheritedcounter
+    Creating table force_insert_update_subcounter
+    Creating table force_insert_update_subsubcounter
+    Creating table force_insert_update_withcustompk
+    Creating table force_insert_update_othersubcounter
+    Creating table force_insert_update_diamondsubsubcounter
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_force_insert_not_bool_or_tuple (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_bool_or_tuple) ... ok
+test_force_insert_not_model (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_model) ... ok
+test_force_insert_not_base (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_not_base) ... ok
+test_force_insert_false (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_false) ... ok
+test_force_insert_parent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_parent) ... ok
+test_force_insert_with_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_grandparent) ... ok
+test_force_insert_with_existing_grandparent (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_with_existing_grandparent) ... ok
+test_force_insert_diamond_mti (force_insert_update.tests.ForceInsertInheritanceTests.test_force_insert_diamond_mti) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.022s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

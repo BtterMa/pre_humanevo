@@ -1,0 +1,122 @@
+{
+  "instance_id": "8241649609f8",
+  "code": "def __xor__(self, other):\n    \"\"\"Merge two querysets using XOR operation.\"\"\"\n    return self.difference(other).union(other.difference(self))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "8241649609f8_4102",
+      "score": 0.46579551696777344,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet.difference(*other_qs)` builds a set-difference query between the current queryset and one or more other querysets, returning rows in `self` that are not present in the provided querysets. If `self` is an `EmptyQuerySet`, it short-circuits and returns `self` unchanged; otherwise it delegates to `_combinator_query(\"difference\", *other_qs)` to construct the combined query. It returns a new queryset-like query object (no immediate database write), with behavior constrained by combinator-query compatibility rules enforced in `_combinator_query`.",
+      "signature": "QuerySet.difference(self, *other_qs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def difference(self, *other_qs):\n        # If the query is an EmptyQuerySet, return it.\n        if isinstance(self, EmptyQuerySet):\n            return self\n        return self._combinator_query(\"difference\", *other_qs)"
+    },
+    {
+      "api_id": "8241649609f8_4094",
+      "score": 0.41341567039489746,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a new QuerySet instance with the args ANDed to the existing\nset.",
+      "signature": "QuerySet.filter(self, *args, **kwargs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query.py",
+      "frequency": 5,
+      "source_code": "def filter(self, *args, **kwargs):\n        \"\"\"\n        Return a new QuerySet instance with the args ANDed to the existing\n        set.\n        \"\"\"\n        self._not_support_combined_queries(\"filter\")\n        return self._filter_or_exclude(False, args, kwargs)"
+    },
+    {
+      "api_id": "8241649609f8_801",
+      "score": 0.3015645146369934,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Combine this tree and the data represented by data using the\nconnector conn_type. The combine is done by squashing the node other\naway if possible.\n\nThis tree (self) will never be pushed to a child node of the\ncombined tree, nor will the connector or negated properties change.\n\nReturn a node which can be used in place of data regardless if the\nnode other got squashed or not.",
+      "signature": "Node.add(self, data, conn_type)",
+      "package": "django.utils.tree",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/tree.py",
+      "frequency": 8,
+      "source_code": "def add(self, data, conn_type):\n        \"\"\"\n        Combine this tree and the data represented by data using the\n        connector conn_type. The combine is done by squashing the node other\n        away if possible.\n\n        This tree (self) will never be pushed to a child node of the\n        combined tree, nor will the connector or negated properties change.\n\n        Return a node which can be used in place of data regardless if the\n        node other got squashed or not.\n        \"\"\"\n        if self.connector != conn_type:\n            obj = self._new_instance(self.children, self.connector, self.negated)\n            self.connector = conn_type\n            self.children = [obj, data]\n            return data\n        elif (\n            isinstance(data, Node)\n            and not data.negated\n            and (data.connector == conn_type or len(data) == 1)\n        ):\n            # We can squash the other node's children directly into this node.\n            # We are just doing (AB)(CD) == (ABCD) here, with the addition that\n            # if the length of the other node is 1 the connector doesn't\n            # matter. However, for the len(self) == 1 case we don't want to do\n            # the squashing, as it would alter self.connector.\n            self.children.extend(data.children)\n            return self\n        else:\n            # We could use perhaps additional logic here to see if some\n            # children could be used for pushdown here.\n            self.children.append(data)\n            return data"
+    },
+    {
+      "api_id": "8241649609f8_4092",
+      "score": 0.3004901111125946,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return an empty QuerySet.",
+      "signature": "QuerySet.none(self)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def none(self):\n        \"\"\"Return an empty QuerySet.\"\"\"\n        clone = self._chain()\n        clone.query.set_empty()\n        return clone"
+    },
+    {
+      "api_id": "8241649609f8_4511",
+      "score": 0.2907102704048157,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.__init__` constructs a conditional expression used in query/annotation logic, pairing a valid boolean condition with a `then` result. It accepts either a `Q` object, another conditional expression, or keyword lookups (which are converted into a `Q`), and stores the parsed `then` expression as the result. It raises `TypeError` if the condition is missing, not conditional, or mixed incorrectly with lookups, and `ValueError` if given an empty `Q()`. It initializes the base expression with no output field and sets `self.condition` and `self.result` for later evaluation.",
+      "signature": "When.__init__(self, condition = None, then = None, **lookups)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, condition=None, then=None, **lookups):\n        if lookups:\n            if condition is None:\n                condition, lookups = Q(**lookups), None\n            elif getattr(condition, \"conditional\", False):\n                condition, lookups = Q(condition, **lookups), None\n        if condition is None or not getattr(condition, \"conditional\", False) or lookups:\n            raise TypeError(\n                \"When() supports a Q object, a boolean expression, or lookups \"\n                \"as a condition.\"\n            )\n        if isinstance(condition, Q) and not condition:\n            raise ValueError(\"An empty Q() can't be used as a When() condition.\")\n        super().__init__(output_field=None)\n        self.condition = condition\n        self.result = self._parse_expressions(then)[0]"
+    },
+    {
+      "api_id": "8241649609f8_3980",
+      "score": 0.2859717607498169,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Defines the logical conjunction operator constant `AND` as the string `\"AND\"`, used as an API token or keyword in expressions or query building; it takes no inputs, returns no value, and has no side effects.",
+      "signature": "Q.AND",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query_utils.py",
+      "frequency": 2,
+      "source_code": "AND = \"AND\""
+    },
+    {
+      "api_id": "8241649609f8_5217",
+      "score": 0.28255850076675415,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a copy of the current Query. A lightweight alternative to\nto deepcopy().",
+      "signature": "Query.clone(self)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def clone(self):\n        \"\"\"\n        Return a copy of the current Query. A lightweight alternative to\n        to deepcopy().\n        \"\"\"\n        obj = Empty()\n        obj.__class__ = self.__class__\n        # Copy references to everything.\n        obj.__dict__ = self.__dict__.copy()\n        # Clone attributes that can't use shallow copy.\n        obj.alias_refcount = self.alias_refcount.copy()\n        obj.alias_map = self.alias_map.copy()\n        obj.external_aliases = self.external_aliases.copy()\n        obj.table_map = self.table_map.copy()\n        obj.where = self.where.clone()\n        obj.annotations = self.annotations.copy()\n        if self.annotation_select_mask is not None:\n            obj.annotation_select_mask = self.annotation_select_mask.copy()\n        if self.combined_queries:\n            obj.combined_queries = tuple(\n                [query.clone() for query in self.combined_queries]\n            )\n        # _annotation_select_cache cannot be copied, as doing so breaks the\n        # (necessary) state in which both annotations and\n        # _annotation_select_cache point to the same underlying objects.\n        # It will get re-populated in the cloned queryset the next time it's\n        # used.\n        obj._annotation_select_cache = None\n        obj.extra = self.extra.copy()\n        if self.extra_select_mask is not None:\n            obj.extra_select_mask = self.extra_select_mask.copy()\n        if self._extra_select_cache is not None:\n            obj._extra_select_cache = self._extra_select_cache.copy()\n        if self.select_related is not False:\n            # Use deepcopy because select_related stores fields in nested\n            # dicts.\n            obj.select_related = copy.deepcopy(obj.select_related)\n        if \"subq_aliases\" in self.__dict__:\n            obj.subq_aliases = self.subq_aliases.copy()\n        obj.used_aliases = self.used_aliases.copy()\n        obj._filtered_relations = self._filtered_relations.copy()\n        # Clear the cached_property, if it exists.\n        obj.__dict__.pop(\"base_table\", None)\n        return obj"
+    },
+    {
+      "api_id": "8241649609f8_5255",
+      "score": 0.2805436849594116,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Adds a single equality-style filter condition to the query by wrapping the given left-hand field/expression and right-hand value in a `Q` object and passing it to `add_q`. The main input is a field/key name or lookup on the left and a comparison value on the right; it has no direct return value and mutates the query by appending the filter condition.",
+      "signature": "Query.add_filter(self, filter_lhs, filter_rhs)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def add_filter(self, filter_lhs, filter_rhs):\n        self.add_q(Q((filter_lhs, filter_rhs)))"
+    },
+    {
+      "api_id": "8241649609f8_4551",
+      "score": 0.27392494678497314,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `Exists` expression object from a `queryset`, optionally marking it as negated via the `negated` boolean flag (default `False`), then delegates remaining setup to its superclass initializer with the same queryset and any extra keyword arguments. The main side effect is storing `self.negated` before superclass construction; no validation or transformation is visible here, so behavior and constraints for `queryset`/`kwargs` are inherited from the parent class.",
+      "signature": "Exists.__init__(self, queryset, negated = False, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, queryset, negated=False, **kwargs):\n        self.negated = negated\n        super().__init__(queryset, **kwargs)"
+    },
+    {
+      "api_id": "8241649609f8_4128",
+      "score": 0.26642686128616333,
+      "matched_api_need": "def __xor__(self, other)\n\\\"\\\"\\\"Merge two querysets using XOR operation.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Perform the XOR operation between two querysets.\\n\\n\\nParameters:\\n    other : QuerySet\\n        The other queryset to perform XOR with.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    QuerySet\\n        A new queryset representing the result of the XOR operation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Check if this QuerySet has any filtering going on. This isn't\nequivalent with checking if all objects are present in results, for\nexample, qs[1:]._has_filters() -> False.",
+      "signature": "QuerySet._has_filters(self)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query.py",
+      "frequency": 3,
+      "source_code": "def _has_filters(self):\n        \"\"\"\n        Check if this QuerySet has any filtering going on. This isn't\n        equivalent with checking if all objects are present in results, for\n        example, qs[1:]._has_filters() -> False.\n        \"\"\"\n        return self.query.has_filters()"
+    }
+  ]
+}

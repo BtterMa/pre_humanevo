@@ -1,0 +1,105 @@
+--- reference
++++ generated
+@@ -1,69 +1,48 @@
+ async def asend_robust(self, sender, **named):
+-    """
+-    Send signal from sender to all connected receivers catching errors.
++    import asyncio
+ 
+-    If any receivers are synchronous, they are grouped and called behind a
+-    sync_to_async() adaption before executing any asynchronous receivers.
+-
+-    If any receivers are asynchronous, they are grouped and executed
+-    concurrently with asyncio.gather.
+-
+-    Arguments:
+-
+-        sender
+-            The sender of the signal. Can be any Python object (normally one
+-            registered with a connect if you actually want something to
+-            occur).
+-
+-        named
+-            Named arguments which will be passed to receivers.
+-
+-    Return a list of tuple pairs [(receiver, response), ... ].
+-
+-    If any receiver raises an error (specifically any subclass of
+-    Exception), return the error instance as the result for that receiver.
+-    """
+-    if (
+-        not self.receivers
+-        or self.sender_receivers_cache.get(sender) is NO_RECEIVERS
+-    ):
++    if not self.receivers or self.sender_receivers_cache.get(sender) is NO_RECEIVERS:
+         return []
+ 
+-    # Call each receiver with whatever arguments it can accept.
+-    # Return a list of tuple pairs [(receiver, response), ... ].
+-    sync_receivers, async_receivers = self._live_receivers(sender)
++    live_receivers = self._live_receivers(sender)
++    sync_receivers = []
++    async_receivers = []
++
++    for receiver in live_receivers:
++        if asyncio.iscoroutinefunction(receiver):
++            async_receivers.append(receiver)
++        else:
++            sync_receivers.append(receiver)
++
++    responses = []
+ 
+     if sync_receivers:
+-
+-        @sync_to_async
+-        def sync_send():
+-            responses = []
++        try:
++            sync_results = await sync_to_async(
++                lambda: [
++                    (receiver, receiver(signal=self, sender=sender, **named))
++                    for receiver in sync_receivers
++                ]
++            )()
++        except Exception as err:
+             for receiver in sync_receivers:
+                 try:
+                     response = receiver(signal=self, sender=sender, **named)
+-                except Exception as err:
+-                    self._log_robust_failure(receiver, err)
+-                    responses.append((receiver, err))
++                except Exception as exc:
++                    responses.append((receiver, exc))
+                 else:
+                     responses.append((receiver, response))
+-            return responses
++        else:
++            responses.extend(sync_results)
+ 
+-    else:
+-        sync_send = list
++    if async_receivers:
++        async def _call(receiver):
++            try:
++                return (receiver, await receiver(signal=self, sender=sender, **named))
++            except Exception as err:
++                return (receiver, err)
+ 
+-    async def asend_and_wrap_exception(receiver):
+-        try:
+-            response = await receiver(signal=self, sender=sender, **named)
+-        except Exception as err:
+-            self._log_robust_failure(receiver, err)
+-            return err
+-        return response
++        async_results = await asyncio.gather(*[_call(receiver) for receiver in async_receivers])
++        responses.extend(async_results)
+ 
+-    responses, async_responses = await asyncio.gather(
+-        sync_send(),
+-        asyncio.gather(
+-            *(asend_and_wrap_exception(receiver) for receiver in async_receivers),
+-        ),
+-    )
+-    responses.extend(zip(async_receivers, async_responses))
+     return responses

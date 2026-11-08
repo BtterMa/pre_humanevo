@@ -1,0 +1,214 @@
+{
+  "instance_id": "6566230e3a3c",
+  "generation_line": 112,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+  "function_name": "def _calc_delta(dhi, dni_extra, solar_zenith, airmass=None)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 8,
+  "generated_target_calls": 8,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "只遗漏太阳天顶角>=90时的气团质量上限。airmass_boundary_only 保留手写公式，仅补边界处理就通过8次调用所在测试，不计 get_relative_airmass 克隆。"
+  ],
+  "limitations": [],
+  "review_note": "只遗漏太阳天顶角>=90时的气团质量上限。airmass_boundary_only 保留手写公式，仅补边界处理就通过8次调用所在测试，不计 get_relative_airmass 克隆。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.639,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820172526981527_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820172526981527_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_airmass"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_scalar"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820172526981527_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "22 passed, 103 deselected in 0.34s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.337,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820171663246587_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820171663246587_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_airmass"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_scalar"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792820171663246587_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse - AssertionError: S...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_airmass - Assertion...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_components - Assert...",
+        "FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_arrays - AssertionE..."
+      ],
+      "test_summary_lines": [
+        "4 failed, 18 passed, 103 deselected, 1 warning in 0.98s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "airmass_boundary_only": {
+      "returncode": 0,
+      "seconds": 1.538,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792821196744463818_airmass_boundary_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792821196744463818_airmass_boundary_only/test.log",
+      "selection": [
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_airmass"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_components"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_arrays"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_perez_driesse_scalar"
+          ]
+        ],
+        [
+          "pvlib/tests/test_irradiance.py",
+          [
+            "test_get_total_irradiance"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/runs/1792821196744463818_airmass_boundary_only/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "22 passed, 103 deselected, 1 warning in 0.33s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/airmass_boundary_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6566230e3a3c/batch_meta.json"
+  }
+}

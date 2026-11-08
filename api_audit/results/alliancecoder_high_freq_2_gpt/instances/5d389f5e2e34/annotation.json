@@ -1,0 +1,109 @@
+{
+  "instance_id": "5d389f5e2e34",
+  "generation_line": 116,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "0bc5a53dedd8aa9e553c732a31003ce020bc2f54",
+  "function_name": "def get_srml(station, start, end, filetype='PO', map_variables=True,url=\"http://solardat.uoregon.edu/download/Archive/\")",
+  "review_status": "unresolved_environment",
+  "reference_test_status": 1,
+  "generated_test_status": "not_run",
+  "reference_target_calls": 3,
+  "generated_target_calls": null,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "参考测试访问 SRML 历史外部 HTTP 数据出现 HTTPError/文件缺失；不能归因于生成函数。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "参考测试访问 SRML 历史外部 HTTP 数据出现 HTTPError/文件缺失；不能归因于生成函数。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 1,
+      "seconds": 29.456,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/runs/1792820176071761728_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/batch_source/pvlib-python-0bc5a53dedd8aa9e553c732a31003ce020bc2f54",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/runs/1792820176071761728_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_get_srml"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_read_srml_month_from_solardat"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_15_minute_dt_index"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_hourly_dt_index"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_get_srml_hourly"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_get_srml_minute"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_srml.py",
+          [
+            "test_get_srml_nonexisting_month_warning"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/runs/1792820176071761728_gold/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/iotools/test_srml.py::test_get_srml - urllib.error.HTTPErr...",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_read_srml_month_from_solardat",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_15_minute_dt_index - urllib.err...",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_hourly_dt_index - urllib.error....",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_hourly - ValueError: N...",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_minute - ValueError: N...",
+        "FAILED pvlib/tests/iotools/test_srml.py::test_get_srml_nonexisting_month_warning"
+      ],
+      "test_summary_lines": [
+        "7 failed, 11 deselected, 28 warnings in 25.52s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5d389f5e2e34/batch_meta.json"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "instance_id": "f369cb89fc62",
+  "generation_line": 71,
+  "repo": "django/django",
+  "base_commit": "555e3a848e7ac13580371c7eafbc89195fee6ea9",
+  "function_name": "def _deferrable_constraint_sql(self, deferrable)",
+  "review_status": "passed_not_further_audited",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 14,
+  "generated_target_calls": 14,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "limitations": [
+    "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "原项目所选测试通过且观察到目标执行；按任务要求不继续深入。不能据此证明不存在潜在 API 缺陷，主计数为 null。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.534,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820086594976161_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_source/django-555e3a848e7ac13580371c7eafbc89195fee6ea9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820086594976161_gold/test.log",
+      "selection": [
+        "constraints.tests.UniqueConstraintTests.test_eq_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_repr_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_deconstruction_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_initially_deferred_database_constraint",
+        "constraints.tests.UniqueConstraintTests.test_initially_immediate_database_constraint",
+        "constraints.tests.UniqueConstraintTests.test_deferrable_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_invalid_defer_argument",
+        "invalid_models_tests.test_models.ConstraintsTests.test_deferrable_unique_constraint",
+        "invalid_models_tests.test_models.ConstraintsTests.test_deferrable_unique_constraint_required_db_features",
+        "migrations.test_operations.OperationTests.test_create_model_with_deferred_unique_constraint",
+        "migrations.test_operations.OperationTests.test_add_deferred_unique_constraint",
+        "migrations.test_operations.OperationTests.test_remove_deferred_unique_constraint"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820086594976161_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 12 tests in 0.049s",
+        "OK (skipped=2)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 1.301,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820088139985220_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_source/django-555e3a848e7ac13580371c7eafbc89195fee6ea9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820088139985220_generated/test.log",
+      "selection": [
+        "constraints.tests.UniqueConstraintTests.test_eq_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_repr_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_deconstruction_with_deferrable",
+        "constraints.tests.UniqueConstraintTests.test_initially_deferred_database_constraint",
+        "constraints.tests.UniqueConstraintTests.test_initially_immediate_database_constraint",
+        "constraints.tests.UniqueConstraintTests.test_deferrable_with_condition",
+        "constraints.tests.UniqueConstraintTests.test_invalid_defer_argument",
+        "invalid_models_tests.test_models.ConstraintsTests.test_deferrable_unique_constraint",
+        "invalid_models_tests.test_models.ConstraintsTests.test_deferrable_unique_constraint_required_db_features",
+        "migrations.test_operations.OperationTests.test_create_model_with_deferred_unique_constraint",
+        "migrations.test_operations.OperationTests.test_add_deferred_unique_constraint",
+        "migrations.test_operations.OperationTests.test_remove_deferred_unique_constraint"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/runs/1792820088139985220_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 12 tests in 0.053s",
+        "OK (skipped=2)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f369cb89fc62/batch_meta.json"
+  }
+}

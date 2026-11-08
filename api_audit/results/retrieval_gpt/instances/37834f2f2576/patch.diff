@@ -1,0 +1,116 @@
+diff --git a/django/db/backends/mysql/features.py b/django/db/backends/mysql/features.py
+--- a/django/db/backends/mysql/features.py
++++ b/django/db/backends/mysql/features.py
+@@ -68,6 +68,10 @@ def django_test_skips(self):
+             "returns JSON": {
+                 'schema.tests.SchemaTests.test_func_index_json_key_transform',
+             },
++            "MySQL supports multiplying and dividing DurationFields by a "
++            "scalar value but it's not implemented (#25287).": {
++                'expressions.tests.FTimeDeltaTests.test_durationfield_multiply_divide',
++            },
+         }
+         if 'ONLY_FULL_GROUP_BY' in self.connection.sql_mode:
+             skips.update({
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -548,25 +548,40 @@ def _sqlite_time_extract(lookup_type, dt):
+     return getattr(dt, lookup_type)
+ 
+ 
++def _sqlite_prepare_dtdelta_param(conn, param):
++    if conn in ['+', '-']:
++        if isinstance(param, int):
++            return datetime.timedelta(0, 0, param)
++        else:
++            return backend_utils.typecast_timestamp(param)
++    return param
++
++
+ @none_guard
+ def _sqlite_format_dtdelta(conn, lhs, rhs):
+     """
+     LHS and RHS can be either:
+     - An integer number of microseconds
+     - A string representing a datetime
++    - A scalar value, e.g. float
+     """
++    conn = conn.strip()
+     try:
+-        real_lhs = datetime.timedelta(0, 0, lhs) if isinstance(lhs, int) else backend_utils.typecast_timestamp(lhs)
+-        real_rhs = datetime.timedelta(0, 0, rhs) if isinstance(rhs, int) else backend_utils.typecast_timestamp(rhs)
+-        if conn.strip() == '+':
+-            out = real_lhs + real_rhs
+-        else:
+-            out = real_lhs - real_rhs
++        real_lhs = _sqlite_prepare_dtdelta_param(conn, lhs)
++        real_rhs = _sqlite_prepare_dtdelta_param(conn, rhs)
+     except (ValueError, TypeError):
+         return None
+-    # typecast_timestamp returns a date or a datetime without timezone.
+-    # It will be formatted as "%Y-%m-%d" or "%Y-%m-%d %H:%M:%S[.%f]"
+-    return str(out)
++    if conn == '+':
++        # typecast_timestamp returns a date or a datetime without timezone.
++        # It will be formatted as "%Y-%m-%d" or "%Y-%m-%d %H:%M:%S[.%f]"
++        out = str(real_lhs + real_rhs)
++    elif conn == '-':
++        out = str(real_lhs - real_rhs)
++    elif conn == '*':
++        out = real_lhs * real_rhs
++    else:
++        out = real_lhs / real_rhs
++    return out
+ 
+ 
+ @none_guard
+diff --git a/django/db/backends/sqlite3/operations.py b/django/db/backends/sqlite3/operations.py
+--- a/django/db/backends/sqlite3/operations.py
++++ b/django/db/backends/sqlite3/operations.py
+@@ -351,7 +351,7 @@ def combine_expression(self, connector, sub_expressions):
+         return super().combine_expression(connector, sub_expressions)
+ 
+     def combine_duration_expression(self, connector, sub_expressions):
+-        if connector not in ['+', '-']:
++        if connector not in ['+', '-', '*', '/']:
+             raise DatabaseError('Invalid connector for timedelta: %s.' % connector)
+         fn_params = ["'%s'" % connector] + sub_expressions
+         if len(fn_params) > 3:
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -6,7 +6,7 @@
+ from uuid import UUID
+ 
+ from django.core.exceptions import EmptyResultSet, FieldError
+-from django.db import NotSupportedError, connection
++from django.db import DatabaseError, NotSupportedError, connection
+ from django.db.models import fields
+ from django.db.models.constants import LOOKUP_SEP
+ from django.db.models.query_utils import Q
+@@ -546,6 +546,24 @@ def as_sql(self, compiler, connection):
+         sql = connection.ops.combine_duration_expression(self.connector, expressions)
+         return expression_wrapper % sql, expression_params
+ 
++    def as_sqlite(self, compiler, connection, **extra_context):
++        sql, params = self.as_sql(compiler, connection, **extra_context)
++        if self.connector in {Combinable.MUL, Combinable.DIV}:
++            try:
++                lhs_type = self.lhs.output_field.get_internal_type()
++                rhs_type = self.rhs.output_field.get_internal_type()
++            except (AttributeError, FieldError):
++                pass
++            else:
++                allowed_fields = {
++                    'DecimalField', 'DurationField', 'FloatField', 'IntegerField',
++                }
++                if lhs_type not in allowed_fields or rhs_type not in allowed_fields:
++                    raise DatabaseError(
++                        f'Invalid arguments for operator {self.connector}.'
++                    )
++        return sql, params
++
+ 
+ class TemporalSubtraction(CombinedExpression):
+     output_field = fields.DurationField()

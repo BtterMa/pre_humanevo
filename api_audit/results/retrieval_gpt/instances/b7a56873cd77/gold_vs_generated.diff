@@ -1,0 +1,12 @@
+--- reference
++++ generated
+@@ -1,4 +1,6 @@
+ def _get_varchar_column(data):
+-    if data["max_length"] is None:
+-        return "varchar"
+-    return "varchar(%(max_length)s)" % data
++    """
++    Return the varchar column type based on the input data.
++    """
++    max_length = data["max_length"]
++    return f"VARCHAR({max_length})"

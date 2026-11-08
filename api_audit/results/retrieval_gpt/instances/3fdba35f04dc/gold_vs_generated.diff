@@ -1,0 +1,16 @@
+--- reference
++++ generated
+@@ -1,7 +1,8 @@
+ def __or__(self, other):
+-    if isinstance(other, Table):
+-        updated_table = self.copy()
+-        updated_table.update(other)
+-        return updated_table
+-    else:
++    """Override the bitwise OR operation to merge tables."""
++    if not isinstance(other, Table):
+         return NotImplemented
++
++    out = self.copy(copy_data=True)
++    out.update(other)
++    return out

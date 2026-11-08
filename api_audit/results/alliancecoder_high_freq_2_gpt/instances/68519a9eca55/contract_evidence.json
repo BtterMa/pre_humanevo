@@ -1,0 +1,80 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "represent",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/modules.py",
+          "relative_path": "sympy/polys/numberfields/modules.py",
+          "line": 717,
+          "qualified_name": "PowerBasis.represent",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def represent(self, elt):\n        r\"\"\"\n        Represent a module element as an integer-linear combination over the\n        generators of this module.\n\n        See Also\n        ========\n\n        .Module.represent\n        .Submodule.represent\n\n        \"\"\"\n        if elt.module == self and elt.denom == 1:\n            return elt.column()\n        else:\n            raise ClosureFailure('Element not representable in ZZ[theta].')\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/modules.py",
+          "relative_path": "sympy/polys/numberfields/modules.py",
+          "line": 944,
+          "qualified_name": "Submodule.represent",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def represent(self, elt):\n        \"\"\"\n        Represent a module element as an integer-linear combination over the\n        generators of this module.\n\n        See Also\n        ========\n\n        .Module.represent\n        .PowerBasis.represent\n\n        \"\"\"\n        if elt.module == self:\n            return elt.column()\n        elif elt.module == self.parent:\n            try:\n                # The given element should be a ZZ-linear combination over our\n                # basis vectors; however, due to the presence of denominators,\n                # we need to solve over QQ.\n                A = self.QQ_matrix\n                b = elt.QQ_col\n                x = A._solve(b)[0].transpose()\n                x = x.convert_to(ZZ)\n            except DMBadInputError:\n                raise ClosureFailure('Element outside QQ-span of this basis.')\n            except CoercionFailed:\n                raise ClosureFailure('Element in QQ-span but not ZZ-span of this basis.')\n            return x\n        elif isinstance(self.parent, Submodule):\n            coeffs_in_parent = self.parent.represent(elt)\n            parent_element = self.parent(coeffs_in_parent)\n            return self.represent(parent_element)\n        else:\n            raise ClosureFailure('Element outside ancestor chain of this module.')\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/modules.py",
+          "relative_path": "sympy/polys/numberfields/modules.py",
+          "line": 290,
+          "qualified_name": "Module.represent",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def represent(self, elt):\n        r\"\"\"\n        Represent a module element as an integer-linear combination over the\n        generators of this module.\n\n        Explanation\n        ===========\n\n        In our system, to \"represent\" always means to write a\n        :py:class:`~.ModuleElement` as a :ref:`ZZ`-linear combination over the\n        generators of the present :py:class:`~.Module`. Furthermore, the\n        incoming :py:class:`~.ModuleElement` must belong to an ancestor of\n        the present :py:class:`~.Module` (or to the present\n        :py:class:`~.Module` itself).\n\n        The most common application is to represent a\n        :py:class:`~.ModuleElement` in a :py:class:`~.Submodule`. For example,\n        this is involved in computing multiplication tables.\n\n        On the other hand, representing in a :py:class:`~.PowerBasis` is an\n        odd case, and one which tends not to arise in practice, except for\n        example when using a :py:class:`~.ModuleEndomorphism` on a\n        :py:class:`~.PowerBasis`.\n\n        In such a case, (1) the incoming :py:class:`~.ModuleElement` must\n        belong to the :py:class:`~.PowerBasis` itself (since the latter has no\n        proper ancestors) and (2) it is \"representable\" iff it belongs to\n        $\\mathbb{Z}[\\theta]$ (although generally a\n        :py:class:`~.PowerBasisElement` may represent any element of\n        $\\mathbb{Q}(\\theta)$, i.e. any algebraic number).\n\n        Examples\n        ========\n\n        >>> from sympy import Poly, cyclotomic_poly\n        >>> from sympy.polys.numberfields.modules import PowerBasis, to_col\n        >>> from sympy.abc import zeta\n        >>> T = Poly(cyclotomic_poly(5))\n        >>> A = PowerBasis(T)\n        >>> a = A(to_col([2, 4, 6, 8]))\n\n        The :py:class:`~.ModuleElement` ``a`` has all even coefficients.\n        If we represent ``a`` in the submodule ``B = 2*A``, the coefficients in\n        the column vector will be halved:\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/modules.py",
+          "relative_path": "sympy/polys/numberfields/modules.py",
+          "line": 1739,
+          "qualified_name": "EndomorphismRing.represent",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def represent(self, element):\n        r\"\"\"\n        Represent an element of this endomorphism ring, as a single column\n        vector.\n\n        Explanation\n        ===========\n\n        Let $M$ be a module, and $E$ its ring of endomorphisms. Let $N$ be\n        another module, and consider a homomorphism $\\varphi: N \\rightarrow E$.\n        In the event that $\\varphi$ is to be represented by a matrix $A$, each\n        column of $A$ must represent an element of $E$. This is possible when\n        the elements of $E$ are themselves representable as matrices, by\n        stacking the columns of such a matrix into a single column.\n\n        This method supports calculating such matrices $A$, by representing\n        an element of this endomorphism ring first as a matrix, and then\n        stacking that matrix's columns into a single column.\n\n        Examples\n        ========\n\n        Note that in these examples we print matrix transposes, to make their\n        columns easier to inspect.\n\n        >>> from sympy import Poly, cyclotomic_poly\n        >>> from sympy.polys.numberfields.modules import PowerBasis\n        >>> from sympy.polys.numberfields.modules import ModuleHomomorphism\n        >>> T = Poly(cyclotomic_poly(5))\n        >>> M = PowerBasis(T)\n        >>> E = M.endomorphism_ring()\n\n        Let $\\zeta$ be a primitive 5th root of unity, a generator of our field,\n        and consider the inner endomorphism $\\tau$ on the ring of integers,\n        induced by $\\zeta$:\n\n        >>> zeta = M(1)\n        >>> tau = E.inner_endomorphism(zeta)\n        >>> tau.matrix().transpose()  # doctest: +SKIP\n        DomainMatrix(\n            [[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [-1, -1, -1, -1]],\n            (4, 4), ZZ)\n\n        The matrix representation of $\\tau$ is as expected. The first column\n        shows that multiplying by $\\zeta$ carries $1$ to $\\zeta$, the second"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/physics/quantum/represent.py",
+          "relative_path": "sympy/physics/quantum/represent.py",
+          "line": 55,
+          "qualified_name": "represent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def represent(expr, **options):\n    \"\"\"Represent the quantum expression in the given basis.\n\n    In quantum mechanics abstract states and operators can be represented in\n    various basis sets. Under this operation the follow transforms happen:\n\n    * Ket -> column vector or function\n    * Bra -> row vector of function\n    * Operator -> matrix or differential operator\n\n    This function is the top-level interface for this action.\n\n    This function walks the SymPy expression tree looking for ``QExpr``\n    instances that have a ``_represent`` method. This method is then called\n    and the object is replaced by the representation returned by this method.\n    By default, the ``_represent`` method will dispatch to other methods\n    that handle the representation logic for a particular basis set. The\n    naming convention for these methods is the following::\n\n        def _represent_FooBasis(self, e, basis, **options)\n\n    This function will have the logic for representing instances of its class\n    in the basis set having a class named ``FooBasis``.\n\n    Parameters\n    ==========\n\n    expr  : Expr\n        The expression to represent.\n    basis : Operator, basis set\n        An object that contains the information about the basis set. If an\n        operator is used, the basis is assumed to be the orthonormal\n        eigenvectors of that operator. In general though, the basis argument\n        can be any object that contains the basis set information.\n    options : dict\n        Key/value pairs of options that are passed to the underlying method\n        that finds the representation. These options can be used to\n        control how the representation is done. For example, this is where\n        the size of the basis set would be set.\n\n    Returns\n    =======\n\n    e : Expr\n        The SymPy expression of the represented quantum expression."
+        }
+      ]
+    },
+    {
+      "symbol": "Submodule",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/68519a9eca55/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/numberfields/modules.py",
+          "relative_path": "sympy/polys/numberfields/modules.py",
+          "line": 769,
+          "qualified_name": "Submodule",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class Submodule(Module, IntegerPowerable):\n    \"\"\"A submodule of another module.\"\"\"\n\n    def __init__(self, parent, matrix, denom=1, mult_tab=None):\n        \"\"\"\n        Parameters\n        ==========\n\n        parent : :py:class:`~.Module`\n            The module from which this one is derived.\n        matrix : :py:class:`~.DomainMatrix` over :ref:`ZZ`\n            The matrix whose columns define this submodule's generators as\n            linear combinations over the parent's generators.\n        denom : int, optional (default=1)\n            Denominator for the coefficients given by the matrix.\n        mult_tab : dict, ``None``, optional\n            If already known, the multiplication table for this module may be\n            supplied.\n\n        \"\"\"\n        self._parent = parent\n        self._matrix = matrix\n        self._denom = denom\n        self._mult_tab = mult_tab\n        self._n = matrix.shape[1]\n        self._QQ_matrix = None\n        self._starts_with_unity = None\n        self._is_sq_maxrank_HNF = None\n\n    def __repr__(self):\n        r = 'Submodule' + repr(self.matrix.transpose().to_Matrix().tolist())\n        if self.denom > 1:\n            r += f'/{self.denom}'\n        return r\n\n    def reduced(self):\n        \"\"\"\n        Produce a reduced version of this submodule.\n\n        Explanation\n        ===========\n\n        In the reduced version, it is guaranteed that 1 is the only positive\n        integer dividing both the submodule's denominator, and every entry in\n        the submodule's matrix.",
+          "constructors": [
+            {
+              "line": 772,
+              "signature": "def __init__(self, parent, matrix, denom=1, mult_tab=None)",
+              "excerpt": "    def __init__(self, parent, matrix, denom=1, mult_tab=None):\n        \"\"\"\n        Parameters\n        ==========\n\n        parent : :py:class:`~.Module`\n            The module from which this one is derived.\n        matrix : :py:class:`~.DomainMatrix` over :ref:`ZZ`\n            The matrix whose columns define this submodule's generators as\n            linear combinations over the parent's generators.\n        denom : int, optional (default=1)\n            Denominator for the coefficients given by the matrix.\n        mult_tab : dict, ``None``, optional\n            If already known, the multiplication table for this module may be\n            supplied.\n\n        \"\"\"\n        self._parent = parent\n        self._matrix = matrix\n        self._denom = denom\n        self._mult_tab = mult_tab\n        self._n = matrix.shape[1]\n        self._QQ_matrix = None\n        self._starts_with_unity = None\n        self._is_sq_maxrank_HNF = None"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

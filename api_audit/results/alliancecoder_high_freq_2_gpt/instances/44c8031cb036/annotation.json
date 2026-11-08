@@ -1,0 +1,234 @@
+{
+  "instance_id": "44c8031cb036",
+  "generation_line": 80,
+  "repo": "django/django",
+  "base_commit": "4652f1f0aa459a7b980441d629648707c32e36bf",
+  "function_name": "async def get_response_async(self, request)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 7,
+  "generated_target_calls": 3,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "StaticFilesHandlerMixin.serve",
+      "root_cause": "调用该历史类没有的 serve_async。",
+      "evidence": "static_serve_api_only 修为 sync_to_async(self.serve)，成功路径通过，404路径转而失败于下一接口。",
+      "api_symbols": [
+        "serve"
+      ],
+      "code_needles": [
+        "self.serve_async"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/generated.py",
+          "line": 3,
+          "text": "        response = await self.serve_async(request)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_static_file_response (asgi.tests.ASGITest)",
+        "ERROR: test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=3)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/controls.json",
+      "experiments": [
+        {
+          "stage": "static_serve_api_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/static_serve_api_only.py",
+          "returncode": 1,
+          "target_calls": 6,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820756504302540_static_serve_api_only/test.log",
+          "failures": [
+            "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+            "FAILED (errors=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "response_for_exception",
+      "root_cause": "调用不存在的实例方法 get_response_for_exception_async。",
+      "evidence": "static_serve_and_exception_apis 用现有响应 API 的异步适配，原测试通过（7次调用）。",
+      "api_symbols": [
+        "response_for_exception"
+      ],
+      "code_needles": [
+        "get_response_for_exception_async"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/generated.py",
+          "line": 5,
+          "text": "        response = await self.get_response_for_exception_async(request, exc)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_static_file_response (asgi.tests.ASGITest)",
+        "ERROR: test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=3)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/controls.json",
+      "experiments": [
+        {
+          "stage": "static_serve_and_exception_apis",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/static_serve_and_exception_apis.py",
+          "returncode": 0,
+          "target_calls": 7,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820757867783658_static_serve_and_exception_apis/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "两个不存在的异步方法分别使静态资源成功路径和404路径失败；分步修正两处绑定后通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.998,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820103782318145_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820103782318145_gold/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 7,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820103782318145_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.052s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.908,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820104782450020_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_static_file_response (asgi.tests.ASGITest)",
+        "ERROR: test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=3)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 1.029s",
+        "FAILED (errors=3)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "static_serve_api_only": {
+      "returncode": 1,
+      "seconds": 1.358,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820756504302540_static_serve_api_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820756504302540_static_serve_api_only/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820756504302540_static_serve_api_only/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.046s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/static_serve_api_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "static_serve_and_exception_apis": {
+      "returncode": 0,
+      "seconds": 0.895,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820757867783658_static_serve_and_exception_apis/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820757867783658_static_serve_and_exception_apis/test.log",
+      "selection": [
+        "asgi.tests.ASGITest.test_static_file_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response",
+        "staticfiles_tests.test_handlers.TestASGIStaticFilesHandler.test_get_async_response_not_found"
+      ],
+      "target_calls": 7,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/runs/1792820757867783658_static_serve_and_exception_apis/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.048s",
+        "OK"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/static_serve_and_exception_apis.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_meta.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "instance_id": "39fa9ec190ee",
+  "code": "def conditional_expression_supported_in_where_clause(self, expression):\n    \"\"\"\n    Check if a conditional expression is supported in the WHERE clause.\n    \"\"\"\n    try:\n        return expression.conditional_expression_supported_in_where_clause(self.connection)\n    except AttributeError:\n        return getattr(expression, \"conditional\", False)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "39fa9ec190ee_3825",
+      "score": 0.38764750957489014,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.contains_expressions(self)` is a simple predicate method that reports whether the index currently has any stored expressions: it takes no arguments beyond the instance, checks `self.expressions`, and returns `True` if that collection/value is non-empty (or otherwise truthy) and `False` if it is empty or falsy. It has no side effects, performs no mutation, and relies on Python truthiness behavior of `self.expressions`.",
+      "signature": "Index.contains_expressions(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/indexes.py",
+      "frequency": 3,
+      "source_code": "def contains_expressions(self):\n        return bool(self.expressions)"
+    },
+    {
+      "api_id": "39fa9ec190ee_3942",
+      "score": 0.3524290919303894,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`UniqueConstraint.contains_expressions(self)` is a small predicate method used to report whether a `UniqueConstraint` currently includes any expression-based components: it checks the instance’s `expressions` attribute and returns `True` if it is non-empty/truthy, otherwise `False`. It takes no arguments beyond `self`, has no side effects, and its behavior depends entirely on Python truthiness of `self.expressions` (e.g., empty list/tuple/None yields `False`).",
+      "signature": "UniqueConstraint.contains_expressions(self)",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/constraints.py",
+      "frequency": 2,
+      "source_code": "def contains_expressions(self):\n        return bool(self.expressions)"
+    },
+    {
+      "api_id": "39fa9ec190ee_1308",
+      "score": 0.31453102827072144,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`get_conditional_response(request, etag=None, last_modified=None, response=None)` evaluates HTTP conditional request headers per RFC 7232 and returns either the original response or a conditional status response: it first bypasses conditional handling for non-2xx responses, then parses `If-Match`, `If-Unmodified-Since`, `If-None-Match`, and `If-Modified-Since` from `request.META`, applying precedence rules to decide outcomes; failed `If-Match` or applicable `If-Unmodified-Since` checks yield a precondition-failed response, failed `If-None-Match` yields `304 Not Modified` for `GET`/`HEAD` and precondition-failed otherwise, and failed `If-Modified-Since` (only when no `If-None-Match` is present) yields `304` for `GET`/`HEAD`; if no condition triggers, it returns the input `response` unchanged (or `None` if no response was provided), and `If-Range` is explicitly unsupported.",
+      "signature": "def get_conditional_response(request, etag = None, last_modified = None, response = None)",
+      "package": "django.utils.cache",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/cache.py",
+      "frequency": 3,
+      "source_code": "def get_conditional_response(request, etag=None, last_modified=None, response=None):\n    # Only return conditional responses on successful requests.\n    if response and not (200 <= response.status_code < 300):\n        return response\n\n    # Get HTTP request headers.\n    if_match_etags = parse_etags(request.META.get('HTTP_IF_MATCH', ''))\n    if_unmodified_since = request.META.get('HTTP_IF_UNMODIFIED_SINCE')\n    if_unmodified_since = if_unmodified_since and parse_http_date_safe(if_unmodified_since)\n    if_none_match_etags = parse_etags(request.META.get('HTTP_IF_NONE_MATCH', ''))\n    if_modified_since = request.META.get('HTTP_IF_MODIFIED_SINCE')\n    if_modified_since = if_modified_since and parse_http_date_safe(if_modified_since)\n\n    # Step 1 of section 6 of RFC 7232: Test the If-Match precondition.\n    if if_match_etags and not _if_match_passes(etag, if_match_etags):\n        return _precondition_failed(request)\n\n    # Step 2: Test the If-Unmodified-Since precondition.\n    if (not if_match_etags and if_unmodified_since and\n            not _if_unmodified_since_passes(last_modified, if_unmodified_since)):\n        return _precondition_failed(request)\n\n    # Step 3: Test the If-None-Match precondition.\n    if if_none_match_etags and not _if_none_match_passes(etag, if_none_match_etags):\n        if request.method in ('GET', 'HEAD'):\n            return _not_modified(request, response)\n        else:\n            return _precondition_failed(request)\n\n    # Step 4: Test the If-Modified-Since precondition.\n    if (\n        not if_none_match_etags and\n        if_modified_since and\n        not _if_modified_since_passes(last_modified, if_modified_since) and\n        request.method in ('GET', 'HEAD')\n    ):\n        return _not_modified(request, response)\n\n    # Step 5: Test the If-Range precondition (not supported).\n    # Step 6: Return original response since there isn't a conditional response.\n    return response"
+    },
+    {
+      "api_id": "39fa9ec190ee_306",
+      "score": 0.30263352394104004,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse token keyword arguments and return a dictionary of the arguments\nretrieved from the ``bits`` token list.\n\n`bits` is a list containing the remainder of the token (split by spaces)\nthat is to be checked for arguments. Valid arguments are removed from this\nlist.\n\n`support_legacy` - if True, the legacy format ``1 as foo`` is accepted.\nOtherwise, only the standard ``foo=1`` format is allowed.\n\nThere is no requirement for all remaining token ``bits`` to be keyword\narguments, so return the dictionary as soon as an invalid argument format\nis reached.",
+      "signature": "def token_kwargs(bits, parser, support_legacy = False)",
+      "package": "django.template.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/template/base.py",
+      "frequency": 2,
+      "source_code": "def token_kwargs(bits, parser, support_legacy=False):\n    \"\"\"\n    Parse token keyword arguments and return a dictionary of the arguments\n    retrieved from the ``bits`` token list.\n\n    `bits` is a list containing the remainder of the token (split by spaces)\n    that is to be checked for arguments. Valid arguments are removed from this\n    list.\n\n    `support_legacy` - if True, the legacy format ``1 as foo`` is accepted.\n    Otherwise, only the standard ``foo=1`` format is allowed.\n\n    There is no requirement for all remaining token ``bits`` to be keyword\n    arguments, so return the dictionary as soon as an invalid argument format\n    is reached.\n    \"\"\"\n    if not bits:\n        return {}\n    match = kwarg_re.match(bits[0])\n    kwarg_format = match and match[1]\n    if not kwarg_format:\n        if not support_legacy:\n            return {}\n        if len(bits) < 3 or bits[1] != 'as':\n            return {}\n\n    kwargs = {}\n    while bits:\n        if kwarg_format:\n            match = kwarg_re.match(bits[0])\n            if not match or not match[1]:\n                return kwargs\n            key, value = match.groups()\n            del bits[:1]\n        else:\n            if len(bits) < 3 or bits[1] != 'as':\n                return kwargs\n            key, value = bits[2], bits[0]\n            del bits[:3]\n        kwargs[key] = parser.compile_filter(value)\n        if bits and not kwarg_format:\n            if bits[0] != 'and':\n                return kwargs\n            del bits[:1]\n    return kwargs"
+    },
+    {
+      "api_id": "39fa9ec190ee_3952",
+      "score": 0.2972851097583771,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Q.AND` is a constant that defines the logical conjunction token `\"AND\"` for use in query-building or condition-combining APIs; it takes no inputs and performs no computation, returning/representing a fixed string value with no side effects, and its only constraint is that consumers should treat it as an immutable symbolic operator for logical AND semantics.",
+      "signature": "Q.AND",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/query_utils.py",
+      "frequency": 2,
+      "source_code": "AND = 'AND'"
+    },
+    {
+      "api_id": "39fa9ec190ee_4247",
+      "score": 0.28674110770225525,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Generate key/value pairs for the given mapping where the values are\nevaluated if they're callable.",
+      "signature": "def resolve_callables(mapping)",
+      "package": "django.db.models.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/utils.py",
+      "frequency": 2,
+      "source_code": "def resolve_callables(mapping):\n    \"\"\"\n    Generate key/value pairs for the given mapping where the values are\n    evaluated if they're callable.\n    \"\"\"\n    for k, v in mapping.items():\n        yield k, v() if callable(v) else v"
+    },
+    {
+      "api_id": "39fa9ec190ee_1368",
+      "score": 0.286003053188324,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`check_for_language(x)` is a placeholder validation function that accepts a single input `x` (intended to represent language-related data) and unconditionally returns `True`. Its apparent purpose is to signal that a language check passed, but in its current form it performs no inspection, has no side effects, raises no errors, and imposes no constraints on input type or value.",
+      "signature": "def check_for_language(x)",
+      "package": "django.utils.translation.trans_null",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/translation/trans_null.py",
+      "frequency": 2,
+      "source_code": "def check_for_language(x):\n    return True"
+    },
+    {
+      "api_id": "39fa9ec190ee_799",
+      "score": 0.2850417494773865,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return the given text with ampersands, quotes and angle brackets encoded\nfor use in HTML.\n\nAlways escape input, even if it's already escaped and marked as such.\nThis may result in double-escaping. If this is a concern, use\nconditional_escape() instead.",
+      "signature": "def escape(text)",
+      "package": "django.utils.html",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/utils/html.py",
+      "frequency": 2,
+      "source_code": "def escape(text):\n    \"\"\"\n    Return the given text with ampersands, quotes and angle brackets encoded\n    for use in HTML.\n\n    Always escape input, even if it's already escaped and marked as such.\n    This may result in double-escaping. If this is a concern, use\n    conditional_escape() instead.\n    \"\"\"\n    return mark_safe(html.escape(str(text)))"
+    },
+    {
+      "api_id": "39fa9ec190ee_4520",
+      "score": 0.2785145044326782,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.expression` stores the ordering expression used by an `OrderBy` instance; it takes a single input (`expression`) and assigns it directly to the instance field (`self.expression`) without transformation or validation. Its purpose is to retain the sort key/specification for later query-building or ordering logic, with the side effect of mutating object state. Constraints are minimal and implicit: any expected type/structure must be enforced by callers or downstream consumers, since this assignment itself applies no checks.",
+      "signature": "OrderBy.expression",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "self.expression = expression"
+    },
+    {
+      "api_id": "39fa9ec190ee_4376",
+      "score": 0.2773473262786865,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if the conditional expression is supported in the WHERE clause.\\n\\n\\nParameters:\\n\\nexpression : Expression\\n    The conditional expression to check.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nbool\\n    True if the conditional expression is supported in the WHERE clause, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Expression.__eq__(self, other)` defines equality for `Expression` objects by comparing their `identity` attributes: it first checks whether `other` is an instance of `Expression`, returning `NotImplemented` for non-`Expression` types (allowing Python to try reflected comparison or default behavior), and otherwise returns a boolean indicating whether `other.identity` equals `self.identity`; it has no side effects and relies entirely on a stable, meaningful `identity` field for correctness.",
+      "signature": "Expression.__eq__(self, other)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __eq__(self, other):\n        if not isinstance(other, Expression):\n            return NotImplemented\n        return other.identity == self.identity"
+    }
+  ]
+}

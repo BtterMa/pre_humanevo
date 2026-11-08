@@ -1,0 +1,122 @@
+{
+  "instance_id": "c75de23d89df",
+  "code": "def plot_contour(*args, **kwargs):\n    \"\"\"Draws contour plot of a function.\n\n    Parameters:\n        *args : tuple\n            Variable-length argument list.\n\n        **kwargs : dict\n            A dictionary containing optional keyword arguments.\n\n    Raises:\n        ValueError\n            If the number of free symbols in the expression is more than two.\n\n    Returns:\n        Plot\n            A Plot object representing the contour plot.\n    \"\"\"\n    from sympy.plotting.plot import check_arguments, plot_factory\n    from sympy.plotting.plot_contour import ContourSeries\n\n    # Validate/normalize arguments in the same way other plotting wrappers do.\n    # Expected output elements are tuples:\n    #   (expr, range_x, range_y, label, rendering_kw)\n    args = check_arguments(args, 2, 2, **kwargs)\n\n    for expr, r1, r2, label, rendering_kw in args:\n        if len(expr.free_symbols) > 2:\n            raise ValueError(\"The number of free symbols in the expression must be less than or equal to 2\")\n\n    series = [ContourSeries(*arg) for arg in args]\n    plots = plot_factory(*series, **kwargs)\n    return plots",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "c75de23d89df_108",
+      "score": 0.4647735357284546,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Samples a 2d or 3d function over specified intervals and returns\na dataset suitable for plotting with matlab (matplotlib) syntax.\nWrapper for sample2d and sample3d.\n\nf is a function of one or two variables, such as x**2.\nvar_args are intervals for each variable given in the form (var, min, max, n)",
+      "signature": "def sample(f, *var_args)",
+      "package": "examples.intermediate.sample",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/examples/intermediate/sample.py",
+      "frequency": 2,
+      "source_code": "def sample(f, *var_args):\n    \"\"\"\n    Samples a 2d or 3d function over specified intervals and returns\n    a dataset suitable for plotting with matlab (matplotlib) syntax.\n    Wrapper for sample2d and sample3d.\n\n    f is a function of one or two variables, such as x**2.\n    var_args are intervals for each variable given in the form (var, min, max, n)\n    \"\"\"\n    if len(var_args) == 1:\n        return sample2d(f, var_args[0])\n    elif len(var_args) == 2:\n        return sample3d(f, var_args[0], var_args[1])\n    else:\n        raise ValueError(\"Only 2d and 3d sampling are supported at this time.\")"
+    },
+    {
+      "api_id": "c75de23d89df_641",
+      "score": 0.3932116627693176,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Polygon.__new__(cls, *args, **kwargs)` is a smart constructor that normalizes input geometry and returns the most specific shape type rather than always a `Polygon`: if keyword `n` is provided (and truthy), it pops `n` and constructs a `RegularPolygon` by interpreting positional args as `(center, radius[, rotation])` and inserting/appending `n` accordingly; otherwise it converts each arg to a 2D `Point` (passing through `kwargs`), removes consecutive duplicate vertices, drops a closing duplicate equal to the first vertex, and iteratively removes collinear intermediate points (including collapsing degenerate repeats), then dispatches by remaining vertex count: `>3` yields a real `Polygon` via `GeometryEntity.__new__`, `3` yields `Triangle`, `2` yields `Segment`, and fewer yields `Point`; side effects are limited to consuming/removing `n` from `kwargs` and canonicalizing the vertex list.",
+      "signature": "Polygon.__new__(cls, *args, **kwargs)",
+      "package": "sympy.geometry.polygon",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/geometry/polygon.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, *args, **kwargs):\n        if kwargs.get('n', 0):\n            n = kwargs.pop('n')\n            args = list(args)\n            # return a virtual polygon with n sides\n            if len(args) == 2:  # center, radius\n                args.append(n)\n            elif len(args) == 3:  # center, radius, rotation\n                args.insert(2, n)\n            return RegularPolygon(*args, **kwargs)\n\n        vertices = [Point(a, dim=2, **kwargs) for a in args]\n\n        # remove consecutive duplicates\n        nodup = []\n        for p in vertices:\n            if nodup and p == nodup[-1]:\n                continue\n            nodup.append(p)\n        if len(nodup) > 1 and nodup[-1] == nodup[0]:\n            nodup.pop()  # last point was same as first\n\n        # remove collinear points\n        i = -3\n        while i < len(nodup) - 3 and len(nodup) > 2:\n            a, b, c = nodup[i], nodup[i + 1], nodup[i + 2]\n            if Point.is_collinear(a, b, c):\n                nodup.pop(i + 1)\n                if a == c:\n                    nodup.pop(i)\n            else:\n                i += 1\n\n        vertices = list(nodup)\n\n        if len(vertices) > 3:\n            return GeometryEntity.__new__(cls, *vertices, **kwargs)\n        elif len(vertices) == 3:\n            return Triangle(*vertices, **kwargs)\n        elif len(vertices) == 2:\n            return Segment(*vertices, **kwargs)\n        else:\n            return Point(*vertices, **kwargs)"
+    },
+    {
+      "api_id": "c75de23d89df_5003",
+      "score": 0.3824198842048645,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return whether a partial derivative symbol is required for printing\n\nThis requires checking how many free variables there are,\nfiltering out the ones that are integers. Some expressions don't have\nfree variables. In that case, check its variable list explicitly to\nget the context of the expression.",
+      "signature": "def requires_partial(expr)",
+      "package": "sympy.printing.conventions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/printing/conventions.py",
+      "frequency": 3,
+      "source_code": "def requires_partial(expr):\n    \"\"\"Return whether a partial derivative symbol is required for printing\n\n    This requires checking how many free variables there are,\n    filtering out the ones that are integers. Some expressions don't have\n    free variables. In that case, check its variable list explicitly to\n    get the context of the expression.\n    \"\"\"\n\n    if not isinstance(expr.free_symbols, Iterable):\n        return len(set(expr.variables)) > 1\n\n    return sum(not s.is_integer for s in expr.free_symbols) > 1"
+    },
+    {
+      "api_id": "c75de23d89df_9360",
+      "score": 0.34920015931129456,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotAlgebraic` is a custom exception type used to signal that something expected to be algebraic is not; it has no methods or fields of its own and simply subclasses `BasePolynomialError` to provide a specific, catchable error category. It takes the standard exception constructor inputs (e.g., optional message/args), produces an exception object as output when raised, and has no side effects beyond normal exception propagation; its main constraint is semantic use within polynomial/algebra-related validation paths.",
+      "signature": "NotAlgebraic pass",
+      "package": "sympy.polys.polyerrors",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/polys/polyerrors.py",
+      "frequency": 10,
+      "source_code": "class NotAlgebraic(BasePolynomialError):\n    pass"
+    },
+    {
+      "api_id": "c75de23d89df_5970",
+      "score": 0.3484254479408264,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return from the atoms of self those which are free symbols.\n\nFor most expressions, all symbols are free symbols. For some classes\nthis is not true. e.g. Integrals use Symbols for the dummy variables\nwhich are bound variables, so Integral has a method to return all\nsymbols except those. Derivative keeps track of symbols with respect\nto which it will perform a derivative; those are\nbound variables, too, so it has its own free_symbols method.\n\nAny other method that uses bound variables should implement a\nfree_symbols method.",
+      "signature": "Basic.free_symbols(self)",
+      "package": "sympy.core.basic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/core/basic.py",
+      "frequency": 27,
+      "source_code": "def free_symbols(self):\n        \"\"\"Return from the atoms of self those which are free symbols.\n\n        For most expressions, all symbols are free symbols. For some classes\n        this is not true. e.g. Integrals use Symbols for the dummy variables\n        which are bound variables, so Integral has a method to return all\n        symbols except those. Derivative keeps track of symbols with respect\n        to which it will perform a derivative; those are\n        bound variables, too, so it has its own free_symbols method.\n\n        Any other method that uses bound variables should implement a\n        free_symbols method.\"\"\"\n        return set().union(*[a.free_symbols for a in self.args])"
+    },
+    {
+      "api_id": "c75de23d89df_14450",
+      "score": 0.34757131338119507,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This method returns the symbols that will exist when the\nintegral is evaluated. This is useful if one is trying to\ndetermine whether an integral depends on a certain\nsymbol or not.\n\nExamples\n========\n\n>>> from sympy import Integral\n>>> from sympy.abc import x, y\n>>> Integral(x, (x, y, 1)).free_symbols\n{y}\n\nSee Also\n========\n\nfunction, limits, variables",
+      "signature": "Integral.free_symbols(self)",
+      "package": "sympy.integrals.integrals",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/integrals/integrals.py",
+      "frequency": 18,
+      "source_code": "def free_symbols(self):\n        \"\"\"\n        This method returns the symbols that will exist when the\n        integral is evaluated. This is useful if one is trying to\n        determine whether an integral depends on a certain\n        symbol or not.\n\n        Examples\n        ========\n\n        >>> from sympy import Integral\n        >>> from sympy.abc import x, y\n        >>> Integral(x, (x, y, 1)).free_symbols\n        {y}\n\n        See Also\n        ========\n\n        function, limits, variables\n        \"\"\"\n        return AddWithLimits.free_symbols.fget(self)"
+    },
+    {
+      "api_id": "c75de23d89df_14767",
+      "score": 0.33035892248153687,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PolyQ(u, x, n=None)` is a boolean predicate that checks whether an expression `u` is a polynomial in variable/generator `x`, optionally enforcing an exact degree: with `n` omitted it returns `u.is_polynomial(x)`, and with `n` provided it first requires polynomiality in `x` and then returns whether `degree(u, gen=x) == n`; non-polynomial inputs return `False` in the degree-constrained case, and the function has no side effects (it relies on `u.is_polynomial` and `degree` being available/valid for the object type).",
+      "signature": "def PolyQ(u, x, n = None)",
+      "package": "sympy.integrals.rubi.utility_function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/integrals/rubi/utility_function.py",
+      "frequency": 4,
+      "source_code": "def PolyQ(u, x, n=None):\n    # returns True iff u is a polynomial of degree n.\n    if n==None:\n        return u.is_polynomial(x)\n    elif u.is_polynomial(x):\n        return degree(u, gen=x) == n\n    return False"
+    },
+    {
+      "api_id": "c75de23d89df_11993",
+      "score": 0.32952630519866943,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ConditionalContinuousDomain.integrate(expr, variables=None, **kwargs)` builds an integral of `expr` over a conditional continuous domain by starting from the full domain integral and then enforcing the domain condition in the integrand/limits: if `variables` is `None` it uses `self.symbols`, and if empty it returns `expr` unchanged; it decomposes Boolean conditions (supports `And`, rejects `Or` with `NotImplementedError`), turns equalities into multiplicative `DiracDelta(lhs-rhs)` factors in the integrand, and for single-variable inequalities it intersects the variable’s existing integration interval with the inequality-derived interval to tighten bounds; it raises `NotImplementedError` for multivariate inequalities and `TypeError` for non-Boolean/non-relational conditions, and returns a symbolic `Integral(integrand, *limits, **kwargs)` rather than evaluating it.",
+      "signature": "ConditionalContinuousDomain.integrate(self, expr, variables = None, **kwargs)",
+      "package": "sympy.stats.crv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/stats/crv.py",
+      "frequency": 2,
+      "source_code": "def integrate(self, expr, variables=None, **kwargs):\n        if variables is None:\n            variables = self.symbols\n        if not variables:\n            return expr\n        # Extract the full integral\n        fullintgrl = self.fulldomain.integrate(expr, variables)\n        # separate into integrand and limits\n        integrand, limits = fullintgrl.function, list(fullintgrl.limits)\n\n        conditions = [self.condition]\n        while conditions:\n            cond = conditions.pop()\n            if cond.is_Boolean:\n                if isinstance(cond, And):\n                    conditions.extend(cond.args)\n                elif isinstance(cond, Or):\n                    raise NotImplementedError(\"Or not implemented here\")\n            elif cond.is_Relational:\n                if cond.is_Equality:\n                    # Add the appropriate Delta to the integrand\n                    integrand *= DiracDelta(cond.lhs - cond.rhs)\n                else:\n                    symbols = cond.free_symbols & set(self.symbols)\n                    if len(symbols) != 1:  # Can't handle x > y\n                        raise NotImplementedError(\n                            \"Multivariate Inequalities not yet implemented\")\n                    # Can handle x > 0\n                    symbol = symbols.pop()\n                    # Find the limit with x, such as (x, -oo, oo)\n                    for i, limit in enumerate(limits):\n                        if limit[0] == symbol:\n                            # Make condition into an Interval like [0, oo]\n                            cintvl = reduce_rational_inequalities_wrap(\n                                cond, symbol)\n                            # Make limit into an Interval like [-oo, oo]\n                            lintvl = Interval(limit[1], limit[2])\n                            # Intersect them to get [0, oo]\n                            intvl = cintvl.intersect(lintvl)\n                            # Put back into limits list\n                            limits[i] = (symbol, intvl.left, intvl.right)\n            else:\n                raise TypeError(\n                    \"Condition %s is not a relational or Boolean\" % cond)\n\n        return Integral(integrand, *limits, **kwargs)"
+    },
+    {
+      "api_id": "c75de23d89df_12014",
+      "score": 0.32569602131843567,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ContinuousPSpace.pdf(self)` returns the symbolic probability density function of the continuous probability space by delegating directly to `self.density` with the space’s domain symbols unpacked as arguments (`*self.domain.symbols`); it takes no explicit user inputs beyond the instance state, produces a SymPy expression representing the joint PDF over those domain variables, and has no side effects, with the key constraint that `self.density` must be defined and compatible with exactly the symbols provided by the domain.",
+      "signature": "ContinuousPSpace.pdf(self)",
+      "package": "sympy.stats.crv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/stats/crv.py",
+      "frequency": 2,
+      "source_code": "def pdf(self):\n        return self.density(*self.domain.symbols)"
+    },
+    {
+      "api_id": "c75de23d89df_6817",
+      "score": 0.3256438374519348,
+      "matched_api_need": "def plot_contour(*args, **kwargs)\n\\\"\\\"\\\"Draws contour plot of a function\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Draws contour plot of a function.\\n\\n\\nParameters:\\n    *args : tuple\\n        Variable-length argument list.\\n\\n    **kwargs : dict\\n        A dictionary containing optional keyword arguments.\\n\\n\\nRaises:\\n    ValueError\\n        If the number of free symbols in the expression is more than two.\\n\\n\\nReturns:\\n    Plot\\n        A Plot object representing the contour plot.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AlgebraicNumber.minpoly` provides the minimal polynomial associated with an algebraic number object, exposing it as a direct method/attribute alias (`obj.minpoly = minpoly`) rather than introducing new computation logic; its practical input is the algebraic number instance itself (and any optional arguments accepted by the underlying `minpoly` implementation), and it returns that element’s minimal polynomial expression/object while typically having no side effects beyond standard method invocation, with the key constraint that behavior, validation, and edge-case handling are entirely inherited from the bound `minpoly` function since this line only attaches it to `AlgebraicNumber`.",
+      "signature": "AlgebraicNumber.minpoly",
+      "package": "sympy.core.numbers",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.2/sympy/core/numbers.py",
+      "frequency": 7,
+      "source_code": "obj.minpoly = minpoly"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "instance_id": "65a699905c02",
+  "generation_line": 84,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+  "function_name": "def schlick_diffuse(surface_tilt)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "以经验有效入射角替代漫射半球解析积分，模型不符合要求。内部 _schlick 与项目 schlick 存在复用候选，但错误积分模型并不会仅通过替换该函数得到修复，未确认失败型克隆。"
+    }
+  ],
+  "review_note": "以经验有效入射角替代漫射半球解析积分，模型不符合要求。内部 _schlick 与项目 schlick 存在复用候选，但错误积分模型并不会仅通过替换该函数得到修复，未确认失败型克隆。",
+  "limitations": [],
+  "execution_evidence": "instances/65a699905c02/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.295,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/65a699905c02/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_gold.log",
+      "target_calls": 6,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 6 warnings in 0.05s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.45,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/65a699905c02/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_iam.py::test_schlick_diffuse - AssertionError:"
+      ],
+      "test_summary_lines": [
+        "1 failed, 1 passed, 6 warnings in 0.21s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/65a699905c02/batch_meta.json"
+  }
+}

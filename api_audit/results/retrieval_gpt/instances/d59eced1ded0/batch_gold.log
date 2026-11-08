@@ -1,0 +1,152 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d59eced1ded0/batch_source/django-1ac397674b2f64d48e66502a20b9d9ca6bfb579a/django'
+Importing application field_deconstruction
+Importing application invalid_models_tests
+Importing application migrations
+Importing application model_fields
+Importing application utils_tests
+Importing application forms_tests
+Found 53 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, field_deconstruction, forms_tests, invalid_models_tests, messages, migrations, model_fields, sessions, staticfiles, utils_tests
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table model_fields_foo
+    Creating table model_fields_bar
+    Creating table model_fields_whiz
+    Creating table model_fields_whizdelayed
+    Creating table model_fields_whiziter
+    Creating table model_fields_whiziterempty
+    Creating table model_fields_choiceful
+    Creating table model_fields_bigd
+    Creating table model_fields_floatmodel
+    Creating table model_fields_bigs
+    Creating table model_fields_unicodeslugfield
+    Creating table model_fields_automodel
+    Creating table model_fields_bigautomodel
+    Creating table model_fields_smallautomodel
+    Creating table model_fields_smallintegermodel
+    Creating table model_fields_integermodel
+    Creating table model_fields_bigintegermodel
+    Creating table model_fields_positivebigintegermodel
+    Creating table model_fields_positivesmallintegermodel
+    Creating table model_fields_positiveintegermodel
+    Creating table model_fields_post
+    Creating table model_fields_nullbooleanmodel
+    Creating table model_fields_booleanmodel
+    Creating table model_fields_datetimemodel
+    Creating table model_fields_durationmodel
+    Creating table model_fields_nulldurationmodel
+    Creating table model_fields_primarykeycharmodel
+    Creating table model_fields_fkstobooleans
+    Creating table model_fields_fktochar
+    Creating table model_fields_renamedfield
+    Creating table model_fields_verbosenamefield
+    Creating table model_fields_genericipaddress
+    Creating table model_fields_decimallessthanone
+    Creating table model_fields_fieldclassattributemodel
+    Creating table model_fields_datamodel
+    Creating table model_fields_document
+    Creating table model_fields_jsonmodel
+    Creating table model_fields_nullablejsonmodel
+    Creating table model_fields_relatedjsonmodel
+    Creating table model_fields_allfieldsmodel
+    Creating table model_fields_manytomany
+    Creating table model_fields_uuidmodel
+    Creating table model_fields_nullableuuidmodel
+    Creating table model_fields_primarykeyuuidmodel
+    Creating table model_fields_relatedtouuidmodel
+    Creating table model_fields_uuidchild
+    Creating table model_fields_uuidgrandchild
+    Creating table utils_tests_category
+    Creating table utils_tests_categoryinfo
+    Creating table forms_tests_boundarymodel
+    Creating table forms_tests_defaults
+    Creating table forms_tests_choicemodel
+    Creating table forms_tests_choiceoptionmodel
+    Creating table forms_tests_choicefieldmodel
+    Creating table forms_tests_optionalmultichoicemodel
+    Creating table forms_tests_filemodel
+    Creating table forms_tests_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_non_iterable_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices) ... ok
+test_non_iterable_choices_two_letters (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_non_iterable_choices_two_letters)
+Two letters isn't a valid choice pair. ... ok
+test_choices_containing_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_containing_non_pairs) ... ok
+test_choices_named_group_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_non_pairs) ... ok
+test_choices_named_group_bad_structure (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_named_group_bad_structure) ... ok
+test_choices_callable (invalid_models_tests.test_ordinary_fields.CharFieldTests.test_choices_callable) ... ok
+test_choices_iterable (field_deconstruction.tests.FieldDeconstructionTests.test_choices_iterable) ... ok
+test_choices_callable (field_deconstruction.tests.FieldDeconstructionTests.test_choices_callable) ... ok
+test_choicefield_callable_mapping (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_mapping) ... ok
+test_choicefield_callable_grouped_mapping (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_grouped_mapping) ... ok
+test_choicefield_mapping (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_mapping) ... ok
+test_choicefield_grouped_mapping (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping) ... ok
+test_choicefield_grouped_mapping_inner_dict (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping_inner_dict) ... ok
+test_choicefield_callable_may_evaluate_to_different_values (forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_may_evaluate_to_different_values) ... ok
+test_render (forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render) ... ok
+test_choices_optgroup (forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_optgroup)
+Choices can be nested one level in order to create HTML optgroups. ... ok
+test_choices_select_outer (forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_outer) ... ok
+test_choices_select_inner (forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_inner) ... ok
+test_render (forms_tests.widget_tests.test_select.SelectTest.test_render) ... ok
+test_choices_optgroup (forms_tests.widget_tests.test_select.SelectTest.test_choices_optgroup)
+Choices can be nested one level in order to create HTML optgroups. ... ok
+test_choices_select_outer (forms_tests.widget_tests.test_select.SelectTest.test_choices_select_outer) ... ok
+test_choices_select_inner (forms_tests.widget_tests.test_select.SelectTest.test_choices_select_inner) ... ok
+test_optgroups (forms_tests.widget_tests.test_select.SelectTest.test_optgroups) ... ok
+test_non_iterable_choices (invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices) ... ok
+test_non_iterable_choices_number (invalid_models_tests.test_ordinary_fields.IntegerFieldTests.test_non_iterable_choices_number)
+An integer isn't a valid choice pair. ... ok
+test_serialize_dictionary_choices (migrations.test_writer.WriterTests.test_serialize_dictionary_choices) ... ok
+test_choices_validation_supports_named_groups_dicts (model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_dicts) ... ok
+test_choices_validation_supports_named_groups_nested_dicts (model_fields.test_integerfield.ValidationTests.test_choices_validation_supports_named_groups_nested_dicts) ... ok
+test_choices (model_fields.tests.ChoicesTests.test_choices) ... ok
+test_flatchoices (model_fields.tests.ChoicesTests.test_flatchoices) ... ok
+test_blank_in_grouped_choices (model_fields.tests.GetChoicesTests.test_blank_in_grouped_choices) ... ok
+test_lazy_strings_not_evaluated (model_fields.tests.GetChoicesTests.test_lazy_strings_not_evaluated) ... ok
+test_empty (utils_tests.test_choices.NormalizeFieldChoicesTests.test_empty) ... ok
+test_choices (utils_tests.test_choices.NormalizeFieldChoicesTests.test_choices) ... ok
+test_callable (utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable) ... ok
+test_mapping (utils_tests.test_choices.NormalizeFieldChoicesTests.test_mapping) ... ok
+test_iterable (utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable) ... ok
+test_iterator (utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator) ... ok
+test_nested_callable (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable) ... ok
+test_nested_mapping (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mapping) ... ok
+test_nested_iterable (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable) ... ok
+test_nested_iterator (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator) ... ok
+test_callable_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable_non_canonical) ... ok
+test_iterable_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_non_canonical) ... ok
+test_iterator_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator_non_canonical) ... ok
+test_nested_callable_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable_non_canonical) ... ok
+test_nested_iterable_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable_non_canonical) ... ok
+test_nested_iterator_non_canonical (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator_non_canonical) ... ok
+test_nested_mixed_mapping_and_iterable (utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mixed_mapping_and_iterable) ... ok
+test_iterable_set (utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_set) ... ok
+test_unsupported_values_returned_unmodified (utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_returned_unmodified) ... ok
+test_unsupported_values_from_callable_returned_unmodified (utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_callable_returned_unmodified) ... ok
+test_unsupported_values_from_iterator_returned_unmodified (utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_iterator_returned_unmodified) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.089s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

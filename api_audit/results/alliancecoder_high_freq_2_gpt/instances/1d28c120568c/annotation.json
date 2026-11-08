@@ -1,0 +1,104 @@
+{
+  "instance_id": "1d28c120568c",
+  "generation_line": 127,
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "79d8e4eb3470d2aa804ba75eb418872c4fd21ede",
+  "function_name": "def code_role(name: str, rawtext: str, text: str, lineno: int,inliner: docutils.parsers.rst.states.Inliner,options: Dict = {}, content: List[str] = []) -> Tuple[List[Node], List[system_message]]",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "从文本冒号猜测代码语言，忽略角色 options 中 language/highlight 设置；当前 Sphinx 输出不匹配。节点操作来自第三方 Docutils，不计内部 API 问题。"
+  ],
+  "limitations": [],
+  "review_note": "从文本冒号猜测代码语言，忽略角色 options 中 language/highlight 设置；当前 Sphinx 输出不匹配。节点操作来自第三方 Docutils，不计内部 API 问题。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.3,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820192107572643_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_source/sphinx-79d8e4eb3470d2aa804ba75eb418872c4fd21ede",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820192107572643_gold/test.log",
+      "selection": [
+        [
+          "tests/test_build_html.py",
+          [
+            "test_html_code_role"
+          ]
+        ],
+        [
+          "tests/test_build_latex.py",
+          [
+            "test_latex_code_role"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820192107572643_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 627 deselected in 2.47s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.338,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820195415751000_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_source/sphinx-79d8e4eb3470d2aa804ba75eb418872c4fd21ede",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820195415751000_generated/test.log",
+      "selection": [
+        [
+          "tests/test_build_html.py",
+          [
+            "test_html_code_role"
+          ]
+        ],
+        [
+          "tests/test_build_latex.py",
+          [
+            "test_latex_code_role"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/runs/1792820195415751000_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED tests/test_build_html.py::test_html_code_role - assert (('<p>Inline <c...",
+        "FAILED tests/test_build_latex.py::test_latex_code_role - AssertionError: asse..."
+      ],
+      "test_summary_lines": [
+        "2 failed, 627 deselected in 2.59s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d28c120568c/batch_meta.json"
+  }
+}

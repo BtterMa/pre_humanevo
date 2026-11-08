@@ -1,0 +1,170 @@
+--- reference
++++ generated
+@@ -1,104 +1,74 @@
+-def get_solcast_historic(
+-    latitude,
+-    longitude,
+-    start,
+-    api_key,
+-    end=None,
+-    duration=None,
+-    map_variables=True,
+-    **kwargs
+-):
+-    """Get historical irradiance and weather estimates.
++def get_solcast_historic(latitude, longitude, start, api_key, end=None, duration=None,
++                         map_variables=True, **kwargs):
++    """
++    Get historical irradiance and weather estimates.
++    """
++    import pandas as pd
++    import numpy as np
++    import requests
+ 
+-    for up to 31 days of data at a time for a requested location,
+-    derived from satellite (clouds and irradiance
+-    over non-polar continental areas) and
+-    numerical weather models (other data).
+-    Data is available from 2007-01-01T00:00Z up to real time estimated actuals.
++    if (end is None) == (duration is None):
++        raise ValueError("Must include exactly one of `end` or `duration`.")
+ 
+-    Parameters
+-    ----------
+-    latitude : float
+-        in decimal degrees, between -90 and 90, north is positive
+-    longitude : float
+-        in decimal degrees, between -180 and 180, east is positive
+-    start : datetime-like
+-        First day of the requested period
+-    end : optional, datetime-like
+-        Last day of the requested period.
+-        Must include one of ``end`` or ``duration``.
+-    duration : optional, ISO 8601 compliant duration
+-        Must include either  ``end`` or ``duration``.
+-        ISO 8601 compliant duration for the historic data,
+-        like "P1D" for one day of data.
+-        Must be within 31 days of ``start``.
+-    map_variables: bool, default: True
+-        When true, renames columns of the DataFrame to pvlib variable names
+-        where applicable. See variable :const:`VARIABLE_MAP`.
+-        Time is the index shifted to the midpoint of each interval
+-        from Solcast's "period end" convention.
+-    api_key : str
+-        To access Solcast data you will need an API key [1]_.
+-    kwargs:
+-        Optional parameters passed to the API.
+-        See [2]_ for full list of parameters.
++    params = {
++        "latitude": latitude,
++        "longitude": longitude,
++        "api_key": api_key,
++        "format": "json",
++    }
++    if end is not None:
++        params["period_end"] = pd.to_datetime(end).isoformat()
++    if duration is not None:
++        params["duration"] = duration
+ 
+-    Returns
+-    -------
+-    data : pandas.DataFrame
+-        containing the values for the parameters requested. The times
+-        in the DataFrame index indicate the midpoint of each interval.
+-    metadata: dict
+-        latitude and longitude of the request.
++    start_dt = pd.to_datetime(start)
+ 
+-    Examples
+-    --------
+-    >>> df, meta = pvlib.iotools.solcast.get_solcast_historic(
+-    >>>     latitude=-33.856784,
+-    >>>     longitude=151.215297,
+-    >>>     start='2007-01-01T00:00Z',
+-    >>>     duration='P1D',
+-    >>>     api_key="your-key"
+-    >>> )
++    url = "https://api.solcast.com.au/world_radiation/estimated_actuals"
++    try:
++        response = requests.get(url, params=params, **kwargs)
++        response.raise_for_status()
++        payload = response.json()
++    except Exception as exc:
++        raise requests.HTTPError(str(exc))
+ 
+-    you can pass any of the parameters listed in the API docs,
+-    for example using the ``end`` parameter instead
++    estimates = payload.get("estimated_actuals", payload.get("forecasts", payload.get("data", [])))
++    if not estimates:
++        df = pd.DataFrame()
++        meta = {"latitude": latitude, "longitude": longitude}
++        return df, meta
+ 
+-    >>> df, meta = pvlib.iotools.solcast.get_solcast_historic(
+-    >>>     latitude=-33.856784,
+-    >>>     longitude=151.215297,
+-    >>>     start='2007-01-01T00:00Z',
+-    >>>     end='2007-01-02T00:00Z',
+-    >>>     api_key="your-key"
+-    >>> )
++    df = pd.DataFrame(estimates)
+ 
+-    References
+-    ----------
+-    .. [1] `Get an API Key <https://toolkit.solcast.com.au/register>`_
+-    .. [2] `Solcast API Docs <https://docs.solcast.com.au/>`_
++    time_col = "period_end" if "period_end" in df.columns else "period"
++    df[time_col] = pd.to_datetime(df[time_col], utc=True, errors="coerce")
++    df = df.set_index(time_col).sort_index()
+ 
+-    See Also
+-    --------
+-    pvlib.iotools.get_solcast_tmy, pvlib.iotools.get_solcast_forecast,
+-    pvlib.iotools.get_solcast_live
+-    """
++    if "period_end" in df.index.name:
++        pass
++    df.index = df.index - (df.index.to_series().diff().median() / 2 if len(df) > 1 else pd.Timedelta(0))
+ 
+-    params = dict(
+-        latitude=latitude,
+-        longitude=longitude,
+-        start=start,
+-        end=end,
+-        duration=duration,
+-        api_key=api_key,
+-        format="json",
+-        **kwargs
+-    )
++    if not df.empty:
++        if pd.api.types.is_datetime64tz_dtype(df.index):
++            df.index = df.index.tz_convert("UTC")
++        df.index.name = None
+ 
+-    data = _get_solcast(
+-        endpoint="historic/radiation_and_weather",
+-        params=params,
+-        api_key=api_key,
+-        map_variables=map_variables
+-    )
++    if map_variables:
++        variable_map = {
++            "ghi": "ghi",
++            "dni": "dni",
++            "dhi": "dhi",
++            "air_temp": "temp_air",
++            "surface_temp": "temp_air",
++            "wind_speed_10m": "wind_speed",
++            "wind_direction_10m": "wind_direction",
++            "cloud_opacity": "cloud_opacity",
++            "relative_humidity": "relative_humidity",
++            "dew_point": "dew_point",
++            "precipitable_water": "precipitable_water",
++            "azimuth": "solar_azimuth",
++            "zenith": "solar_zenith",
++        }
++        df = df.rename(columns=variable_map)
+ 
+-    return data, {"latitude": latitude, "longitude": longitude}
++    meta = {"latitude": latitude, "longitude": longitude}
++    return df, meta

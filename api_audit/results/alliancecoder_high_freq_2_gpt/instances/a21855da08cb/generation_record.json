@@ -1,0 +1,122 @@
+{
+  "instance_id": "a21855da08cb",
+  "code": "def constraint_sql(self, model, schema_editor):\n    fields = [model._meta.get_field(field_name) for field_name in self.fields]\n    return schema_editor._create_unique_sql(model, fields, self.name)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "a21855da08cb_3588",
+      "score": 0.4717625081539154,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.remove_sql(self, model, schema_editor)` generates the SQL needed to drop this index from the database by delegating to `schema_editor._delete_index_sql(model, self.name)`. It takes the target `model` (to identify the table/context) and a `schema_editor` capable of producing backend-specific DDL, and returns the resulting SQL object/string; it does not execute the SQL itself. A key constraint is that it relies on `self.name` being set to the index name and on the schema editor implementing `_delete_index_sql`.",
+      "signature": "Index.remove_sql(self, model, schema_editor)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/indexes.py",
+      "frequency": 2,
+      "source_code": "def remove_sql(self, model, schema_editor):\n        return schema_editor._delete_index_sql(model, self.name)"
+    },
+    {
+      "api_id": "a21855da08cb_3587",
+      "score": 0.4678674638271332,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.create_sql()` builds and returns the SQL object/string needed to create a database index for a given Django model by resolving each indexed field from `self.fields_orders`, extracting per-column ordering suffixes, and generating any partial-index condition via `_get_condition_sql(model, schema_editor)`, then delegating to `schema_editor._create_index_sql(...)` with the index name, optional `using` method, tablespace, opclasses, and condition; it does not execute SQL itself, and it assumes `self.fields_orders` references valid model field names and that `schema_editor` supports `_create_index_sql` with these parameters.",
+      "signature": "Index.create_sql(self, model, schema_editor, using = '')",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/indexes.py",
+      "frequency": 3,
+      "source_code": "def create_sql(self, model, schema_editor, using=''):\n        fields = [model._meta.get_field(field_name) for field_name, _ in self.fields_orders]\n        col_suffixes = [order[1] for order in self.fields_orders]\n        condition = self._get_condition_sql(model, schema_editor)\n        return schema_editor._create_index_sql(\n            model, fields, name=self.name, using=using, db_tablespace=self.db_tablespace,\n            col_suffixes=col_suffixes, opclasses=self.opclasses, condition=condition,\n        )"
+    },
+    {
+      "api_id": "a21855da08cb_4814",
+      "score": 0.36837825179100037,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.get_compiler(using=None, connection=None)` builds and returns a compiler instance for the query, requiring at least one database context input: either a database alias (`using`) or an explicit `connection`. If both are omitted, it raises `ValueError(\"Need either using or connection\")`. When `using` is provided, it resolves the actual connection via `connections[using]` (effectively overriding/setting `connection`), then looks up the backend-specific compiler class through `connection.ops.compiler(self.compiler)` and instantiates it with `(self, connection, using)`.",
+      "signature": "Query.get_compiler(self, using = None, connection = None)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def get_compiler(self, using=None, connection=None):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(self, connection, using)"
+    },
+    {
+      "api_id": "a21855da08cb_4841",
+      "score": 0.33280202746391296,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.as_sql(self, compiler, connection)` generates the SQL text and bound parameters for the current query by creating a compiler tied to the provided database `connection` (`self.get_compiler(connection=connection)`) and delegating to its `as_sql()`. It returns a `(sql, params)` tuple, where `sql` is the compiled SQL string and `params` are its parameter values; if `self.subquery` is true, it wraps the SQL string in parentheses to make it valid as a subquery expression. It has no visible side effects beyond computing this return value, and notably ignores the passed-in `compiler` argument in this implementation.",
+      "signature": "Query.as_sql(self, compiler, connection)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/query.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        sql, params = self.get_compiler(connection=connection).as_sql()\n        if self.subquery:\n            sql = '(%s)' % sql\n        return sql, params"
+    },
+    {
+      "api_id": "a21855da08cb_3505",
+      "score": 0.3084803521633148,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`atomic(using=None, savepoint=True)` creates database transaction boundaries and can be used either as a bare decorator (`@atomic`), a parameterized decorator (`@atomic(...)`), or a context manager (`with atomic(...):`). If the first argument is callable, it is treated as the function being decorated (not a DB alias), and the function is wrapped with `Atomic(DEFAULT_DB_ALIAS, savepoint)`. Otherwise it returns an `Atomic(using, savepoint)` object configured for the specified database alias and savepoint behavior. The key constraint is this dual interpretation of `using`: callable means decorator target; non-callable means database selector.",
+      "signature": "def atomic(using = None, savepoint = True)",
+      "package": "django.db.transaction",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/transaction.py",
+      "frequency": 2,
+      "source_code": "def atomic(using=None, savepoint=True):\n    # Bare decorator: @atomic -- although the first argument is called\n    # `using`, it's actually the function being decorated.\n    if callable(using):\n        return Atomic(DEFAULT_DB_ALIAS, savepoint)(using)\n    # Decorator: @atomic(...) or context manager: with atomic(...): ...\n    else:\n        return Atomic(using, savepoint)"
+    },
+    {
+      "api_id": "a21855da08cb_6151",
+      "score": 0.30155760049819946,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split a SQL identifier into a two element tuple of (namespace, name).\n\nThe identifier could be a table, column, or sequence name might be prefixed\nby a namespace.",
+      "signature": "def split_identifier(identifier)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/utils.py",
+      "frequency": 3,
+      "source_code": "def split_identifier(identifier):\n    \"\"\"\n    Split a SQL identifier into a two element tuple of (namespace, name).\n\n    The identifier could be a table, column, or sequence name might be prefixed\n    by a namespace.\n    \"\"\"\n    try:\n        namespace, name = identifier.split('\".\"')\n    except ValueError:\n        namespace, name = '', identifier\n    return namespace.strip('\"'), name.strip('\"')"
+    },
+    {
+      "api_id": "a21855da08cb_3623",
+      "score": 0.2942379117012024,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Save the current instance. Override this in a subclass if you want to\ncontrol the saving process.\n\nThe 'force_insert' and 'force_update' parameters can be used to insist\nthat the \"save\" must be an SQL insert or update (or equivalent for\nnon-SQL backends), respectively. Normally, they should not be set.",
+      "signature": "Model.save(self, force_insert = False, force_update = False, using = None, update_fields = None)",
+      "package": "django.db.models.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/base.py",
+      "frequency": 3,
+      "source_code": "def save(self, force_insert=False, force_update=False, using=None,\n             update_fields=None):\n        \"\"\"\n        Save the current instance. Override this in a subclass if you want to\n        control the saving process.\n\n        The 'force_insert' and 'force_update' parameters can be used to insist\n        that the \"save\" must be an SQL insert or update (or equivalent for\n        non-SQL backends), respectively. Normally, they should not be set.\n        \"\"\"\n        # Ensure that a model instance without a PK hasn't been assigned to\n        # a ForeignKey or OneToOneField on this model. If the field is\n        # nullable, allowing the save() would result in silent data loss.\n        for field in self._meta.concrete_fields:\n            # If the related field isn't cached, then an instance hasn't\n            # been assigned and there's no need to worry about this check.\n            if field.is_relation and field.is_cached(self):\n                obj = getattr(self, field.name, None)\n                if not obj:\n                    continue\n                # A pk may have been assigned manually to a model instance not\n                # saved to the database (or auto-generated in a case like\n                # UUIDField), but we allow the save to proceed and rely on the\n                # database to raise an IntegrityError if applicable. If\n                # constraints aren't supported by the database, there's the\n                # unavoidable risk of data corruption.\n                if obj.pk is None:\n                    # Remove the object from a related instance cache.\n                    if not field.remote_field.multiple:\n                        field.remote_field.delete_cached_value(obj)\n                    raise ValueError(\n                        \"save() prohibited to prevent data loss due to \"\n                        \"unsaved related object '%s'.\" % field.name\n                    )\n                elif getattr(self, field.attname) is None:\n                    # Use pk from related object if it has been saved after\n                    # an assignment.\n                    setattr(self, field.attname, obj.pk)\n                # If the relationship's pk/to_field was changed, clear the\n                # cached relationship.\n                if getattr(obj, field.target_field.attname) != getattr(self, field.attname):\n                    field.delete_cached_value(self)\n\n        using = using or router.db_for_write(self.__class__, instance=self)\n        if force_insert and (force_update or update_fields):\n            raise ValueError(\"Cannot force both insert and updating in model saving.\")\n\n        deferred_fields = self.get_deferred_fields()\n        if update_fields is not None:\n            # If update_fields is empty, skip the save. We do also check for\n            # no-op saves later on for inheritance cases. This bailout is\n            # still needed for skipping signal sending.\n            if not update_fields:\n                return\n\n            update_fields = frozenset(update_fields)\n            field_names = set()\n\n            for field in self._meta.fields:\n                if not field.primary_key:\n                    field_names.add(field.name)\n\n                    if field.name != field.attname:\n                        field_names.add(field.attname)\n\n            non_model_fields = update_fields.difference(field_names)\n\n            if non_model_fields:\n                raise ValueError(\"The following fields do not exist in this \"\n                                 \"model or are m2m fields: %s\"\n                                 % ', '.join(non_model_fields))\n\n        # If saving to the same database, and this model is deferred, then\n        # automatically do an \"update_fields\" save on the loaded fields.\n        elif not force_insert and deferred_fields and using == self._state.db:\n            field_names = set()\n            for field in self._meta.concrete_fields:\n                if not field.primary_key and not hasattr(field, 'through'):\n                    field_names.add(field.attname)\n            loaded_fields = field_names.difference(deferred_fields)\n            if loaded_fields:\n                update_fields = frozenset(loaded_fields)\n\n        self.save_base(using=using, force_insert=force_insert,\n                       force_update=force_update, update_fields=update_fields)"
+    },
+    {
+      "api_id": "a21855da08cb_3776",
+      "score": 0.2920740246772766,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Create a new object with the given kwargs, saving it to the database\nand returning the created object.",
+      "signature": "QuerySet.create(self, **kwargs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def create(self, **kwargs):\n        \"\"\"\n        Create a new object with the given kwargs, saving it to the database\n        and returning the created object.\n        \"\"\"\n        obj = self.model(**kwargs)\n        self._for_write = True\n        obj.save(force_insert=True, using=self.db)\n        return obj"
+    },
+    {
+      "api_id": "a21855da08cb_3516",
+      "score": 0.28429484367370605,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 3,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "a21855da08cb_6109",
+      "score": 0.281930148601532,
+      "matched_api_need": "def constraint_sql(self, model, schema_editor)\n\\\"\\\"\\\"Return the SQL representation of a constraint for a model.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Generate the SQL for creating the constraint.\\n\\n\\nParameters:\\nmodel : django.db.models.Model\\n    The model class.\\n\\nschema_editor : django.db.backends.base.schema.SchemaEditor\\n    The schema editor to use for generating the SQL.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n    The SQL statement for creating the constraint.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `IndexName` object for naming database indexes by storing a `suffix` and a `create_index_name` strategy/callback, then delegating to the parent initializer with `table` and `columns` to complete base setup. Inputs are the target `table`, indexed `columns`, a `suffix` used in name construction, and `create_index_name` (likely a function or flag controlling name generation). The constructor’s direct side effects are setting two instance attributes (`self.suffix`, `self.create_index_name`) and invoking `super().__init__(table, columns)`; it returns no value and performs no visible validation in this method.",
+      "signature": "IndexName.__init__(self, table, columns, suffix, create_index_name)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/ddl_references.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table, columns, suffix, create_index_name):\n        self.suffix = suffix\n        self.create_index_name = create_index_name\n        super().__init__(table, columns)"
+    }
+  ]
+}

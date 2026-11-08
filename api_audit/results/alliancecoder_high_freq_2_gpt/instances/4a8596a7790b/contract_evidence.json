@@ -1,0 +1,143 @@
+{
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "commit_sha": "87cd4809a9f7249ad990562046792d084df9becc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "DomainScalar",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/matrices/domainscalar.py",
+          "relative_path": "sympy/polys/matrices/domainscalar.py",
+          "line": 17,
+          "qualified_name": "DomainScalar",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class DomainScalar:\n    r\"\"\"\n    docstring\n    \"\"\"\n\n    def __new__(cls, element, domain):\n        if not isinstance(domain, Domain):\n            raise TypeError(\"domain should be of type Domain\")\n        if not domain.of_type(element):\n            raise TypeError(\"element %s should be in domain %s\" % (element, domain))\n        return cls.new(element, domain)\n\n    @classmethod\n    def new(cls, element, domain):\n        obj = super().__new__(cls)\n        obj.element = element\n        obj.domain = domain\n        return obj\n\n    def __repr__(self):\n        return repr(self.element)\n\n    @classmethod\n    def from_sympy(cls, expr):\n        [domain, [element]] = construct_domain([expr])\n        return cls.new(element, domain)\n\n    def to_sympy(self):\n        return self.domain.to_sympy(self.element)\n\n    def to_domain(self, domain):\n        element = domain.convert_from(self.element, self.domain)\n        return self.new(element, domain)\n\n    def convert_to(self, domain):\n        return self.to_domain(domain)\n\n    def unify(self, other):\n        domain = self.domain.unify(other.domain)\n        return self.to_domain(domain), other.to_domain(domain)\n\n    def __add__(self, other):\n        if not isinstance(other, DomainScalar):\n            return NotImplemented\n        self, other = self.unify(other)",
+          "constructors": [
+            {
+              "line": 22,
+              "signature": "def __new__(cls, element, domain)",
+              "excerpt": "    def __new__(cls, element, domain):\n        if not isinstance(domain, Domain):\n            raise TypeError(\"domain should be of type Domain\")\n        if not domain.of_type(element):\n            raise TypeError(\"element %s should be in domain %s\" % (element, domain))\n        return cls.new(element, domain)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "__getitem__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/matrices/domainmatrix.py",
+          "relative_path": "sympy/polys/matrices/domainmatrix.py",
+          "line": 154,
+          "qualified_name": "DomainMatrix.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        i, j = key\n        m, n = self.shape\n        if not (isinstance(i, slice) or isinstance(j, slice)):\n            return DomainScalar(self.rep.getitem(i, j), self.domain)\n\n        if not isinstance(i, slice):\n            if not -m <= i < m:\n                raise IndexError(\"Row index out of range\")\n            i = i % m\n            i = slice(i, i+1)\n        if not isinstance(j, slice):\n            if not -n <= j < n:\n                raise IndexError(\"Column index out of range\")\n            j = j % n\n            j = slice(j, j+1)\n\n        return self.from_rep(self.rep.extract_slice(i, j))\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/core/expr.py",
+          "relative_path": "sympy/core/expr.py",
+          "line": 4097,
+          "qualified_name": "ExprBuilder.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, item):\n        if item == 0:\n            return self.op\n        else:\n            return self.args[item-1]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/stats/frv.py",
+          "relative_path": "sympy/stats/frv.py",
+          "line": 220,
+          "qualified_name": "__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    __getitem__ = property(lambda self: self.dict.__getitem__)\n\n    def __call__(self, *args):\n        return self.pmf(*args)\n\n    def __contains__(self, other):\n        return other in self.set\n\n\n#=============================================\n#=========  Probability Space  ===============\n#=============================================\n\n\nclass FinitePSpace(PSpace):\n    \"\"\"\n    A Finite Probability Space\n\n    Represents the probabilities of a finite number of events.\n    \"\"\"\n    is_Finite = True\n\n    def __new__(cls, domain, density):\n        density = {sympify(key): sympify(val)\n                for key, val in density.items()}\n        public_density = Dict(density)\n\n        obj = PSpace.__new__(cls, domain, public_density)\n        obj._density = density\n        return obj\n\n    def prob_of(self, elem):\n        elem = sympify(elem)\n        density = self._density\n        if isinstance(list(density.keys())[0], FiniteSet):\n            return density.get(elem, S.Zero)\n        return density.get(tuple(elem)[0][1], S.Zero)\n\n    def where(self, condition):\n        assert all(r.symbol in self.symbols for r in random_symbols(condition))\n        return ConditionalFiniteDomain(self.domain, condition)\n\n    def compute_density(self, expr):\n        expr = rv_subs(expr, self.values)\n        d = FiniteDensity()"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/core/rules.py",
+          "relative_path": "sympy/core/rules.py",
+          "line": 56,
+          "qualified_name": "Transform.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        if self._filter(key):\n            return self._transform(key)\n        else:\n            raise KeyError(key)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/codegen/ast.py",
+          "relative_path": "sympy/codegen/ast.py",
+          "line": 1547,
+          "qualified_name": "Pointer.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        try:\n            return Element(self.symbol, key)\n        except TypeError:\n            return Element(self.symbol, (key,))\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 444,
+          "qualified_name": "PolyRing.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        symbols = self.symbols[key]\n\n        if not symbols:\n            return self.domain\n        else:\n            return self.clone(symbols=symbols)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/plotting/plot.py",
+          "relative_path": "sympy/plotting/plot.py",
+          "line": 253,
+          "qualified_name": "Plot.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, index):\n        return self._series[index]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/series/gruntz.py",
+          "relative_path": "sympy/series/gruntz.py",
+          "line": 209,
+          "qualified_name": "SubsSet.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        if not key in self:\n            self[key] = Dummy()\n        return dict.__getitem__(self, key)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/tensor/tensor.py",
+          "relative_path": "sympy/tensor/tensor.py",
+          "line": 412,
+          "qualified_name": "_TensorDataLazyEvaluator.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, key):\n        dat = self._get(key)\n        if dat is None:\n            return None\n\n        from .array import NDimArray\n        if not isinstance(dat, NDimArray):\n            return dat\n\n        if dat.rank() == 0:\n            return dat[()]\n        elif dat.rank() == 1 and len(dat) == 1:\n            return dat[0]\n        return dat\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/tensor/tensor.py",
+          "relative_path": "sympy/tensor/tensor.py",
+          "line": 2563,
+          "qualified_name": "TensAdd.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, item):\n        deprecate_data()\n        return self.data[item]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/tensor/tensor.py",
+          "relative_path": "sympy/tensor/tensor.py",
+          "line": 2946,
+          "qualified_name": "Tensor.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, item):\n        deprecate_data()\n        return self.data[item]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/4a8596a7790b/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7/sympy/tensor/tensor.py",
+          "relative_path": "sympy/tensor/tensor.py",
+          "line": 3541,
+          "qualified_name": "TensMul.__getitem__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __getitem__(self, item):\n        deprecate_data()\n        return self.data[item]\n"
+        }
+      ]
+    }
+  ]
+}

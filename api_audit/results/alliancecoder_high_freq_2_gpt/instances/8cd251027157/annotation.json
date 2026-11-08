@@ -1,0 +1,199 @@
+{
+  "instance_id": "8cd251027157",
+  "generation_line": 156,
+  "repo": "sympy/sympy",
+  "base_commit": "4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "function_name": "def is_isomorphism_possible(a, b)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 27,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把域嵌入可能性错误限制成次数和判别式相等，排除了合法嵌入/同构。多项式 degree/discriminant 接口有效，判定算法错误。"
+  ],
+  "limitations": [],
+  "review_note": "把域嵌入可能性错误限制成次数和判别式相等，排除了合法嵌入/同构。多项式 degree/discriminant 接口有效，判定算法错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 14.439,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820257416584961_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820257416584961_gold/test.log",
+      "selection": [
+        [
+          "sympy/polys/numberfields/tests/test_isomorphism.py",
+          [
+            "test_field_isomorphism_pslq"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_isomorphism.py",
+          [
+            "test_field_isomorphism"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_minpoly.py",
+          [
+            "test_minimal_polynomial"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_to_number_field"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_AlgebraicNumber"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_to_algebraic_integer"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_IntervalPrinter"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_isolate"
+          ]
+        ],
+        [
+          "sympy/utilities/tests/test_lambdify.py",
+          [
+            "test_special_printers"
+          ]
+        ],
+        [
+          "sympy/utilities/tests/test_pickling.py",
+          [
+            "test_core_numbers"
+          ]
+        ]
+      ],
+      "target_calls": 27,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820257416584961_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================= tests finished: 13 passed, in 12.83 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 10.831,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820269354212040_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820269354212040_generated/test.log",
+      "selection": [
+        [
+          "sympy/polys/numberfields/tests/test_isomorphism.py",
+          [
+            "test_field_isomorphism_pslq"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_isomorphism.py",
+          [
+            "test_field_isomorphism"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_minpoly.py",
+          [
+            "test_minimal_polynomial"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_to_number_field"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_AlgebraicNumber"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_to_algebraic_integer"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_IntervalPrinter"
+          ]
+        ],
+        [
+          "sympy/polys/numberfields/tests/test_numbers.py",
+          [
+            "test_isolate"
+          ]
+        ],
+        [
+          "sympy/utilities/tests/test_lambdify.py",
+          [
+            "test_special_printers"
+          ]
+        ],
+        [
+          "sympy/utilities/tests/test_pickling.py",
+          [
+            "test_core_numbers"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/runs/1792820269354212040_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/numberfields/tests/test_isomorphism.py:test_field_isomorphism"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 12 passed, 1 failed, in 9.12 seconds ============="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8cd251027157/batch_meta.json"
+  }
+}

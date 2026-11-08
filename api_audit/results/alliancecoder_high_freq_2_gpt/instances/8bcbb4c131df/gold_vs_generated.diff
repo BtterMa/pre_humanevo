@@ -1,0 +1,15 @@
+--- reference
++++ generated
+@@ -1,9 +1,4 @@
+ def _print_FunctionMatrix(self, expr):
+-    from sympy.core.function import Lambda
+-    from sympy.abc import i, j
+-    lamda = expr.lamda
+-    if not isinstance(lamda, Lambda):
+-        lamda = Lambda((i, j), lamda(i, j))
+-    return '{}(lambda {}: {}, {})'.format(self._module_format('numpy.fromfunction'),
+-        ', '.join(self._print(arg) for arg in lamda.args[0]),
+-        self._print(lamda.args[1]), self._print(expr.shape))
++    lam = self._print(expr.lamda) if hasattr(expr, "lamda") else self._print(expr.lambda_)
++    rows, cols = expr.shape
++    return "%s(%s, %s, %s)" % (self._print(expr.__class__), lam, self._print(expr.rows if hasattr(expr, "rows") else rows), self._print(expr.cols if hasattr(expr, "cols") else cols))

@@ -1,0 +1,122 @@
+{
+  "instance_id": "c837649cce43",
+  "code": "def get_qualify_sql(self):\n    if hasattr(self, \"qualify_sql\"):\n        return self.qualify_sql\n    if hasattr(self, \"_qualify_sql\"):\n        return self._qualify_sql\n    return self.as_sql(self.query.get_compiler(connection=self.connection), self.connection)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "c837649cce43_4524",
+      "score": 0.4476568102836609,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the raw SQL fragment wrapped in parentheses, along with its bound parameters, for use in query compilation. It takes a `compiler` and `connection` but does not use them, and simply outputs the stored `self.sql` string as `(%s)` plus `self.params`.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection):\n        return \"(%s)\" % self.sql, self.params"
+    },
+    {
+      "api_id": "c837649cce43_4543",
+      "score": 0.43309953808784485,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the stored reference name as a quoted SQL identifier using the database connection’s `quote_name` operation. It takes a SQL compiler and connection, but only uses the connection; it produces a `(sql, params)` tuple where `sql` is the quoted `self.refs` value and `params` is an empty list. This is a pure formatting method with no side effects, and it relies on `self.refs` being a valid identifier-like value accepted by the backend’s quoting rules.",
+      "signature": "Ref.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.quote_name(self.refs), []"
+    },
+    {
+      "api_id": "c837649cce43_4702",
+      "score": 0.4040592312812805,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.process_rhs(self, compiler, connection)` prepares the right-hand side of a lookup for SQL generation: it starts from `self.rhs`, optionally applies bilateral transforms (wrapping direct literal RHS values in a `Value` with the LHS output field first, then resolving the transformed expression against the current query), and then either compiles expression-like RHS objects (`hasattr(value, \"as_sql\")`) via `compiler.compile()` or falls back to `get_db_prep_lookup(value, connection)` for plain values. It returns an `(sql, params)` pair, and when compiling expressions it enforces outer parentheses for operator precedence unless already parenthesized to avoid backend issues (notably double-wrapping problems such as SQLite subqueries).",
+      "signature": "Lookup.process_rhs(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 4,
+      "source_code": "def process_rhs(self, compiler, connection):\n        value = self.rhs\n        if self.bilateral_transforms:\n            if self.rhs_is_direct_value():\n                # Do not call get_db_prep_lookup here as the value will be\n                # transformed before being used for lookup\n                value = Value(value, output_field=self.lhs.output_field)\n            value = self.apply_bilateral_transforms(value)\n            value = value.resolve_expression(compiler.query)\n        if hasattr(value, \"as_sql\"):\n            sql, params = compiler.compile(value)\n            # Ensure expression is wrapped in parentheses to respect operator\n            # precedence but avoid double wrapping as it can be misinterpreted\n            # on some backends (e.g. subqueries on SQLite).\n            if sql and sql[0] != \"(\":\n                sql = \"(%s)\" % sql\n            return sql, params\n        else:\n            return self.get_db_prep_lookup(value, connection)"
+    },
+    {
+      "api_id": "c837649cce43_4763",
+      "score": 0.39482587575912476,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IsNull.as_sql(self, compiler, connection)` generates SQL for an `isnull` lookup by compiling the left-hand expression (`self.lhs`) via `compiler.compile()` and then appending either `IS NULL` or `IS NOT NULL` based on the right-hand value (`self.rhs`). It requires `self.rhs` to be a Python boolean and raises `ValueError` if it is not (`\"The QuerySet value for an isnull lookup must be True or False.\"`). The method returns a tuple of `(sql_string, params)`, reusing the compiled LHS parameters unchanged, and does not otherwise use `connection` or produce side effects.",
+      "signature": "IsNull.as_sql(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, compiler, connection):\n        if not isinstance(self.rhs, bool):\n            raise ValueError(\n                \"The QuerySet value for an isnull lookup must be True or False.\"\n            )\n        sql, params = compiler.compile(self.lhs)\n        if self.rhs:\n            return \"%s IS NULL\" % sql, params\n        else:\n            return \"%s IS NOT NULL\" % sql, params"
+    },
+    {
+      "api_id": "c837649cce43_4618",
+      "score": 0.3931448757648468,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Builds the SQL fragment for an `ORDER BY` expression, using the provided `compiler` to compile the wrapped expression and the `connection` to decide how to render NULL ordering. It accepts an optional format `template` plus extra placeholder context, appends `NULLS FIRST/LAST` when supported, or otherwise emulates it with `IS NULL/IS NOT NULL` prefixing depending on sort direction and backend feature flags. It checks expression support via `connection.ops.check_expression_support(self)`, returns a `(sql, params)` tuple, and duplicates parameters to match repeated `%(expression)s` placeholders; the final SQL is right-stripped of trailing whitespace.",
+      "signature": "OrderBy.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        template = template or self.template\n        if connection.features.supports_order_by_nulls_modifier:\n            if self.nulls_last:\n                template = \"%s NULLS LAST\" % template\n            elif self.nulls_first:\n                template = \"%s NULLS FIRST\" % template\n        else:\n            if self.nulls_last and not (\n                self.descending and connection.features.order_by_nulls_first\n            ):\n                template = \"%%(expression)s IS NULL, %s\" % template\n            elif self.nulls_first and not (\n                not self.descending and connection.features.order_by_nulls_first\n            ):\n                template = \"%%(expression)s IS NOT NULL, %s\" % template\n        connection.ops.check_expression_support(self)\n        expression_sql, params = compiler.compile(self.expression)\n        placeholders = {\n            \"expression\": expression_sql,\n            \"ordering\": \"DESC\" if self.descending else \"ASC\",\n            **extra_context,\n        }\n        params *= template.count(\"%(expression)s\")\n        return (template % placeholders).rstrip(), params"
+    },
+    {
+      "api_id": "c837649cce43_5307",
+      "score": 0.3776499330997467,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.as_sql(self, compiler, connection)` renders a query object into executable SQL and parameters, with special handling for subqueries: if the query is marked as a subquery and the backend does **not** tolerate unnecessary `ORDER BY` clauses in subqueries (`connection.features.ignores_unnecessary_order_by_in_subqueries` is false), it removes ordering from the current query and any `combined_queries` via `clear_ordering(force=False)` to avoid backend errors (notably Oracle-like behavior). It then compiles SQL using `self.get_compiler(connection=connection).as_sql()`, wraps the SQL in parentheses when `self.subquery` is true, and returns a `(sql, params)` tuple; side effects include potentially mutating query ordering state before compilation.",
+      "signature": "Query.as_sql(self, compiler, connection)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/query.py",
+      "frequency": 10,
+      "source_code": "def as_sql(self, compiler, connection):\n        # Some backends (e.g. Oracle) raise an error when a subquery contains\n        # unnecessary ORDER BY clause.\n        if (\n            self.subquery\n            and not connection.features.ignores_unnecessary_order_by_in_subqueries\n        ):\n            self.clear_ordering(force=False)\n            for query in self.combined_queries:\n                query.clear_ordering(force=False)\n        sql, params = self.get_compiler(connection=connection).as_sql()\n        if self.subquery:\n            sql = \"(%s)\" % sql\n        return sql, params"
+    },
+    {
+      "api_id": "c837649cce43_4727",
+      "score": 0.37491464614868164,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Builds a PostgreSQL-specific SQL expression for a lookup by compiling the left-hand and right-hand sides with the given `compiler` and `connection`, then formatting them as `lhs <postgres_operator> rhs`. It returns a `(sql, params)` tuple where `params` is the concatenation of parameters from both sides. The method has no side effects and depends on `process_lhs`, `process_rhs`, and the instance’s `postgres_operator`; it assumes those helpers return SQL fragments and parameter lists compatible with string interpolation.",
+      "signature": "PostgresOperatorLookup.as_postgresql(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 3,
+      "source_code": "def as_postgresql(self, compiler, connection):\n        lhs, lhs_params = self.process_lhs(compiler, connection)\n        rhs, rhs_params = self.process_rhs(compiler, connection)\n        params = tuple(lhs_params) + tuple(rhs_params)\n        return \"%s %s %s\" % (lhs, self.postgres_operator, rhs), params"
+    },
+    {
+      "api_id": "c837649cce43_7010",
+      "score": 0.37197762727737427,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Execute the given SQL statement, with optional parameters.",
+      "signature": "BaseDatabaseSchemaEditor.execute(self, sql, params = ())",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 3,
+      "source_code": "def execute(self, sql, params=()):\n        \"\"\"Execute the given SQL statement, with optional parameters.\"\"\"\n        # Don't perform the transactional DDL check if SQL is being collected\n        # as it's not going to be executed anyway.\n        if (\n            not self.collect_sql\n            and self.connection.in_atomic_block\n            and not self.connection.features.can_rollback_ddl\n        ):\n            raise TransactionManagementError(\n                \"Executing DDL statements while in a transaction on databases \"\n                \"that can't perform a rollback is prohibited.\"\n            )\n        # Account for non-string statement objects.\n        sql = str(sql)\n        # Log the command we're running, then run it\n        logger.debug(\n            \"%s; (params %r)\", sql, params, extra={\"params\": params, \"sql\": sql}\n        )\n        if self.collect_sql:\n            ending = \"\" if sql.rstrip().endswith(\";\") else \";\"\n            if params is not None:\n                self.collected_sql.append(\n                    (sql % tuple(map(self.quote_value, params))) + ending\n                )\n            else:\n                self.collected_sql.append(sql + ending)\n        else:\n            with self.connection.cursor() as cursor:\n                cursor.execute(sql, params)"
+    },
+    {
+      "api_id": "c837649cce43_4533",
+      "score": 0.36713290214538574,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Col.as_sql(self, compiler, connection)` renders a column reference into SQL text for query compilation, primarily by combining an optional table alias (`self.alias`) with the target column name (`self.target.column`). It quotes each identifier via `compiler.quote_name_unless_alias`, joins them with `.` (producing either `alias.column` or just `column`), and returns a tuple of `(sql_string, params)` where `params` is always an empty list, meaning this method emits no bound parameters and performs no side effects beyond string construction.",
+      "signature": "Col.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        alias, column = self.alias, self.target.column\n        identifiers = (alias, column) if alias else (column,)\n        sql = \".\".join(map(compiler.quote_name_unless_alias, identifiers))\n        return sql, []"
+    },
+    {
+      "api_id": "c837649cce43_4522",
+      "score": 0.36411985754966736,
+      "matched_api_need": "def get_qualify_sql(self)\n\\\"\\\"\\\"Return the SQL query with qualifiers applied.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the SQL and parameters for qualifying the current query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ntuple\\n    A tuple containing the SQL query string and its parameters for qualifying the current query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.__init__(sql, params, output_field=None)` initializes a raw SQL expression object by storing the SQL template/string and its parameter values on the instance (`self.sql`, `self.params`), then delegating to the parent expression initializer with an output field type. Its main purpose is to wrap custom SQL plus bind parameters for later query compilation/execution; if no `output_field` is provided, it defaults to a generic `fields.Field()` so the expression always has a defined output type. The method has no other side effects or validation in this snippet, so callers are responsible for supplying appropriate SQL text and matching parameters.",
+      "signature": "RawSQL.__init__(self, sql, params, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 7,
+      "source_code": "def __init__(self, sql, params, output_field=None):\n        if output_field is None:\n            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)"
+    }
+  ]
+}

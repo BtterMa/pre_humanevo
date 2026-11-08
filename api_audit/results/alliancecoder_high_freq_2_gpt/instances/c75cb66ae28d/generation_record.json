@@ -1,0 +1,122 @@
+{
+  "instance_id": "c75cb66ae28d",
+  "code": "def sql_mode(self):\n    with self.connection.cursor() as cursor:\n        cursor.execute(\"SELECT @@sql_mode\")\n        row = cursor.fetchone()\n    if not row or not row[0]:\n        return set()\n    return {mode.strip() for mode in row[0].split(',') if mode.strip()}",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "c75cb66ae28d_4196",
+      "score": 0.3534061908721924,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Random.as_sql(self, compiler, connection)` generates SQL for a random-value expression by delegating to the database backend, returning a tuple of `(sql_string, params)` where `sql_string` is `connection.ops.random_function_sql()` and `params` is always an empty list. Its purpose is to produce backend-specific random function SQL (e.g., for ordering or random selection), with no dependence on `compiler` in this implementation and no side effects beyond returning the SQL fragment.",
+      "signature": "Random.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.random_function_sql(), []"
+    },
+    {
+      "api_id": "c75cb66ae28d_6289",
+      "score": 0.3530474305152893,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseDatabaseWrapper.__init__(settings_dict, alias=DEFAULT_DB_ALIAS)` initializes a database wrapper instance by storing the provided connection configuration dictionary (`settings_dict`, expected to include fields like NAME/USER/etc.) and logical database alias, then setting all runtime state to safe defaults: no active DB connection, bounded query log deque (for debug/explicit logging), debug-cursor flag off, transaction state initialized (autocommit `False` per PEP 249, not in atomic block, savepoint counters/lists reset, commit/rollback flags reset), connection-lifecycle/error flags cleared, thread-safety bookkeeping created (lock, sharing counter, creating thread ID), on-commit callback queues/flags initialized, and execute-wrapper middleware stack emptied; it returns no value and mainly produces side effects by mutating instance attributes, with key constraints that `settings_dict` must be a dict-like config and that internal lists/counters are initialized for later transaction, threading, and query-execution management.",
+      "signature": "BaseDatabaseWrapper.__init__(self, settings_dict, alias = DEFAULT_DB_ALIAS)",
+      "package": "django.db.backends.base.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/backends/base/base.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, settings_dict, alias=DEFAULT_DB_ALIAS):\n        # Connection related attributes.\n        # The underlying database connection.\n        self.connection = None\n        # `settings_dict` should be a dictionary containing keys such as\n        # NAME, USER, etc. It's called `settings_dict` instead of `settings`\n        # to disambiguate it from Django settings modules.\n        self.settings_dict = settings_dict\n        self.alias = alias\n        # Query logging in debug mode or when explicitly enabled.\n        self.queries_log = deque(maxlen=self.queries_limit)\n        self.force_debug_cursor = False\n\n        # Transaction related attributes.\n        # Tracks if the connection is in autocommit mode. Per PEP 249, by\n        # default, it isn't.\n        self.autocommit = False\n        # Tracks if the connection is in a transaction managed by 'atomic'.\n        self.in_atomic_block = False\n        # Increment to generate unique savepoint ids.\n        self.savepoint_state = 0\n        # List of savepoints created by 'atomic'.\n        self.savepoint_ids = []\n        # Tracks if the outermost 'atomic' block should commit on exit,\n        # ie. if autocommit was active on entry.\n        self.commit_on_exit = True\n        # Tracks if the transaction should be rolled back to the next\n        # available savepoint because of an exception in an inner block.\n        self.needs_rollback = False\n\n        # Connection termination related attributes.\n        self.close_at = None\n        self.closed_in_transaction = False\n        self.errors_occurred = False\n\n        # Thread-safety related attributes.\n        self._thread_sharing_lock = threading.Lock()\n        self._thread_sharing_count = 0\n        self._thread_ident = _thread.get_ident()\n\n        # A list of no-argument functions to run when the transaction commits.\n        # Each entry is an (sids, func) tuple, where sids is a set of the\n        # active savepoint IDs when this function was registered.\n        self.run_on_commit = []\n\n        # Should we run the on-commit hooks the next time set_autocommit(True)\n        # is called?\n        self.run_commit_hooks_on_set_autocommit_on = False\n\n        # A stack of wrappers to be invoked around execute()/executemany()\n        # calls. Each entry is a function taking five arguments: execute, sql,\n        # params, many, and context. It's the function's responsibility to\n        # call execute(sql, params, many, context).\n        self.execute_wrappers = []\n\n        self.client = self.client_class(self)\n        self.creation = self.creation_class(self)\n        self.features = self.features_class(self)\n        self.introspection = self.introspection_class(self)\n        self.ops = self.ops_class(self)\n        self.validation = self.validation_class(self)"
+    },
+    {
+      "api_id": "c75cb66ae28d_3769",
+      "score": 0.3306944966316223,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet._db` stores the database alias a queryset should use for execution (set from the `using` value). Its purpose is to bind the queryset to a specific database connection in multi-database setups; key input is the `using` alias, and the effect is assigning that alias to the internal `_db` attribute. It does not itself execute queries or return a value, but influences where subsequent queryset operations are routed.",
+      "signature": "QuerySet._db",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/query.py",
+      "frequency": 4,
+      "source_code": "self._db = using"
+    },
+    {
+      "api_id": "c75cb66ae28d_4183",
+      "score": 0.3233488202095032,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.as_sql(self, compiler, connection)` renders a literal value expression into SQL plus parameters, first verifying backend support via `connection.ops.check_expression_support(self)`. It reads `self.value` and, when an `output_field` is present, coerces the value to a DB-ready form using `get_db_prep_save()` if `self.for_save` is true, otherwise `get_db_prep_value()`. If that field defines `get_placeholder`, it returns that backend/field-specific placeholder along with a single-item params list `[val]`. Without a custom placeholder, `None` is emitted as the literal SQL `'NULL'` (to avoid backend issues like Oracle null typing), with no params; all other values use the generic `'%s'` placeholder and `[val]` as bound parameters.",
+      "signature": "Value.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 7,
+      "source_code": "def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]"
+    },
+    {
+      "api_id": "c75cb66ae28d_4358",
+      "score": 0.3132680654525757,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.process_rhs()` prepares and compiles the right-hand side of a lookup for SQL generation: it starts from `self.rhs`, and if bilateral transforms are enabled, it wraps direct literal RHS values in a `Value` tied to `self.lhs.output_field`, applies bilateral transforms, and resolves the result against `compiler.query`; then, if the resulting RHS object supports `as_sql`, it is compiled via `compiler.compile(value)`, otherwise it falls back to `self.get_db_prep_lookup(value, connection)` for DB-specific preparation. A key constraint is that when bilateral transforms are active, direct values intentionally skip immediate `get_db_prep_lookup()` so transformation happens first.",
+      "signature": "Lookup.process_rhs(self, compiler, connection)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/lookups.py",
+      "frequency": 3,
+      "source_code": "def process_rhs(self, compiler, connection):\n        value = self.rhs\n        if self.bilateral_transforms:\n            if self.rhs_is_direct_value():\n                # Do not call get_db_prep_lookup here as the value will be\n                # transformed before being used for lookup\n                value = Value(value, output_field=self.lhs.output_field)\n            value = self.apply_bilateral_transforms(value)\n            value = value.resolve_expression(compiler.query)\n        if hasattr(value, 'as_sql'):\n            return compiler.compile(value)\n        else:\n            return self.get_db_prep_lookup(value, connection)"
+    },
+    {
+      "api_id": "c75cb66ae28d_11334",
+      "score": 0.30524975061416626,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SpatialOperator.as_sql(connection, lookup, template_params, sql_params)` builds the SQL fragment for a spatial lookup/operator by choosing a format template in priority order (`self.sql_template`, then `lookup.sql_template`, then `self.default_template`), injecting operator metadata (`'op'` from `self.op` and `'func'` from `self.func`) into `template_params`, and returning a tuple of the rendered SQL string (`sql_template % template_params`) plus the original `sql_params` unchanged. Its main side effect is mutating the provided `template_params` dict in place, and it assumes the selected template and parameters are compatible with Python `%` string formatting keys.",
+      "signature": "SpatialOperator.as_sql(self, connection, lookup, template_params, sql_params)",
+      "package": "django.contrib.gis.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/contrib/gis/db/backends/utils.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, connection, lookup, template_params, sql_params):\n        sql_template = self.sql_template or lookup.sql_template or self.default_template\n        template_params.update({'op': self.op, 'func': self.func})\n        return sql_template % template_params, sql_params"
+    },
+    {
+      "api_id": "c75cb66ae28d_4189",
+      "score": 0.27748292684555054,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.as_sql(self, compiler, connection)` is a simple serializer for a raw SQL expression: it ignores `compiler` and `connection`, wraps the instance’s stored SQL fragment (`self.sql`) in parentheses, and returns a 2-tuple of `(sql_string, params)` where `params` is `self.params` for parameter binding. Its main purpose is to inject prewritten SQL into a larger query while preserving separate parameters; a key constraint is that it performs no validation, compilation, or backend-specific transformation beyond adding surrounding parentheses.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return '(%s)' % self.sql, self.params"
+    },
+    {
+      "api_id": "c75cb66ae28d_6220",
+      "score": 0.2763385474681854,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`CursorDebugWrapper.execute(sql, params=None)` runs a SQL statement through the wrapped parent cursor while enabling debug instrumentation: it enters `debug_sql(sql, params, use_last_executed_query=True)` to record/log query execution context, then delegates actual execution to `super().execute(sql, params)` and returns that result. Inputs are the SQL string and optional parameters; output is whatever the underlying cursor’s `execute` returns, with the side effect of SQL debugging/trace capture tied to the last executed query format.",
+      "signature": "CursorDebugWrapper.execute(self, sql, params = None)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/backends/utils.py",
+      "frequency": 4,
+      "source_code": "def execute(self, sql, params=None):\n        with self.debug_sql(sql, params, use_last_executed_query=True):\n            return super().execute(sql, params)"
+    },
+    {
+      "api_id": "c75cb66ae28d_1708",
+      "score": 0.2762283980846405,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AppConfig.models` is a configuration field intended to hold model-related settings or objects for the application; in the shown code it is initialized to `None`, indicating no models are configured by default. It takes no direct input at initialization beyond object construction, produces no immediate output, and has no side effects other than storing this default value on the instance. A key constraint implied by this snippet is that downstream code must handle the unset (`None`) state before assuming model data is available.",
+      "signature": "AppConfig.models",
+      "package": "django.apps.config",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/apps/config.py",
+      "frequency": 2,
+      "source_code": "self.models = None"
+    },
+    {
+      "api_id": "c75cb66ae28d_4187",
+      "score": 0.2623034119606018,
+      "matched_api_need": "def sql_mode(self)\n\\\"\\\"\\\"Retrieve the SQL mode settings from the database.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Get the SQL mode settings from the database.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    set\\n    A set containing the SQL mode settings retrieved from the database.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.__init__(sql, params, output_field=None)` initializes a raw SQL expression object by storing the SQL template/string and its parameter values on the instance (`self.sql`, `self.params`), then delegating to the parent expression initializer with an output field type. Its main purpose is to wrap custom SQL plus bind parameters for later query compilation/execution; if no `output_field` is provided, it defaults to a generic `fields.Field()` so the expression always has a defined output type. The method has no other side effects or validation in this snippet, so callers are responsible for supplying appropriate SQL text and matching parameters.",
+      "signature": "RawSQL.__init__(self, sql, params, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.1/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def __init__(self, sql, params, output_field=None):\n        if output_field is None:\n            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)"
+    }
+  ]
+}

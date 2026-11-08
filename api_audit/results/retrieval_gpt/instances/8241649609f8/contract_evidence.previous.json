@@ -1,0 +1,56 @@
+{
+  "base_commit": "795da6306a048b18c0158496b0d49e8e4f197a32",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "combine",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 588,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def combine(self, rhs, connector):\n        \"\"\"\n        Merge the 'rhs' query into the current one (with any 'rhs' effects\n        being applied *after* (that is, \"to the right of\") anything in the\n        current query. 'rhs' is not modified during a call to this function.\n\n        The 'connector' parameter describes how to connect filters from the\n        'rhs' query.\n        \"\"\"\n        if self.model != rhs.model:\n            raise TypeError(\"Cannot combine queries on two different base models.\")\n        if self.is_sliced:\n            raise TypeError(\"Cannot combine queries once a slice has been taken.\")\n        if self.distinct != rhs.distinct:\n            raise TypeError(\"Cannot combine a unique query with a non-unique query.\")\n        if self.distinct_fields != rhs.distinct_fields:\n            raise TypeError(\"Cannot combine queries with different distinct fields.\")\n\n        # If lhs and rhs shares the same alias prefix, it is possible to have\n        # conflicting alias changes like T4 -> T5, T5 -> T6, which might end up\n        # as T4 -> T6 while combining two querysets. To prevent this, change an\n        # alias prefix of the rhs and update current aliases accordingly,\n        # except if the alias is the base table since it must be present in the\n        # query on both sides.\n        initial_alias = self.get_initial_alias()\n        rhs.bump_prefix(self, exclude={initial_alias})\n\n        # Work out how to relabel the rhs aliases, if necessary.\n        change_map = {}\n        conjunction = connector == AND\n\n        # Determine which existing joins can be reused. When combining the\n        # query with AND we must recreate all joins for m2m filters. When\n        # combining with OR we can reuse joins. The reason is that in AND\n        # case a single row can't fulfill a condition like:\n        #     revrel__col=1 & revrel__col=2\n        # But, there might be two different related rows matching this\n        # condition. In OR case a single True is enough, so single row is\n        # enough, too.\n        #\n        # Note that we will be creating duplicate joins for non-m2m joins in\n        # the AND case. The results will be correct but this creates too many\n        # joins. This is something that could be fixed later on.\n        reuse = set() if conjunction else set(self.alias_map)\n        joinpromoter = JoinPromoter(connector, 2, False)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/utils/datetime_safe.py",
+          "relative_path": "django/utils/datetime_safe.py",
+          "line": 35,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def combine(cls, date, time):\n        return cls(\n            date.year,\n            date.month,\n            date.day,\n            time.hour,\n            time.minute,\n            time.second,\n            time.microsecond,\n            time.tzinfo,\n        )\n"
+        }
+      ]
+    },
+    {
+      "symbol": "_check_operator_queryset",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/db/models/query.py",
+          "relative_path": "django/db/models/query.py",
+          "line": 1731,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check_operator_queryset(self, other, operator_):\n        if self.query.combinator or other.query.combinator:\n            raise TypeError(f\"Cannot use {operator_} operator with combined queryset.\")\n\n"
+        }
+      ]
+    },
+    {
+      "symbol": "can_filter",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8241649609f8/batch_source/django-795da6306a048b18c0158496b0d49e8e4f197a32/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 2033,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def can_filter(self):\n        \"\"\"\n        Return True if adding filters to this instance is still possible.\n\n        Typically, this means no limits or offsets have been put on the results.\n        \"\"\"\n        return not self.is_sliced\n"
+        }
+      ]
+    }
+  ]
+}

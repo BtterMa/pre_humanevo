@@ -1,0 +1,122 @@
+{
+  "instance_id": "9f14025af006",
+  "code": "def _ensure_not_in_transaction(self, schema_editor):\n    if schema_editor.connection.in_atomic_block:\n        raise NotSupportedError(\n            \"The %s operation cannot be executed inside a transaction \"\n            \"(set atomic = False on the migration).\" % self.__class__.__name__\n        )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "9f14025af006_3515",
+      "score": 0.4003790020942688,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 18,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "9f14025af006_6087",
+      "score": 0.25926363468170166,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return either a list of operations the actual operation should be\nreplaced with or a boolean that indicates whether or not the specified\noperation can be optimized across.",
+      "signature": "Operation.reduce(self, operation, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/base.py",
+      "frequency": 4,
+      "source_code": "def reduce(self, operation, app_label=None):\n        \"\"\"\n        Return either a list of operations the actual operation should be\n        replaced with or a boolean that indicates whether or not the specified\n        operation can be optimized across.\n        \"\"\"\n        if self.elidable:\n            return [operation]\n        elif operation.elidable:\n            return [self]\n        return False"
+    },
+    {
+      "api_id": "9f14025af006_3694",
+      "score": 0.2542072832584381,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QueryWrapper.contains_aggregate` is a boolean class-level flag used to indicate whether a query includes aggregate expressions; in this implementation it is set to `False` by default, meaning no aggregate usage is assumed unless overridden elsewhere. It takes no inputs and performs no computation, returning no value directly; its effect is as metadata/state that other query-building or execution logic can inspect to alter validation, SQL generation, or grouping behavior.",
+      "signature": "QueryWrapper.contains_aggregate",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query_utils.py",
+      "frequency": 3,
+      "source_code": "contains_aggregate = False"
+    },
+    {
+      "api_id": "9f14025af006_6029",
+      "score": 0.2442566454410553,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldOperation.field` stores the field descriptor associated with a `FieldOperation` instance by directly assigning the provided `field` argument to the instance attribute (`self.field = field`). Its purpose is to retain the target field metadata/reference for later use by the operation; it takes a single input (`field`), returns no value, and has no side effects beyond mutating object state. No validation, transformation, or constraints are enforced in this code, so any object passed as `field` is accepted as-is.",
+      "signature": "FieldOperation.field",
+      "package": "django.db.migrations.operations.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/fields.py",
+      "frequency": 2,
+      "source_code": "self.field = field"
+    },
+    {
+      "api_id": "9f14025af006_3696",
+      "score": 0.23801517486572266,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QueryWrapper.as_sql(self, compiler=None, connection=None)` returns the wrapped SQL data exactly as stored in `self.data`, ignoring the optional `compiler` and `connection` arguments. It has no additional processing, validation, or side effects, and the output is whatever SQL string or SQL expression was previously placed in the wrapper.",
+      "signature": "QueryWrapper.as_sql(self, compiler = None, connection = None)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query_utils.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler=None, connection=None):\n        return self.data"
+    },
+    {
+      "api_id": "9f14025af006_6084",
+      "score": 0.2229747772216797,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if there is a chance this operation references the given\nmodel name (as a string), with an optional app label for accuracy.\n\nUsed for optimization. If in doubt, return True;\nreturning a false positive will merely make the optimizer a little\nless efficient, while returning a false negative may result in an\nunusable optimized migration.",
+      "signature": "Operation.references_model(self, name, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/base.py",
+      "frequency": 2,
+      "source_code": "def references_model(self, name, app_label=None):\n        \"\"\"\n        Return True if there is a chance this operation references the given\n        model name (as a string), with an optional app label for accuracy.\n\n        Used for optimization. If in doubt, return True;\n        returning a false positive will merely make the optimizer a little\n        less efficient, while returning a false negative may result in an\n        unusable optimized migration.\n        \"\"\"\n        return True"
+    },
+    {
+      "api_id": "9f14025af006_1761",
+      "score": 0.2178361415863037,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldError` is a custom exception type used to signal problems related to a model field; it subclasses Python’s base `Exception`, takes the standard exception inputs (typically an optional error message), and has no additional methods, state, or side effects beyond normal exception behavior, serving mainly as a semantic marker so callers can specifically raise or catch field-related errors.",
+      "signature": "FieldError pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/core/exceptions.py",
+      "frequency": 12,
+      "source_code": "class FieldError(Exception):\n    \"\"\"Some kind of problem with a model field.\"\"\"\n    pass"
+    },
+    {
+      "api_id": "9f14025af006_10914",
+      "score": 0.21235068142414093,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`GeometryField.srid` stores the spatial reference identifier (SRID) for a geometry field, representing which coordinate reference system the field’s geometries use. Its key input is the `srid` value provided at initialization or assignment, and its effect is simply setting that value on the instance (`self.srid = srid`) with no transformation, validation, or additional side effects visible here. This implies the caller is responsible for supplying a valid SRID and any consistency checks elsewhere in the codebase.",
+      "signature": "GeometryField.srid",
+      "package": "django.contrib.gis.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/forms/fields.py",
+      "frequency": 5,
+      "source_code": "self.srid = srid"
+    },
+    {
+      "api_id": "9f14025af006_4134",
+      "score": 0.20029368996620178,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.value` is a simple instance attribute assignment that stores the provided `value` input on the object (`self.value = value`), serving as a generic container field with no transformation, validation, or side effects beyond mutating the instance state; it takes whatever object is passed, preserves it as-is, and exposes no additional return value or constraints in the shown code.",
+      "signature": "Value.value",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "self.value = value"
+    },
+    {
+      "api_id": "9f14025af006_4169",
+      "score": 0.19579607248306274,
+      "matched_api_need": "def _ensure_not_in_transaction(self, schema_editor)\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Ensure that the operation is not executed inside a transaction block.\\n\\n\\nParameters:\\n\\nschema_editor : SchemaEditor\\n    The schema editor used for the migration.\\n\\n\\nRaises:\\n\\nNotSupportedError\\n    If the operation is executed inside a transaction block.\\n\\n\\nReturns:\\n\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.resolve_expression()` is a no-op resolver for reference expressions: it exists to satisfy the expression API but does not transform or re-resolve anything, because the underlying `source` expression is assumed to have already been resolved. It accepts standard resolution-context parameters (`query`, `allow_joins`, `reuse`, `summarize`, `for_save`) but ignores them all, always returning the same `Ref` instance (`self`) with no side effects, joins, validation, or query-state changes.",
+      "signature": "Ref.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # The sub-expression `source` has already been resolved, as this is\n        # just a reference to the name of `source`.\n        return self"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "instance_id": "734d0759cdb4",
+  "generation_line": 100,
+  "repo": "sympy/sympy",
+  "base_commit": "73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+  "function_name": "def _apply_Dedekind_criterion(T, p)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 82,
+  "generated_target_calls": 14,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "把传入的 Poly 当成带 polynomial/poly/minpoly 属性的容器，无法取出多项式；算法也未实现参考的Dedekind判据。"
+    }
+  ],
+  "review_note": "把传入的 Poly 当成带 polynomial/poly/minpoly 属性的容器，无法取出多项式；算法也未实现参考的Dedekind判据。",
+  "limitations": [],
+  "execution_evidence": "instances/734d0759cdb4/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 4.281,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/734d0759cdb4/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_gold.log",
+      "target_calls": 82,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 77 passed, in 2.89 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.258,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/734d0759cdb4/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_source/sympy-73d32dac3ebbdd2af04e5eff71f4bb55b7477db7",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_generated.log",
+      "target_calls": 14,
+      "observed_failure_mentions": [
+        "sympy/polys/numberfields/tests/test_basis.py:test_round_two",
+        "sympy/polys/numberfields/tests/test_primes.py:test_two_elt_rep",
+        "sympy/polys/numberfields/tests/test_primes.py:test_valuation_at_prime_ideal",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_1",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_2",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_4",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_5",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_6",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_7",
+        "sympy/polys/numberfields/tests/test_primes.py:test_decomp_8",
+        "sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_eq",
+        "sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_add",
+        "sympy/polys/numberfields/tests/test_primes.py:test_pretty_printing",
+        "sympy/polys/numberfields/tests/test_primes.py:test_PrimeIdeal_reduce_poly"
+      ],
+      "test_summary_lines": [
+        "========== tests finished: 63 passed, 14 exceptions, in 0.83 seconds ==========="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/734d0759cdb4/batch_meta.json"
+  }
+}

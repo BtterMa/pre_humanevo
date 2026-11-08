@@ -1,0 +1,103 @@
+diff --git a/sympy/tensor/array/expressions/tests/test_array_expressions.py b/sympy/tensor/array/expressions/tests/test_array_expressions.py
+--- a/sympy/tensor/array/expressions/tests/test_array_expressions.py
++++ b/sympy/tensor/array/expressions/tests/test_array_expressions.py
+@@ -62,6 +62,23 @@ def test_array_symbol_and_element():
+     p = _permute_dims(A, Permutation(0, 2, 1))
+     assert isinstance(p, PermuteDims)
+ 
++    A = ArraySymbol("A", (2,))
++    raises(IndexError, lambda: A[()])
++    raises(IndexError, lambda: A[0, 1])
++    raises(ValueError, lambda: A[-1])
++    raises(ValueError, lambda: A[2])
++
++    O = OneArray(3, 4)
++    Z = ZeroArray(m, n)
++
++    raises(IndexError, lambda: O[()])
++    raises(IndexError, lambda: O[1, 2, 3])
++    raises(ValueError, lambda: O[3, 0])
++    raises(ValueError, lambda: O[0, 4])
++
++    assert O[1, 2] == 1
++    assert Z[1, 2] == 0
++
+ 
+ def test_zero_array():
+     assert ZeroArray() == 0
+diff --git a/sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py b/sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py
+@@ -0,0 +1,46 @@
++from sympy import Sum, Dummy, sin
++from sympy.tensor.array.expressions import ArraySymbol, ArrayTensorProduct, ArrayContraction, PermuteDims, \
++    ArrayDiagonal, ArrayAdd, OneArray, ZeroArray, convert_indexed_to_array, ArrayElementwiseApplyFunc
++from sympy.tensor.array.expressions.conv_array_to_indexed import convert_array_to_indexed
++
++from sympy.abc import i, j, k, l, m, n, o
++
++
++def test_convert_array_to_indexed_main():
++    A = ArraySymbol("A", (3, 3, 3))
++    B = ArraySymbol("B", (3, 3))
++    C = ArraySymbol("C", (3, 3))
++
++    d_ = Dummy("d_")
++
++    assert convert_array_to_indexed(A, [i, j, k]) == A[i, j, k]
++
++    expr = ArrayTensorProduct(A, B, C)
++    conv = convert_array_to_indexed(expr, [i,j,k,l,m,n,o])
++    assert conv == A[i,j,k]*B[l,m]*C[n,o]
++    assert convert_indexed_to_array(conv, [i,j,k,l,m,n,o]) == expr
++
++    expr = ArrayContraction(A, (0, 2))
++    assert convert_array_to_indexed(expr, [i]).dummy_eq(Sum(A[d_, i, d_], (d_, 0, 2)))
++
++    expr = ArrayDiagonal(A, (0, 2))
++    assert convert_array_to_indexed(expr, [i, j]) == A[j, i, j]
++
++    A = ArraySymbol("A", (1, 2, 3))
++    expr = PermuteDims(A, [1, 2, 0])
++    conv = convert_array_to_indexed(expr, [i, j, k])
++    assert conv == A[k, i, j]
++    assert convert_indexed_to_array(conv, [i, j, k]) == expr
++
++    expr = ArrayAdd(B, C, PermuteDims(C, [1, 0]))
++    conv = convert_array_to_indexed(expr, [i, j])
++    assert conv == B[i, j] + C[i, j] + C[j, i]
++    assert convert_indexed_to_array(conv, [i, j]) == expr
++
++    expr = ArrayElementwiseApplyFunc(sin, A)
++    conv = convert_array_to_indexed(expr, [i, j, k])
++    assert conv == sin(A[i, j, k])
++    assert convert_indexed_to_array(conv, [i, j, k]).dummy_eq(expr)
++
++    assert convert_array_to_indexed(OneArray(3, 3), [i, j]) == 1
++    assert convert_array_to_indexed(ZeroArray(3, 3), [i, j]) == 0
+diff --git a/sympy/tensor/array/expressions/tests/test_convert_index_to_array.py b/sympy/tensor/array/expressions/tests/test_convert_index_to_array.py
+--- a/sympy/tensor/array/expressions/tests/test_convert_index_to_array.py
++++ b/sympy/tensor/array/expressions/tests/test_convert_index_to_array.py
+@@ -1,8 +1,10 @@
++from sympy import tanh
+ from sympy.concrete.summations import Sum
+ from sympy.core.symbol import symbols
+ from sympy.functions.special.tensor_functions import KroneckerDelta
+ from sympy.matrices.expressions.matexpr import MatrixSymbol
+ from sympy.matrices.expressions.special import Identity
++from sympy.tensor.array.expressions import ArrayElementwiseApplyFunc
+ from sympy.tensor.indexed import IndexedBase
+ from sympy.combinatorics import Permutation
+ from sympy.tensor.array.expressions.array_expressions import ArrayContraction, ArrayTensorProduct, \
+@@ -118,6 +120,10 @@ def test_arrayexpr_convert_array_element_to_array_expression():
+     cg = convert_indexed_to_array(s, [j, i])
+     assert cg == ArrayTensorProduct(B, A)
+ 
++    s = tanh(A[i]*B[j])
++    cg = convert_indexed_to_array(s, [i, j])
++    assert cg.dummy_eq(ArrayElementwiseApplyFunc(tanh, ArrayTensorProduct(A, B)))
++
+ 
+ def test_arrayexpr_convert_indexed_to_array_and_back_to_matrix():
+ 

@@ -1,0 +1,119 @@
+--- reference
++++ generated
+@@ -1,77 +1,48 @@
+ def _connected_components_decomposition(M):
+-    """Decomposes a square matrix into block diagonal form only
+-    using the permutations.
++    from sympy.combinatorics.permutations import Permutation
++    from sympy.matrices.expressions.permutation import PermutationMatrix
++    from sympy.matrices.expressions.blockmatrix import BlockDiagMatrix
+ 
+-    Explanation
+-    ===========
++    n = M.rows
++    if n == 0:
++        p = Permutation([], size=0)
++        P = PermutationMatrix(p)
++        return P, BlockDiagMatrix()
+ 
+-    The decomposition is in a form of $A = P B P^{-1}$ where $P$ is a
+-    permutation matrix and $B$ is a block diagonal matrix.
++    # Build undirected adjacency from nonzero pattern of M and M.T
++    adj = [set() for _ in range(n)]
++    for i in range(n):
++        for j in range(n):
++            if M[i, j] != 0 or M[j, i] != 0:
++                adj[i].add(j)
++                adj[j].add(i)
+ 
+-    Returns
+-    =======
++    # Connected components
++    seen = [False] * n
++    comps = []
++    for i in range(n):
++        if seen[i]:
++            continue
++        stack = [i]
++        seen[i] = True
++        comp = []
++        while stack:
++            v = stack.pop()
++            comp.append(v)
++            for w in adj[v]:
++                if not seen[w]:
++                    seen[w] = True
++                    stack.append(w)
++        comps.append(sorted(comp))
+ 
+-    P, B : PermutationMatrix, BlockDiagMatrix
+-        *P* is a permutation matrix for the similarity transform
+-        as in the explanation. And *B* is the block diagonal matrix of
+-        the result of the permutation.
++    # New ordering groups indices by connected components
++    new_order = [i for c in comps for i in c]
+ 
+-        If you would like to get the diagonal blocks from the
+-        BlockDiagMatrix, see
+-        :meth:`~sympy.matrices.expressions.blockmatrix.BlockDiagMatrix.get_diag_blocks`.
+-
+-    Examples
+-    ========
+-
+-    >>> from sympy import symbols, Matrix
+-    >>> a, b, c, d, e, f, g, h = symbols('a:h')
+-    >>> A = Matrix([
+-    ...     [a, 0, b, 0],
+-    ...     [0, e, 0, f],
+-    ...     [c, 0, d, 0],
+-    ...     [0, g, 0, h]])
+-
+-    >>> P, B = A.connected_components_decomposition()
+-    >>> P = P.as_explicit()
+-    >>> P_inv = P.inv().as_explicit()
+-    >>> B = B.as_explicit()
+-
+-    >>> P
+-    Matrix([
+-    [1, 0, 0, 0],
+-    [0, 0, 1, 0],
+-    [0, 1, 0, 0],
+-    [0, 0, 0, 1]])
+-    >>> B
+-    Matrix([
+-    [a, b, 0, 0],
+-    [c, d, 0, 0],
+-    [0, 0, e, f],
+-    [0, 0, g, h]])
+-    >>> P * B * P_inv
+-    Matrix([
+-    [a, 0, b, 0],
+-    [0, e, 0, f],
+-    [c, 0, d, 0],
+-    [0, g, 0, h]])
+-
+-    Notes
+-    =====
+-
+-    This problem corresponds to the finding of the connected components
+-    of a graph, when a matrix is viewed as a weighted graph.
+-    """
+-    from sympy.combinatorics.permutations import Permutation
+-    from sympy.matrices.expressions.blockmatrix import BlockDiagMatrix
+-    from sympy.matrices.expressions.permutation import PermutationMatrix
+-
+-    iblocks = M.connected_components()
+-
+-    p = Permutation(flatten(iblocks))
++    # Permutation p such that (P.T * M * P) has grouped blocks
++    p = Permutation(new_order)
+     P = PermutationMatrix(p)
+ 
+-    blocks = []
+-    for b in iblocks:
+-        blocks.append(M[b, b])
+-    B = BlockDiagMatrix(*blocks)
++    blocks = [M.extract(c, c) for c in comps]
++    B = BlockDiagMatrix(*blocks) if blocks else BlockDiagMatrix()
++
+     return P, B

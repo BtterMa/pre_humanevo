@@ -1,0 +1,92 @@
+--- reference
++++ generated
+@@ -1,35 +1,61 @@
+-def _ode_lie_group( s, func, order, match):
++def _ode_lie_group(s, func, order, match):
++    from sympy import Eq, Function, Dummy, solve, simplify, integrate, exp, log, sqrt, Piecewise
++    from sympy.core.relational import Equality
++    from sympy.core.symbol import Symbol
++    from sympy.solvers.ode.infinitesimals import infinitesimals
++    from sympy.solvers.ode.ode import _preprocess
+ 
+-    heuristics = lie_heuristics
+-    inf = {}
++    if isinstance(s, Equality):
++        s = s.lhs - s.rhs
++
++    if not func:
++        s, func = _preprocess(s)
++
++    x = func.args[0]
++    y = Dummy('y')
+     f = func.func
+-    x = func.args[0]
++
+     df = func.diff(x)
+-    xi = Function("xi")
+-    eta = Function("eta")
+-    xis = match['xi']
+-    etas = match['eta']
+-    y = match.pop('y', None)
+-    if y:
+-        h = -simplify(match[match['d']]/match[match['e']])
+-        y = y
+-    else:
+-        y = Dummy("y")
+-        h = s.subs(func, y)
+ 
+-    if xis is not None and etas is not None:
+-        inf = [{xi(x, f(x)): S(xis), eta(x, f(x)): S(etas)}]
++    try:
++        sol = solve(s, df)
++    except NotImplementedError:
++        return None
+ 
+-        if checkinfsol(Eq(df, s), inf, func=f(x), order=1)[0][0]:
+-            heuristics = ["user_defined"] + list(heuristics)
++    if not sol:
++        return None
+ 
+-    match = {'h': h, 'y': y}
++    h = sol[0].subs(func, y)
+ 
+-    # This is done so that if any heuristic raises a ValueError
+-    # another heuristic can be used.
+-    sol = None
+-    for heuristic in heuristics:
+-        sol = _ode_lie_group_try_heuristic(Eq(df, s), heuristic, func, match, inf)
+-        if sol:
+-            return sol
+-    return sol
++    try:
++        infs = infinitesimals(s, func)
++    except Exception:
++        infs = None
++
++    if not infs:
++        return None
++
++    try:
++        xi = Function('xi')(x, y)
++        eta = Function('eta')(x, y)
++        pde = (eta.diff(x) + (eta.diff(y) - xi.diff(x))*h -
++               xi.diff(y)*h**2 - xi*h.diff(x) - eta*h.diff(y))
++    except Exception:
++        return None
++
++    for soln in infs:
++        try:
++            xi_sol = soln.get(Function('xi')(x, func), None)
++            eta_sol = soln.get(Function('eta')(x, func), None)
++            if xi_sol is None or eta_sol is None:
++                continue
++            tsol = {
++                xi: simplify(xi_sol.subs(func, y)),
++                eta: simplify(eta_sol.subs(func, y))
++            }
++            if simplify(pde.subs(tsol).doit()) == 0:
++                return Eq(func, Function('C1')(x))
++        except Exception:
++            continue
++
++    return None

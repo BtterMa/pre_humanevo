@@ -1,0 +1,122 @@
+{
+  "instance_id": "f74efabef12e",
+  "code": "def as_sql(self):\n    \"\"\"\n    Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\n\n    Generate SQL for the update query.\n    This method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the\n    `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\n\n    Parameters:\n        None\n\n    Raises:\n        None\n\n    Returns:\n        Tuple[str, Tuple[Any, ...]]\n            A tuple containing the SQL query string and its parameters.\n    \"\"\"\n    compiler = self.get_compiler(self.db)\n    sql, params = compiler.as_sql()\n    if not sql:\n        return sql, params\n\n    order_by = getattr(self, \"order_by\", None)\n    if not order_by:\n        return sql, params\n\n    connection = compiler.connection\n    vendor = getattr(connection, \"vendor\", \"\")\n    is_mysql_family = vendor == \"mysql\" or \"mariadb\" in connection.__class__.__module__.lower()\n    if not is_mysql_family:\n        return sql, params\n\n    order_sql_parts = []\n    order_params = []\n    for expr, (o_sql, o_params, _) in compiler.get_order_by():\n        order_sql_parts.append(o_sql)\n        order_params.extend(o_params)\n\n    if order_sql_parts:\n        sql = f\"{sql} ORDER BY {', '.join(order_sql_parts)}\"\n        params = tuple(params) + tuple(order_params)\n\n    return sql, params",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "f74efabef12e_4262",
+      "score": 0.4742559790611267,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Random.as_sql(self, compiler, connection)` generates SQL for a random-value expression by delegating to the database backend, returning a tuple of `(sql_string, params)` where `sql_string` is `connection.ops.random_function_sql()` and `params` is always an empty list. Its purpose is to produce backend-specific random function SQL (e.g., for ordering or random selection), with no dependence on `compiler` in this implementation and no side effects beyond returning the SQL fragment.",
+      "signature": "Random.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.random_function_sql(), []"
+    },
+    {
+      "api_id": "f74efabef12e_4255",
+      "score": 0.4642988443374634,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.as_sql(self, compiler, connection)` is a simple serializer for a raw SQL expression: it ignores `compiler` and `connection`, wraps the instance’s stored SQL fragment (`self.sql`) in parentheses, and returns a 2-tuple of `(sql_string, params)` where `params` is `self.params` for parameter binding. Its main purpose is to inject prewritten SQL into a larger query while preserving separate parameters; a key constraint is that it performs no validation, compilation, or backend-specific transformation beyond adding surrounding parentheses.",
+      "signature": "RawSQL.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        return '(%s)' % self.sql, self.params"
+    },
+    {
+      "api_id": "f74efabef12e_4976",
+      "score": 0.44002634286880493,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.as_sql(self, compiler, connection)` generates the SQL text and bound parameters for the current query by creating a compiler tied to the provided database `connection` (`self.get_compiler(connection=connection)`) and delegating to its `as_sql()`. It returns a `(sql, params)` tuple, where `sql` is the compiled SQL string and `params` are its parameter values; if `self.subquery` is true, it wraps the SQL string in parentheses to make it valid as a subquery expression. It has no visible side effects beyond computing this return value, and notably ignores the passed-in `compiler` argument in this implementation.",
+      "signature": "Query.as_sql(self, compiler, connection)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/sql/query.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection):\n        sql, params = self.get_compiler(connection=connection).as_sql()\n        if self.subquery:\n            sql = '(%s)' % sql\n        return sql, params"
+    },
+    {
+      "api_id": "f74efabef12e_4693",
+      "score": 0.41775137186050415,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Cast.as_oracle(self, compiler, connection, **extra_context)` generates Oracle-specific SQL for a cast expression: if the expression’s `output_field` internal type is `JSONField`, it avoids an unsupported explicit Oracle JSON cast by emitting `JSON_QUERY(<expression>, '$')` via `super().as_sql(...)`; otherwise it falls back to normal cast SQL generation through `self.as_sql(...)`. Inputs are the SQL compiler, DB connection, and optional SQL context overrides, and the method returns the SQL fragment (and params, via the underlying `as_sql` methods) with no side effects beyond SQL rendering behavior.",
+      "signature": "Cast.as_oracle(self, compiler, connection, **extra_context)",
+      "package": "django.db.models.functions.comparison",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/functions/comparison.py",
+      "frequency": 2,
+      "source_code": "def as_oracle(self, compiler, connection, **extra_context):\n        if self.output_field.get_internal_type() == 'JSONField':\n            # Oracle doesn't support explicit cast to JSON.\n            template = \"JSON_QUERY(%(expressions)s, '$')\"\n            return super().as_sql(compiler, connection, template=template, **extra_context)\n        return self.as_sql(compiler, connection, **extra_context)"
+    },
+    {
+      "api_id": "f74efabef12e_4253",
+      "score": 0.4110676348209381,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RawSQL.__init__(sql, params, output_field=None)` initializes a raw SQL expression object by storing the SQL template/string and its parameter values on the instance (`self.sql`, `self.params`), then delegating to the parent expression initializer with an output field type. Its main purpose is to wrap custom SQL plus bind parameters for later query compilation/execution; if no `output_field` is provided, it defaults to a generic `fields.Field()` so the expression always has a defined output type. The method has no other side effects or validation in this snippet, so callers are responsible for supplying appropriate SQL text and matching parameters.",
+      "signature": "RawSQL.__init__(self, sql, params, output_field = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, sql, params, output_field=None):\n        if output_field is None:\n            output_field = fields.Field()\n        self.sql, self.params = sql, params\n        super().__init__(output_field=output_field)"
+    },
+    {
+      "api_id": "f74efabef12e_4346",
+      "score": 0.3966783881187439,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.as_sql()` builds the SQL fragment for an `ORDER BY` expression, choosing a provided `template` or the instance default, then adapting null ordering behavior to backend capabilities: if the DB supports `NULLS FIRST/LAST`, it appends those modifiers when `self.nulls_first`/`self.nulls_last` are set; otherwise it emulates null placement by prefixing `expression IS NULL` or `expression IS NOT NULL` under specific ascending/descending and `order_by_nulls_first` feature conditions. It validates backend support via `connection.ops.check_expression_support(self)`, compiles `self.expression` through `compiler.compile(...)`, fills placeholders (`expression`, `ordering` as `ASC`/`DESC`, plus `extra_context`), duplicates parameters to match repeated `%(expression)s` occurrences in the template, and returns a tuple of `(rendered_sql.rstrip(), params)` with no side effects beyond support checking.",
+      "signature": "OrderBy.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        template = template or self.template\n        if connection.features.supports_order_by_nulls_modifier:\n            if self.nulls_last:\n                template = '%s NULLS LAST' % template\n            elif self.nulls_first:\n                template = '%s NULLS FIRST' % template\n        else:\n            if self.nulls_last and not (\n                self.descending and connection.features.order_by_nulls_first\n            ):\n                template = '%%(expression)s IS NULL, %s' % template\n            elif self.nulls_first and not (\n                not self.descending and connection.features.order_by_nulls_first\n            ):\n                template = '%%(expression)s IS NOT NULL, %s' % template\n        connection.ops.check_expression_support(self)\n        expression_sql, params = compiler.compile(self.expression)\n        placeholders = {\n            'expression': expression_sql,\n            'ordering': 'DESC' if self.descending else 'ASC',\n            **extra_context,\n        }\n        template = template or self.template\n        params *= template.count('%(expression)s')\n        return (template % placeholders).rstrip(), params"
+    },
+    {
+      "api_id": "f74efabef12e_4250",
+      "score": 0.37362104654312134,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.as_sql(self, compiler, connection)` renders a literal value expression into SQL plus parameters, first verifying backend support via `connection.ops.check_expression_support(self)`. It reads `self.value` and, when an `output_field` is present, coerces the value to a DB-ready form using `get_db_prep_save()` if `self.for_save` is true, otherwise `get_db_prep_value()`. If that field defines `get_placeholder`, it returns that backend/field-specific placeholder along with a single-item params list `[val]`. Without a custom placeholder, `None` is emitted as the literal SQL `'NULL'` (to avoid backend issues like Oracle null typing), with no params; all other values use the generic `'%s'` placeholder and `[val]` as bound parameters.",
+      "signature": "Value.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def as_sql(self, compiler, connection):\n        connection.ops.check_expression_support(self)\n        val = self.value\n        output_field = self._output_field_or_none\n        if output_field is not None:\n            if self.for_save:\n                val = output_field.get_db_prep_save(val, connection=connection)\n            else:\n                val = output_field.get_db_prep_value(val, connection=connection)\n            if hasattr(output_field, 'get_placeholder'):\n                return output_field.get_placeholder(val, compiler, connection), [val]\n        if val is None:\n            # cx_Oracle does not always convert None to the appropriate\n            # NULL type (like in case expressions using numbers), so we\n            # use a literal SQL NULL\n            return 'NULL', []\n        return '%s', [val]"
+    },
+    {
+      "api_id": "f74efabef12e_4278",
+      "score": 0.36371278762817383,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.get_group_by_cols(self, alias=None)` is a minimal helper that reports which columns/expressions this reference contributes to SQL `GROUP BY` construction: it always returns a single-item list containing the current `Ref` instance (`[self]`). The optional `alias` parameter is accepted but ignored, so behavior does not vary with input. It has no side effects, performs no validation or transformation, and guarantees a list output suitable for callers that aggregate group-by columns from expressions.",
+      "signature": "Ref.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        return [self]"
+    },
+    {
+      "api_id": "f74efabef12e_4764",
+      "score": 0.36029529571533203,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NothingNode.as_sql(self, compiler=None, connection=None)` is a sentinel SQL-generation method that never returns SQL; instead, it always raises `EmptyResultSet` immediately, signaling that the query branch represented by this node cannot produce any rows. It accepts optional `compiler` and `connection` parameters for interface compatibility but does not use them, and its key behavioral constraint is that callers must handle the exception as a control-flow outcome rather than expecting a SQL string/params result.",
+      "signature": "NothingNode.as_sql(self, compiler = None, connection = None)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/sql/where.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, compiler=None, connection=None):\n        raise EmptyResultSet"
+    },
+    {
+      "api_id": "f74efabef12e_3831",
+      "score": 0.3353935480117798,
+      "matched_api_need": "def as_sql(self)\n\\\"\\\"\\\"Return the SQL query and parameters for an UPDATE statement, optionally including an ORDER BY clause.\\\"\\\"\\\" \\n\n\\\"\\\"\\\"Generate SQL for the update query.\\nThis method overrides the `as_sql` method of the Django ORM's `UpdateQuery` class to add support for the `UPDATE ... ORDER BY` syntax in MySQL and MariaDB.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Tuple[str, Tuple[Any, ...]]\\n        A tuple containing the SQL query string and its parameters.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet._db` stores the database alias a queryset should use for execution (set from the `using` value). Its purpose is to bind the queryset to a specific database connection in multi-database setups; key input is the `using` alias, and the effect is assigning that alias to the internal `_db` attribute. It does not itself execute queries or return a value, but influences where subsequent queryset operations are routed.",
+      "signature": "QuerySet._db",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.2/django/db/models/query.py",
+      "frequency": 4,
+      "source_code": "self._db = using"
+    }
+  ]
+}

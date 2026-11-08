@@ -1,0 +1,37 @@
+{
+  "base_commit": "319769964c4f3fa3839b90f5764709736717e2cd",
+  "commit_sha": "117e8c9899ff900c69b1e170dd503fdaeb45e062",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "dsolve",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7045d16ae7f0/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/ode.py",
+          "relative_path": "sympy/solvers/ode/ode.py",
+          "line": 354,
+          "qualified_name": "dsolve",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def dsolve(eq, func=None, hint=\"default\", simplify=True,\n    ics= None, xi=None, eta=None, x0=0, n=6, **kwargs):\n    r\"\"\"\n    Solves any (supported) kind of ordinary differential equation and\n    system of ordinary differential equations.\n\n    For single ordinary differential equation\n    =========================================\n\n    It is classified under this when number of equation in ``eq`` is one.\n    **Usage**\n\n        ``dsolve(eq, f(x), hint)`` -> Solve ordinary differential equation\n        ``eq`` for function ``f(x)``, using method ``hint``.\n\n    **Details**\n\n        ``eq`` can be any supported ordinary differential equation (see the\n            :py:mod:`~sympy.solvers.ode` docstring for supported methods).\n            This can either be an :py:class:`~sympy.core.relational.Equality`,\n            or an expression, which is assumed to be equal to ``0``.\n\n        ``f(x)`` is a function of one variable whose derivatives in that\n            variable make up the ordinary differential equation ``eq``.  In\n            many cases it is not necessary to provide this; it will be\n            autodetected (and an error raised if it couldn't be detected).\n\n        ``hint`` is the solving method that you want dsolve to use.  Use\n            ``classify_ode(eq, f(x))`` to get all of the possible hints for an\n            ODE.  The default hint, ``default``, will use whatever hint is\n            returned first by :py:meth:`~sympy.solvers.ode.classify_ode`.  See\n            Hints below for more options that you can use for hint.\n\n        ``simplify`` enables simplification by\n            :py:meth:`~sympy.solvers.ode.ode.odesimp`.  See its docstring for more\n            information.  Turn this off, for example, to disable solving of\n            solutions for ``func`` or simplification of arbitrary constants.\n            It will still integrate with this hint. Note that the solution may\n            contain more arbitrary constants than the order of the ODE with\n            this option enabled.\n\n        ``xi`` and ``eta`` are the infinitesimal functions of an ordinary\n            differential equation. They are the infinitesimals of the Lie group\n            of point transformations for which the differential equation is\n            invariant. The user can specify values for the infinitesimals. If"
+        }
+      ]
+    },
+    {
+      "symbol": "_ode_lie_group_try_heuristic",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7045d16ae7f0/batch_source/sympy-319769964c4f3fa3839b90f5764709736717e2cd/sympy/solvers/ode/lie_group.py",
+          "relative_path": "sympy/solvers/ode/lie_group.py",
+          "line": 54,
+          "qualified_name": "_ode_lie_group_try_heuristic",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def _ode_lie_group_try_heuristic(eq, heuristic, func, match, inf):\n\n    xi = Function(\"xi\")\n    eta = Function(\"eta\")\n    f = func.func\n    x = func.args[0]\n    y = match['y']\n    h = match['h']\n    tempsol = []\n    if not inf:\n        try:\n            inf = infinitesimals(eq, hint=heuristic, func=func, order=1, match=match)\n        except ValueError:\n            return None\n    for infsim in inf:\n        xiinf = (infsim[xi(x, func)]).subs(func, y)\n        etainf = (infsim[eta(x, func)]).subs(func, y)\n        # This condition creates recursion while using pdsolve.\n        # Since the first step while solving a PDE of form\n        # a*(f(x, y).diff(x)) + b*(f(x, y).diff(y)) + c = 0\n        # is to solve the ODE dy/dx = b/a\n        if simplify(etainf/xiinf) == h:\n            continue\n        rpde = f(x, y).diff(x)*xiinf + f(x, y).diff(y)*etainf\n        r = pdsolve(rpde, func=f(x, y)).rhs\n        s = pdsolve(rpde - 1, func=f(x, y)).rhs\n        newcoord = [_lie_group_remove(coord) for coord in [r, s]]\n        r = Dummy(\"r\")\n        s = Dummy(\"s\")\n        C1 = Symbol(\"C1\")\n        rcoord = newcoord[0]\n        scoord = newcoord[-1]\n        try:\n            sol = solve([r - rcoord, s - scoord], x, y, dict=True)\n            if sol == []:\n                continue\n        except NotImplementedError:\n            continue\n        else:\n            sol = sol[0]\n            xsub = sol[x]\n            ysub = sol[y]\n            num = simplify(scoord.diff(x) + scoord.diff(y)*h)\n            denom = simplify(rcoord.diff(x) + rcoord.diff(y)*h)\n            if num and denom:"
+        }
+      ]
+    }
+  ]
+}

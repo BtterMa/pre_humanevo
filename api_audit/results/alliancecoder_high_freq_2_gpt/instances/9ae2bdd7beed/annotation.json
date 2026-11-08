@@ -1,0 +1,259 @@
+{
+  "instance_id": "9ae2bdd7beed",
+  "generation_line": 130,
+  "repo": "sympy/sympy",
+  "base_commit": "3e8695add7a25c8d70aeba7d6137496df02863fd",
+  "function_name": "def do_convert(self, expr, indices)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 20,
+  "generated_target_calls": 1,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "_ConvertArrayToIndexed / _get_array_element_or_slice",
+      "root_cause": "假定存在一组未定义的实例转换 helper。",
+      "evidence": "array_free_indices_placeholder 暴露下一 _get_tensor_element；array_leaf_api 使用现有叶节点 API 后转为 _get_indices_Mul。同组接口假设按一个已确认根因下限记录，不机械把每个名字重复计数。",
+      "api_symbols": [
+        "_ConvertArrayToIndexed",
+        "_get_array_element_or_slice"
+      ],
+      "code_needles": [
+        "_get_free_indices_rec",
+        "_get_tensor_element",
+        "_get_indices_Mul"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/generated.py",
+          "line": 10,
+          "text": "        newargs = [self.do_convert(arg, inds) for arg, inds in zip(expr.args, self._get_indices_Mul(indices, expr))]"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/generated.py",
+          "line": 39,
+          "text": "    rec = self._get_free_indices_rec(expr)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/generated.py",
+          "line": 44,
+          "text": "        return self._get_tensor_element(expr, indices)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820200919166703_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/controls.json",
+      "experiments": [
+        {
+          "stage": "array_free_indices_placeholder",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/array_free_indices_placeholder.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821208508440046_array_free_indices_placeholder/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "array_leaf_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/array_leaf_api.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821210565804322_array_leaf_api/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "TensorProduct/Contraction 等算法方向错误，返回对象类型尚未全部隔离。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "连续调用该转换类不存在的 free-index、tensor-element 和乘积索引 helper。局部推进证实接口族不属于历史类，转换算法仍未实现。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.707,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820201698246049_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820201698246049_gold/test.log",
+      "selection": [
+        [
+          "sympy/tensor/array/expressions/tests/test_array_expressions.py",
+          [
+            "test_array_symbol_and_element"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py",
+          [
+            "test_convert_array_to_indexed_main"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_index_to_array.py",
+          [
+            "test_arrayexpr_convert_array_element_to_array_expression"
+          ]
+        ]
+      ],
+      "target_calls": 20,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820201698246049_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 3 passed, in 0.42 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.784,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820200919166703_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820200919166703_generated/test.log",
+      "selection": [
+        [
+          "sympy/tensor/array/expressions/tests/test_array_expressions.py",
+          [
+            "test_array_symbol_and_element"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py",
+          [
+            "test_convert_array_to_indexed_main"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_index_to_array.py",
+          [
+            "test_arrayexpr_convert_array_element_to_array_expression"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792820200919166703_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 0.39 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "array_free_indices_placeholder": {
+      "returncode": 1,
+      "seconds": 2.051,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821208508440046_array_free_indices_placeholder/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821208508440046_array_free_indices_placeholder/test.log",
+      "selection": [
+        [
+          "sympy/tensor/array/expressions/tests/test_array_expressions.py",
+          [
+            "test_array_symbol_and_element"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py",
+          [
+            "test_convert_array_to_indexed_main"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_index_to_array.py",
+          [
+            "test_arrayexpr_convert_array_element_to_array_expression"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821208508440046_array_free_indices_placeholder/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 0.43 seconds ============"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/array_free_indices_placeholder.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": true
+    },
+    "array_leaf_api": {
+      "returncode": 1,
+      "seconds": 1.7,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821210565804322_array_leaf_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821210565804322_array_leaf_api/test.log",
+      "selection": [
+        [
+          "sympy/tensor/array/expressions/tests/test_array_expressions.py",
+          [
+            "test_array_symbol_and_element"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_array_to_indexed.py",
+          [
+            "test_convert_array_to_indexed_main"
+          ]
+        ],
+        [
+          "sympy/tensor/array/expressions/tests/test_convert_index_to_array.py",
+          [
+            "test_arrayexpr_convert_array_element_to_array_expression"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/runs/1792821210565804322_array_leaf_api/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 0.43 seconds ============"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/array_leaf_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/9ae2bdd7beed/batch_meta.json"
+  }
+}

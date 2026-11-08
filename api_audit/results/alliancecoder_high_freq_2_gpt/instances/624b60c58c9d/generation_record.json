@@ -1,0 +1,122 @@
+{
+  "instance_id": "624b60c58c9d",
+  "code": "def database_forwards(self, app_label, schema_editor, from_state, to_state):\n    model = to_state.apps.get_model(app_label, self.model_name)\n    if self.allow_migrate_model(schema_editor.connection.alias, model):\n        from_model = from_state.apps.get_model(app_label, self.model_name)\n        columns = [from_model._meta.get_field(field).column for field in self.fields]\n        matching_index_name = schema_editor._constraint_names(\n            from_model,\n            column_names=columns,\n            index=True,\n            unique=False,\n        )\n        if len(matching_index_name) != 1:\n            raise ValueError(\n                \"Found wrong number (%s) of indexes for %s(%s).\"\n                % (\n                    len(matching_index_name),\n                    from_model._meta.db_table,\n                    \", \".join(columns),\n                )\n            )\n        old_index = models.Index(\n            fields=self.fields,\n            name=matching_index_name[0],\n        )\n        schema_editor.remove_index(from_model, old_index)\n        schema_editor.add_index(model, self.index)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "624b60c58c9d_9745",
+      "score": 0.4013640880584717,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `auth` app’s migration `0007_alter_validators_add_error_messages`, ensuring migration ordering across apps. Its purpose is to enforce prerequisite schema/state changes before this migration is applied; it takes no runtime inputs and produces no direct output beyond influencing Django’s migration planner/execution order. The key constraint is that the referenced app label and migration name must exist and remain accurate, or dependency resolution will fail.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0008_alter_user_username_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0008_alter_user_username_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0007_alter_validators_add_error_messages\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_4296",
+      "score": 0.365364670753479,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a field instance given the name of a forward or reverse field.",
+      "signature": "Options.get_field(self, field_name)",
+      "package": "django.db.models.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/options.py",
+      "frequency": 5,
+      "source_code": "def get_field(self, field_name):\n        \"\"\"\n        Return a field instance given the name of a forward or reverse field.\n        \"\"\"\n        try:\n            # In order to avoid premature loading of the relation tree\n            # (expensive) we prefer checking if the field is a forward field.\n            return self._forward_fields_map[field_name]\n        except KeyError:\n            # If the app registry is not ready, reverse fields are\n            # unavailable, therefore we throw a FieldDoesNotExist exception.\n            if not self.apps.models_ready:\n                raise FieldDoesNotExist(\n                    \"%s has no field named '%s'. The app cache isn't ready yet, \"\n                    \"so if this is an auto-created related field, it won't \"\n                    \"be available yet.\" % (self.object_name, field_name)\n                )\n\n        try:\n            # Retrieve field instance by name from cached or just-computed\n            # field map.\n            return self.fields_map[field_name]\n        except KeyError:\n            raise FieldDoesNotExist(\n                \"%s has no field named '%s'\" % (self.object_name, field_name)\n            )"
+    },
+    {
+      "api_id": "624b60c58c9d_9749",
+      "score": 0.36090728640556335,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can run only after the `auth` app’s migration `0004_alter_user_username_opts` has been applied, establishing cross-app ordering in Django’s migration graph. Its purpose is to enforce prerequisite schema/state consistency; input is effectively the static list of `(app_label, migration_name)` tuples, and the side effect is migration execution sequencing (this migration is blocked until those dependencies are satisfied). Constraint: the dependency must reference an existing migration identifier in the target app.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0005_alter_user_last_login_null",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0005_alter_user_last_login_null.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0004_alter_user_username_opts\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_9757",
+      "score": 0.3500940203666687,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `auth` app’s migration `0003_alter_user_email_max_length`, ensuring Django applies migrations in a valid order. Its input is a static list of `(app_label, migration_name)` tuples, and its effect is purely orchestration: it adds a prerequisite edge in the migration graph rather than performing runtime logic itself. The key constraint is that the referenced app and migration name must exist and remain correctly named for migration resolution to succeed.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0004_alter_user_username_opts",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0004_alter_user_username_opts.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0003_alter_user_email_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_10003",
+      "score": 0.3498993217945099,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations: it depends on the `sites` app’s migration `0001_initial`, meaning this migration cannot run until that initial `sites` schema migration has been applied. It takes no runtime inputs and produces no direct output, but it controls migration ordering and enforces cross-app schema consistency during Django migration execution.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.flatpages.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/flatpages/migrations/0001_initial.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"sites\", \"0001_initial\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_9755",
+      "score": 0.34948140382766724,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations, ensuring execution order in Django’s migration system: it depends on the `auth` app’s migration `0009_alter_user_last_name_max_length`. It takes no runtime input and produces no direct output, but has the side effect of forcing this migration to run only after that specific auth migration has been applied, enforcing schema compatibility and preventing out-of-order migration application.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0010_alter_group_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0010_alter_group_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0009_alter_user_last_name_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_9735",
+      "score": 0.32721155881881714,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after Django app `auth` migration `0008_alter_user_username_max_length`, ensuring ordering and schema compatibility with that prior auth change; it takes no runtime inputs, returns no value, and only affects migration graph resolution/execution order as metadata.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0009_alter_user_last_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0009_alter_user_last_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0008_alter_user_username_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_9743",
+      "score": 0.325475811958313,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations: it depends on the `auth` app’s migration `0002_alter_permission_name_max_length`, meaning Django must apply that auth migration before this one. The input is a static list of `(app_label, migration_name)` tuples defined on the migration class, and the effect is ordering/graph constraints in Django’s migration planner rather than runtime data processing; no direct output is produced besides influencing migration execution order.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0003_alter_user_email_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0003_alter_user_email_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0002_alter_permission_name_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_9740",
+      "score": 0.31845980882644653,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines this migration’s executable steps as a single `migrations.RunPython` operation that runs `update_proxy_model_permissions` on apply and `revert_proxy_model_permissions` on rollback. Its purpose is to perform a data-level permission update for proxy models rather than schema changes. It takes no direct runtime inputs beyond Django’s migration context, produces no return value, and its side effects are database permission mutations; rollback is explicitly supported via the paired reverse function.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0011_update_proxy_permissions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0011_update_proxy_permissions.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.RunPython(\n            update_proxy_model_permissions, revert_proxy_model_permissions\n        ),\n    ]"
+    },
+    {
+      "api_id": "624b60c58c9d_10899",
+      "score": 0.31507760286331177,
+      "matched_api_need": "def database_forwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a forward migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change forwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nValueError\\n    If an incorrect number of indexes is found.\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a single Django schema migration step that alters the `new_path` field on the `redirect` model: it remains a `CharField` with `max_length=200`, is optional (`blank=True`), and is labeled `verbose_name=\"redirect to\"` with help text clarifying that values may be either an absolute path or a full URL including a scheme (for example, `https://...`). The operation’s purpose is to update field metadata/validation constraints in the database/model state, with no direct runtime return value beyond applying this schema change.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.redirects.migrations.0002_alter_redirect_new_path_help_text",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/redirects/migrations/0002_alter_redirect_new_path_help_text.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"redirect\",\n            name=\"new_path\",\n            field=models.CharField(\n                blank=True,\n                help_text=(\n                    \"This can be either an absolute path (as above) or a full \"\n                    \"URL starting with a scheme such as “https://”.\"\n                ),\n                max_length=200,\n                verbose_name=\"redirect to\",\n            ),\n        ),\n    ]"
+    }
+  ]
+}

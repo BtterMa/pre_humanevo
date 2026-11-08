@@ -1,0 +1,17 @@
+import sys, json, atexit, os, threading
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/670671cd9740/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/src')
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/670671cd9740/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c')
+sys.path.insert(1, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/670671cd9740/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/tests')
+counts={"target_calls":0}
+def profile(frame,event,arg):
+    if event=="call" and frame.f_code.co_name=='_rename_index_sql' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/670671cd9740/batch_source/django-20e65a34aea0ace077033c84854dcf225e248f8c/django/db/backends/base/schema.py' and 1375<=frame.f_code.co_firstlineno<=1381: counts["target_calls"]+=1
+def save():
+    sys.setprofile(None)
+    from pathlib import Path
+    Path('/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/670671cd9740/batch_generated_coverage.json').write_text(json.dumps(counts))
+atexit.register(save)
+sys.setprofile(profile)
+threading.setprofile(profile)
+import runpy
+sys.argv=['runtests.py', 'migrations.test_operations', 'migrations.test_optimizer', '--settings=test_sqlite', '--parallel=1', '--verbosity=2', '--noinput']
+runpy.run_path('tests/runtests.py', run_name='__main__')

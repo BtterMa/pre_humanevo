@@ -1,0 +1,122 @@
+{
+  "instance_id": "e29c9c180c62",
+  "code": "def rename_index(self, app_label, model_name, old_index_name, new_index_name):\n    \"\"\"Rename an index for a specific model in the database schema.\"\"\"\n    model_key = (app_label, model_name.lower())\n    model_state = self.models.get(model_key)\n    if model_state is None:\n        return\n\n    options = model_state.options\n    indexes = options.get(\"indexes\", [])\n    for index in indexes:\n        if getattr(index, \"name\", None) == old_index_name:\n            index.name = new_index_name\n            break",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "e29c9c180c62_6701",
+      "score": 0.41845566034317017,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RenameField.old_name` stores the original name of a field being renamed, so the rename operation can identify which existing field to target. Its key input is the `old_name` value provided at initialization/assignment, and its effect is a simple state update (`self.old_name = old_name`) on the `RenameField` instance with no additional computation, validation, or side effects visible here; therefore, correctness depends on callers supplying a valid existing field name in the expected format.",
+      "signature": "RenameField.old_name",
+      "package": "django.db.migrations.operations.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/migrations/operations/fields.py",
+      "frequency": 2,
+      "source_code": "self.old_name = old_name"
+    },
+    {
+      "api_id": "e29c9c180c62_4310",
+      "score": 0.4181288778781891,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Take a model or a string of the form \"app_label.ModelName\" and return a\ncorresponding (\"app_label\", \"modelname\") tuple. If a tuple is passed in,\nassume it's a valid model tuple already and return it unchanged.",
+      "signature": "def make_model_tuple(model)",
+      "package": "django.db.models.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/utils.py",
+      "frequency": 6,
+      "source_code": "def make_model_tuple(model):\n    \"\"\"\n    Take a model or a string of the form \"app_label.ModelName\" and return a\n    corresponding (\"app_label\", \"modelname\") tuple. If a tuple is passed in,\n    assume it's a valid model tuple already and return it unchanged.\n    \"\"\"\n    try:\n        if isinstance(model, tuple):\n            model_tuple = model\n        elif isinstance(model, str):\n            app_label, model_name = model.split(\".\")\n            model_tuple = app_label, model_name.lower()\n        else:\n            model_tuple = model._meta.app_label, model._meta.model_name\n        assert len(model_tuple) == 2\n        return model_tuple\n    except (ValueError, AssertionError):\n        raise ValueError(\n            \"Invalid model reference '%s'. String model references \"\n            \"must be of the form 'app_label.ModelName'.\" % model\n        )"
+    },
+    {
+      "api_id": "e29c9c180c62_6704",
+      "score": 0.4006531834602356,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RenameField.old_name_lower(self)` is a small helper method that returns the lowercase form of the instance’s `old_name` field name, typically for case-insensitive comparisons or normalization during rename operations. It takes no arguments beyond `self`, calls `self.old_name.lower()`, and returns the resulting string without mutating object state; it therefore assumes `self.old_name` is a string-like value supporting `.lower()`.",
+      "signature": "RenameField.old_name_lower(self)",
+      "package": "django.db.migrations.operations.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/migrations/operations/fields.py",
+      "frequency": 3,
+      "source_code": "def old_name_lower(self):\n        return self.old_name.lower()"
+    },
+    {
+      "api_id": "e29c9c180c62_10901",
+      "score": 0.3759832978248596,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a single schema migration that creates a `Redirect` model/table (`django_redirect`) for per-site URL redirects, with fields: auto-generated integer primary key `id`, required `site` foreign key to `sites.Site` (cascade delete), indexed required `old_path` (max 200, absolute path like `/events/search/`), and optional `new_path` (max 200, blank allowed, either absolute path or full `http://` URL). The model is ordered by `old_path`, labeled with redirect/redirects verbose names, and enforces a uniqueness constraint on `(site, old_path)` so the same source path cannot be duplicated within one site.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.redirects.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/redirects/migrations/0001_initial.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.CreateModel(\n            name=\"Redirect\",\n            fields=[\n                (\n                    \"id\",\n                    models.AutoField(\n                        verbose_name=\"ID\",\n                        serialize=False,\n                        auto_created=True,\n                        primary_key=True,\n                    ),\n                ),\n                (\n                    \"site\",\n                    models.ForeignKey(\n                        to=\"sites.Site\",\n                        on_delete=models.CASCADE,\n                        verbose_name=\"site\",\n                    ),\n                ),\n                (\n                    \"old_path\",\n                    models.CharField(\n                        help_text=(\n                            \"This should be an absolute path, excluding the domain \"\n                            \"name. Example: “/events/search/”.\"\n                        ),\n                        max_length=200,\n                        verbose_name=\"redirect from\",\n                        db_index=True,\n                    ),\n                ),\n                (\n                    \"new_path\",\n                    models.CharField(\n                        help_text=(\n                            \"This can be either an absolute path (as above) or a full \"\n                            \"URL starting with “http://”.\"\n                        ),\n                        max_length=200,\n                        verbose_name=\"redirect to\",\n                        blank=True,\n                    ),\n                ),\n            ],\n            options={\n                \"ordering\": [\"old_path\"],\n                \"unique_together\": {(\"site\", \"old_path\")},\n                \"db_table\": \"django_redirect\",\n                \"verbose_name\": \"redirect\",\n                \"verbose_name_plural\": \"redirects\",\n            },\n            bases=(models.Model,),\n        ),\n    ]"
+    },
+    {
+      "api_id": "e29c9c180c62_5174",
+      "score": 0.3658468425273895,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseTable.relabeled_clone(change_map)` creates and returns a new instance of the same table class as `self`, preserving the original `table_name` while potentially replacing its alias based on `change_map`. It looks up `self.table_alias` in `change_map` and uses the mapped value if present, otherwise it keeps the existing alias; it does not mutate the original object and has no side effects beyond object construction. This assumes the class constructor accepts `(table_name, table_alias)` positional arguments.",
+      "signature": "BaseTable.relabeled_clone(self, change_map)",
+      "package": "django.db.models.sql.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/datastructures.py",
+      "frequency": 3,
+      "source_code": "def relabeled_clone(self, change_map):\n        return self.__class__(\n            self.table_name, change_map.get(self.table_alias, self.table_alias)\n        )"
+    },
+    {
+      "api_id": "e29c9c180c62_10160",
+      "score": 0.35242950916290283,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This migration sequence updates the `contenttype` model by first setting human-readable model metadata (`verbose_name`/`verbose_name_plural`), then temporarily altering the `name` field to a nullable `CharField(max_length=100)` to support data transition, running a reverse-only data migration (`RunPython` with forward `noop` and reverse `add_legacy_name`, hinted with `model_name=\"contenttype\"`), and finally deleting the `name` field; net effect is schema cleanup/removal of `name` while preserving rollback behavior that can repopulate legacy values during reverse migration.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.contenttypes.migrations.0002_remove_content_type_name",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/contenttypes/migrations/0002_remove_content_type_name.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterModelOptions(\n            name=\"contenttype\",\n            options={\n                \"verbose_name\": \"content type\",\n                \"verbose_name_plural\": \"content types\",\n            },\n        ),\n        migrations.AlterField(\n            model_name=\"contenttype\",\n            name=\"name\",\n            field=models.CharField(max_length=100, null=True),\n        ),\n        migrations.RunPython(\n            migrations.RunPython.noop,\n            add_legacy_name,\n            hints={\"model_name\": \"contenttype\"},\n        ),\n        migrations.RemoveField(\n            model_name=\"contenttype\",\n            name=\"name\",\n        ),\n    ]"
+    },
+    {
+      "api_id": "e29c9c180c62_5348",
+      "score": 0.3488689661026001,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Schedule `function` to be called once `model` and all `related_models`\nhave been imported and registered with the app registry. `function` will\nbe called with the newly-loaded model classes as its positional arguments,\nplus any optional keyword arguments.\n\nThe `model` argument must be a model class. Each subsequent positional\nargument is another model, or a reference to another model - see\n`resolve_relation()` for the various forms these may take. Any relative\nreferences will be resolved relative to `model`.\n\nThis is a convenience wrapper for `Apps.lazy_model_operation` - the app\nregistry model used is the one found in `model._meta.apps`.",
+      "signature": "def lazy_related_operation(function, model, *related_models, **kwargs)",
+      "package": "django.db.models.fields.related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/fields/related.py",
+      "frequency": 2,
+      "source_code": "def lazy_related_operation(function, model, *related_models, **kwargs):\n    \"\"\"\n    Schedule `function` to be called once `model` and all `related_models`\n    have been imported and registered with the app registry. `function` will\n    be called with the newly-loaded model classes as its positional arguments,\n    plus any optional keyword arguments.\n\n    The `model` argument must be a model class. Each subsequent positional\n    argument is another model, or a reference to another model - see\n    `resolve_relation()` for the various forms these may take. Any relative\n    references will be resolved relative to `model`.\n\n    This is a convenience wrapper for `Apps.lazy_model_operation` - the app\n    registry model used is the one found in `model._meta.apps`.\n    \"\"\"\n    models = [model] + [resolve_relation(model, rel) for rel in related_models]\n    model_keys = (make_model_tuple(m) for m in models)\n    apps = model._meta.apps\n    return apps.lazy_model_operation(partial(function, **kwargs), *model_keys)"
+    },
+    {
+      "api_id": "e29c9c180c62_5039",
+      "score": 0.3485535979270935,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`WhereNode.relabeled_clone(change_map)` creates and returns a relabeled copy of the current `WhereNode` rather than mutating the original. It first clones the node (`self.clone()`), then applies alias remapping on that clone via `relabel_aliases(change_map)`, using `change_map` as the old-to-new alias mapping input. The result is the cloned node with updated aliases; side effects are limited to modifying the clone’s internal alias references, with no direct changes to `self` visible in this method.",
+      "signature": "WhereNode.relabeled_clone(self, change_map)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/sql/where.py",
+      "frequency": 3,
+      "source_code": "def relabeled_clone(self, change_map):\n        clone = self.clone()\n        clone.relabel_aliases(change_map)\n        return clone"
+    },
+    {
+      "api_id": "e29c9c180c62_6702",
+      "score": 0.3436720371246338,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RenameField.new_name` is a writable attribute setter that stores the provided `new_name` value on the instance (`self.new_name = new_name`), used to record the target name when renaming a field. Its key input is a single value (`new_name`), and its effect is mutating object state by updating the `new_name` property; it does not return meaningful output beyond normal assignment behavior. No validation, transformation, or constraints are visible in this implementation.",
+      "signature": "RenameField.new_name",
+      "package": "django.db.migrations.operations.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/migrations/operations/fields.py",
+      "frequency": 3,
+      "source_code": "self.new_name = new_name"
+    },
+    {
+      "api_id": "e29c9c180c62_10162",
+      "score": 0.33874091506004333,
+      "matched_api_need": "def rename_index(self, app_label, model_name, old_index_name, new_index_name)\n\\\"\\\"\\\"Rename an index for a specific model in the database schema.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rename an index in the database schema.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application containing the model.\\nmodel_name : str\\n    The name of the model containing the index.\\nold_index_name : str\\n    The name of the index to be renamed.\\nnew_index_name : str\\n    The new name for the index.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines an initial Django schema migration for the contenttypes app: it creates a `ContentType` model/table (`django_content_type`) with an auto-increment primary key `id`, plus `name`, `app_label`, and `model` string fields (each max length 100, with `model` labeled as the Python model class name), sets metadata such as ordering by `name` and singular/plural verbose names, attaches the default `ContentTypeManager` as `objects`, and then enforces a composite uniqueness constraint on `(app_label, model)` so each app/model pair appears only once in the database.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.contenttypes.migrations.0001_initial",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/contenttypes/migrations/0001_initial.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.CreateModel(\n            name=\"ContentType\",\n            fields=[\n                (\n                    \"id\",\n                    models.AutoField(\n                        verbose_name=\"ID\",\n                        serialize=False,\n                        auto_created=True,\n                        primary_key=True,\n                    ),\n                ),\n                (\"name\", models.CharField(max_length=100)),\n                (\"app_label\", models.CharField(max_length=100)),\n                (\n                    \"model\",\n                    models.CharField(\n                        max_length=100, verbose_name=\"python model class name\"\n                    ),\n                ),\n            ],\n            options={\n                \"ordering\": (\"name\",),\n                \"db_table\": \"django_content_type\",\n                \"verbose_name\": \"content type\",\n                \"verbose_name_plural\": \"content types\",\n            },\n            bases=(models.Model,),\n            managers=[\n                (\"objects\", django.contrib.contenttypes.models.ContentTypeManager()),\n            ],\n        ),\n        migrations.AlterUniqueTogether(\n            name=\"contenttype\",\n            unique_together={(\"app_label\", \"model\")},\n        ),\n    ]"
+    }
+  ]
+}

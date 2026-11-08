@@ -1,0 +1,71 @@
+--- reference
++++ generated
+@@ -1,22 +1,51 @@
+ def eqsimp(eq, **kwargs):
+-    # standard simplify
+-    eq = relsimp(eq.function, eq.arguments, **kwargs)
++    """Simplify relational equations and return a canonical form by rearranging arguments and signs."""
++    try:
++        from sympy.core.relational import Relational
++    except Exception:
++        Relational = None
+ 
+-    if not isinstance(eq.lhs, Expr) or not isinstance(eq.rhs, Expr):
++    if Relational is not None and not isinstance(eq, Relational):
+         return eq
+-    free = eq.free_symbols
+-    if len(free) == 1:
++
++    measure = kwargs.get("measure", lambda x: x.count_ops() if hasattr(x, "count_ops") else 1)
++    ratio = kwargs.get("ratio", 1)
++
++    def _canonical(rel):
++        lhs = rel.lhs
++        rhs = rel.rhs
+         try:
+-            x = free.pop()
+-            m, b = linear_coeffs(
+-                _convert_to_Add(eq, evaluate=False), x)
+-            if m.is_zero is False:
+-                eqnew = eq.function(x, -b / m)
+-            else:
+-                eqnew = eq.function(m * x, -b)
+-            measure = kwargs['measure']
+-            if measure(eqnew) <= kwargs['ratio'] * measure(eq):
+-                eq = eqnew
+-        except ValueError:
++            if lhs == rhs:
++                return rel.func(lhs, rhs)
++        except Exception:
+             pass
+-    return eq.canonical
++
++        try:
++            diff = lhs - rhs
++            if hasattr(diff, "expand"):
++                diff = diff.expand()
++            if hasattr(diff, "simplify"):
++                diff = diff.simplify()
++            if hasattr(diff, "as_coeff_Add"):
++                c, rest = diff.as_coeff_Add()
++                if c:
++                    lhs2 = rest
++                    rhs2 = -c
++                    return rel.func(lhs2, rhs2)
++        except Exception:
++            pass
++
++        try:
++            if measure(rel.func(lhs, rhs)) <= ratio * measure(rel):
++                return rel.func(lhs, rhs)
++        except Exception:
++            pass
++
++        return rel
++
++    try:
++        simplified = _canonical(eq)
++    except Exception:
++        simplified = eq
++
++    return simplified

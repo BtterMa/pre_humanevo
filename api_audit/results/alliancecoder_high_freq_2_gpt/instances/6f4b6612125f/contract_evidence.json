@@ -1,0 +1,205 @@
+{
+  "base_commit": "a3c27114b964dd287f078c8d14cd10574ae4fba2",
+  "commit_sha": "abfbe7bbd5507d4b83fffaa6ad8bf161768fc7a1",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "is_equivalent",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 228,
+          "qualified_name": "Cosmology.is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def is_equivalent(self, other: Any, /, *, format: _FormatType = False) -> bool:\n        r\"\"\"Check equivalence between Cosmologies.\n\n        Two cosmologies may be equivalent even if not the same class.\n        For example, an instance of ``LambdaCDM`` might have :math:`\\Omega_0=1`\n        and :math:`\\Omega_k=0` and therefore be flat, like ``FlatLambdaCDM``.\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.Cosmology` subclass instance, positional-only\n            The object to which to compare.\n        format : bool or None or str, optional keyword-only\n            Whether to allow, before equivalence is checked, the object to be\n            converted to a |Cosmology|. This allows, e.g. a |Table| to be\n            equivalent to a Cosmology.\n            `False` (default) will not allow conversion. `True` or `None` will,\n            and will use the auto-identification to try to infer the correct\n            format. A `str` is assumed to be the correct format to use when\n            converting.\n            ``format`` is broadcast to match the shape of ``other``.\n            Note that the cosmology arguments are not broadcast against\n            ``format``, so it cannot determine the output shape.\n\n        Returns\n        -------\n        bool\n            True if cosmologies are equivalent, False otherwise.\n\n        Examples\n        --------\n        Two cosmologies may be equivalent even if not of the same class.\n        In this examples the ``LambdaCDM`` has ``Ode0`` set to the same value\n        calculated in ``FlatLambdaCDM``.\n\n            >>> import astropy.units as u\n            >>> from astropy.cosmology import LambdaCDM, FlatLambdaCDM\n            >>> cosmo1 = LambdaCDM(70 * (u.km/u.s/u.Mpc), 0.3, 0.7)\n            >>> cosmo2 = FlatLambdaCDM(70 * (u.km/u.s/u.Mpc), 0.3)\n            >>> cosmo1.is_equivalent(cosmo2)\n            True\n\n        While in this example, the cosmologies are not equivalent.\n\n            >>> cosmo3 = FlatLambdaCDM(70 * (u.km/u.s/u.Mpc), 0.3, Tcmb0=3 * u.K)\n            >>> cosmo3.is_equivalent(cosmo2)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/core.py",
+          "relative_path": "astropy/units/core.py",
+          "line": 916,
+          "qualified_name": "UnitBase.is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def is_equivalent(self, other, equivalencies=[]):\n        \"\"\"\n        Returns `True` if this unit is equivalent to ``other``.\n\n        Parameters\n        ----------\n        other : `~astropy.units.Unit`, str, or tuple\n            The unit to convert to. If a tuple of units is specified, this\n            method returns true if the unit matches any of those in the tuple.\n\n        equivalencies : list of tuple\n            A list of equivalence pairs to try if the units are not\n            directly convertible.  See :ref:`astropy:unit_equivalencies`.\n            This list is in addition to possible global defaults set by, e.g.,\n            `set_enabled_equivalencies`.\n            Use `None` to turn off all equivalencies.\n\n        Returns\n        -------\n        bool\n        \"\"\"\n        equivalencies = self._normalize_equivalencies(equivalencies)\n\n        if isinstance(other, tuple):\n            return any(self.is_equivalent(u, equivalencies=equivalencies)\n                       for u in other)\n\n        other = Unit(other, parse_strict='silent')\n\n        return self._is_equivalent(other, equivalencies)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/core.py",
+          "relative_path": "astropy/units/core.py",
+          "line": 1940,
+          "qualified_name": "UnrecognizedUnit.is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def is_equivalent(self, other, equivalencies=None):\n        self._normalize_equivalencies(equivalencies)\n        return self == other\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/decorators.py",
+          "relative_path": "astropy/units/decorators.py",
+          "line": 69,
+          "qualified_name": "is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            is_equivalent = arg.unit.is_equivalent(allowed_unit,\n                                                   equivalencies=equivalencies)\n\n            if is_equivalent:\n                break\n\n        except AttributeError:  # Either there is no .unit or no .is_equivalent\n            if hasattr(arg, \"unit\"):\n                error_msg = (\"a 'unit' attribute without an 'is_equivalent' method\")\n            else:\n                error_msg = \"no 'unit' attribute\"\n\n            raise TypeError(f\"Argument '{param_name}' to function '{func_name}'\"\n                            f\" has {error_msg}. You should pass in an astropy \"\n                            \"Quantity instead.\")\n\n    else:\n        error_msg = (f\"Argument '{param_name}' to function '{func_name}' must \"\n                     \"be in units convertible to\")\n        if len(targets) > 1:\n            targ_names = \", \".join([f\"'{str(targ)}'\" for targ in targets])\n            raise UnitsError(f\"{error_msg} one of: {targ_names}.\")\n        else:\n            raise UnitsError(f\"{error_msg} '{str(targets[0])}'.\")\n\n\ndef _parse_annotation(target):\n\n    if target in (None, NoneType, inspect._empty):\n        return target\n\n    # check if unit-like\n    try:\n        unit = Unit(target)\n    except (TypeError, ValueError):\n        try:\n            ptype = get_physical_type(target)\n        except (TypeError, ValueError, KeyError):  # KeyError for Enum\n            if isinstance(target, str):\n                raise ValueError(f\"invalid unit or physical type {target!r}.\") from None\n        else:\n            return ptype\n    else:\n        return unit\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/structured.py",
+          "relative_path": "astropy/units/structured.py",
+          "line": 311,
+          "qualified_name": "StructuredUnit.is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def is_equivalent(self, other, equivalencies=[]):\n        \"\"\"`True` if all fields are equivalent to the other's fields.\n\n        Parameters\n        ----------\n        other : `~astropy.units.StructuredUnit`\n            The structured unit to compare with, or what can initialize one.\n        equivalencies : list of tuple, optional\n            A list of equivalence pairs to try if the units are not\n            directly convertible.  See :ref:`unit_equivalencies`.\n            The list will be applied to all fields.\n\n        Returns\n        -------\n        bool\n        \"\"\"\n        try:\n            other = StructuredUnit(other)\n        except Exception:\n            return False\n\n        if len(self) != len(other):\n            return False\n\n        for self_part, other_part in zip(self.values(), other.values()):\n            if not self_part.is_equivalent(other_part,\n                                           equivalencies=equivalencies):\n                return False\n\n        return True\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/function/core.py",
+          "relative_path": "astropy/units/function/core.py",
+          "line": 170,
+          "qualified_name": "FunctionUnitBase.is_equivalent",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def is_equivalent(self, other, equivalencies=[]):\n        \"\"\"\n        Returns `True` if this unit is equivalent to ``other``.\n\n        Parameters\n        ----------\n        other : `~astropy.units.Unit`, string, or tuple\n            The unit to convert to. If a tuple of units is specified, this\n            method returns true if the unit matches any of those in the tuple.\n\n        equivalencies : list of tuple\n            A list of equivalence pairs to try if the units are not\n            directly convertible.  See :ref:`astropy:unit_equivalencies`.\n            This list is in addition to the built-in equivalencies between the\n            function unit and the physical one, as well as possible global\n            defaults set by, e.g., `~astropy.units.set_enabled_equivalencies`.\n            Use `None` to turn off any global equivalencies.\n\n        Returns\n        -------\n        bool\n        \"\"\"\n        if isinstance(other, tuple):\n            return any(self.is_equivalent(u, equivalencies=equivalencies)\n                       for u in other)\n\n        other_physical_unit = getattr(other, 'physical_unit', (\n            dimensionless_unscaled if self.function_unit.is_equivalent(other)\n            else other))\n\n        return self.physical_unit.is_equivalent(other_physical_unit,\n                                                equivalencies)\n"
+        }
+      ]
+    },
+    {
+      "symbol": "__equiv__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 305,
+          "qualified_name": "Cosmology.__equiv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __equiv__(self, other: Any, /) -> bool:\n        \"\"\"Cosmology equivalence. Use ``.is_equivalent()`` for actual check!\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.Cosmology` subclass instance, positional-only\n            The object in which to compare.\n\n        Returns\n        -------\n        bool or `NotImplemented`\n            `NotImplemented` if 'other' is from a different class.\n            `True` if 'other' is of the same class and has matching parameters\n            and parameter values. `False` otherwise.\n        \"\"\"\n        if other.__class__ is not self.__class__:\n            return NotImplemented  # allows other.__equiv__\n\n        # check all parameters in 'other' match those in 'self' and 'other' has\n        # no extra parameters (latter part should never happen b/c same class)\n        params_eq = (set(self.__all_parameters__) == set(other.__all_parameters__)\n                     and all(np.all(getattr(self, k) == getattr(other, k))\n                             for k in self.__all_parameters__))\n        return params_eq\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/flrw/base.py",
+          "relative_path": "astropy/cosmology/flrw/base.py",
+          "line": 1529,
+          "qualified_name": "FlatFLRWMixin.__equiv__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __equiv__(self, other):\n        \"\"\"flat-FLRW equivalence. Use ``.is_equivalent()`` for actual check!\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.FLRW` subclass instance\n            The object in which to compare.\n\n        Returns\n        -------\n        bool or `NotImplemented`\n            `True` if 'other' is of the same class / non-flat class (e.g.\n            ``FlatLambdaCDM`` and ``LambdaCDM``) has matching parameters\n            and parameter values. `False` if 'other' is of the same class but\n            has different parameters. `NotImplemented` otherwise.\n        \"\"\"\n        # check if case (1): same class & parameters\n        if isinstance(other, FlatFLRWMixin):\n            return super().__equiv__(other)\n\n        # check cases (3, 4), if other is the non-flat version of this class\n        # this makes the assumption that any further subclass of a flat cosmo\n        # keeps the same physics.\n        comparable_classes = [c for c in self.__class__.mro()[1:]\n                              if (issubclass(c, FLRW) and c is not FLRW)]\n        if other.__class__ not in comparable_classes:\n            return NotImplemented\n\n        # check if have equivalent parameters\n        # check all parameters in other match those in 'self' and 'other' has\n        # no extra parameters (case (2)) except for 'Ode0' and that other\n        params_eq = (\n            set(self.__all_parameters__) == set(other.__all_parameters__)  # no extra\n            and all(np.all(getattr(self, k) == getattr(other, k))  # equal\n                    for k in self.__parameters__)\n            and other.is_flat\n        )\n\n        return params_eq"
+        }
+      ]
+    },
+    {
+      "symbol": "__eq__",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 330,
+          "qualified_name": "Cosmology.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def __eq__(self, other: Any, /) -> bool:\n        \"\"\"Check equality between Cosmologies.\n\n        Checks the Parameters and immutable fields (i.e. not \"meta\").\n\n        Parameters\n        ----------\n        other : `~astropy.cosmology.Cosmology` subclass instance, positional-only\n            The object in which to compare.\n\n        Returns\n        -------\n        bool\n            `True` if Parameters and names are the same, `False` otherwise.\n        \"\"\"\n        if other.__class__ is not self.__class__:\n            return NotImplemented  # allows other.__eq__\n\n        # check all parameters in 'other' match those in 'self'\n        equivalent = self.__equiv__(other)\n        # non-Parameter checks: name\n        name_eq = (self.name == other.name)\n\n        return equivalent and name_eq\n\n    # ---------------------------------------------------------------\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/bst.py",
+          "relative_path": "astropy/table/bst.py",
+          "line": 82,
+          "qualified_name": "Epsilon.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        return False\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/bst.py",
+          "relative_path": "astropy/table/bst.py",
+          "line": 104,
+          "qualified_name": "__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    __eq__ = lambda x, y: x.key == y.key\n    __ge__ = lambda x, y: x.key >= y.key\n    __gt__ = lambda x, y: x.key > y.key\n    __ne__ = lambda x, y: x.key != y.key\n    __slots__ = ('key', 'data', 'left', 'right')\n\n    # each node has a key and data list\n    def __init__(self, key, data):\n        self.key = key\n        self.data = data if isinstance(data, list) else [data]\n        self.left = None\n        self.right = None\n\n    def replace(self, child, new_child):\n        '''\n        Replace this node's child with a new child.\n        '''\n        if self.left is not None and self.left == child:\n            self.left = new_child\n        elif self.right is not None and self.right == child:\n            self.right = new_child\n        else:\n            raise ValueError(\"Cannot call replace() on non-child\")\n\n    def remove(self, child):\n        '''\n        Remove the given child.\n        '''\n        self.replace(child, None)\n\n    def set(self, other):\n        '''\n        Copy the given node.\n        '''\n        self.key = other.key\n        self.data = other.data[:]\n\n    def __str__(self):\n        return str((self.key, self.data))\n\n    def __repr__(self):\n        return str(self)\n\n\nclass BST:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/row.py",
+          "relative_path": "astropy/table/row.py",
+          "line": 70,
+          "qualified_name": "Row.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        if self._table.masked:\n            # Sent bug report to numpy-discussion group on 2012-Oct-21, subject:\n            # \"Comparing rows in a structured masked array raises exception\"\n            # No response, so this is still unresolved.\n            raise ValueError('Unable to compare rows for masked table due to numpy.ma bug')\n        return self.as_void() == other\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/time/core.py",
+          "relative_path": "astropy/time/core.py",
+          "line": 1463,
+          "qualified_name": "TimeBase.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        \"\"\"\n        If other is an incompatible object for comparison, return `False`.\n        Otherwise, return `True` if the time difference between self and\n        other is zero.\n        \"\"\"\n        return self._time_comparison(other, operator.eq)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/soco.py",
+          "relative_path": "astropy/table/soco.py",
+          "line": 33,
+          "qualified_name": "Node.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        if other.__class__ is Node:\n            return (self.key, self.value) == (other.key, other.value)\n        return self.key == other\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/core.py",
+          "relative_path": "astropy/units/core.py",
+          "line": 877,
+          "qualified_name": "UnitBase.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        if self is other:\n            return True\n\n        try:\n            other = Unit(other, parse_strict='silent')\n        except (ValueError, UnitsError, TypeError):\n            return NotImplemented\n\n        # Other is unit-like, but the test below requires it is a UnitBase\n        # instance; if it is not, give up (so that other can try).\n        if not isinstance(other, UnitBase):\n            return NotImplemented\n\n        try:\n            return is_effectively_unity(self._to(other))\n        except UnitsError:\n            return False\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/units/core.py",
+          "relative_path": "astropy/units/core.py",
+          "line": 1929,
+          "qualified_name": "UnrecognizedUnit.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        try:\n            other = Unit(other, parse_strict='silent')\n        except (ValueError, UnitsError, TypeError):\n            return NotImplemented\n\n        return isinstance(other, type(self)) and self.name == other.name\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/table.py",
+          "relative_path": "astropy/table/table.py",
+          "line": 3425,
+          "qualified_name": "Table.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        return self._rows_equal(other)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/table/column.py",
+          "relative_path": "astropy/table/column.py",
+          "line": 1282,
+          "qualified_name": "__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    __eq__ = _make_compare('__eq__')\n    __ne__ = _make_compare('__ne__')\n    __gt__ = _make_compare('__gt__')\n    __lt__ = _make_compare('__lt__')\n    __ge__ = _make_compare('__ge__')\n    __le__ = _make_compare('__le__')\n\n    def insert(self, obj, values, axis=0):\n        \"\"\"\n        Insert values before the given indices in the column and return\n        a new `~astropy.table.Column` object.\n\n        Parameters\n        ----------\n        obj : int, slice or sequence of int\n            Object that defines the index or indices before which ``values`` is\n            inserted.\n        values : array-like\n            Value(s) to insert.  If the type of ``values`` is different from\n            that of the column, ``values`` is converted to the matching type.\n            ``values`` should be shaped so that it can be broadcast appropriately.\n        axis : int, optional\n            Axis along which to insert ``values``.  If ``axis`` is None then\n            the column array is flattened before insertion.  Default is 0,\n            which will insert a row.\n\n        Returns\n        -------\n        out : `~astropy.table.Column`\n            A copy of column with ``values`` and ``mask`` inserted.  Note that the\n            insertion does not occur in-place: a new column is returned.\n        \"\"\"\n        if self.dtype.kind == 'O':\n            # Even if values is array-like (e.g. [1,2,3]), insert as a single\n            # object.  Numpy.insert instead inserts each element in an array-like\n            # input individually.\n            data = np.insert(self, obj, None, axis=axis)\n            data[obj] = values\n        else:\n            self_for_insert = _expand_string_array_for_values(self, values)\n            data = np.insert(self_for_insert, obj, values, axis=axis)\n\n        out = data.view(self.__class__)\n        out.__array_finalize__(self)\n        return out"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/io/fits/column.py",
+          "relative_path": "astropy/io/fits/column.py",
+          "line": 207,
+          "qualified_name": "_BaseColumnFormat.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        if not other:\n            return False\n\n        if isinstance(other, str):\n            if not isinstance(other, self.__class__):\n                try:\n                    other = self.__class__(other)\n                except ValueError:\n                    return False\n        else:\n            return False\n\n        return self.canonical == other.canonical\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2/astropy/io/fits/column.py",
+          "relative_path": "astropy/io/fits/column.py",
+          "line": 684,
+          "qualified_name": "Column.__eq__",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def __eq__(self, other):\n        \"\"\"\n        Two columns are equal if their name and format are the same.  Other\n        attributes aren't taken into account at this time.\n        \"\"\"\n\n        # According to the FITS standard column names must be case-insensitive\n        a = (self.name.lower(), self.format)\n        b = (other.name.lower(), other.format)\n        return a == b\n"
+        }
+      ]
+    }
+  ]
+}

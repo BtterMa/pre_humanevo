@@ -1,0 +1,27 @@
+--- reference
++++ generated
+@@ -1,10 +1,15 @@
+ def deconstruct(self):
+-    kwargs = {
+-        "model_name": self.model_name,
+-        "new_name": self.new_name,
+-    }
+-    if self.old_name:
+-        kwargs["old_name"] = self.old_name
+-    if self.old_fields:
+-        kwargs["old_fields"] = self.old_fields
+-    return (self.__class__.__qualname__, [], kwargs)
++    path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
++    path = path.replace("django.db.models.indexes", "django.db.models")
++    kwargs = {"name": self.name}
++    if self.fields:
++        kwargs["fields"] = self.fields
++    if self.db_tablespace is not None:
++        kwargs["db_tablespace"] = self.db_tablespace
++    if self.opclasses:
++        kwargs["opclasses"] = self.opclasses
++    if self.condition:
++        kwargs["condition"] = self.condition
++    if self.include:
++        kwargs["include"] = self.include
++    return (path, self.expressions, kwargs)

@@ -1,0 +1,86 @@
+{
+  "instance_id": "3d914f9348c9",
+  "generation_line": 45,
+  "repo": "django/django",
+  "base_commit": "83c803f161044fbfbfcd9a0c94ca93dc131be662",
+  "function_name": "def __getattr__(name)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 14,
+  "generated_target_calls": 14,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "警告类别和文本均错误：要求 RemovedInDjango50Warning，生成使用标准 DeprecationWarning。warnings.warn 是标准库接口，此处不计项目内API误用。"
+    }
+  ],
+  "review_note": "警告类别和文本均错误：要求 RemovedInDjango50Warning，生成使用标准 DeprecationWarning。warnings.warn 是标准库接口，此处不计项目内API误用。",
+  "limitations": [],
+  "execution_evidence": "instances/3d914f9348c9/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.082,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3d914f9348c9/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_gold.log",
+      "target_calls": 14,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.020s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.127,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3d914f9348c9/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_generated.log",
+      "target_calls": 14,
+      "observed_failure_mentions": [
+        "FAIL: test_alias_deprecation_warning (timezones.tests.UTCAliasTests)",
+        "FAILED (failures=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.025s",
+        "FAILED (failures=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3d914f9348c9/batch_meta.json"
+  }
+}

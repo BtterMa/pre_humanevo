@@ -1,0 +1,355 @@
+{
+  "instance_id": "eeca91fd439b",
+  "generation_line": 113,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3",
+  "function_name": "def get_solcast_historic(latitude,longitude,start,api_key,end=None,duration=None,map_variables=True,**kwargs)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 2,
+  "generated_target_calls": 2,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "suspected",
+      "api": "_get_solcast",
+      "root_cause": "参数字典是否构成严格项目 API 契约违反，仍需区分请求约定与过度具体的 mock。",
+      "evidence": "solcast_query_only 消除 NoMockAddress；solcast_query_and_metadata 原测试通过。但未验证真实服务在省略这些查询字段时的兼容行为，保留 suspected。",
+      "api_symbols": [
+        "_get_solcast"
+      ],
+      "code_needles": [
+        "return _get_solcast"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/generated.py",
+          "line": 56,
+          "text": "    return _get_solcast('historic/radiation_and_weather', params, api_key,"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/contract_evidence.json",
+      "failed_tests": [
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]",
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820171449689939_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/controls.json",
+      "experiments": [
+        {
+          "stage": "solcast_query_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/solcast_query_only.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821197126960897_solcast_query_only/test.log",
+          "failures": [
+            "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]",
+            "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "solcast_query_and_metadata",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/solcast_query_and_metadata.py",
+          "returncode": 0,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821199582873412_solcast_query_and_metadata/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "返回值应为 (data, metadata)，不是 helper 的裸 DataFrame。"
+  ],
+  "limitations": [
+    "测试使用项目自带 requests_mock；没有把 mock 请求差异单独等同于已确认 API 误用。",
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "请求 helper 调用参数字典没有沿用项目查询约定（format/api_key），原 mock 请求不匹配。补齐查询参数后又暴露 DataFrame 未包装 metadata 二元组。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.423,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820172529354683_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820172529354683_gold/test.log",
+      "selection": [
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test__get_solcast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_live"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_tmy"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_solcast2pvlib"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_historic"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_forecast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_raises_exception"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820172529354683_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "14 passed in 0.17s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.851,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820171449689939_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820171449689939_generated/test.log",
+      "selection": [
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test__get_solcast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_live"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_tmy"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_solcast2pvlib"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_historic"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_forecast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_raises_exception"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792820171449689939_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]",
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]"
+      ],
+      "test_summary_lines": [
+        "2 failed, 12 passed in 0.51s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "solcast_query_only": {
+      "returncode": 1,
+      "seconds": 2.452,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821197126960897_solcast_query_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821197126960897_solcast_query_only/test.log",
+      "selection": [
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test__get_solcast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_live"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_tmy"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_solcast2pvlib"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_historic"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_forecast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_raises_exception"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821197126960897_solcast_query_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]",
+        "FAILED pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]"
+      ],
+      "test_summary_lines": [
+        "2 failed, 12 passed in 1.25s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/solcast_query_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "solcast_query_and_metadata": {
+      "returncode": 0,
+      "seconds": 1.303,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821199582873412_solcast_query_and_metadata/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_source/pvlib-python-0.9",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821199582873412_solcast_query_and_metadata/test.log",
+      "selection": [
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test__get_solcast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_live"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_tmy"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_solcast2pvlib"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_historic"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_get_solcast_forecast"
+          ]
+        ],
+        [
+          "pvlib/tests/iotools/test_solcast.py",
+          [
+            "test_raises_exception"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/runs/1792821199582873412_solcast_query_and_metadata/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "14 passed in 0.17s"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/solcast_query_and_metadata.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eeca91fd439b/batch_meta.json"
+  }
+}

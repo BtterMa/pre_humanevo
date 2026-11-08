@@ -1,0 +1,232 @@
+{
+  "instance_id": "61a229bae1e9",
+  "generation_line": 164,
+  "repo": "sympy/sympy",
+  "base_commit": "72c0253bda01ee8f04c5766e3e71351902564413",
+  "function_name": "def lll_transform(self, delta=0.75)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 1,
+  "generated_target_calls": 1,
+  "api_misuse_count": 2,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DomainMatrix.lll_transform(delta)",
+      "root_cause": "将 Python float 交给该历史有理域运算接口。",
+      "evidence": "lll_delta_type 转换为 QQ 后消除 PythonMPQ/float 比较错误，暴露元组返回处理错误。",
+      "api_symbols": [
+        "lll_transform"
+      ],
+      "code_needles": [
+        "lll_transform(delta=delta)"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/generated.py",
+          "line": 2,
+          "text": "    return self.to_DM().lll_transform(delta=delta).to_Matrix()"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - TypeError: '>=' not..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820296627688508_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/controls.json",
+      "experiments": [
+        {
+          "stage": "lll_delta_type",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/lll_delta_type.py",
+          "returncode": 1,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821825997197967_lll_delta_type/test.log",
+          "failures": [
+            "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AttributeError: 'tu..."
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DomainMatrix.lll_transform return protocol",
+      "root_cause": "把 (basis,transform) 元组当单个 DomainMatrix。",
+      "evidence": "lll_tuple_result 只解包返回值并分别 to_Matrix，原 test_lll 通过。",
+      "api_symbols": [
+        "lll_transform",
+        "to_Matrix"
+      ],
+      "code_needles": [
+        ".to_Matrix()"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/generated.py",
+          "line": 2,
+          "text": "    return self.to_DM().lll_transform(delta=delta).to_Matrix()"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/contract_evidence.json",
+      "failed_tests": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - TypeError: '>=' not..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820296627688508_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/controls.json",
+      "experiments": [
+        {
+          "stage": "lll_tuple_result",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/lll_tuple_result.py",
+          "returncode": 0,
+          "target_calls": 1,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821828261497120_lll_tuple_result/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "两个独立问题：LLL 的 delta 需要有理域元素；lll_transform 返回两个矩阵，却按单个矩阵调用 to_Matrix。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.311,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820294309325722_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820294309325722_gold/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820294309325722_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.03s ==============================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.564,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820296627688508_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820296627688508_generated/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792820296627688508_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - TypeError: '>=' not..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.32s ==============================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "lll_delta_type": {
+      "returncode": 1,
+      "seconds": 2.255,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821825997197967_lll_delta_type/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821825997197967_lll_delta_type/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821825997197967_lll_delta_type/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/matrices/tests/test_repmatrix.py::test_lll - AttributeError: 'tu..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.17s ==============================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/lll_delta_type.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "lll_tuple_result": {
+      "returncode": 0,
+      "seconds": 2.132,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821828261497120_lll_tuple_result/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_source/sympy-72c0253bda01ee8f04c5766e3e71351902564413",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821828261497120_lll_tuple_result/test.log",
+      "selection": [
+        [
+          "sympy/matrices/tests/test_repmatrix.py",
+          [
+            "test_lll"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/runs/1792821828261497120_lll_tuple_result/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.04s ==============================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/lll_tuple_result.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/61a229bae1e9/batch_meta.json"
+  }
+}

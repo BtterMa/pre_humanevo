@@ -1,0 +1,34 @@
+{
+  "base_commit": "e9f44d0b4497650df2f2f62c39fd1ebc940456fc",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Interval",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/sets/sets.py",
+          "relative_path": "sympy/sets/sets.py",
+          "line": 861,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Interval(Set, EvalfMixin):\n    \"\"\"\n    Represents a real interval as a Set.\n\n    Usage:\n        Returns an interval with end points \"start\" and \"end\".\n\n        For left_open=True (default left_open is False) the interval\n        will be open on the left. Similarly, for right_open=True the interval\n        will be open on the right.\n\n    Examples\n    ========\n\n    >>> from sympy import Symbol, Interval\n    >>> Interval(0, 1)\n    Interval(0, 1)\n    >>> Interval.Ropen(0, 1)\n    Interval.Ropen(0, 1)\n    >>> Interval.Ropen(0, 1)\n    Interval.Ropen(0, 1)\n    >>> Interval.Lopen(0, 1)\n    Interval.Lopen(0, 1)\n    >>> Interval.open(0, 1)\n    Interval.open(0, 1)\n\n    >>> a = Symbol('a', real=True)\n    >>> Interval(0, a)\n    Interval(0, a)\n\n    Notes\n    =====\n    - Only real end points are supported\n    - Interval(a, b) with a > b will return the empty set\n    - Use the evalf() method to turn an Interval into an mpmath\n      'mpi' interval instance\n\n    References\n    ==========\n\n    .. [1] https://en.wikipedia.org/wiki/Interval_%28mathematics%29\n    \"\"\"\n    is_Interval = True\n\n    def __new__(cls, start, end, left_open=False, right_open=False):"
+        }
+      ]
+    },
+    {
+      "symbol": "FiniteSet",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/bb668ca95563/batch_source/sympy-e9f44d0b4497650df2f2f62c39fd1ebc940456fc/sympy/sets/sets.py",
+          "relative_path": "sympy/sets/sets.py",
+          "line": 1731,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class FiniteSet(Set, EvalfMixin):\n    \"\"\"\n    Represents a finite set of discrete numbers\n\n    Examples\n    ========\n\n    >>> from sympy import FiniteSet\n    >>> FiniteSet(1, 2, 3, 4)\n    FiniteSet(1, 2, 3, 4)\n    >>> 3 in FiniteSet(1, 2, 3, 4)\n    True\n\n    >>> members = [1, 2, 3, 4]\n    >>> f = FiniteSet(*members)\n    >>> f\n    FiniteSet(1, 2, 3, 4)\n    >>> f - FiniteSet(2)\n    FiniteSet(1, 3, 4)\n    >>> f + FiniteSet(2, 5)\n    FiniteSet(1, 2, 3, 4, 5)\n\n    References\n    ==========\n\n    .. [1] https://en.wikipedia.org/wiki/Finite_set\n    \"\"\"\n    is_FiniteSet = True\n    is_iterable = True\n    is_empty = False\n    is_finite_set = True\n\n    def __new__(cls, *args, **kwargs):\n        evaluate = kwargs.get('evaluate', global_parameters.evaluate)\n        if evaluate:\n            args = list(map(sympify, args))\n\n            if len(args) == 0:\n                return S.EmptySet\n        else:\n            args = list(map(sympify, args))\n\n        _args_set = set(args)\n        args = list(ordered(_args_set, Set._infimum_key))\n        obj = Basic.__new__(cls, *args)"
+        }
+      ]
+    }
+  ]
+}

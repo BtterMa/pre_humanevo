@@ -1,0 +1,122 @@
+{
+  "instance_id": "6e4001871c0c",
+  "code": "def generate_altered_db_table_comment(self):\n    for old_model_state, new_model_state in self.altered_db_table_comment:\n        new_model = self.to_state.apps.get_model(\n            new_model_state.app_label, new_model_state.name\n        )\n        self.add_operation(\n            new_model_state.app_label,\n            operations.AlterModelTableComment(\n                name=new_model_state.name,\n                table_comment=new_model._meta.db_table_comment,\n            ),\n            dependencies=[\n                OperationDependency(\n                    new_model_state.app_label,\n                    new_model_state.name,\n                    None,\n                    OperationDependency.Type.ALTER,\n                ),\n            ],\n        )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "6e4001871c0c_3899",
+      "score": 0.29006969928741455,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.remove_sql(self, model, schema_editor, **kwargs)` builds and returns the SQL needed to drop this index from a database table by delegating to `schema_editor._delete_index_sql(model, self.name, **kwargs)`. It requires a model object and a schema editor, uses the index’s own `name` as the identifier to remove, and forwards any extra keyword options to the schema editor backend; it does not execute SQL itself, so its effect is limited to producing the backend-specific drop-index SQL representation.",
+      "signature": "Index.remove_sql(self, model, schema_editor, **kwargs)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/indexes.py",
+      "frequency": 2,
+      "source_code": "def remove_sql(self, model, schema_editor, **kwargs):\n        return schema_editor._delete_index_sql(model, self.name, **kwargs)"
+    },
+    {
+      "api_id": "6e4001871c0c_6863",
+      "score": 0.2826400399208069,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Expressions.__init__` initializes an expression-based helper tied to a database `table` by storing the provided `compiler`, `expressions`, and `quote_value` callback/state, then deriving the affected column names from the query compiler (`compiler.query._gen_cols([expressions])`, taking each generated column’s `col.target.column`) and passing that column list to the parent constructor. Its main effect is object setup plus superclass initialization with the computed columns; it assumes the compiler/query can generate column objects with a `target.column` attribute and that `expressions` is valid input for `_gen_cols`.",
+      "signature": "Expressions.__init__(self, table, expressions, compiler, quote_value)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/ddl_references.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table, expressions, compiler, quote_value):\n        self.compiler = compiler\n        self.expressions = expressions\n        self.quote_value = quote_value\n        columns = [\n            col.target.column\n            for col in self.compiler.query._gen_cols([self.expressions])\n        ]\n        super().__init__(table, columns)"
+    },
+    {
+      "api_id": "6e4001871c0c_6889",
+      "score": 0.2370700091123581,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Split an SQL identifier into a two element tuple of (namespace, name).\n\nThe identifier could be a table, column, or sequence name might be prefixed\nby a namespace.",
+      "signature": "def split_identifier(identifier)",
+      "package": "django.db.backends.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/utils.py",
+      "frequency": 3,
+      "source_code": "def split_identifier(identifier):\n    \"\"\"\n    Split an SQL identifier into a two element tuple of (namespace, name).\n\n    The identifier could be a table, column, or sequence name might be prefixed\n    by a namespace.\n    \"\"\"\n    try:\n        namespace, name = identifier.split('\".\"')\n    except ValueError:\n        namespace, name = \"\", identifier\n    return namespace.strip('\"'), name.strip('\"')"
+    },
+    {
+      "api_id": "6e4001871c0c_3900",
+      "score": 0.2314710021018982,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.deconstruct()` serializes an `Index` instance into a migration-friendly tuple describing how to recreate it: it builds a class import path from the index class module/name (with a compatibility rewrite from `django.db.models.indexes` to `django.db.models`), collects keyword arguments starting with required `name` and conditionally adding only non-empty/non-`None` options (`fields`, `db_tablespace`, `opclasses`, `condition`, `include`), and returns `(path, self.expressions, kwargs)` where `self.expressions` is the positional-args component; it has no side effects beyond reading instance attributes, and omitted options are intentionally excluded to keep the serialized form minimal.",
+      "signature": "Index.deconstruct(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/indexes.py",
+      "frequency": 8,
+      "source_code": "def deconstruct(self):\n        path = \"%s.%s\" % (self.__class__.__module__, self.__class__.__name__)\n        path = path.replace(\"django.db.models.indexes\", \"django.db.models\")\n        kwargs = {\"name\": self.name}\n        if self.fields:\n            kwargs[\"fields\"] = self.fields\n        if self.db_tablespace is not None:\n            kwargs[\"db_tablespace\"] = self.db_tablespace\n        if self.opclasses:\n            kwargs[\"opclasses\"] = self.opclasses\n        if self.condition:\n            kwargs[\"condition\"] = self.condition\n        if self.include:\n            kwargs[\"include\"] = self.include\n        return (path, self.expressions, kwargs)"
+    },
+    {
+      "api_id": "6e4001871c0c_7361",
+      "score": 0.21686357259750366,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Hook for a database backend to use the cursor description to\nmatch a Django field type to a database column.\n\nFor Oracle, the column data_type on its own is insufficient to\ndistinguish between a FloatField and IntegerField, for example.",
+      "signature": "BaseDatabaseIntrospection.get_field_type(self, data_type, description)",
+      "package": "django.db.backends.base.introspection",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/introspection.py",
+      "frequency": 4,
+      "source_code": "def get_field_type(self, data_type, description):\n        \"\"\"\n        Hook for a database backend to use the cursor description to\n        match a Django field type to a database column.\n\n        For Oracle, the column data_type on its own is insufficient to\n        distinguish between a FloatField and IntegerField, for example.\n        \"\"\"\n        return self.data_types_reverse[data_type]"
+    },
+    {
+      "api_id": "6e4001871c0c_3893",
+      "score": 0.20368318259716034,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the fixed string suffix used for index-related identifiers, namely `\"idx\"`. It takes no inputs, produces no side effects, and always yields the same constant value.",
+      "signature": "Index.suffix",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/indexes.py",
+      "frequency": 5,
+      "source_code": "suffix = \"idx\""
+    },
+    {
+      "api_id": "6e4001871c0c_5308",
+      "score": 0.2027512490749359,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.__init__(model, alias_cols=True)` initializes a new query state container for a given `model`, setting up all core structures needed to build SQL, especially join and alias tracking: it stores the model, configures whether column references should be auto-qualified with aliases (`alias_cols`), creates empty maps for join aliases (`alias_map`), alias reference counts, external/outer-query aliases (`external_aliases`), table-to-alias mappings (`table_map`), and used aliases; it also initializes an empty `WhereNode` for conditions, plus empty dictionaries for annotations (alias → expression), extra SQL fragments (column alias → `(sql, params)`), and filtered relation metadata. It returns no value and has no external side effects beyond initializing instance attributes, with key constraint that alias bookkeeping is central for correct join construction and quoting.",
+      "signature": "Query.__init__(self, model, alias_cols = True)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, model, alias_cols=True):\n        self.model = model\n        self.alias_refcount = {}\n        # alias_map is the most important data structure regarding joins.\n        # It's used for recording which joins exist in the query and what\n        # types they are. The key is the alias of the joined table (possibly\n        # the table name) and the value is a Join-like object (see\n        # sql.datastructures.Join for more information).\n        self.alias_map = {}\n        # Whether to provide alias to columns during reference resolving.\n        self.alias_cols = alias_cols\n        # Sometimes the query contains references to aliases in outer queries (as\n        # a result of split_exclude). Correct alias quoting needs to know these\n        # aliases too.\n        # Map external tables to whether they are aliased.\n        self.external_aliases = {}\n        self.table_map = {}  # Maps table names to list of aliases.\n        self.used_aliases = set()\n\n        self.where = WhereNode()\n        # Maps alias -> Annotation Expression.\n        self.annotations = {}\n        # These are for extensions. The contents are more or less appended\n        # verbatim to the appropriate clause.\n        self.extra = {}  # Maps col_alias -> (col_sql, params).\n\n        self._filtered_relations = {}"
+    },
+    {
+      "api_id": "6e4001871c0c_3898",
+      "score": 0.20274683833122253,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.create_sql()` builds and returns the backend-specific SQL object needed to create a database index for a Django model via `schema_editor`, choosing between expression-based and field-based indexes: it resolves `self.include` field names to column names, computes any partial-index condition SQL, and if `self.expressions` is set wraps each expression as an `IndexExpression`, applies backend wrapper classes, and resolves them against a `Query(model, alias_cols=False)` (with `fields`/`col_suffixes` unset); otherwise it resolves `self.fields_orders` to model fields and sets per-column ordering suffixes only if the backend supports index column ordering (empty suffixes otherwise). It then delegates to `schema_editor._create_index_sql(...)` with model, index name, optional `using`, tablespace, opclasses, condition, include columns, expressions/fields, and passthrough `**kwargs`, producing SQL without directly executing it; it depends on valid model field names and backend feature flags.",
+      "signature": "Index.create_sql(self, model, schema_editor, using = '', **kwargs)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/indexes.py",
+      "frequency": 4,
+      "source_code": "def create_sql(self, model, schema_editor, using=\"\", **kwargs):\n        include = [\n            model._meta.get_field(field_name).column for field_name in self.include\n        ]\n        condition = self._get_condition_sql(model, schema_editor)\n        if self.expressions:\n            index_expressions = []\n            for expression in self.expressions:\n                index_expression = IndexExpression(expression)\n                index_expression.set_wrapper_classes(schema_editor.connection)\n                index_expressions.append(index_expression)\n            expressions = ExpressionList(*index_expressions).resolve_expression(\n                Query(model, alias_cols=False),\n            )\n            fields = None\n            col_suffixes = None\n        else:\n            fields = [\n                model._meta.get_field(field_name)\n                for field_name, _ in self.fields_orders\n            ]\n            if schema_editor.connection.features.supports_index_column_ordering:\n                col_suffixes = [order[1] for order in self.fields_orders]\n            else:\n                col_suffixes = [\"\"] * len(self.fields_orders)\n            expressions = None\n        return schema_editor._create_index_sql(\n            model,\n            fields=fields,\n            name=self.name,\n            using=using,\n            db_tablespace=self.db_tablespace,\n            col_suffixes=col_suffixes,\n            opclasses=self.opclasses,\n            condition=condition,\n            include=include,\n            expressions=expressions,\n            **kwargs,\n        )"
+    },
+    {
+      "api_id": "6e4001871c0c_6823",
+      "score": 0.16340592503547668,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `Table` wrapper by storing two provided values on the instance: `table` (the underlying table object or identifier) and `quote_name` (a flag or strategy indicating how the table name should be quoted). It takes these two positional inputs and performs no validation, transformation, or additional logic; the only side effect is setting `self.table` and `self.quote_name` attributes for later use.",
+      "signature": "Table.__init__(self, table, quote_name)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/ddl_references.py",
+      "frequency": 8,
+      "source_code": "def __init__(self, table, quote_name):\n        self.table = table\n        self.quote_name = quote_name"
+    },
+    {
+      "api_id": "6e4001871c0c_3896",
+      "score": 0.1583421528339386,
+      "matched_api_need": "def generate_altered_db_table_comment(self)\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT SQL statements for models whose table comments have changed.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate ALTER TABLE COMMENT operations for altered database tables.\\n\\n\\nParameters:\\n    None\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Index.contains_expressions(self)` is a simple predicate method that reports whether the index currently has any stored expressions: it takes no arguments beyond the instance, checks `self.expressions`, and returns `True` if that collection/value is non-empty (or otherwise truthy) and `False` if it is empty or falsy. It has no side effects, performs no mutation, and relies on Python truthiness behavior of `self.expressions`.",
+      "signature": "Index.contains_expressions(self)",
+      "package": "django.db.models.indexes",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/indexes.py",
+      "frequency": 3,
+      "source_code": "def contains_expressions(self):\n        return bool(self.expressions)"
+    }
+  ]
+}

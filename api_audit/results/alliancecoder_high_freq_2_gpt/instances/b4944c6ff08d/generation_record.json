@@ -1,0 +1,122 @@
+{
+  "instance_id": "b4944c6ff08d",
+  "code": "def conditional_expression_supported_in_where_clause(self, expression):\n    from django.db.models import Exists\n    from django.db.models.lookups import Lookup\n\n    return isinstance(expression, (Exists, Lookup))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "b4944c6ff08d_4227",
+      "score": 0.40101003646850586,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Exists.as_sql` generates the SQL fragment and bound parameters for an `EXISTS` expression by delegating to the parent implementation with the given `compiler`, `connection`, optional `template`, and any extra SQL context; it then conditionally prefixes the generated SQL with `NOT ` when the expression is marked as negated (`self.negated`), and finally returns the `(sql, params)` tuple unchanged otherwise.",
+      "signature": "Exists.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        sql, params = super().as_sql(compiler, connection, template, **extra_context)\n        if self.negated:\n            sql = 'NOT {}'.format(sql)\n        return sql, params"
+    },
+    {
+      "api_id": "b4944c6ff08d_11242",
+      "score": 0.3475974202156067,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseSpatialOperations.geography` is a class-level boolean configuration flag (default `False`) that indicates whether geography-type spatial behavior is enabled in the backend operations layer. It takes no runtime input and produces no direct output; instead, it influences conditional logic elsewhere that may switch SQL generation or capability handling between geometry and geography semantics. Constraint: as defined here it is a static default value only, so support must be explicitly enabled/overridden by subclasses or backend-specific implementations.",
+      "signature": "BaseSpatialOperations.geography",
+      "package": "django.contrib.gis.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "geography = False"
+    },
+    {
+      "api_id": "b4944c6ff08d_4225",
+      "score": 0.3368566632270813,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `Exists` expression from a queryset, with optional negation. It clears any ordering on the provided queryset first, since ordering does not affect existence checks and would only add overhead. The `negated` flag controls whether the existence test should be treated as NOT EXISTS. The constructor stores the negation state and then delegates remaining setup to the parent class via `super().__init__(queryset, **kwargs)`.",
+      "signature": "Exists.__init__(self, queryset, negated = False, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, queryset, negated=False, **kwargs):\n        # As a performance optimization, remove ordering since EXISTS doesn't\n        # care about it, just whether or not a row matches.\n        queryset = queryset.order_by()\n        self.negated = negated\n        super().__init__(queryset, **kwargs)"
+    },
+    {
+      "api_id": "b4944c6ff08d_4625",
+      "score": 0.32856595516204834,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return two possibly None nodes: one for those parts of self that\nshould be included in the WHERE clause and one for those parts of\nself that must be included in the HAVING clause.",
+      "signature": "WhereNode.split_having(self, negated = False)",
+      "package": "django.db.models.sql.where",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/sql/where.py",
+      "frequency": 2,
+      "source_code": "def split_having(self, negated=False):\n        \"\"\"\n        Return two possibly None nodes: one for those parts of self that\n        should be included in the WHERE clause and one for those parts of\n        self that must be included in the HAVING clause.\n        \"\"\"\n        if not self.contains_aggregate:\n            return self, None\n        in_negated = negated ^ self.negated\n        # If the effective connector is OR and this node contains an aggregate,\n        # then we need to push the whole branch to HAVING clause.\n        may_need_split = (\n            (in_negated and self.connector == AND) or\n            (not in_negated and self.connector == OR))\n        if may_need_split and self.contains_aggregate:\n            return None, self\n        where_parts = []\n        having_parts = []\n        for c in self.children:\n            if hasattr(c, 'split_having'):\n                where_part, having_part = c.split_having(in_negated)\n                if where_part is not None:\n                    where_parts.append(where_part)\n                if having_part is not None:\n                    having_parts.append(having_part)\n            elif c.contains_aggregate:\n                having_parts.append(c)\n            else:\n                where_parts.append(c)\n        having_node = self.__class__(having_parts, self.connector, self.negated) if having_parts else None\n        where_node = self.__class__(where_parts, self.connector, self.negated) if where_parts else None\n        return where_node, having_node"
+    },
+    {
+      "api_id": "b4944c6ff08d_6456",
+      "score": 0.3214035630226135,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Combine a list of subexpressions into a single expression, using\nthe provided connecting operator. This is required because operators\ncan vary between backends (e.g., Oracle with %% and &) and between\nsubexpression types (e.g., date expressions).",
+      "signature": "BaseDatabaseOperations.combine_expression(self, connector, sub_expressions)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/base/operations.py",
+      "frequency": 3,
+      "source_code": "def combine_expression(self, connector, sub_expressions):\n        \"\"\"\n        Combine a list of subexpressions into a single expression, using\n        the provided connecting operator. This is required because operators\n        can vary between backends (e.g., Oracle with %% and &) and between\n        subexpression types (e.g., date expressions).\n        \"\"\"\n        conn = ' %s ' % connector\n        return conn.join(sub_expressions)"
+    },
+    {
+      "api_id": "b4944c6ff08d_4071",
+      "score": 0.3099463880062103,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Provide the chance to do any preprocessing or validation before being\nadded to the query.\n\nArguments:\n * query: the backend query implementation\n * allow_joins: boolean allowing or denying use of joins\n   in this query\n * reuse: a set of reusable joins for multijoins\n * summarize: a terminal aggregate clause\n * for_save: whether this expression about to be used in a save or update\n\nReturn: an Expression to be added to the query.",
+      "signature": "BaseExpression.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        \"\"\"\n        Provide the chance to do any preprocessing or validation before being\n        added to the query.\n\n        Arguments:\n         * query: the backend query implementation\n         * allow_joins: boolean allowing or denying use of joins\n           in this query\n         * reuse: a set of reusable joins for multijoins\n         * summarize: a terminal aggregate clause\n         * for_save: whether this expression about to be used in a save or update\n\n        Return: an Expression to be added to the query.\n        \"\"\"\n        c = self.copy()\n        c.is_summary = summarize\n        c.set_source_expressions([\n            expr.resolve_expression(query, allow_joins, reuse, summarize)\n            if expr else None\n            for expr in c.get_source_expressions()\n        ])\n        return c"
+    },
+    {
+      "api_id": "b4944c6ff08d_6466",
+      "score": 0.3095342814922333,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseDatabaseOperations.explain_query_prefix(format=None, **options)` prepares the SQL prefix used for query-plan inspection (e.g., an `EXPLAIN` prefix) and validates backend support and arguments before returning it. It first checks `self.connection.features.supports_explaining_query_execution` and raises `NotSupportedError` if the backend cannot explain queries. If a `format` is provided, it is uppercased and must be present in `self.connection.features.supported_explain_formats`; otherwise it raises `ValueError`, including allowed formats when available. Any extra keyword arguments are rejected with `ValueError` listing unknown option names. On success, it returns `self.explain_prefix` without mutating state.",
+      "signature": "BaseDatabaseOperations.explain_query_prefix(self, format = None, **options)",
+      "package": "django.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "def explain_query_prefix(self, format=None, **options):\n        if not self.connection.features.supports_explaining_query_execution:\n            raise NotSupportedError('This backend does not support explaining query execution.')\n        if format:\n            supported_formats = self.connection.features.supported_explain_formats\n            normalized_format = format.upper()\n            if normalized_format not in supported_formats:\n                msg = '%s is not a recognized format.' % normalized_format\n                if supported_formats:\n                    msg += ' Allowed formats: %s' % ', '.join(sorted(supported_formats))\n                raise ValueError(msg)\n        if options:\n            raise ValueError('Unknown options: %s' % ', '.join(sorted(options.keys())))\n        return self.explain_prefix"
+    },
+    {
+      "api_id": "b4944c6ff08d_3515",
+      "score": 0.30782559514045715,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 10,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "b4944c6ff08d_6091",
+      "score": 0.301908016204834,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return either a list of operations the actual operation should be\nreplaced with or a boolean that indicates whether or not the specified\noperation can be optimized across.",
+      "signature": "Operation.reduce(self, operation, app_label = None)",
+      "package": "django.db.migrations.operations.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/migrations/operations/base.py",
+      "frequency": 4,
+      "source_code": "def reduce(self, operation, app_label=None):\n        \"\"\"\n        Return either a list of operations the actual operation should be\n        replaced with or a boolean that indicates whether or not the specified\n        operation can be optimized across.\n        \"\"\"\n        if self.elidable:\n            return [operation]\n        elif operation.elidable:\n            return [self]\n        return False"
+    },
+    {
+      "api_id": "b4944c6ff08d_10118",
+      "score": 0.2968234419822693,
+      "matched_api_need": "def conditional_expression_supported_in_where_clause(self, expression)\n\\\"\\\"\\\"Determines if a conditional expression is supported in the WHERE clause for Oracle databases. Oracle supports only EXISTS(...) or filters in the WHERE clause; others must be compared with True.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Check if a conditional expression is supported in the WHERE clause.\\nDetermines whether a given conditional expression is supported in the WHERE clause\\nof a SQL query. Oracle supports only EXISTS(...) or filters in the WHERE clause,\\nwhile others must be compared with True.\\n\\n\\nParameters:\\n    expression : Expression\\n        The conditional expression to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the conditional expression is supported in the WHERE clause,\\n        False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SRSException` is a custom exception type that exists to represent domain-specific errors in the SRS codebase while still behaving like a normal Python `Exception`. It takes the same optional constructor inputs as `Exception` (typically an error message or args), produces no additional return value, and has no side effects beyond standard exception raising/propagation. The class defines no extra fields or methods, so its main constraint/behavior is semantic: use it to distinguish SRS-related failures from generic exceptions for clearer handling and filtering.",
+      "signature": "SRSException pass",
+      "package": "django.contrib.gis.gdal.error",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/gdal/error.py",
+      "frequency": 3,
+      "source_code": "class SRSException(Exception):\n    pass"
+    }
+  ]
+}

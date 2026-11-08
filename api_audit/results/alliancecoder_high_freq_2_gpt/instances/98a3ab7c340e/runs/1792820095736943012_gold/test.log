@@ -1,0 +1,128 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/98a3ab7c340e/runs/1792820095736943012_gold/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/98a3ab7c340e/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/98a3ab7c340e/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django'
+Importing application invalid_models_tests
+Importing application basic
+Importing application migrations
+Importing application field_defaults
+Importing application schema
+Found 38 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, basic, contenttypes, field_defaults, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table basic_article
+    Creating table basic_featuredarticle
+    Creating table basic_selfref
+    Creating table basic_primarykeywithdefault
+    Creating table basic_primarykeywithdbdefault
+    Creating table basic_childprimarykeywithdefault
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table field_defaults_article
+    Creating table field_defaults_dbarticle
+    Creating table field_defaults_dbdefaults
+    Creating table field_defaults_dbdefaultsfunction
+    Creating table field_defaults_dbdefaultspk
+    Creating table field_defaults_dbdefaultsfk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, basic, contenttypes, field_defaults, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table basic_article
+    Creating table basic_featuredarticle
+    Creating table basic_selfref
+    Creating table basic_primarykeywithdefault
+    Creating table basic_primarykeywithdbdefault
+    Creating table basic_childprimarykeywithdefault
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table field_defaults_article
+    Creating table field_defaults_dbarticle
+    Creating table field_defaults_dbdefaults
+    Creating table field_defaults_dbdefaultsfunction
+    Creating table field_defaults_dbdefaultspk
+    Creating table field_defaults_dbdefaultsfk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_save_primary_with_db_default (basic.tests.ModelInstanceCreationTests.test_save_primary_with_db_default) ... ok
+test_field_db_defaults_returning (field_defaults.tests.DefaultTests.test_field_db_defaults_returning) ... ok
+test_field_db_defaults_refresh (field_defaults.tests.DefaultTests.test_field_db_defaults_refresh) ... skipped 'Database has feature(s) can_return_columns_from_insert'
+test_null_db_default (field_defaults.tests.DefaultTests.test_null_db_default) ... ok
+test_db_default_function (field_defaults.tests.DefaultTests.test_db_default_function) ... ok
+test_both_default (field_defaults.tests.DefaultTests.test_both_default) ... ok
+test_pk_db_default (field_defaults.tests.DefaultTests.test_pk_db_default) ... ok
+test_foreign_key_db_default (field_defaults.tests.DefaultTests.test_foreign_key_db_default) ... ok
+test_case_when_db_default_returning (field_defaults.tests.DefaultTests.test_case_when_db_default_returning) ... ok
+test_case_when_db_default_no_returning (field_defaults.tests.DefaultTests.test_case_when_db_default_no_returning) ... skipped 'Database has feature(s) can_return_columns_from_insert'
+test_bulk_create_all_db_defaults (field_defaults.tests.DefaultTests.test_bulk_create_all_db_defaults) ... ok
+test_bulk_create_all_db_defaults_one_field (field_defaults.tests.DefaultTests.test_bulk_create_all_db_defaults_one_field) ... ok
+test_bulk_create_mixed_db_defaults (field_defaults.tests.DefaultTests.test_bulk_create_mixed_db_defaults) ... ok
+test_bulk_create_mixed_db_defaults_function (field_defaults.tests.DefaultTests.test_bulk_create_mixed_db_defaults_function) ... ok
+test_db_default (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default) ... ok
+test_db_default_literal (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_literal) ... ok
+test_db_default_required_db_features (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_required_db_features) ... ok
+test_db_default_expression_invalid (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_expression_invalid) ... ok
+test_db_default_expression_required_db_features (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_expression_required_db_features) ... ok
+test_db_default_combined_invalid (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_combined_invalid) ... ok
+test_db_default_function_arguments_invalid (invalid_models_tests.test_ordinary_fields.InvalidDBDefaultTests.test_db_default_function_arguments_invalid) ... ok
+test_add_not_null_field_with_db_default (migrations.test_autodetector.AutodetectorTests.test_add_not_null_field_with_db_default) ... ok
+test_alter_field_to_not_null_with_db_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_with_db_default) ... ok
+test_allowed (field_defaults.tests.AllowedDefaultTests.test_allowed) ... ok
+test_disallowed (field_defaults.tests.AllowedDefaultTests.test_disallowed) ... ok
+test_add_field (migrations.test_operations.OperationTests.test_add_field)
+Tests the AddField operation. ... ok
+test_add_field_preserve_default (migrations.test_operations.OperationTests.test_add_field_preserve_default)
+Tests the AddField operation's state alteration ... ok
+test_add_field_database_default (migrations.test_operations.OperationTests.test_add_field_database_default)
+The AddField operation can set and unset a database default. ... ok
+test_add_field_database_default_special_char_escaping (migrations.test_operations.OperationTests.test_add_field_database_default_special_char_escaping) ... ok
+test_add_field_database_default_function (migrations.test_operations.OperationTests.test_add_field_database_default_function) ... ok
+test_add_field_both_defaults (migrations.test_operations.OperationTests.test_add_field_both_defaults)
+The AddField operation with both default and db_default. ... ok
+test_add_field_m2m (migrations.test_operations.OperationTests.test_add_field_m2m)
+Tests the AddField operation with a ManyToManyField. ... ok
+test_remove_field (migrations.test_operations.OperationTests.test_remove_field)
+Tests the RemoveField operation. ... ok
+test_alter_field_add_database_default (migrations.test_operations.OperationTests.test_alter_field_add_database_default) ... ok
+test_alter_field_change_default_to_database_default (migrations.test_operations.OperationTests.test_alter_field_change_default_to_database_default)
+The AlterField operation changing default to db_default. ... ok
+test_alter_field_change_nullable_to_database_default_not_null (migrations.test_operations.OperationTests.test_alter_field_change_nullable_to_database_default_not_null)
+The AlterField operation changing a null field to db_default. ... ok
+test_alter_field_change_blank_nullable_database_default_to_not_null (migrations.test_operations.OperationTests.test_alter_field_change_blank_nullable_database_default_to_not_null) ... ok
+test_rename_keep_db_default (schema.tests.SchemaTests.test_rename_keep_db_default)
+Renaming a field shouldn't affect a database default. ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.230s
+
+OK (skipped=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...

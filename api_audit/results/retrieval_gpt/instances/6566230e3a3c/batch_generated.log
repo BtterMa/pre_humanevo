@@ -1,0 +1,59 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/6566230e3a3c/batch_source/pvlib-python-46851d91bb70e9b5521feb7ec119b057ec3d7f70
+F.FF..                                                                   [100%]
+=================================== FAILURES ===================================
+______________________________ test_perez_driesse ______________________________
+pvlib/tests/test_irradiance.py:285: in test_perez_driesse
+    assert_series_equal(out, expected, check_less_precise=2)
+pvlib/tests/conftest.py:62: in assert_series_equal
+    pd.testing.assert_series_equal(left, right, **kwargs)
+pandas/_libs/testing.pyx:52: in pandas._libs.testing.assert_almost_equal
+    ???
+pandas/_libs/testing.pyx:167: in pandas._libs.testing.assert_almost_equal
+    ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (25.0 %)
+E   [index]: [2014-06-24 00:00:00-07:00, 2014-06-24 06:00:00-07:00, 2014-06-24 12:00:00-07:00, 2014-06-24 18:00:00-07:00]
+E   [left]:  [nan, 29.99065574957879, nan, 47.39652823202823]
+E   [right]: [0.0, 29.991, nan, 47.397]
+________________________ test_perez_driesse_components _________________________
+pvlib/tests/test_irradiance.py:347: in test_perez_driesse_components
+    assert_frame_equal(out, expected, check_less_precise=2)
+pvlib/tests/conftest.py:67: in assert_frame_equal
+    pd.testing.assert_frame_equal(left, right, **kwargs)
+pandas/_libs/testing.pyx:52: in pandas._libs.testing.assert_almost_equal
+    ???
+pandas/_libs/testing.pyx:167: in pandas._libs.testing.assert_almost_equal
+    ???
+E   AssertionError: DataFrame.iloc[:, 0] (column name="sky_diffuse") are different
+E   
+E   DataFrame.iloc[:, 0] (column name="sky_diffuse") values are different (25.0 %)
+E   [index]: [2014-06-24 00:00:00-07:00, 2014-06-24 06:00:00-07:00, 2014-06-24 12:00:00-07:00, 2014-06-24 18:00:00-07:00]
+E   [left]:  [nan, 29.99065574957879, nan, 47.39652823202823]
+E   [right]: [0.0, 29.991, nan, 47.397]
+__________________________ test_perez_driesse_arrays ___________________________
+pvlib/tests/test_irradiance.py:421: in test_perez_driesse_arrays
+    assert_allclose(out, expected, atol=1e-2)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0.01
+E   
+E   x and y nan location mismatch:
+E    x: array([      nan, 29.990656,       nan, 47.396528])
+E    y: array([ 0.   , 29.99 ,    nan, 47.396])
+==================================== PASSES ====================================
+__________________________ test_perez_driesse_airmass __________________________
+----------------------------- Captured stdout call -----------------------------
+2014-06-24 00:00:00-07:00     0.000000
+2014-06-24 06:00:00-07:00    29.990656
+2014-06-24 12:00:00-07:00          NaN
+2014-06-24 18:00:00-07:00    47.396528
+Freq: 6H, dtype: float64
+=========================== short test summary info ============================
+PASSED pvlib/tests/test_irradiance.py::test_perez_driesse_airmass
+PASSED pvlib/tests/test_irradiance.py::test_perez_driesse_scalar
+PASSED pvlib/tests/test_irradiance.py::test_get_total_irradiance
+FAILED pvlib/tests/test_irradiance.py::test_perez_driesse - AssertionError: S...
+FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_components - Assert...
+FAILED pvlib/tests/test_irradiance.py::test_perez_driesse_arrays - AssertionE...
+3 failed, 3 passed in 0.87s

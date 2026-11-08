@@ -1,0 +1,1888 @@
+diff --git a/bin/ask_update.py b/bin/ask_update.py
+--- a/bin/ask_update.py
++++ b/bin/ask_update.py
+@@ -5,6 +5,9 @@
+ This must be run each time ``known_facts()`` in ``assumptions.facts`` module
+ is changed.
+ 
++This must be run each time ``_generate_assumption_rules()`` in
++``sympy.core.assumptions`` module is changed.
++
+ Should be run from sympy root directory.
+ 
+ $ python bin/ask_update.py
+@@ -13,6 +16,7 @@
+ # hook in-tree SymPy into Python path, if possible
+ import os
+ import sys
++import pprint
+ 
+ isympy_path = os.path.abspath(__file__)
+ isympy_dir = os.path.dirname(isympy_path)
+@@ -22,13 +26,14 @@
+ if os.path.isdir(sympy_dir):
+     sys.path.insert(0, sympy_top)
+ 
++from sympy.core.assumptions import _generate_assumption_rules
+ from sympy.assumptions.cnf import CNF, Literal
+ from sympy.assumptions.facts import (get_known_facts,
+     generate_known_facts_dict, get_known_facts_keys)
+ from sympy.core import Symbol
++from textwrap import dedent, wrap
+ 
+ def generate_code():
+-    from textwrap import dedent, wrap
+ 
+     LINE = ",\n        "
+     HANG = ' '*8
+@@ -96,3 +101,19 @@ def get_known_facts_dict():
+ with open('sympy/assumptions/ask_generated.py', 'w') as f:
+     code = generate_code()
+     f.write(code)
++
++
++with open('sympy/core/assumptions_generated.py', 'w') as f:
++    representation = _generate_assumption_rules()._to_python()
++
++    code_string = dedent('''\
++    """
++    Do NOT manually edit this file.
++    Instead, run ./bin/ask_update.py.
++    """
++
++    %s
++    ''')
++
++    code = code_string % (representation,)
++    f.write(code)
+diff --git a/sympy/core/assumptions.py b/sympy/core/assumptions.py
+--- a/sympy/core/assumptions.py
++++ b/sympy/core/assumptions.py
+@@ -215,9 +215,26 @@
+ from .sympify import sympify
+ 
+ from sympy.core.random import shuffle
++from sympy.core.assumptions_generated import generated_assumptions as _assumptions
+ 
++def _load_pre_generated_assumption_rules():
++    """ Load the assumption rules from pre-generated data
+ 
+-_assume_rules = FactRules([
++    To update the pre-generated data, see :method::`_generate_assumption_rules`
++    """
++    _assume_rules=FactRules._from_python(_assumptions)
++    return _assume_rules
++
++def _generate_assumption_rules():
++    """ Generate the default assumption rules
++
++    This method should only be called to update the pre-generated
++    assumption rules.
++
++    To update the pre-generated assumptions run: bin/ask_update.py
++
++    """
++    _assume_rules = FactRules([
+ 
+     'integer        ->  rational',
+     'rational       ->  real',
+@@ -274,8 +291,12 @@
+     'infinite       ==  !finite',
+     'noninteger     ==  extended_real & !integer',
+     'extended_nonzero == extended_real & !zero',
+-])
++    ])
++    return _assume_rules
++
+ 
++#_assume_rules = _load_pre_generated_assumption_rules()
++_assume_rules =_generate_assumption_rules()
+ _assume_defined = _assume_rules.defined_facts.copy()
+ _assume_defined.add('polar')
+ _assume_defined = frozenset(_assume_defined)
+diff --git a/sympy/core/assumptions_generated.py b/sympy/core/assumptions_generated.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/core/assumptions_generated.py
+@@ -0,0 +1,1615 @@
++"""
++Do NOT manually edit this file.
++Instead, run ./bin/ask_update.py.
++"""
++
++defined_facts = [
++    'algebraic',
++    'antihermitian',
++    'commutative',
++    'complex',
++    'composite',
++    'even',
++    'extended_negative',
++    'extended_nonnegative',
++    'extended_nonpositive',
++    'extended_nonzero',
++    'extended_positive',
++    'extended_real',
++    'finite',
++    'hermitian',
++    'imaginary',
++    'infinite',
++    'integer',
++    'irrational',
++    'negative',
++    'noninteger',
++    'nonnegative',
++    'nonpositive',
++    'nonzero',
++    'odd',
++    'positive',
++    'prime',
++    'rational',
++    'real',
++    'transcendental',
++    'zero',
++] # defined_facts
++
++
++full_implications = dict( [
++    # Implications of algebraic = True:
++    (('algebraic', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('finite', True),
++        ('infinite', False),
++        ('transcendental', False),
++       ) ),
++     ),
++    # Implications of algebraic = False:
++    (('algebraic', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('integer', False),
++        ('odd', False),
++        ('prime', False),
++        ('rational', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of antihermitian = True:
++    (('antihermitian', True), set( (
++       ) ),
++     ),
++    # Implications of antihermitian = False:
++    (('antihermitian', False), set( (
++        ('imaginary', False),
++       ) ),
++     ),
++    # Implications of commutative = True:
++    (('commutative', True), set( (
++       ) ),
++     ),
++    # Implications of commutative = False:
++    (('commutative', False), set( (
++        ('algebraic', False),
++        ('complex', False),
++        ('composite', False),
++        ('even', False),
++        ('extended_negative', False),
++        ('extended_nonnegative', False),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', False),
++        ('extended_positive', False),
++        ('extended_real', False),
++        ('imaginary', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of complex = True:
++    (('complex', True), set( (
++        ('commutative', True),
++        ('finite', True),
++        ('infinite', False),
++       ) ),
++     ),
++    # Implications of complex = False:
++    (('complex', False), set( (
++        ('algebraic', False),
++        ('composite', False),
++        ('even', False),
++        ('imaginary', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of composite = True:
++    (('composite', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', True),
++        ('extended_positive', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', True),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', True),
++        ('nonpositive', False),
++        ('nonzero', True),
++        ('positive', True),
++        ('prime', False),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of composite = False:
++    (('composite', False), set( (
++       ) ),
++     ),
++    # Implications of even = True:
++    (('even', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', True),
++        ('irrational', False),
++        ('noninteger', False),
++        ('odd', False),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++       ) ),
++     ),
++    # Implications of even = False:
++    (('even', False), set( (
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_negative = True:
++    (('extended_negative', True), set( (
++        ('commutative', True),
++        ('composite', False),
++        ('extended_nonnegative', False),
++        ('extended_nonpositive', True),
++        ('extended_nonzero', True),
++        ('extended_positive', False),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('nonnegative', False),
++        ('positive', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_negative = False:
++    (('extended_negative', False), set( (
++        ('negative', False),
++       ) ),
++     ),
++    # Implications of extended_nonnegative = True:
++    (('extended_nonnegative', True), set( (
++        ('commutative', True),
++        ('extended_negative', False),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('negative', False),
++       ) ),
++     ),
++    # Implications of extended_nonnegative = False:
++    (('extended_nonnegative', False), set( (
++        ('composite', False),
++        ('extended_positive', False),
++        ('nonnegative', False),
++        ('positive', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_nonpositive = True:
++    (('extended_nonpositive', True), set( (
++        ('commutative', True),
++        ('composite', False),
++        ('extended_positive', False),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('positive', False),
++        ('prime', False),
++       ) ),
++     ),
++    # Implications of extended_nonpositive = False:
++    (('extended_nonpositive', False), set( (
++        ('extended_negative', False),
++        ('negative', False),
++        ('nonpositive', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_nonzero = True:
++    (('extended_nonzero', True), set( (
++        ('commutative', True),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_nonzero = False:
++    (('extended_nonzero', False), set( (
++        ('composite', False),
++        ('extended_negative', False),
++        ('extended_positive', False),
++        ('negative', False),
++        ('nonzero', False),
++        ('positive', False),
++        ('prime', False),
++       ) ),
++     ),
++    # Implications of extended_positive = True:
++    (('extended_positive', True), set( (
++        ('commutative', True),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', True),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('negative', False),
++        ('nonpositive', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of extended_positive = False:
++    (('extended_positive', False), set( (
++        ('composite', False),
++        ('positive', False),
++        ('prime', False),
++       ) ),
++     ),
++    # Implications of extended_real = True:
++    (('extended_real', True), set( (
++        ('commutative', True),
++        ('imaginary', False),
++       ) ),
++     ),
++    # Implications of extended_real = False:
++    (('extended_real', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('extended_negative', False),
++        ('extended_nonnegative', False),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', False),
++        ('extended_positive', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of finite = True:
++    (('finite', True), set( (
++        ('infinite', False),
++       ) ),
++     ),
++    # Implications of finite = False:
++    (('finite', False), set( (
++        ('algebraic', False),
++        ('complex', False),
++        ('composite', False),
++        ('even', False),
++        ('imaginary', False),
++        ('infinite', True),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of hermitian = True:
++    (('hermitian', True), set( (
++       ) ),
++     ),
++    # Implications of hermitian = False:
++    (('hermitian', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of imaginary = True:
++    (('imaginary', True), set( (
++        ('antihermitian', True),
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('even', False),
++        ('extended_negative', False),
++        ('extended_nonnegative', False),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', False),
++        ('extended_positive', False),
++        ('extended_real', False),
++        ('finite', True),
++        ('infinite', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of imaginary = False:
++    (('imaginary', False), set( (
++       ) ),
++     ),
++    # Implications of infinite = True:
++    (('infinite', True), set( (
++        ('algebraic', False),
++        ('complex', False),
++        ('composite', False),
++        ('even', False),
++        ('finite', False),
++        ('imaginary', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', False),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of infinite = False:
++    (('infinite', False), set( (
++        ('finite', True),
++       ) ),
++     ),
++    # Implications of integer = True:
++    (('integer', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('irrational', False),
++        ('noninteger', False),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++       ) ),
++     ),
++    # Implications of integer = False:
++    (('integer', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('odd', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of irrational = True:
++    (('irrational', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('even', False),
++        ('extended_nonzero', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', False),
++        ('noninteger', True),
++        ('nonzero', True),
++        ('odd', False),
++        ('prime', False),
++        ('rational', False),
++        ('real', True),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of irrational = False:
++    (('irrational', False), set( (
++       ) ),
++     ),
++    # Implications of negative = True:
++    (('negative', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('extended_negative', True),
++        ('extended_nonnegative', False),
++        ('extended_nonpositive', True),
++        ('extended_nonzero', True),
++        ('extended_positive', False),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('nonnegative', False),
++        ('nonpositive', True),
++        ('nonzero', True),
++        ('positive', False),
++        ('prime', False),
++        ('real', True),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of negative = False:
++    (('negative', False), set( (
++       ) ),
++     ),
++    # Implications of noninteger = True:
++    (('noninteger', True), set( (
++        ('commutative', True),
++        ('composite', False),
++        ('even', False),
++        ('extended_nonzero', True),
++        ('extended_real', True),
++        ('imaginary', False),
++        ('integer', False),
++        ('odd', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of noninteger = False:
++    (('noninteger', False), set( (
++       ) ),
++     ),
++    # Implications of nonnegative = True:
++    (('nonnegative', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('negative', False),
++        ('real', True),
++       ) ),
++     ),
++    # Implications of nonnegative = False:
++    (('nonnegative', False), set( (
++        ('composite', False),
++        ('positive', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of nonpositive = True:
++    (('nonpositive', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('extended_nonpositive', True),
++        ('extended_positive', False),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('positive', False),
++        ('prime', False),
++        ('real', True),
++       ) ),
++     ),
++    # Implications of nonpositive = False:
++    (('nonpositive', False), set( (
++        ('negative', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of nonzero = True:
++    (('nonzero', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('extended_nonzero', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('real', True),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of nonzero = False:
++    (('nonzero', False), set( (
++        ('composite', False),
++        ('negative', False),
++        ('positive', False),
++        ('prime', False),
++       ) ),
++     ),
++    # Implications of odd = True:
++    (('odd', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('even', False),
++        ('extended_nonzero', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', True),
++        ('irrational', False),
++        ('noninteger', False),
++        ('nonzero', True),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of odd = False:
++    (('odd', False), set( (
++       ) ),
++     ),
++    # Implications of positive = True:
++    (('positive', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', True),
++        ('extended_positive', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('negative', False),
++        ('nonnegative', True),
++        ('nonpositive', False),
++        ('nonzero', True),
++        ('real', True),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of positive = False:
++    (('positive', False), set( (
++        ('composite', False),
++        ('prime', False),
++       ) ),
++     ),
++    # Implications of prime = True:
++    (('prime', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_nonpositive', False),
++        ('extended_nonzero', True),
++        ('extended_positive', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', True),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', True),
++        ('nonpositive', False),
++        ('nonzero', True),
++        ('positive', True),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of prime = False:
++    (('prime', False), set( (
++       ) ),
++     ),
++    # Implications of rational = True:
++    (('rational', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('irrational', False),
++        ('real', True),
++        ('transcendental', False),
++       ) ),
++     ),
++    # Implications of rational = False:
++    (('rational', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('integer', False),
++        ('odd', False),
++        ('prime', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of real = True:
++    (('real', True), set( (
++        ('commutative', True),
++        ('complex', True),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++       ) ),
++     ),
++    # Implications of real = False:
++    (('real', False), set( (
++        ('composite', False),
++        ('even', False),
++        ('integer', False),
++        ('irrational', False),
++        ('negative', False),
++        ('nonnegative', False),
++        ('nonpositive', False),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of transcendental = True:
++    (('transcendental', True), set( (
++        ('algebraic', False),
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('even', False),
++        ('finite', True),
++        ('infinite', False),
++        ('integer', False),
++        ('odd', False),
++        ('prime', False),
++        ('rational', False),
++        ('zero', False),
++       ) ),
++     ),
++    # Implications of transcendental = False:
++    (('transcendental', False), set( (
++       ) ),
++     ),
++    # Implications of zero = True:
++    (('zero', True), set( (
++        ('algebraic', True),
++        ('commutative', True),
++        ('complex', True),
++        ('composite', False),
++        ('even', True),
++        ('extended_negative', False),
++        ('extended_nonnegative', True),
++        ('extended_nonpositive', True),
++        ('extended_nonzero', False),
++        ('extended_positive', False),
++        ('extended_real', True),
++        ('finite', True),
++        ('hermitian', True),
++        ('imaginary', False),
++        ('infinite', False),
++        ('integer', True),
++        ('irrational', False),
++        ('negative', False),
++        ('noninteger', False),
++        ('nonnegative', True),
++        ('nonpositive', True),
++        ('nonzero', False),
++        ('odd', False),
++        ('positive', False),
++        ('prime', False),
++        ('rational', True),
++        ('real', True),
++        ('transcendental', False),
++       ) ),
++     ),
++    # Implications of zero = False:
++    (('zero', False), set( (
++       ) ),
++     ),
++ ] ) # full_implications
++
++
++prereq = {
++
++    # facts that could determine the value of algebraic
++    'algebraic': {
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'finite',
++        'infinite',
++        'integer',
++        'odd',
++        'prime',
++        'rational',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of antihermitian
++    'antihermitian': {
++        'imaginary',
++    },
++
++    # facts that could determine the value of commutative
++    'commutative': {
++        'algebraic',
++        'complex',
++        'composite',
++        'even',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'imaginary',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of complex
++    'complex': {
++        'algebraic',
++        'commutative',
++        'composite',
++        'even',
++        'finite',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of composite
++    'composite': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of even
++    'even': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'noninteger',
++        'odd',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_negative
++    'extended_negative': {
++        'commutative',
++        'composite',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'imaginary',
++        'negative',
++        'nonnegative',
++        'positive',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_nonnegative
++    'extended_nonnegative': {
++        'commutative',
++        'composite',
++        'extended_negative',
++        'extended_positive',
++        'extended_real',
++        'imaginary',
++        'negative',
++        'nonnegative',
++        'positive',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_nonpositive
++    'extended_nonpositive': {
++        'commutative',
++        'composite',
++        'extended_negative',
++        'extended_positive',
++        'extended_real',
++        'imaginary',
++        'negative',
++        'nonpositive',
++        'positive',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_nonzero
++    'extended_nonzero': {
++        'commutative',
++        'composite',
++        'extended_negative',
++        'extended_positive',
++        'extended_real',
++        'imaginary',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_positive
++    'extended_positive': {
++        'commutative',
++        'composite',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_real',
++        'imaginary',
++        'negative',
++        'nonpositive',
++        'positive',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of extended_real
++    'extended_real': {
++        'commutative',
++        'composite',
++        'even',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'imaginary',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of finite
++    'finite': {
++        'algebraic',
++        'complex',
++        'composite',
++        'even',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of hermitian
++    'hermitian': {
++        'composite',
++        'even',
++        'integer',
++        'irrational',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of imaginary
++    'imaginary': {
++        'antihermitian',
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of infinite
++    'infinite': {
++        'algebraic',
++        'complex',
++        'composite',
++        'even',
++        'finite',
++        'imaginary',
++        'integer',
++        'irrational',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of integer
++    'integer': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'irrational',
++        'noninteger',
++        'odd',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of irrational
++    'irrational': {
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'odd',
++        'prime',
++        'rational',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of negative
++    'negative': {
++        'commutative',
++        'complex',
++        'composite',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'positive',
++        'prime',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of noninteger
++    'noninteger': {
++        'commutative',
++        'composite',
++        'even',
++        'extended_real',
++        'imaginary',
++        'integer',
++        'irrational',
++        'odd',
++        'prime',
++        'zero',
++    },
++
++    # facts that could determine the value of nonnegative
++    'nonnegative': {
++        'commutative',
++        'complex',
++        'composite',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'negative',
++        'positive',
++        'prime',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of nonpositive
++    'nonpositive': {
++        'commutative',
++        'complex',
++        'composite',
++        'extended_nonpositive',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'negative',
++        'positive',
++        'prime',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of nonzero
++    'nonzero': {
++        'commutative',
++        'complex',
++        'composite',
++        'extended_nonzero',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'irrational',
++        'negative',
++        'odd',
++        'positive',
++        'prime',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of odd
++    'odd': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'even',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'noninteger',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of positive
++    'positive': {
++        'commutative',
++        'complex',
++        'composite',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'prime',
++        'real',
++        'zero',
++    },
++
++    # facts that could determine the value of prime
++    'prime': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'composite',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'positive',
++        'rational',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of rational
++    'rational': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'odd',
++        'prime',
++        'real',
++        'transcendental',
++        'zero',
++    },
++
++    # facts that could determine the value of real
++    'real': {
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'zero',
++    },
++
++    # facts that could determine the value of transcendental
++    'transcendental': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'finite',
++        'infinite',
++        'integer',
++        'odd',
++        'prime',
++        'rational',
++        'zero',
++    },
++
++    # facts that could determine the value of zero
++    'zero': {
++        'algebraic',
++        'commutative',
++        'complex',
++        'composite',
++        'even',
++        'extended_negative',
++        'extended_nonnegative',
++        'extended_nonpositive',
++        'extended_nonzero',
++        'extended_positive',
++        'extended_real',
++        'finite',
++        'hermitian',
++        'imaginary',
++        'infinite',
++        'integer',
++        'irrational',
++        'negative',
++        'noninteger',
++        'nonnegative',
++        'nonpositive',
++        'nonzero',
++        'odd',
++        'positive',
++        'prime',
++        'rational',
++        'real',
++        'transcendental',
++    },
++
++} # prereq
++
++
++# Note: the order of the beta rules is used in the beta_triggers
++beta_rules = [
++
++    # Rules implying composite = True
++    ({('even', True), ('positive', True), ('prime', False)},
++        ('composite', True)),
++
++    # Rules implying even = False
++    ({('composite', False), ('positive', True), ('prime', False)},
++        ('even', False)),
++
++    # Rules implying even = True
++    ({('integer', True), ('odd', False)},
++        ('even', True)),
++
++    # Rules implying extended_negative = True
++    ({('extended_positive', False), ('extended_real', True), ('zero', False)},
++        ('extended_negative', True)),
++    ({('extended_nonpositive', True), ('extended_nonzero', True)},
++        ('extended_negative', True)),
++
++    # Rules implying extended_nonnegative = True
++    ({('extended_negative', False), ('extended_real', True)},
++        ('extended_nonnegative', True)),
++
++    # Rules implying extended_nonpositive = True
++    ({('extended_positive', False), ('extended_real', True)},
++        ('extended_nonpositive', True)),
++
++    # Rules implying extended_nonzero = True
++    ({('extended_real', True), ('zero', False)},
++        ('extended_nonzero', True)),
++
++    # Rules implying extended_positive = True
++    ({('extended_negative', False), ('extended_real', True), ('zero', False)},
++        ('extended_positive', True)),
++    ({('extended_nonnegative', True), ('extended_nonzero', True)},
++        ('extended_positive', True)),
++
++    # Rules implying extended_real = False
++    ({('infinite', False), ('real', False)},
++        ('extended_real', False)),
++    ({('extended_negative', False), ('extended_positive', False), ('zero', False)},
++        ('extended_real', False)),
++
++    # Rules implying infinite = True
++    ({('extended_real', True), ('real', False)},
++        ('infinite', True)),
++
++    # Rules implying irrational = True
++    ({('rational', False), ('real', True)},
++        ('irrational', True)),
++
++    # Rules implying negative = True
++    ({('positive', False), ('real', True), ('zero', False)},
++        ('negative', True)),
++    ({('nonpositive', True), ('nonzero', True)},
++        ('negative', True)),
++    ({('extended_negative', True), ('finite', True)},
++        ('negative', True)),
++
++    # Rules implying noninteger = True
++    ({('extended_real', True), ('integer', False)},
++        ('noninteger', True)),
++
++    # Rules implying nonnegative = True
++    ({('negative', False), ('real', True)},
++        ('nonnegative', True)),
++    ({('extended_nonnegative', True), ('finite', True)},
++        ('nonnegative', True)),
++
++    # Rules implying nonpositive = True
++    ({('positive', False), ('real', True)},
++        ('nonpositive', True)),
++    ({('extended_nonpositive', True), ('finite', True)},
++        ('nonpositive', True)),
++
++    # Rules implying nonzero = True
++    ({('extended_nonzero', True), ('finite', True)},
++        ('nonzero', True)),
++
++    # Rules implying odd = True
++    ({('even', False), ('integer', True)},
++        ('odd', True)),
++
++    # Rules implying positive = False
++    ({('composite', False), ('even', True), ('prime', False)},
++        ('positive', False)),
++
++    # Rules implying positive = True
++    ({('negative', False), ('real', True), ('zero', False)},
++        ('positive', True)),
++    ({('nonnegative', True), ('nonzero', True)},
++        ('positive', True)),
++    ({('extended_positive', True), ('finite', True)},
++        ('positive', True)),
++
++    # Rules implying prime = True
++    ({('composite', False), ('even', True), ('positive', True)},
++        ('prime', True)),
++
++    # Rules implying real = False
++    ({('negative', False), ('positive', False), ('zero', False)},
++        ('real', False)),
++
++    # Rules implying real = True
++    ({('extended_real', True), ('infinite', False)},
++        ('real', True)),
++    ({('extended_real', True), ('finite', True)},
++        ('real', True)),
++
++    # Rules implying transcendental = True
++    ({('algebraic', False), ('complex', True)},
++        ('transcendental', True)),
++
++    # Rules implying zero = True
++    ({('extended_negative', False), ('extended_positive', False), ('extended_real', True)},
++        ('zero', True)),
++    ({('negative', False), ('positive', False), ('real', True)},
++        ('zero', True)),
++    ({('extended_nonnegative', True), ('extended_nonpositive', True)},
++        ('zero', True)),
++    ({('nonnegative', True), ('nonpositive', True)},
++        ('zero', True)),
++
++] # beta_rules
++beta_triggers = {
++    ('algebraic', False): [32, 11, 3, 8, 29, 14, 25, 13, 17, 7],
++    ('algebraic', True): [10, 30, 31, 27, 16, 21, 19, 22],
++    ('antihermitian', False): [],
++    ('commutative', False): [],
++    ('complex', False): [10, 12, 11, 3, 8, 17, 7],
++    ('complex', True): [32, 10, 30, 31, 27, 16, 21, 19, 22],
++    ('composite', False): [1, 28, 24],
++    ('composite', True): [23, 2],
++    ('even', False): [23, 11, 3, 8, 29, 14, 25, 7],
++    ('even', True): [3, 33, 8, 6, 5, 14, 34, 25, 20, 18, 27, 16, 21, 19, 22, 0, 28, 24, 7],
++    ('extended_negative', False): [11, 33, 8, 5, 29, 34, 25, 18],
++    ('extended_negative', True): [30, 12, 31, 29, 14, 20, 16, 21, 22, 17],
++    ('extended_nonnegative', False): [11, 3, 6, 29, 14, 20, 7],
++    ('extended_nonnegative', True): [30, 12, 31, 33, 8, 9, 6, 29, 34, 25, 18, 19, 35, 17, 7],
++    ('extended_nonpositive', False): [11, 8, 5, 29, 25, 18, 7],
++    ('extended_nonpositive', True): [30, 12, 31, 3, 33, 4, 5, 29, 14, 34, 20, 21, 35, 17, 7],
++    ('extended_nonzero', False): [11, 33, 6, 5, 29, 34, 20, 18],
++    ('extended_nonzero', True): [30, 12, 31, 3, 8, 4, 9, 6, 5, 29, 14, 25, 22, 17],
++    ('extended_positive', False): [11, 3, 33, 6, 29, 14, 34, 20],
++    ('extended_positive', True): [30, 12, 31, 29, 25, 18, 27, 19, 22, 17],
++    ('extended_real', False): [],
++    ('extended_real', True): [30, 12, 31, 3, 33, 8, 6, 5, 17, 7],
++    ('finite', False): [11, 3, 8, 17, 7],
++    ('finite', True): [10, 30, 31, 27, 16, 21, 19, 22],
++    ('hermitian', False): [10, 12, 11, 3, 8, 17, 7],
++    ('imaginary', True): [32],
++    ('infinite', False): [10, 30, 31, 27, 16, 21, 19, 22],
++    ('infinite', True): [11, 3, 8, 17, 7],
++    ('integer', False): [11, 3, 8, 29, 14, 25, 17, 7],
++    ('integer', True): [23, 2, 3, 33, 8, 6, 5, 14, 34, 25, 20, 18, 27, 16, 21, 19, 22, 7],
++    ('irrational', True): [32, 3, 8, 4, 9, 6, 5, 14, 25, 15, 26, 20, 18, 27, 16, 21, 19],
++    ('negative', False): [29, 34, 25, 18],
++    ('negative', True): [32, 13, 17],
++    ('noninteger', True): [30, 12, 31, 3, 8, 4, 9, 6, 5, 29, 14, 25, 22],
++    ('nonnegative', False): [11, 3, 8, 29, 14, 20, 7],
++    ('nonnegative', True): [32, 33, 8, 9, 6, 34, 25, 26, 20, 27, 21, 22, 35, 36, 13, 17, 7],
++    ('nonpositive', False): [11, 3, 8, 29, 25, 18, 7],
++    ('nonpositive', True): [32, 3, 33, 4, 5, 14, 34, 15, 18, 16, 19, 22, 35, 36, 13, 17, 7],
++    ('nonzero', False): [29, 34, 20, 18],
++    ('nonzero', True): [32, 3, 8, 4, 9, 6, 5, 14, 25, 15, 26, 20, 18, 27, 16, 21, 19, 13, 17],
++    ('odd', False): [2],
++    ('odd', True): [3, 8, 4, 9, 6, 5, 14, 25, 15, 26, 20, 18, 27, 16, 21, 19],
++    ('positive', False): [29, 14, 34, 20],
++    ('positive', True): [32, 0, 1, 28, 13, 17],
++    ('prime', False): [0, 1, 24],
++    ('prime', True): [23, 2],
++    ('rational', False): [11, 3, 8, 29, 14, 25, 13, 17, 7],
++    ('rational', True): [3, 33, 8, 6, 5, 14, 34, 25, 20, 18, 27, 16, 21, 19, 22, 17, 7],
++    ('real', False): [10, 12, 11, 3, 8, 17, 7],
++    ('real', True): [32, 3, 33, 8, 6, 5, 14, 34, 25, 20, 18, 27, 16, 21, 19, 22, 13, 17, 7],
++    ('transcendental', True): [10, 30, 31, 11, 3, 8, 29, 14, 25, 27, 16, 21, 19, 22, 13, 17, 7],
++    ('zero', False): [11, 3, 8, 29, 14, 25, 7],
++    ('zero', True): [],
++} # beta_triggers
++
++
++generated_assumptions = {'defined_facts': defined_facts, 'full_implications': full_implications,
++               'prereq': prereq, 'beta_rules': beta_rules, 'beta_triggers': beta_triggers}
+diff --git a/sympy/core/facts.py b/sympy/core/facts.py
+--- a/sympy/core/facts.py
++++ b/sympy/core/facts.py
+@@ -47,6 +47,7 @@
+ """
+ 
+ from collections import defaultdict
++from typing import Iterator
+ 
+ from .logic import Logic, And, Or, Not
+ 
+@@ -327,24 +328,27 @@ def _process_rule(self, a, b):
+ 
+         # a -> b & c    -->  a -> b  ;  a -> c
+         # (?) FIXME this is only correct when b & c != null !
++
+         if isinstance(b, And):
+-            for barg in b.args:
++            sorted_bargs = sorted(b.args, key=str)
++            for barg in sorted_bargs:
+                 self.process_rule(a, barg)
+ 
+         # a -> b | c    -->  !b & !c -> !a
+         #               -->   a & !b -> c
+         #               -->   a & !c -> b
+         elif isinstance(b, Or):
++            sorted_bargs = sorted(b.args, key=str)
+             # detect tautology first
+             if not isinstance(a, Logic):    # Atom
+                 # tautology:  a -> a|c|...
+-                if a in b.args:
++                if a in sorted_bargs:
+                     raise TautologyDetected(a, b, 'a -> a|c|...')
+             self.process_rule(And(*[Not(barg) for barg in b.args]), Not(a))
+ 
+-            for bidx in range(len(b.args)):
+-                barg = b.args[bidx]
+-                brest = b.args[:bidx] + b.args[bidx + 1:]
++            for bidx in range(len(sorted_bargs)):
++                barg = sorted_bargs[bidx]
++                brest = sorted_bargs[:bidx] + sorted_bargs[bidx + 1:]
+                 self.process_rule(And(a, Not(barg)), Or(*brest))
+ 
+         # left part
+@@ -352,15 +356,17 @@ def _process_rule(self, a, b):
+         # a & b -> c    -->  IRREDUCIBLE CASE -- WE STORE IT AS IS
+         #                    (this will be the basis of beta-network)
+         elif isinstance(a, And):
+-            if b in a.args:
++            sorted_aargs = sorted(a.args, key=str)
++            if b in sorted_aargs:
+                 raise TautologyDetected(a, b, 'a & b -> a')
+             self.proved_rules.append((a, b))
+             # XXX NOTE at present we ignore  !c -> !a | !b
+ 
+         elif isinstance(a, Or):
+-            if b in a.args:
++            sorted_aargs = sorted(a.args, key=str)
++            if b in sorted_aargs:
+                 raise TautologyDetected(a, b, 'a | b -> a')
+-            for aarg in a.args:
++            for aarg in sorted_aargs:
+                 self.process_rule(aarg, b)
+ 
+         else:
+@@ -461,6 +467,100 @@ def __init__(self, rules):
+             prereq[k] |= pitems
+         self.prereq = prereq
+ 
++    def _to_python(self) -> str:
++        """ Generate a string with plain python representation of the instance """
++        return '\n'.join(self.print_rules())
++
++    @classmethod
++    def _from_python(cls, data : dict):
++        """ Generate an instance from the plain python representation """
++        self = cls('')
++        for key in ['full_implications', 'beta_triggers', 'prereq']:
++            d=defaultdict(set)
++            d.update(data[key])
++            setattr(self, key, d)
++        self.beta_rules = data['beta_rules']
++        self.defined_facts = set(data['defined_facts'])
++
++        return self
++
++    def _defined_facts_lines(self):
++        yield 'defined_facts = ['
++        for fact in sorted(self.defined_facts):
++            yield f'    {fact!r},'
++        yield '] # defined_facts'
++
++    def _full_implications_lines(self):
++        yield 'full_implications = dict( ['
++        for fact in sorted(self.defined_facts):
++            for value in (True, False):
++                yield f'    # Implications of {fact} = {value}:'
++                yield f'    (({fact!r}, {value!r}), set( ('
++                implications = self.full_implications[(fact, value)]
++                for implied in sorted(implications):
++                    yield f'        {implied!r},'
++                yield '       ) ),'
++                yield '     ),'
++        yield ' ] ) # full_implications'
++
++    def _prereq_lines(self):
++        yield 'prereq = {'
++        yield ''
++        for fact in sorted(self.prereq):
++            yield f'    # facts that could determine the value of {fact}'
++            yield f'    {fact!r}: {{'
++            for pfact in sorted(self.prereq[fact]):
++                yield f'        {pfact!r},'
++            yield '    },'
++            yield ''
++        yield '} # prereq'
++
++    def _beta_rules_lines(self):
++        reverse_implications = defaultdict(list)
++        for n, (pre, implied) in enumerate(self.beta_rules):
++            reverse_implications[implied].append((pre, n))
++
++        yield '# Note: the order of the beta rules is used in the beta_triggers'
++        yield 'beta_rules = ['
++        yield ''
++        m = 0
++        indices = {}
++        for implied in sorted(reverse_implications):
++            fact, value = implied
++            yield f'    # Rules implying {fact} = {value}'
++            for pre, n in reverse_implications[implied]:
++                indices[n] = m
++                m += 1
++                setstr = ", ".join(map(str, sorted(pre)))
++                yield f'    ({{{setstr}}},'
++                yield f'        {implied!r}),'
++            yield ''
++        yield '] # beta_rules'
++
++        yield 'beta_triggers = {'
++        for query in sorted(self.beta_triggers):
++            fact, value = query
++            triggers = [indices[n] for n in self.beta_triggers[query]]
++            yield f'    {query!r}: {triggers!r},'
++        yield '} # beta_triggers'
++
++    def print_rules(self) -> Iterator[str]:
++        """ Returns a generator with lines to represent the facts and rules """
++        yield from self._defined_facts_lines()
++        yield ''
++        yield ''
++        yield from self._full_implications_lines()
++        yield ''
++        yield ''
++        yield from self._prereq_lines()
++        yield ''
++        yield ''
++        yield from self._beta_rules_lines()
++        yield ''
++        yield ''
++        yield "generated_assumptions = {'defined_facts': defined_facts, 'full_implications': full_implications,"
++        yield "               'prereq': prereq, 'beta_rules': beta_rules, 'beta_triggers': beta_triggers}"
++
+ 
+ class InconsistentAssumptions(ValueError):
+     def __str__(self):

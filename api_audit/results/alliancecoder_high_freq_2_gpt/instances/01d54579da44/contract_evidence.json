@@ -1,0 +1,143 @@
+{
+  "base_commit": "4028a7f59d16afa9d9e2f55c465d040ceeec06bf",
+  "commit_sha": "00687549a3c2079fde8839eb39c98a0b91171b2a",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "AlgebraicNumber",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/core/numbers.py",
+          "relative_path": "sympy/core/numbers.py",
+          "line": 2515,
+          "qualified_name": "AlgebraicNumber",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class AlgebraicNumber(Expr):\n    \"\"\"Class for representing algebraic numbers in SymPy. \"\"\"\n\n    __slots__ = ('rep', 'root', 'alias', 'minpoly')\n\n    is_AlgebraicNumber = True\n    is_algebraic = True\n    is_number = True\n\n\n    kind = NumberKind\n\n    # Optional alias symbol is not free.\n    # Actually, alias should be a Str, but some methods\n    # expect that it be an instance of Expr.\n    free_symbols = set()\n\n    def __new__(cls, expr, coeffs=None, alias=None, **args):\n        \"\"\"Construct a new algebraic number. \"\"\"\n        from sympy import Poly\n        from sympy.polys.polyclasses import ANP, DMP\n        from sympy.polys.numberfields import minimal_polynomial\n        from sympy.core.symbol import Symbol\n\n        expr = sympify(expr)\n\n        if isinstance(expr, (tuple, Tuple)):\n            minpoly, root = expr\n\n            if not minpoly.is_Poly:\n                minpoly = Poly(minpoly)\n        elif expr.is_AlgebraicNumber:\n            minpoly, root = expr.minpoly, expr.root\n        else:\n            minpoly, root = minimal_polynomial(\n                expr, args.get('gen'), polys=True), expr\n\n        dom = minpoly.get_domain()\n\n        if coeffs is not None:\n            if not isinstance(coeffs, ANP):\n                rep = DMP.from_sympy_list(sympify(coeffs), 0, dom)\n                scoeffs = Tuple(*coeffs)\n            else:\n                rep = DMP.from_list(coeffs.to_list(), 0, dom)",
+          "constructors": [
+            {
+              "line": 2532,
+              "signature": "def __new__(cls, expr, coeffs=None, alias=None, **args)",
+              "excerpt": "    def __new__(cls, expr, coeffs=None, alias=None, **args):\n        \"\"\"Construct a new algebraic number. \"\"\"\n        from sympy import Poly\n        from sympy.polys.polyclasses import ANP, DMP\n        from sympy.polys.numberfields import minimal_polynomial\n        from sympy.core.symbol import Symbol\n\n        expr = sympify(expr)\n\n        if isinstance(expr, (tuple, Tuple)):\n            minpoly, root = expr\n\n            if not minpoly.is_Poly:\n                minpoly = Poly(minpoly)\n        elif expr.is_AlgebraicNumber:\n            minpoly, root = expr.minpoly, expr.root\n        else:\n            minpoly, root = minimal_polynomial(\n                expr, args.get('gen'), polys=True), expr\n\n        dom = minpoly.get_domain()\n\n        if coeffs is not None:\n            if not isinstance(coeffs, ANP):\n                rep = DMP.from_sympy_list(sympify(coeffs), 0, dom)\n                scoeffs = Tuple(*coeffs)\n            else:\n                rep = DMP.from_list(coeffs.to_list(), 0, dom)\n                scoeffs = Tuple(*coeffs.to_list())\n\n            if rep.degree() >= minpoly.degree():"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "degree",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 1850,
+          "qualified_name": "Poly.degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def degree(f, gen=0):\n        \"\"\"\n        Returns degree of ``f`` in ``x_j``.\n\n        The degree of 0 is negative infinity.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x, y\n\n        >>> Poly(x**2 + y*x + 1, x, y).degree()\n        2\n        >>> Poly(x**2 + y*x + y, x, y).degree(y)\n        1\n        >>> Poly(0, x).degree()\n        -oo\n\n        \"\"\"\n        j = f._gen_to_level(gen)\n\n        if hasattr(f.rep, 'degree'):\n            return f.rep.degree(j)\n        else:  # pragma: no cover\n            raise OperationNotSupported(f, 'degree')\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/rings.py",
+          "relative_path": "sympy/polys/rings.py",
+          "line": 1609,
+          "qualified_name": "PolyElement.degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def degree(f, x=None):\n        \"\"\"\n        The leading degree in ``x`` or the main variable.\n\n        Note that the degree of 0 is negative infinity (the SymPy object -oo).\n\n        \"\"\"\n        i = f.ring.index(x)\n\n        if not f:\n            return -oo\n        elif i < 0:\n            return 0\n        else:\n            return max([ monom[i] for monom in f.itermonoms() ])\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/sets/ordinals.py",
+          "relative_path": "sympy/sets/ordinals.py",
+          "line": 119,
+          "qualified_name": "Ordinal.degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def degree(self):\n        return self.leading_term.exp\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/matrices/eigen.py",
+          "relative_path": "sympy/matrices/eigen.py",
+          "line": 213,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            degree = int(charpoly.degree())\n            f = charpoly.as_expr()\n            x = charpoly.gen\n            try:\n                eigs = [CRootOf(f, x, idx) for idx in range(degree)]\n            except NotImplementedError:\n                if error_when_incomplete:\n                    raise MatrixError(eigenvals_error_message)\n                else:\n                    eigs = []\n\n        all_eigs += eigs\n\n    if not simplify:\n        return all_eigs\n    if not isinstance(simplify, FunctionType):\n        simplify = _simplify\n    return [simplify(value) for value in all_eigs]\n\n\ndef _eigenvals_dict(\n    M, error_when_incomplete=True, simplify=False, **flags):\n    iblocks = M.strongly_connected_components()\n    all_eigs = {}\n    is_dom = M._rep.domain in (ZZ, QQ)\n    for b in iblocks:\n\n        # Fast path for a 1x1 block:\n        if is_dom and len(b) == 1:\n            index = b[0]\n            val = M[index, index]\n            all_eigs[val] = all_eigs.get(val, 0) + 1\n            continue\n\n        block = M[b, b]\n\n        if isinstance(simplify, FunctionType):\n            charpoly = block.charpoly(simplify=simplify)\n        else:\n            charpoly = block.charpoly()\n\n        eigs = roots(charpoly, multiple=False, **flags)\n\n        if sum(eigs.values()) != block.rows:\n            degree = int(charpoly.degree())"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/matrices/eigen.py",
+          "relative_path": "sympy/matrices/eigen.py",
+          "line": 257,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "            degree = int(charpoly.degree())\n            f = charpoly.as_expr()\n            x = charpoly.gen\n            try:\n                eigs = {CRootOf(f, x, idx): 1 for idx in range(degree)}\n            except NotImplementedError:\n                if error_when_incomplete:\n                    raise MatrixError(eigenvals_error_message)\n                else:\n                    eigs = {}\n\n        for k, v in eigs.items():\n            if k in all_eigs:\n                all_eigs[k] += v\n            else:\n                all_eigs[k] = v\n\n    if not simplify:\n        return all_eigs\n    if not isinstance(simplify, FunctionType):\n        simplify = _simplify\n    return {simplify(key): value for key, value in all_eigs.items()}\n\n\ndef _eigenspace(M, eigenval, iszerofunc=_iszero, simplify=False):\n    \"\"\"Get a basis for the eigenspace for a particular eigenvalue\"\"\"\n    m   = M - M.eye(M.rows) * eigenval\n    ret = m.nullspace(iszerofunc=iszerofunc)\n\n    # The nullspace for a real eigenvalue should be non-trivial.\n    # If we didn't find an eigenvector, try once more a little harder\n    if len(ret) == 0 and simplify:\n        ret = m.nullspace(iszerofunc=iszerofunc, simplify=True)\n    if len(ret) == 0:\n        raise NotImplementedError(\n            \"Can't evaluate eigenvector for eigenvalue {}\".format(eigenval))\n    return ret\n\n\ndef _eigenvects_DOM(M, **kwargs):\n    DOM = DomainMatrix.from_Matrix(M, field=True, extension=True)\n    DOM = DOM.to_dense()\n\n    if DOM.domain != EX:\n        rational, algebraic = dom_eigenvects(DOM)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/polys/polytools.py",
+          "relative_path": "sympy/polys/polytools.py",
+          "line": 4456,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def degree(f, gen=0):\n    \"\"\"\n    Return the degree of ``f`` in the given variable.\n\n    The degree of 0 is negative infinity.\n\n    Examples\n    ========\n\n    >>> from sympy import degree\n    >>> from sympy.abc import x, y\n\n    >>> degree(x**2 + y*x + 1, gen=x)\n    2\n    >>> degree(x**2 + y*x + 1, gen=y)\n    1\n    >>> degree(0, x)\n    -oo\n\n    See also\n    ========\n\n    sympy.polys.polytools.Poly.total_degree\n    degree_list\n    \"\"\"\n\n    f = sympify(f, strict=True)\n    gen_is_Num = sympify(gen, strict=True).is_Number\n    if f.is_Poly:\n        p = f\n        isNum = p.as_expr().is_Number\n    else:\n        isNum = f.is_Number\n        if not isNum:\n            if gen_is_Num:\n                p, _ = poly_from_expr(f)\n            else:\n                p, _ = poly_from_expr(f, gen)\n\n    if isNum:\n        return S.Zero if f else S.NegativeInfinity\n\n    if not gen_is_Num:\n        if f.is_Poly and gen not in p.gens:\n            # try recast without explicit gens"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/printing/mathml.py",
+          "relative_path": "sympy/printing/mathml.py",
+          "line": 503,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                degree = self.dom.createElement('degree')\n                degree.appendChild(self._print(sympify(times)))\n                x_1.appendChild(degree)\n\n        x.appendChild(x_1)\n        x.appendChild(self._print(e.expr))\n        return x\n\n    def _print_Function(self, e):\n        x = self.dom.createElement(\"apply\")\n        x.appendChild(self.dom.createElement(self.mathml_tag(e)))\n        for arg in e.args:\n            x.appendChild(self._print(arg))\n        return x\n\n    def _print_Basic(self, e):\n        x = self.dom.createElement(self.mathml_tag(e))\n        for arg in e.args:\n            x.appendChild(self._print(arg))\n        return x\n\n    def _print_AssocOp(self, e):\n        x = self.dom.createElement('apply')\n        x_1 = self.dom.createElement(self.mathml_tag(e))\n        x.appendChild(x_1)\n        for arg in e.args:\n            x.appendChild(self._print(arg))\n        return x\n\n    def _print_Relational(self, e):\n        x = self.dom.createElement('apply')\n        x.appendChild(self.dom.createElement(self.mathml_tag(e)))\n        x.appendChild(self._print(e.lhs))\n        x.appendChild(self._print(e.rhs))\n        return x\n\n    def _print_list(self, seq):\n        \"\"\"MathML reference for the <list> element:\n        http://www.w3.org/TR/MathML2/chapter4.html#contm.list\"\"\"\n        dom_element = self.dom.createElement('list')\n        for item in seq:\n            dom_element.appendChild(self._print(item))\n        return dom_element\n\n    def _print_int(self, p):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/series/sequences.py",
+          "relative_path": "sympy/series/sequences.py",
+          "line": 819,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        degree = 0\n\n        # Find all applications of y in the recurrence and check that:\n        #   1. The function y is only being used with a single argument; and\n        #   2. All arguments are n + k for constant negative integers k.\n\n        prev_ys = recurrence.find(y)\n        for prev_y in prev_ys:\n            if len(prev_y.args) != 1:\n                raise TypeError(\"Recurrence should be in a single variable\")\n\n            shift = prev_y.args[0].match(n + k)[k]\n            if not (shift.is_constant() and shift.is_integer and shift < 0):\n                raise TypeError(\"Recurrence should have constant,\"\n                                \" negative, integer shifts\"\n                                \" (found {})\".format(prev_y))\n\n            if -shift > degree:\n                degree = -shift\n\n        if not initial:\n            initial = [Dummy(\"c_{}\".format(k)) for k in range(degree)]\n\n        if len(initial) != degree:\n            raise ValueError(\"Number of initial terms must equal degree\")\n\n        degree = Integer(degree)\n        start = sympify(start)\n\n        initial = Tuple(*(sympify(x) for x in initial))\n\n        seq = Basic.__new__(cls, recurrence, yn, n, initial, start)\n\n        seq.cache = {y(start + k): init for k, init in enumerate(initial)}\n        seq.degree = degree\n\n        return seq\n\n    @property\n    def _recurrence(self):\n        \"\"\"Equation defining recurrence.\"\"\"\n        return self.args[0]\n\n    @property\n    def recurrence(self):"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/series/sequences.py",
+          "relative_path": "sympy/series/sequences.py",
+          "line": 837,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                degree = -shift\n\n        if not initial:\n            initial = [Dummy(\"c_{}\".format(k)) for k in range(degree)]\n\n        if len(initial) != degree:\n            raise ValueError(\"Number of initial terms must equal degree\")\n\n        degree = Integer(degree)\n        start = sympify(start)\n\n        initial = Tuple(*(sympify(x) for x in initial))\n\n        seq = Basic.__new__(cls, recurrence, yn, n, initial, start)\n\n        seq.cache = {y(start + k): init for k, init in enumerate(initial)}\n        seq.degree = degree\n\n        return seq\n\n    @property\n    def _recurrence(self):\n        \"\"\"Equation defining recurrence.\"\"\"\n        return self.args[0]\n\n    @property\n    def recurrence(self):\n        \"\"\"Equation defining recurrence.\"\"\"\n        return Eq(self.yn, self.args[0])\n\n    @property\n    def yn(self):\n        \"\"\"Applied function representing the nth term\"\"\"\n        return self.args[1]\n\n    @property\n    def y(self):\n        \"\"\"Undefined function for the nth term of the sequence\"\"\"\n        return self.yn.func\n\n    @property\n    def n(self):\n        \"\"\"Sequence index symbol\"\"\"\n        return self.args[2]\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/series/sequences.py",
+          "relative_path": "sympy/series/sequences.py",
+          "line": 845,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        degree = Integer(degree)\n        start = sympify(start)\n\n        initial = Tuple(*(sympify(x) for x in initial))\n\n        seq = Basic.__new__(cls, recurrence, yn, n, initial, start)\n\n        seq.cache = {y(start + k): init for k, init in enumerate(initial)}\n        seq.degree = degree\n\n        return seq\n\n    @property\n    def _recurrence(self):\n        \"\"\"Equation defining recurrence.\"\"\"\n        return self.args[0]\n\n    @property\n    def recurrence(self):\n        \"\"\"Equation defining recurrence.\"\"\"\n        return Eq(self.yn, self.args[0])\n\n    @property\n    def yn(self):\n        \"\"\"Applied function representing the nth term\"\"\"\n        return self.args[1]\n\n    @property\n    def y(self):\n        \"\"\"Undefined function for the nth term of the sequence\"\"\"\n        return self.yn.func\n\n    @property\n    def n(self):\n        \"\"\"Sequence index symbol\"\"\"\n        return self.args[2]\n\n    @property\n    def initial(self):\n        \"\"\"The initial values of the sequence\"\"\"\n        return self.args[3]\n\n    @property\n    def start(self):\n        \"\"\"The starting point of the sequence. This point is included\"\"\""
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/integrals/intpoly.py",
+          "relative_path": "sympy/integrals/intpoly.py",
+          "line": 202,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                degree = x_d + y_d + z_d\n                if b.is_zero:\n                    value_over_face = S.Zero\n                else:\n                    value_over_face = \\\n                        integration_reduction_dynamic(facets, facet_count, a,\n                                                      b, expr, degree, dims,\n                                                      x_index, y_index,\n                                                      z_index, x0, grad_terms,\n                                                      i, vertices, hp)\n                monom[7] = value_over_face\n                result[expr] += value_over_face * \\\n                    (b / norm(a)) / (dim_length + x_d + y_d + z_d)\n        return result\n    else:\n        integral_value = S.Zero\n        polynomials = decompose(expr)\n        for deg in polynomials:\n            poly_contribute = S.Zero\n            facet_count = 0\n            for i, facet in enumerate(facets):\n                hp = hp_params[i]\n                if hp[1].is_zero:\n                    continue\n                pi = polygon_integrate(facet, hp, i, facets, vertices, expr, deg)\n                poly_contribute += pi *\\\n                    (hp[1] / norm(tuple(hp[0])))\n                facet_count += 1\n            poly_contribute /= (dim_length + deg)\n            integral_value += poly_contribute\n    return integral_value\n\n\ndef main_integrate(expr, facets, hp_params, max_degree=None):\n    \"\"\"Function to translate the problem of integrating univariate/bivariate\n    polynomials over a 2-Polytope to integrating over its boundary facets.\n    This is done using Generalized Stokes's Theorem and Euler's Theorem.\n\n    Parameters\n    ==========\n\n    expr :\n        The input polynomial.\n    facets :\n        Facets(Line Segments) of the 2-Polytope."
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/01d54579da44/batch_source/sympy-4028a7f59d16afa9d9e2f55c465d040ceeec06bf/sympy/integrals/intpoly.py",
+          "relative_path": "sympy/integrals/intpoly.py",
+          "line": 280,
+          "qualified_name": "degree",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                degree = S.Zero\n                if b.is_zero:\n                    value_over_boundary = S.Zero\n                else:\n                    degree = x_d + y_d\n                    value_over_boundary = \\\n                        integration_reduction_dynamic(facets, facet_count, a,\n                                                      b, m, degree, dims, x_d,\n                                                      y_d, max_degree, x0,\n                                                      grad_terms, i)\n                monom[3] = value_over_boundary\n                if value is not None:\n                    result[m] += value_over_boundary * \\\n                                        (b / norm(a)) / (dim_length + degree)\n                else:\n                    result[m] = value_over_boundary * \\\n                                (b / norm(a)) / (dim_length + degree)\n        return result\n    else:\n        polynomials = decompose(expr)\n        for deg in polynomials:\n            poly_contribute = S.Zero\n            facet_count = 0\n            for hp in hp_params:\n                value_over_boundary = integration_reduction(facets,\n                                                            facet_count,\n                                                            hp[0], hp[1],\n                                                            polynomials[deg],\n                                                            dims, deg)\n                poly_contribute += value_over_boundary * (hp[1] / norm(hp[0]))\n                facet_count += 1\n            poly_contribute /= (dim_length + deg)\n            integral_value += poly_contribute\n    return integral_value\n\n\ndef polygon_integrate(facet, hp_param, index, facets, vertices, expr, degree):\n    \"\"\"Helper function to integrate the input uni/bi/trivariate polynomial\n    over a certain face of the 3-Polytope.\n\n    Parameters\n    ==========\n\n    facet :\n        Particular face of the 3-Polytope over which ``expr`` is integrated."
+        }
+      ]
+    }
+  ]
+}

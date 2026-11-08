@@ -1,0 +1,45 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/runs/1792809574221381729_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6
+Creating test database for alias 'default' ('test_he_02d20bbd7e39')…
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django'
+Importing application migrations
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/runs/1792809574221381729_generated/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "tests/runtests.py", line 499, in <module>
+    failures = django_tests(
+  File "tests/runtests.py", line 288, in django_tests
+    failures = test_runner.run_tests(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/test/runner.py", line 629, in run_tests
+    old_config = self.setup_databases(aliases=databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/test/runner.py", line 552, in setup_databases
+    return _setup_databases(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/test/utils.py", line 170, in setup_databases
+    connection.creation.create_test_db(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/backends/base/creation.py", line 67, in create_test_db
+    call_command(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/core/management/__init__.py", line 148, in call_command
+    return command.execute(*args, **defaults)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/core/management/base.py", line 364, in execute
+    output = self.handle(*args, **options)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/core/management/base.py", line 83, in wrapped
+    res = handle_func(*args, **kwargs)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/core/management/commands/migrate.py", line 87, in handle
+    executor = MigrationExecutor(connection, self.migration_progress_callback)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/migrations/executor.py", line 18, in __init__
+    self.loader = MigrationLoader(self.connection)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/migrations/loader.py", line 49, in __init__
+    self.build_graph()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/migrations/loader.py", line 212, in build_graph
+    self.applied_migrations = recorder.applied_migrations()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/migrations/recorder.py", line 71, in applied_migrations
+    if self.has_table():
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/02d20bbd7e39/batch_source/django-d02b2aa11e5b6c351a9a2c0673c23569889f90d6/django/db/migrations/recorder.py", line 54, in has_table
+    return self.Migration._meta.db_table in self.connection.introspection.table_names(self.connection.cursor())
+AttributeError: type object 'MigrationRecorder' has no attribute '_meta'

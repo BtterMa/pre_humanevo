@@ -1,0 +1,70 @@
+--- reference
++++ generated
+@@ -1,43 +1,32 @@
+ def _comparison_decorator(pyfunc: Callable[..., Any]) -> Callable[..., Any]:
+-    """Decorator to make wrapper function that parses |Cosmology|-like inputs.
++    """Decorator to make wrapper function that parses |Cosmology|-like inputs."""
++    import functools
++    import inspect
+ 
+-    Parameters
+-    ----------
+-    pyfunc : Python function object
+-        An arbitrary Python function.
++    sig = inspect.signature(pyfunc)
++    n_positional = sum(
++        p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
++        for p in sig.parameters.values()
++    )
++    has_var_positional = any(
++        p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values()
++    )
+ 
+-    Returns
+-    -------
+-    callable[..., Any]
+-        Wrapped `pyfunc`, as described above.
++    @functools.wraps(pyfunc)
++    def wrapper(*args, **kwargs):
++        if not has_var_positional and len(args) > n_positional:
++            raise TypeError(
++                f"{pyfunc.__name__}() takes {n_positional} positional argument"
++                f"{'s' if n_positional != 1 else ''} but {len(args)} were given"
++            )
+ 
+-    Notes
+-    -----
+-    All decorated functions should add the following to 'Parameters'.
++        def _extract(obj):
++            return getattr(obj, "cosmology", obj)
+ 
+-    format : bool or None or str or array-like thereof, optional keyword-only
+-        Whether to allow the arguments to be converted to a |Cosmology|. This
+-        allows, e.g. a |Table| to be given instead a |Cosmology|. `False`
+-        (default) will not allow conversion. `True` or `None` will, and will use
+-        the auto-identification to try to infer the correct format. A `str` is
+-        assumed to be the correct format to use when converting. Note ``format``
+-        is broadcast as an object array to match the shape of ``cosmos`` so
+-        ``format`` cannot determine the output shape.
+-    """
+-    sig = inspect.signature(pyfunc)
+-    nin = sum(p.kind == 0 for p in sig.parameters.values())
++        args = tuple(_extract(a) for a in args)
++        for k, v in list(kwargs.items()):
++            kwargs[k] = _extract(v)
+ 
+-    # Make wrapper function that parses cosmology-like inputs
+-    @functools.wraps(pyfunc)
+-    def wrapper(*cosmos: Any, format: _FormatsT = False, **kwargs: Any) -> bool:
+-        if len(cosmos) > nin:
+-            raise TypeError(f"{wrapper.__wrapped__.__name__} takes {nin} positional"
+-                            f" arguments but {len(cosmos)} were given")
+-        # Parse cosmologies to format. Only do specified number.
+-        cosmos = _parse_formats(*cosmos, format=format)
+-        # Evaluate pyfunc, erroring if didn't match specified number.
+-        result = wrapper.__wrapped__(*cosmos, **kwargs)
+-        # Return, casting to correct type casting is possible.
+-        return result
++        return pyfunc(*args, **kwargs)
+ 
+     return wrapper

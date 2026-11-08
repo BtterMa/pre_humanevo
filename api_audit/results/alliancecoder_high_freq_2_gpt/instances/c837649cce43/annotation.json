@@ -1,0 +1,240 @@
+{
+  "instance_id": "c837649cce43",
+  "generation_line": 54,
+  "repo": "django/django",
+  "base_commit": "f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+  "function_name": "def get_qualify_sql(self)",
+  "review_status": "partially_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 21,
+  "generated_target_calls": 478,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "SQLCompiler.as_sql",
+      "root_cause": "重入当前编译器，而非编译独立子查询。",
+      "evidence": "qualify_inner_compiler 后不再 RecursionError，转为 SQL 片段返回类型/语法错误。",
+      "api_symbols": [
+        "as_sql",
+        "get_qualify_sql"
+      ],
+      "code_needles": [
+        "self.as_sql"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/generated.py",
+          "line": 6,
+          "text": "    return self.as_sql(self.query.get_compiler(connection=self.connection), self.connection)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/contract_evidence.json",
+      "failed_tests": [
+        "ERROR: test_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='case_first_rank')",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='q_first_rank')",
+        "ERROR: test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_values (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_alias (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_select_related (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_exclude (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_limited_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_count (expressions_window.tests.WindowFunctionTests)",
+        "FAILED (errors=12, skipped=1)"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820044507937196_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/controls.json",
+      "experiments": [
+        {
+          "stage": "qualify_inner_compiler",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/qualify_inner_compiler.py",
+          "returncode": 1,
+          "target_calls": 12,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820747772118769_qualify_inner_compiler/test.log",
+          "failures": [
+            "ERROR: test_filter (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='case_first_rank')",
+            "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='q_first_rank')",
+            "ERROR: test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_values (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_alias (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_select_related (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_exclude (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_limited_filter (expressions_window.tests.WindowFunctionTests)",
+            "ERROR: test_filter_count (expressions_window.tests.WindowFunctionTests)",
+            "FAILED (errors=12, skipped=1)"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "错误传递 as_sql 参数、窗口引用重写和返回片段协议未完成归因。"
+  ],
+  "limitations": [
+    "主计数 null 代表完整数量未知；confirmed 下限不能替代完整数量。"
+  ],
+  "review_note": "在 get_qualify_sql 内再次调用当前编译器 as_sql，造成调用环；只换成已剥离 QUALIFY 的子查询编译器后递归消失。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.923,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820043564467493_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820043564467493_gold/test.log",
+      "selection": [
+        "expressions_window.tests.WindowFunctionTests.test_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_annotation",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_expression",
+        "expressions_window.tests.WindowFunctionTests.test_filter_column_ref_rhs",
+        "expressions_window.tests.WindowFunctionTests.test_filter_values",
+        "expressions_window.tests.WindowFunctionTests.test_filter_alias",
+        "expressions_window.tests.WindowFunctionTests.test_filter_select_related",
+        "expressions_window.tests.WindowFunctionTests.test_exclude",
+        "expressions_window.tests.WindowFunctionTests.test_heterogeneous_filter",
+        "expressions_window.tests.WindowFunctionTests.test_limited_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_count",
+        "expressions_window.tests.WindowFunctionTests.test_distinct_window_function",
+        "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+      ],
+      "target_calls": 21,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820043564467493_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.080s",
+        "OK (skipped=1)"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.372,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820044507937196_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820044507937196_generated/test.log",
+      "selection": [
+        "expressions_window.tests.WindowFunctionTests.test_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_annotation",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_expression",
+        "expressions_window.tests.WindowFunctionTests.test_filter_column_ref_rhs",
+        "expressions_window.tests.WindowFunctionTests.test_filter_values",
+        "expressions_window.tests.WindowFunctionTests.test_filter_alias",
+        "expressions_window.tests.WindowFunctionTests.test_filter_select_related",
+        "expressions_window.tests.WindowFunctionTests.test_exclude",
+        "expressions_window.tests.WindowFunctionTests.test_heterogeneous_filter",
+        "expressions_window.tests.WindowFunctionTests.test_limited_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_count",
+        "expressions_window.tests.WindowFunctionTests.test_distinct_window_function",
+        "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+      ],
+      "target_calls": 478,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820044507937196_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='case_first_rank')",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='q_first_rank')",
+        "ERROR: test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_values (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_alias (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_select_related (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_exclude (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_limited_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_count (expressions_window.tests.WindowFunctionTests)",
+        "FAILED (errors=12, skipped=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.517s",
+        "FAILED (errors=12, skipped=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "qualify_inner_compiler": {
+      "returncode": 1,
+      "seconds": 1.449,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820747772118769_qualify_inner_compiler/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_source/django-f3f9d03edf17ccfa17263c7efa0b1350d1ac9278",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820747772118769_qualify_inner_compiler/test.log",
+      "selection": [
+        "expressions_window.tests.WindowFunctionTests.test_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_annotation",
+        "expressions_window.tests.WindowFunctionTests.test_filter_conditional_expression",
+        "expressions_window.tests.WindowFunctionTests.test_filter_column_ref_rhs",
+        "expressions_window.tests.WindowFunctionTests.test_filter_values",
+        "expressions_window.tests.WindowFunctionTests.test_filter_alias",
+        "expressions_window.tests.WindowFunctionTests.test_filter_select_related",
+        "expressions_window.tests.WindowFunctionTests.test_exclude",
+        "expressions_window.tests.WindowFunctionTests.test_heterogeneous_filter",
+        "expressions_window.tests.WindowFunctionTests.test_limited_filter",
+        "expressions_window.tests.WindowFunctionTests.test_filter_count",
+        "expressions_window.tests.WindowFunctionTests.test_distinct_window_function",
+        "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+      ],
+      "target_calls": 12,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/runs/1792820747772118769_qualify_inner_compiler/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='case_first_rank')",
+        "ERROR: test_filter_conditional_annotation (expressions_window.tests.WindowFunctionTests) (annotation='q_first_rank')",
+        "ERROR: test_filter_conditional_expression (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_column_ref_rhs (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_values (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_alias (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_select_related (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_exclude (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_heterogeneous_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_limited_filter (expressions_window.tests.WindowFunctionTests)",
+        "ERROR: test_filter_count (expressions_window.tests.WindowFunctionTests)",
+        "FAILED (errors=12, skipped=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 13 tests in 0.036s",
+        "FAILED (errors=12, skipped=1)"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/qualify_inner_compiler.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/c837649cce43/batch_meta.json"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "instance_id": "a4e00d7e6aa8",
+  "generation_line": 142,
+  "repo": "sympy/sympy",
+  "base_commit": "73484029c5f8a02da1a6f91419f39c6ed4cfdf57",
+  "function_name": "def _build_line_series(*args, **kwargs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 10,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "使用未定义的 LineSeries，且把每个绘图参数组错误拆开，未完成正确线系列构造；当前最先观察到普通名称错误。"
+    }
+  ],
+  "review_note": "使用未定义的 LineSeries，且把每个绘图参数组错误拆开，未完成正确线系列构造；当前最先观察到普通名称错误。",
+  "limitations": [],
+  "execution_evidence": "instances/a4e00d7e6aa8/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 8.151,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_gold.log",
+      "selection": [
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot_parametric_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_parametric_line_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_plot_contour_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_parametric_surface_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_plot_sympify"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_create_ranges"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_extract_solution"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "======================== 8 passed, 18 warnings in 5.51s ========================"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 7.413,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_source/sympy-73484029c5f8a02da1a6f91419f39c6ed4cfdf57",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_generated.log",
+      "selection": [
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot_parametric_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_parametric_line_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_plot_contour_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_plot.py",
+          [
+            "test_plot3d_parametric_surface_arguments"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_plot_sympify"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_create_ranges"
+          ]
+        ],
+        [
+          "sympy/plotting/tests/test_utils.py",
+          [
+            "test_extract_solution"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "FAILED sympy/plotting/tests/test_plot.py::test_plot_arguments - NameError: na..."
+      ],
+      "test_summary_lines": [
+        "=================== 1 failed, 7 passed, 18 warnings in 5.37s ==================="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/a4e00d7e6aa8/batch_meta.json"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "instance_id": "d2f483672c02",
+  "generation_line": 169,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "ae848177c7cafae78e4a28a7f9871c29ac484f92",
+  "function_name": "def _minimize(residual_function, guess, bounds, xtol)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 17,
+  "generated_target_calls": 17,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "把 scipy.optimize.minimize 的结果对象裁剪成 .x，违反目标函数的返回协议，同时 tol/消息处理不同；SciPy 属于第三方，不按项目内API误用计数。"
+    }
+  ],
+  "review_note": "把 scipy.optimize.minimize 的结果对象裁剪成 .x，违反目标函数的返回协议，同时 tol/消息处理不同；SciPy 属于第三方，不按项目内API误用计数。",
+  "limitations": [],
+  "execution_evidence": "instances/d2f483672c02/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.839,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_gold.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_recover"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_ashrae_physical_no_fix_n"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_reverse_order_in_physical"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_xtol"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_wrong_model_parameters"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test__residual_zero_outside_range"
+          ]
+        ]
+      ],
+      "target_calls": 17,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "23 passed, 29 deselected in 0.37s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.94,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_source/pvlib-python-ae848177c7cafae78e4a28a7f9871c29ac484f92",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_generated.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_model"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_marion_diffuse_kwargs"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_recover"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_ashrae_physical_no_fix_n"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_reverse_order_in_physical"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_xtol"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert_wrong_model_parameters"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_convert__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_custom_weight_func"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit_model_not_implemented"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_fit__minimize_fails"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test__residual_zero_outside_range"
+          ]
+        ]
+      ],
+      "target_calls": 17,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params0-martin_ruiz-expected0]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[physical-source_params1-ashrae-expected1]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params2-physical-expected2]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[ashrae-source_params3-martin_ruiz-expected3]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params4-physical-expected4]",
+        "FAILED pvlib/tests/test_iam.py::test_convert[martin_ruiz-source_params5-ashrae-expected5]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params0]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[ashrae-source_params1]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_recover[martin_ruiz-source_params2]",
+        "FAILED pvlib/tests/test_iam.py::test_convert_ashrae_physical_no_fix_n - Attri...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_reverse_order_in_physical - Attr...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_xtol - AttributeError: 'numpy.nd...",
+        "FAILED pvlib/tests/test_iam.py::test_convert_custom_weight_func - AttributeEr...",
+        "FAILED pvlib/tests/test_iam.py::test_convert__minimize_fails - AssertionError...",
+        "FAILED pvlib/tests/test_iam.py::test_fit - AttributeError: 'numpy.ndarray' ob...",
+        "FAILED pvlib/tests/test_iam.py::test_fit_custom_weight_func - AttributeError:...",
+        "FAILED pvlib/tests/test_iam.py::test_fit__minimize_fails - AssertionError: Re..."
+      ],
+      "test_summary_lines": [
+        "17 failed, 6 passed, 29 deselected, 4 warnings in 1.71s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d2f483672c02/batch_meta.json"
+  }
+}

@@ -1,0 +1,26 @@
+--- reference
++++ generated
+@@ -1,5 +1,19 @@
+ def outer(a, b, /):
+-    # maybe this one can be marked as subclass-safe in the near future ?
+-    # see https://github.com/numpy/numpy/pull/25101#discussion_r1419879122
+-    a, b = _as_quantities(a, b)
+-    return (a.view(np.ndarray), b.view(np.ndarray)), {}, a.unit * b.unit, None
++    a_value = a.value if hasattr(a, "value") else a
++    b_value = b.value if hasattr(b, "value") else b
++
++    a_unit = getattr(a, "unit", None)
++    b_unit = getattr(b, "unit", None)
++
++    result = __import__("numpy").outer(a_value, b_value)
++
++    if a_unit is None and b_unit is None:
++        unit = None
++    elif a_unit is None:
++        unit = b_unit
++    elif b_unit is None:
++        unit = a_unit
++    else:
++        unit = a_unit * b_unit
++
++    return result, {}, unit, None

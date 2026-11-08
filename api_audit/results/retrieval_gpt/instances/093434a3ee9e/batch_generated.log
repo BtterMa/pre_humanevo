@@ -1,0 +1,43 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        27392681
+hash randomization: off
+
+sympy/physics/mechanics/tests/test_joint.py[2] 
+test_planar_joint E
+test_planar_joint_advanced E                                              [FAIL]
+
+
+________________________________________________________________________________
+________ sympy/physics/mechanics/tests/test_joint.py:test_planar_joint _________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/tests/test_joint.py", line 819, in test_planar_joint
+    Cj = PlanarJoint('J', P, C)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 1668, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 194, in __init__
+    self._set_linear_velocity()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 1737, in _set_linear_velocity
+    parent_frame = self._parent_frame
+AttributeError: 'PlanarJoint' object has no attribute '_parent_frame'
+________________________________________________________________________________
+____ sympy/physics/mechanics/tests/test_joint.py:test_planar_joint_advanced ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/tests/test_joint.py", line 879, in test_planar_joint_advanced
+    J = PlanarJoint('J', P, C, q0, [q1, q2], u0, [u1, u2],
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 1668, in __init__
+    super().__init__(name, parent, child, coordinates, speeds,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 194, in __init__
+    self._set_linear_velocity()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345/sympy/physics/mechanics/joint.py", line 1737, in _set_linear_velocity
+    parent_frame = self._parent_frame
+AttributeError: 'PlanarJoint' object has no attribute '_parent_frame'
+
+=========== tests finished: 0 passed, 2 exceptions, in 1.25 seconds ============
+DO *NOT* COMMIT!

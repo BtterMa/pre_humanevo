@@ -1,0 +1,47 @@
+--- reference
++++ generated
+@@ -1,12 +1,34 @@
+ def equivalent_nonflat(self: _FlatFLRWMixinT) -> _FLRWT:
+-    # Create BoundArgument to handle args versus kwargs.
+-    # This also handles all errors from mismatched arguments
+-    ba = self._nonflat_cls_._init_signature.bind_partial(**self._init_arguments,
+-                                                         Ode0=self.Ode0)
+-    # Make new instance, respecting args vs kwargs
+-    inst = self._nonflat_cls_(*ba.args, **ba.kwargs)
+-    # Because of machine precision, make sure parameters exactly match
+-    for n in inst.__all_parameters__ + ("Ok0", ):
+-        setattr(inst, "_" + n, getattr(self, n))
++    """Create an instance of a non-flat cosmology equivalent to the current flat cosmology instance. Parameters and attributes are copied over, ensuring exact parameter matching."""
++    nonflat = self.nonflat
++    sig = signature(nonflat)
+ 
+-    return inst
++    # Build a kwargs mapping from current cosmology parameters.
++    # For flat cosmologies, non-flat equivalent expects Ode0 explicitly.
++    kwargs = {name: getattr(self, name) for name in self.__parameters__}
++    kwargs["Ode0"] = self.Ode0
++
++    # Add cosmology metadata / name if accepted by the target constructor.
++    if "name" in sig.parameters:
++        kwargs["name"] = self.name
++    if "meta" in sig.parameters:
++        kwargs["meta"] = self.meta.copy() if self.meta is not None else None
++
++    # Bind against target signature so argument errors are raised consistently.
++    ba = sig.bind_partial(**kwargs)
++    ba.apply_defaults()
++
++    # Construct respecting positional-vs-keyword style from BoundArguments.
++    new = nonflat(*ba.args, **ba.kwargs)
++
++    # Ensure exact parameter match (except curvature, which is the defining difference).
++    for p in self.__parameters__:
++        if p == "Ode0":
++            continue
++        if getattr(new, p) != getattr(self, p):
++            raise RuntimeError(
++                f"non-flat equivalent parameter mismatch for {p!r}: "
++                f"{getattr(new, p)!r} != {getattr(self, p)!r}"
++            )
++
++    return new

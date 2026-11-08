@@ -1,0 +1,105 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/runs/1792820206474813408_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        50865716
+hash randomization: off
+
+sympy/printing/tests/test_maple.py[34] 
+test_Integer ok
+test_Rational ok
+test_Relational ok
+test_Function F
+test_Pow F
+test_basic_ops ok
+test_1_over_x_and_sqrt F
+test_mix_number_mult_symbols ok
+test_mix_number_pow_symbols F
+test_imag ok
+test_constants ok
+test_constants_other ok
+test_boolean ok
+test_Matrices ok
+test_SparseMatrices ok
+test_vector_entries_hadamard ok
+test_Matrices_entries_not_hadamard ok
+test_MatrixSymbol F
+test_special_matrices ok
+test_containers F
+test_maple_noninline ok
+test_maple_matrix_assign_to ok
+test_maple_matrix_assign_to_more ok
+test_maple_matrix_1x1 ok
+test_maple_matrix_elements F
+test_maple_boolean ok
+test_sparse ok
+test_maple_not_supported ok
+test_MatrixElement_printing ok
+test_hadamard ok
+test_maple_piecewise F
+test_maple_piecewise_times_const F
+test_maple_derivatives ok
+test_specfun ok                                                           [FAIL]
+
+
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_maple.py:test_Function _______________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 43, in test_Function
+    assert maple_code(sin(x) ** cos(x)) == "sin(x)^cos(x)"
+AssertionError
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_maple.py:test_Pow __________________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 49, in test_Pow
+    assert maple_code(x ** 3) == "x^3"
+AssertionError
+________________________________________________________________________________
+__________ sympy/printing/tests/test_maple.py:test_1_over_x_and_sqrt ___________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 74, in test_1_over_x_and_sqrt
+    assert maple_code(x ** -1) == maple_code(x ** -1.0) == '1/x'
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_maple.py:test_mix_number_pow_symbols ________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 112, in test_mix_number_pow_symbols
+    assert maple_code(pi ** 3) == 'Pi^3'
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_maple.py:test_MatrixSymbol _____________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 219, in test_MatrixSymbol
+    assert maple_code(A ** (x ** 2)) == "MatrixPower(A, x^2)"
+AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_maple.py:test_containers ______________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 237, in test_containers
+    assert maple_code((1, x * y, (3, x ** 2))) == "[1, x*y, [3, x^2]]"
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_maple.py:test_maple_matrix_elements _________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 276, in test_maple_matrix_elements
+    assert maple_code(A[0, 0] ** 2 + A[0, 1] + A[0, 2]) == "x^2 + x*y + 2"
+AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_maple.py:test_maple_piecewise ____________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 353, in test_maple_piecewise
+    assert maple_code(expr) == "piecewise(x < 1, x, x^2)"
+AssertionError
+________________________________________________________________________________
+_____ sympy/printing/tests/test_maple.py:test_maple_piecewise_times_const ______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/1d0ebea552eb/batch_source/sympy-2d700c4b3c0871a26741456787b0555eed9d5546/sympy/printing/tests/test_maple.py", line 370, in test_maple_piecewise_times_const
+    assert maple_code(2 * pw) == "2*piecewise(x < 1, x, x^2)"
+AssertionError
+
+============= tests finished: 25 passed, 9 failed, in 0.26 seconds =============
+DO *NOT* COMMIT!

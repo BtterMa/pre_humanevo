@@ -1,0 +1,122 @@
+{
+  "instance_id": "44cb730c4204",
+  "code": "def data_type_check_constraints(self):\n    if self.connection.features.supports_column_check_constraints:\n        return {\n            'PositiveIntegerField': '\"%(column)s\" >= 0',\n            'PositiveSmallIntegerField': '\"%(column)s\" >= 0',\n        }\n    return {}",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "44cb730c4204_3516",
+      "score": 0.40459275245666504,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`NotSupportedError` is a custom exception type used to signal that a requested database operation or feature is not supported by the backend or driver; it exists solely as a semantic subclass of `DatabaseError` with no additional fields, methods, or logic. It takes the same initialization inputs as standard exceptions (typically an optional message/args), produces no return value, and has no side effects beyond normal exception raising/propagation; the key constraint is that it should be raised specifically for unsupported-capability cases so callers can catch it distinctly from other database errors.",
+      "signature": "NotSupportedError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 11,
+      "source_code": "class NotSupportedError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "44cb730c4204_3513",
+      "score": 0.4027765393257141,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`IntegrityError` is a custom exception type used to signal database integrity violations, defined as a subclass of `DatabaseError` with no additional fields or methods. Its purpose is to let callers catch and distinguish integrity-related failures (such as constraint violations) from other database errors via exception type matching. It takes the standard exception constructor inputs inherited from its base class, produces no return value, and has no side effects beyond normal exception propagation.",
+      "signature": "IntegrityError pass",
+      "package": "django.db.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/utils.py",
+      "frequency": 3,
+      "source_code": "class IntegrityError(DatabaseError):\n    pass"
+    },
+    {
+      "api_id": "44cb730c4204_7141",
+      "score": 0.37548530101776123,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.input_size` defines the expected Oracle bind/input type for datetime values, setting it to `Database.TIMESTAMP`. Its purpose is to tell the database driver that values handled by this API should be bound as timestamp fields (date/time precision), influencing parameter binding behavior during SQL execution. It takes no runtime inputs itself (it is a class/module attribute), produces no direct return value, and has the side effect of enforcing timestamp typing where this attribute is used; the key constraint is that consumers must be compatible with Oracle `TIMESTAMP` semantics.",
+      "signature": "Oracle_datetime.input_size",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/backends/oracle/utils.py",
+      "frequency": 2,
+      "source_code": "input_size = Database.TIMESTAMP"
+    },
+    {
+      "api_id": "44cb730c4204_10341",
+      "score": 0.3492810130119324,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initialize an GDAL/OGR driver on either a string or integer input.",
+      "signature": "Driver.__init__(self, dr_input)",
+      "package": "django.contrib.gis.gdal.driver",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/gdal/driver.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, dr_input):\n        \"\"\"\n        Initialize an GDAL/OGR driver on either a string or integer input.\n        \"\"\"\n        if isinstance(dr_input, str):\n            # If a string name of the driver was passed in\n            self.ensure_registered()\n\n            # Checking the alias dictionary (case-insensitive) to see if an\n            # alias exists for the given driver.\n            if dr_input.lower() in self._alias:\n                name = self._alias[dr_input.lower()]\n            else:\n                name = dr_input\n\n            # Attempting to get the GDAL/OGR driver by the string name.\n            for iface in (vcapi, rcapi):\n                driver = c_void_p(iface.get_driver_by_name(force_bytes(name)))\n                if driver:\n                    break\n        elif isinstance(dr_input, int):\n            self.ensure_registered()\n            for iface in (vcapi, rcapi):\n                driver = iface.get_driver(dr_input)\n                if driver:\n                    break\n        elif isinstance(dr_input, c_void_p):\n            driver = dr_input\n        else:\n            raise GDALException('Unrecognized input type for GDAL/OGR Driver: %s' % type(dr_input))\n\n        # Making sure we get a valid pointer to the OGR Driver\n        if not driver:\n            raise GDALException('Could not initialize GDAL/OGR Driver on input: %s' % dr_input)\n        self.ptr = driver"
+    },
+    {
+      "api_id": "44cb730c4204_11262",
+      "score": 0.344693124294281,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PostGISGeometryColumns.srid` is the primary key integer field representing the SRID (spatial reference ID) for a geometry column entry in PostGIS metadata. It stores a required integer identifier, is used to uniquely identify each record, and has no additional behavior beyond normal Django `IntegerField` storage and lookup semantics.",
+      "signature": "PostGISGeometryColumns.srid",
+      "package": "django.contrib.gis.db.backends.postgis.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/postgis/models.py",
+      "frequency": 2,
+      "source_code": "srid = models.IntegerField(primary_key=True)"
+    },
+    {
+      "api_id": "44cb730c4204_11267",
+      "score": 0.33774125576019287,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PostGISSpatialRefSys.srid` is the primary key integer field identifying a spatial reference system record in the PostGIS spatial reference system table. It stores the SRID value as an `IntegerField`, serving as the unique identifier for each entry, with no additional behavior beyond standard model field storage and primary-key constraints.",
+      "signature": "PostGISSpatialRefSys.srid",
+      "package": "django.contrib.gis.db.backends.postgis.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/postgis/models.py",
+      "frequency": 2,
+      "source_code": "srid = models.IntegerField(primary_key=True)"
+    },
+    {
+      "api_id": "44cb730c4204_3755",
+      "score": 0.3303956985473633,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QuerySet._known_related_objects` is an internal cache on a Django `QuerySet` used to track already-resolved related model instances, primarily to avoid extra database fetches when populating relations. It is initialized as an empty dict and structured as `{rel_field: {pk: rel_obj}}`, where each relation field maps primary keys to concrete related objects. The key input is relation resolution during queryset evaluation/population, and the effect is in-memory state mutation only (no direct I/O); constraints are that keys must be relation fields and primary keys, and values must be model instances consistent with those relations.",
+      "signature": "QuerySet._known_related_objects",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "self._known_related_objects = {}  # {rel_field: {pk: rel_obj}}"
+    },
+    {
+      "api_id": "44cb730c4204_11199",
+      "score": 0.32922375202178955,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseSpatialOperations.geography` is a class-level boolean configuration flag (default `False`) that indicates whether geography-type spatial behavior is enabled in the backend operations layer. It takes no runtime input and produces no direct output; instead, it influences conditional logic elsewhere that may switch SQL generation or capability handling between geometry and geography semantics. Constraint: as defined here it is a static default value only, so support must be explicitly enabled/overridden by subclasses or backend-specific implementations.",
+      "signature": "BaseSpatialOperations.geography",
+      "package": "django.contrib.gis.db.backends.base.operations",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/backends/base/operations.py",
+      "frequency": 2,
+      "source_code": "geography = False"
+    },
+    {
+      "api_id": "44cb730c4204_10981",
+      "score": 0.3122555613517761,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the Django internal type name for this custom field as the string `\"ExtentField\"`, with no inputs beyond `self`, no side effects, and no variation in output.",
+      "signature": "ExtentField.get_internal_type(self)",
+      "package": "django.contrib.gis.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/contrib/gis/db/models/fields.py",
+      "frequency": 2,
+      "source_code": "def get_internal_type(self):\n        return \"ExtentField\""
+    },
+    {
+      "api_id": "44cb730c4204_4002",
+      "score": 0.3104342222213745,
+      "matched_api_need": "def data_type_check_constraints(self)\n\\\"\\\"\\\"Returns data type check constraints for specific integer fields if the database supports column check constraints; otherwise, returns an empty dictionary. \\\"\\\"\\\"\n\n\\\"\\\"\\\"Provides data type check constraints.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\ndict\\n    A dictionary containing data type check constraints if supported by the database features.\\n    Otherwise, an empty dictionary is returned.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Count.name` is a simple constant-like API field that identifies the component/class as `\"Count\"`; it takes no inputs, performs no computation, and has no side effects, returning or exposing only this fixed string value, with the key constraint that the value is static and not dynamically derived.",
+      "signature": "Count.name",
+      "package": "django.db.models.aggregates",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__3.0/django/db/models/aggregates.py",
+      "frequency": 3,
+      "source_code": "name = 'Count'"
+    }
+  ]
+}

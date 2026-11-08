@@ -1,0 +1,122 @@
+{
+  "instance_id": "bb668ca95563",
+  "code": "def _eval_rewrite_as_Union(self, *sets):\n    \"\"\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\"\"\"\n\n    from sympy import FiniteSet\n    from sympy.sets.sets import ProductSet, Union\n\n    return Union(*[ProductSet(s, FiniteSet(i)) for i, s in enumerate(sets)])",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "bb668ca95563_4443",
+      "score": 0.42010360956192017,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a list of the disjuncts in the sentence s.\n\nExamples\n========\n\n>>> from sympy.logic.boolalg import disjuncts\n>>> from sympy.abc import A, B\n>>> disjuncts(A | B)\nfrozenset({A, B})\n>>> disjuncts(A & B)\nfrozenset({A & B})",
+      "signature": "def disjuncts(expr)",
+      "package": "sympy.logic.boolalg",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/logic/boolalg.py",
+      "frequency": 6,
+      "source_code": "def disjuncts(expr):\n    \"\"\"Return a list of the disjuncts in the sentence s.\n\n    Examples\n    ========\n\n    >>> from sympy.logic.boolalg import disjuncts\n    >>> from sympy.abc import A, B\n    >>> disjuncts(A | B)\n    frozenset({A, B})\n    >>> disjuncts(A & B)\n    frozenset({A & B})\n\n    \"\"\"\n    return Or.make_args(expr)"
+    },
+    {
+      "api_id": "bb668ca95563_29476",
+      "score": 0.39243561029434204,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns a new set containing all elements from this set and `other`, using `union(other)`; it does not mutate either operand. `other` should be a set-like iterable accepted by `union`, and the result is the combined unique-element set.",
+      "signature": "Set.__add__(self, other)",
+      "package": "sympy.sets.sets",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/sets/sets.py",
+      "frequency": 5,
+      "source_code": "def __add__(self, other):\n        return self.union(other)"
+    },
+    {
+      "api_id": "bb668ca95563_29541",
+      "score": 0.35572338104248047,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Rewrite a Union in terms of equalities and logic operators.",
+      "signature": "Union.as_relational(self, symbol)",
+      "package": "sympy.sets.sets",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/sets/sets.py",
+      "frequency": 4,
+      "source_code": "def as_relational(self, symbol):\n        \"\"\"Rewrite a Union in terms of equalities and logic operators. \"\"\"\n        if all(isinstance(i, (FiniteSet, Interval)) for i in self.args):\n            if len(self.args) == 2:\n                a, b = self.args\n                if (a.sup == b.inf and a.inf is S.NegativeInfinity\n                        and b.sup is S.Infinity):\n                    return And(Ne(symbol, a.sup), symbol < b.sup, symbol > a.inf)\n            return Or(*[set.as_relational(symbol) for set in self.args])\n        raise NotImplementedError('relational of Union with non-Intervals')"
+    },
+    {
+      "api_id": "bb668ca95563_13004",
+      "score": 0.3513607084751129,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Differentiate wrt x as long as x is not in the free symbols of any of\nthe upper or lower limits.\n\nSum(a*b*x, (x, 1, a)) can be differentiated wrt x or b but not `a`\nsince the value of the sum is discontinuous in `a`. In a case\ninvolving a limit variable, the unevaluated derivative is returned.",
+      "signature": "Sum._eval_derivative(self, x)",
+      "package": "sympy.concrete.summations",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/concrete/summations.py",
+      "frequency": 2,
+      "source_code": "def _eval_derivative(self, x):\n        \"\"\"\n        Differentiate wrt x as long as x is not in the free symbols of any of\n        the upper or lower limits.\n\n        Sum(a*b*x, (x, 1, a)) can be differentiated wrt x or b but not `a`\n        since the value of the sum is discontinuous in `a`. In a case\n        involving a limit variable, the unevaluated derivative is returned.\n        \"\"\"\n\n        # diff already confirmed that x is in the free symbols of self, but we\n        # don't want to differentiate wrt any free symbol in the upper or lower\n        # limits\n        # XXX remove this test for free_symbols when the default _eval_derivative is in\n        if isinstance(x, Symbol) and x not in self.free_symbols:\n            return S.Zero\n\n        # get limits and the function\n        f, limits = self.function, list(self.limits)\n\n        limit = limits.pop(-1)\n\n        if limits:  # f is the argument to a Sum\n            f = self.func(f, *limits)\n\n        _, a, b = limit\n        if x in a.free_symbols or x in b.free_symbols:\n            return None\n        df = Derivative(f, x, evaluate=True)\n        rv = self.func(df, limit)\n        return rv"
+    },
+    {
+      "api_id": "bb668ca95563_7649",
+      "score": 0.3446252644062042,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Expr._eval_is_algebraic_expr(self, syms)` checks whether an expression is algebraic with respect to a given symbol set by testing symbol dependence: it returns `True` when the expression’s `free_symbols` have no intersection with `syms` (i.e., the expression is constant relative to those symbols), and otherwise returns `False`; it takes `syms` as the relevant symbols to test, produces only a boolean result, and has no side effects.",
+      "signature": "Expr._eval_is_algebraic_expr(self, syms)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/core/expr.py",
+      "frequency": 2,
+      "source_code": "def _eval_is_algebraic_expr(self, syms):\n        if self.free_symbols.intersection(syms) == set([]):\n            return True\n        return False"
+    },
+    {
+      "api_id": "bb668ca95563_7694",
+      "score": 0.342479407787323,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`AtomicExpr._eval_derivative(self, s)` implements derivative evaluation for atomic expressions by returning `1` when the expression being differentiated (`self`) is exactly the same object/expression as the differentiation symbol `s`, and `0` otherwise. Its purpose is to provide the base-case derivative rule for indivisible/atomic nodes, with a single input `s` (the variable/symbol of differentiation) and a deterministic symbolic output (`S.One` or `S.Zero`) without side effects; it relies on exact equality (`self == s`), so non-identical expressions always differentiate to zero.",
+      "signature": "AtomicExpr._eval_derivative(self, s)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/core/expr.py",
+      "frequency": 12,
+      "source_code": "def _eval_derivative(self, s):\n        if self == s:\n            return S.One\n        return S.Zero"
+    },
+    {
+      "api_id": "bb668ca95563_29646",
+      "score": 0.341391384601593,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ConditionSet.free_symbols(self)` computes which symbolic variables are genuinely free in a conditional set expression by unpacking `(s, c, b) = self.args` (typically symbol/variables, condition, and base set) and returning `(c.free_symbols - s.free_symbols) | b.free_symbols`. In effect, it removes symbols that are bound by the set’s dummy variable(s) from the condition’s free symbols, then unions the remaining condition symbols with the base set’s free symbols; it is a pure, side-effect-free set operation that assumes each component exposes a `free_symbols` attribute supporting set difference and union.",
+      "signature": "ConditionSet.free_symbols(self)",
+      "package": "sympy.sets.conditionset",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/sets/conditionset.py",
+      "frequency": 11,
+      "source_code": "def free_symbols(self):\n        s, c, b = self.args\n        return (c.free_symbols - s.free_symbols) | b.free_symbols"
+    },
+    {
+      "api_id": "bb668ca95563_29606",
+      "score": 0.3341338336467743,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Rewrite a FiniteSet in terms of equalities and logic operators.",
+      "signature": "FiniteSet.as_relational(self, symbol)",
+      "package": "sympy.sets.sets",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/sets/sets.py",
+      "frequency": 3,
+      "source_code": "def as_relational(self, symbol):\n        \"\"\"Rewrite a FiniteSet in terms of equalities and logic operators. \"\"\"\n        from sympy.core.relational import Eq\n        return Or(*[Eq(symbol, elem) for elem in self])"
+    },
+    {
+      "api_id": "bb668ca95563_7936",
+      "score": 0.3327372074127197,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Allow derivatives wrt Symbols.\n\nExamples\n========\n\n    >>> from sympy import Symbol\n    >>> x = Symbol('x')\n    >>> x._diff_wrt\n    True",
+      "signature": "Symbol._diff_wrt(self)",
+      "package": "sympy.core.symbol",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/core/symbol.py",
+      "frequency": 6,
+      "source_code": "def _diff_wrt(self):\n        \"\"\"Allow derivatives wrt Symbols.\n\n        Examples\n        ========\n\n            >>> from sympy import Symbol\n            >>> x = Symbol('x')\n            >>> x._diff_wrt\n            True\n        \"\"\"\n        return True"
+    },
+    {
+      "api_id": "bb668ca95563_13870",
+      "score": 0.32747185230255127,
+      "matched_api_need": "def _eval_rewrite_as_Union(self, *sets)\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (set x {i}) where set is the element in sets at index = i.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Rewrites the disjoint union as the union of (``set`` x {``i``}) where ``set`` is the element in ``sets`` at index = ``i``\\n\\n\\nParameters:\\n    *sets : Set\\n        Sets to be rewritten.\\n\\n\\n Raises:\\n\\n\\nReturns:\\n    Set\\n        The rewritten disjoint union.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`reduce_rational_inequalities_wrap(condition, var)` normalizes a relational logical condition in one variable into a set-based solution by delegating each atomic inequality to `_reduce_inequalities(..., relational=False)`: if `condition` is a single relational expression it returns that reduced set directly, if it is an `Or` it returns the union of each branch’s reduced set, and if it is an `And` it returns the intersection of all branch reductions; the key inputs are the logical/relational `condition` and target symbol `var`, and an important constraint is that it only explicitly handles single relationals and top-level `Or`/`And` compositions (assuming reducible arguments and non-empty `And.args`), producing set objects rather than relational booleans.",
+      "signature": "def reduce_rational_inequalities_wrap(condition, var)",
+      "package": "sympy.stats.crv",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.6/sympy/stats/crv.py",
+      "frequency": 2,
+      "source_code": "def reduce_rational_inequalities_wrap(condition, var):\n    if condition.is_Relational:\n        return _reduce_inequalities([[condition]], var, relational=False)\n    if isinstance(condition, Or):\n        return Union(*[_reduce_inequalities([[arg]], var, relational=False)\n            for arg in condition.args])\n    if isinstance(condition, And):\n        intervals = [_reduce_inequalities([[arg]], var, relational=False)\n            for arg in condition.args]\n        I = intervals[0]\n        for i in intervals:\n            I = I.intersect(i)\n        return I"
+    }
+  ]
+}

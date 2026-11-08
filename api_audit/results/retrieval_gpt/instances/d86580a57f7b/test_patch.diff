@@ -1,0 +1,153 @@
+diff --git a/bin/test_submodule_imports.py b/bin/test_submodule_imports.py
+--- a/bin/test_submodule_imports.py
++++ b/bin/test_submodule_imports.py
+@@ -30,6 +30,7 @@
+     'deprecated',
+     'discrete',
+     'external',
++    'equation',
+     'functions',
+     'geometry',
+     'integrals',
+diff --git a/sympy/core/tests/test_args.py b/sympy/core/tests/test_args.py
+--- a/sympy/core/tests/test_args.py
++++ b/sympy/core/tests/test_args.py
+@@ -1890,6 +1890,16 @@ def test_sympy__core__symbol__Wild():
+     assert _test_args(Wild('x', exclude=[x]))
+ 
+ 
++@SKIP("abstract class")
++def test_sympy__equation__equation__SymbolicRelation():
++    pass
++
++
++def test_sympy__equation__equation__Equation():
++    from sympy.equation import Equation
++    assert _test_args(Equation(1,1))
++
++
+ @SKIP("abstract class")
+ def test_sympy__functions__combinatorial__factorials__CombinatorialFunction():
+     pass
+diff --git a/sympy/core/tests/test_basic.py b/sympy/core/tests/test_basic.py
+--- a/sympy/core/tests/test_basic.py
++++ b/sympy/core/tests/test_basic.py
+@@ -15,6 +15,7 @@
+ from sympy.functions.elementary.exponential import exp
+ from sympy.testing.pytest import raises
+ from sympy.core import I, pi
++from sympy.equation import Eqn
+ 
+ b1 = Basic()
+ b2 = Basic(b1)
+@@ -142,6 +143,14 @@ def test_subs_with_unicode_symbols():
+     assert replaced.name == 'x'
+ 
+ 
++def test_subs_with_Eqn():
++    assert b21.subs(Eqn(b2, b1)) == Basic(b1, b1)
++    assert b21.subs(Eqn(b2, b21)) == Basic(b21, b1)
++    assert b3.subs(Eqn(b2, b1)) == b2
++
++    assert b21.subs([Eqn(b2, b1), Eqn(b1, b2)]) == Basic(b2, b2)
++
++
+ def test_atoms():
+     assert b21.atoms() == {Basic()}
+ 
+diff --git a/sympy/equation/tests/__init__.py b/sympy/equation/tests/__init__.py
+new file mode 100644
+diff --git a/sympy/equation/tests/test_equation.py b/sympy/equation/tests/test_equation.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/equation/tests/test_equation.py
+@@ -0,0 +1,9 @@
++from sympy import Eqn, Equation, symbols
++
++x, y = symbols('x y')
++
++
++def test_Eqn():
++    assert Eqn(x, y) == Equation(x, y)
++    assert Eqn(x, y).lhs == x
++    assert Eqn(x, y).rhs == y
+diff --git a/sympy/printing/pretty/tests/test_pretty.py b/sympy/printing/pretty/tests/test_pretty.py
+--- a/sympy/printing/pretty/tests/test_pretty.py
++++ b/sympy/printing/pretty/tests/test_pretty.py
+@@ -9,7 +9,7 @@
+     SeqPer, SeqFormula, SeqAdd, SeqMul, fourier_series, fps, ITE,
+     Complement, Interval, Intersection, Union, EulerGamma, GoldenRatio,
+     LambertW, airyai, airybi, airyaiprime, airybiprime, fresnelc, fresnels,
+-    Heaviside, dirichlet_eta, diag, MatrixSlice)
++    Heaviside, dirichlet_eta, diag, MatrixSlice, Eqn,)
+ 
+ from sympy.codegen.ast import (Assignment, AddAugmentedAssignment,
+     SubAugmentedAssignment, MulAugmentedAssignment, DivAugmentedAssignment, ModAugmentedAssignment)
+@@ -1164,6 +1164,11 @@ def test_pretty_relational():
+     assert pretty(expr) in [ascii_str_1, ascii_str_2]
+     assert upretty(expr) in [ucode_str_1, ucode_str_2]
+ 
++
++def test_SymbolicRelation():
++    assert pretty(Eqn(x, y)) == "x = y"
++
++
+ def test_Assignment():
+     expr = Assignment(x, y)
+     ascii_str = \
+diff --git a/sympy/printing/tests/test_latex.py b/sympy/printing/tests/test_latex.py
+--- a/sympy/printing/tests/test_latex.py
++++ b/sympy/printing/tests/test_latex.py
+@@ -21,7 +21,8 @@
+     SeqAdd, SeqMul, fourier_series, pi, ConditionSet, ComplexRegion, fps,
+     AccumBounds, reduced_totient, primenu, primeomega, SingularityFunction,
+     stieltjes, mathieuc, mathieus, mathieucprime, mathieusprime,
+-    UnevaluatedExpr, Quaternion, I, KroneckerProduct, LambertW)
++    UnevaluatedExpr, Quaternion, I, KroneckerProduct, LambertW,
++    Ne, Gt, Ge, Lt, Le, Eqn,)
+ 
+ from sympy.ntheory.factor_ import udivisor_sigma
+ 
+@@ -2609,6 +2610,19 @@ def test_issue_17092():
+     assert latex(Derivative(x_star, x_star,2)) == r'\frac{d^{2}}{d \left(x^{*}\right)^{2}} x^{*}'
+ 
+ 
++def test_Relational():
++    assert latex(Eq(x, y)) == "x = y"
++    assert latex(Ne(x, y)) == r"x \neq y"
++    assert latex(Lt(x, y)) == "x < y"
++    assert latex(Gt(x, y)) == "x > y"
++    assert latex(Le(x, y)) == r"x \leq y"
++    assert latex(Ge(x, y)) == r"x \geq y"
++
++
++def test_SymbolicRelation():
++    assert latex(Eqn(x, y)) == "x = y"
++
++
+ def test_latex_decimal_separator():
+ 
+     x, y, z, t = symbols('x y z t')
+diff --git a/sympy/printing/tests/test_str.py b/sympy/printing/tests/test_str.py
+--- a/sympy/printing/tests/test_str.py
++++ b/sympy/printing/tests/test_str.py
+@@ -5,7 +5,7 @@
+     symbols, Wild, WildFunction, zeta, zoo, Dummy, Dict, Tuple, FiniteSet, factor,
+     subfactorial, true, false, Equivalent, Xor, Complement, SymmetricDifference,
+     AccumBounds, UnevaluatedExpr, Eq, Ne, Quaternion, Subs, MatrixSymbol, MatrixSlice,
+-    Q)
++    Q, Eqn,)
+ from sympy.core import Expr, Mul
+ from sympy.core.parameters import _exp_is_pow
+ from sympy.external import import_module
+@@ -587,6 +587,10 @@ def test_Relational():
+     assert str(Ne(x, 1) & Ne(x, 2)) == "Ne(x, 1) & Ne(x, 2)"
+ 
+ 
++def test_SymbolicRelation():
++    assert str(Eqn(x, y)) == 'Eqn(x, y)'
++
++
+ def test_AppliedBinaryRelation():
+     assert str(Q.eq(x, y)) == "Q.eq(x, y)"
+     assert str(Q.ne(x, y)) == "Q.ne(x, y)"

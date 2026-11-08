@@ -1,0 +1,122 @@
+{
+  "instance_id": "968076be2e38",
+  "code": "def companion(kls, poly):\n    \"\"\"Returns a companion matrix of a polynomial.\"\"\"\n    from sympy.polys.polytools import Poly\n\n    if not isinstance(poly, Poly):\n        raise ValueError(\"`poly` must be a Poly instance.\")\n    if not poly.is_univariate:\n        raise ValueError(\"`poly` must be a univariate polynomial.\")\n    if not poly.is_monic:\n        raise ValueError(\"`poly` must be a monic polynomial.\")\n\n    n = poly.degree()\n    if n < 1:\n        raise ValueError(\"`poly` must have degree at least 1.\")\n\n    coeffs = poly.all_coeffs()  # [1, a_{n-1}, ..., a_0]\n    rows = [[0] * n for _ in range(n)]\n\n    for i in range(1, n):\n        rows[i][i - 1] = 1\n\n    for i in range(n):\n        rows[i][n - 1] = -coeffs[n - i]\n\n    return kls(rows)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "968076be2e38_10223",
+      "score": 0.46233052015304565,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if the leading coefficient of ``f`` is one.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x\n\n>>> Poly(x + 2, x).is_monic\nTrue\n>>> Poly(2*x + 2, x).is_monic\nFalse",
+      "signature": "Poly.is_monic(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/polytools.py",
+      "frequency": 2,
+      "source_code": "def is_monic(f):\n        \"\"\"\n        Returns ``True`` if the leading coefficient of ``f`` is one.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> Poly(x + 2, x).is_monic\n        True\n        >>> Poly(2*x + 2, x).is_monic\n        False\n\n        \"\"\"\n        return f.rep.is_monic"
+    },
+    {
+      "api_id": "968076be2e38_12498",
+      "score": 0.44124850630760193,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`classof(A, B)` is a thin wrapper around SymPy’s matrix-type resolution utility (`sympy.matrices.common.classof`) that determines the appropriate matrix class/type to use when combining or operating on two matrix-like objects `A` and `B`. It takes two inputs (typically matrix instances or compatible matrix classes), delegates all logic to the underlying SymPy implementation, and returns the resolved class without adding any extra processing or side effects beyond importing and calling the upstream function; behavior and constraints therefore fully follow SymPy’s `classof` rules for matrix compatibility and precedence.",
+      "signature": "def classof(A, B)",
+      "package": "sympy.matrices.matrices",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/matrices/matrices.py",
+      "frequency": 3,
+      "source_code": "def classof(A, B):\n    from sympy.matrices.common import classof as classof_\n    return classof_(A, B)"
+    },
+    {
+      "api_id": "968076be2e38_16696",
+      "score": 0.4344456195831299,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Find the solutions to a polynomial congruence equation modulo m.\n\nParameters\n==========\n\ncoefficients : Coefficients of the Polynomial\nm : positive integer\n\nExamples\n========\n\n>>> from sympy.ntheory import polynomial_congruence\n>>> from sympy import Poly\n>>> from sympy.abc import x\n>>> expr = x**6 - 2*x**5 -35\n>>> polynomial_congruence(expr, 6125)\n[3257]",
+      "signature": "def polynomial_congruence(expr, m)",
+      "package": "sympy.ntheory.residue_ntheory",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/ntheory/residue_ntheory.py",
+      "frequency": 2,
+      "source_code": "def polynomial_congruence(expr, m):\n    \"\"\"\n    Find the solutions to a polynomial congruence equation modulo m.\n\n    Parameters\n    ==========\n\n    coefficients : Coefficients of the Polynomial\n    m : positive integer\n\n    Examples\n    ========\n\n    >>> from sympy.ntheory import polynomial_congruence\n    >>> from sympy import Poly\n    >>> from sympy.abc import x\n    >>> expr = x**6 - 2*x**5 -35\n    >>> polynomial_congruence(expr, 6125)\n    [3257]\n    \"\"\"\n    coefficients = _valid_expr(expr)\n    coefficients = [num % m for num in coefficients]\n    rank = len(coefficients)\n    if rank == 3:\n        return quadratic_congruence(*coefficients, m)\n    if rank == 2:\n        return quadratic_congruence(0, *coefficients, m)\n    if coefficients[0] == 1 and 1 + coefficients[-1] == sum(coefficients):\n        return nthroot_mod(-coefficients[-1], rank - 1, m, True)\n    if isprime(m):\n        return _polynomial_congruence_prime(coefficients, m)\n    return _help(m,\n        lambda p: _polynomial_congruence_prime(coefficients, p),\n        lambda root, p: _diff_poly(root, coefficients, p),\n        lambda root, p: _val_poly(root, coefficients, p))"
+    },
+    {
+      "api_id": "968076be2e38_9831",
+      "score": 0.4123149812221527,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MonomialOps.lcm(self)` dynamically generates and returns a function named `monomial_lcm` that computes the least common multiple of two monomials represented as single-element tuple arguments `A` and `B`, where each inner value is unpacked into parallel exponent variables; it builds per-dimension logic `a if a >= b else b` (i.e., elementwise max of exponents) across zipped variable lists, returns the result as a one-element tuple containing the combined monomial exponent tuple, and relies on `self._vars(\"a\")`, `self._vars(\"b\")`, and `self._build(code, name)`—so inputs must be compatible monomial structures of matching arity implied by those variable lists.",
+      "signature": "MonomialOps.lcm(self)",
+      "package": "sympy.polys.monomials",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/monomials.py",
+      "frequency": 3,
+      "source_code": "def lcm(self):\n        name = \"monomial_lcm\"\n        template = dedent(\"\"\"\\\n        def %(name)s(A, B):\n            (%(A)s,) = A\n            (%(B)s,) = B\n            return (%(AB)s,)\n        \"\"\")\n        A = self._vars(\"a\")\n        B = self._vars(\"b\")\n        AB = [ \"%s if %s >= %s else %s\" % (a, a, b, b) for a, b in zip(A, B) ]\n        code = template % dict(name=name, A=\", \".join(A), B=\", \".join(B), AB=\", \".join(AB))\n        return self._build(code, name)"
+    },
+    {
+      "api_id": "968076be2e38_12861",
+      "score": 0.40137848258018494,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatrixSymbol.is_commutative` is a class-level property fixed to `False`, indicating that matrix-symbol expressions are inherently non-commutative. It takes no inputs and performs no computation or side effects; it simply provides a boolean flag used by symbolic-manipulation logic to enforce non-commutative algebra rules (e.g., order-sensitive multiplication) for `MatrixSymbol` objects.",
+      "signature": "MatrixSymbol.is_commutative",
+      "package": "sympy.matrices.expressions.matexpr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/matrices/expressions/matexpr.py",
+      "frequency": 7,
+      "source_code": "is_commutative = False"
+    },
+    {
+      "api_id": "968076be2e38_10221",
+      "score": 0.4001702070236206,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns ``True`` if ``f`` is a unit polynomial.\n\nExamples\n========\n\n>>> from sympy import Poly\n>>> from sympy.abc import x\n\n>>> Poly(0, x).is_one\nFalse\n>>> Poly(1, x).is_one\nTrue",
+      "signature": "Poly.is_one(f)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/polytools.py",
+      "frequency": 3,
+      "source_code": "def is_one(f):\n        \"\"\"\n        Returns ``True`` if ``f`` is a unit polynomial.\n\n        Examples\n        ========\n\n        >>> from sympy import Poly\n        >>> from sympy.abc import x\n\n        >>> Poly(0, x).is_one\n        False\n        >>> Poly(1, x).is_one\n        True\n\n        \"\"\"\n        return f.rep.is_one"
+    },
+    {
+      "api_id": "968076be2e38_10236",
+      "score": 0.3993503451347351,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Poly.__add__(f, g)` implements the `+` operator for `Poly` objects by delegating directly to `f.add(g)`, so its purpose is polynomial addition via the class’s existing `add` logic; the key inputs are the left operand `f` (a `Poly` instance) and right operand `g` (typically another compatible polynomial or value accepted by `add`), and it returns whatever `f.add(g)` returns (usually a new summed polynomial), with no extra side effects or validation in this wrapper, meaning behavior, type compatibility rules, error handling, and any mutation constraints are entirely determined by `add`.",
+      "signature": "Poly.__add__(f, g)",
+      "package": "sympy.polys.polytools",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/polytools.py",
+      "frequency": 5,
+      "source_code": "def __add__(f, g):\n        return f.add(g)"
+    },
+    {
+      "api_id": "968076be2e38_9832",
+      "score": 0.38888388872146606,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MonomialOps.gcd(self)` dynamically generates and returns a compiled helper function named `monomial_gcd` that computes the gcd of two monomials represented as single tuple arguments `A` and `B` of exponent components. The generated function unpacks each input tuple into per-variable exponents, then builds and returns a one-element tuple containing a new exponent tuple where each position is the componentwise minimum of the corresponding exponents from `A` and `B` (`a if a <= b else b`). Its main side effect is runtime code construction via `self._build(code, name)`; it assumes both monomials have matching dimensionality (paired with `zip`) and that components support `<=` comparison.",
+      "signature": "MonomialOps.gcd(self)",
+      "package": "sympy.polys.monomials",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/monomials.py",
+      "frequency": 4,
+      "source_code": "def gcd(self):\n        name = \"monomial_gcd\"\n        template = dedent(\"\"\"\\\n        def %(name)s(A, B):\n            (%(A)s,) = A\n            (%(B)s,) = B\n            return (%(AB)s,)\n        \"\"\")\n        A = self._vars(\"a\")\n        B = self._vars(\"b\")\n        AB = [ \"%s if %s <= %s else %s\" % (a, a, b, b) for a, b in zip(A, B) ]\n        code = template % dict(name=name, A=\", \".join(A), B=\", \".join(B), AB=\", \".join(AB))\n        return self._build(code, name)"
+    },
+    {
+      "api_id": "968076be2e38_11203",
+      "score": 0.3845939040184021,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PolynomialRing.one(self)` returns the multiplicative identity element (`1`) of the underlying base ring associated with the polynomial ring, by directly exposing `self.ring.one`; it takes no additional inputs, performs no computation or mutation, and has no side effects beyond returning that preexisting identity object, so its behavior and type are constrained by whatever `one` means for the wrapped base ring implementation.",
+      "signature": "PolynomialRing.one(self)",
+      "package": "sympy.polys.domains.polynomialring",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/polys/domains/polynomialring.py",
+      "frequency": 7,
+      "source_code": "def one(self):\n        return self.ring.one"
+    },
+    {
+      "api_id": "968076be2e38_16763",
+      "score": 0.38261792063713074,
+      "matched_api_need": "def companion(kls, poly)\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\\"\\\"\\\"\n\\\"\\\"\\\"Returns a companion matrix of a polynomial.\\n\\n\\nParameters:\\n    kls : class\\n        Class containing the polynomial operations.\\n    poly : Poly\\n        The polynomial for which the companion matrix is computed.\\n\\n\\nRaises:\\n    ValueError\\n        If `poly` is not a Poly instance, not monic, not univariate,\\n        or has a degree less than 1.\\n\\n\\nReturns:\\n    Matrix\\n        The companion matrix corresponding to the input polynomial.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the tuple (fa, fd), where fa and fd are Polys in t.\n\nThis is a common idiom in the Risch Algorithm functions, so we abstract\nit out here.  f should be a basic expression, a Poly, or a tuple (fa, fd),\nwhere fa and fd are either basic expressions or Polys, and f == fa/fd.\n**kwargs are applied to Poly.",
+      "signature": "def frac_in(f, t, **kwargs)",
+      "package": "sympy.integrals.risch",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/integrals/risch.py",
+      "frequency": 4,
+      "source_code": "def frac_in(f, t, **kwargs):\n    \"\"\"\n    Returns the tuple (fa, fd), where fa and fd are Polys in t.\n\n    This is a common idiom in the Risch Algorithm functions, so we abstract\n    it out here.  f should be a basic expression, a Poly, or a tuple (fa, fd),\n    where fa and fd are either basic expressions or Polys, and f == fa/fd.\n    **kwargs are applied to Poly.\n    \"\"\"\n    cancel = kwargs.pop('cancel', False)\n    if type(f) is tuple:\n        fa, fd = f\n        f = fa.as_expr()/fd.as_expr()\n    fa, fd = f.as_expr().as_numer_denom()\n    fa, fd = fa.as_poly(t, **kwargs), fd.as_poly(t, **kwargs)\n    if cancel:\n        fa, fd = fa.cancel(fd, include=True)\n    if fa is None or fd is None:\n        raise ValueError(\"Could not turn %s into a fraction in %s.\" % (f, t))\n    return (fa, fd)"
+    }
+  ]
+}

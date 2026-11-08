@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820009018392423_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662/django'
+Importing application timezones
+Importing application migrations
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_serialize_datetime (migrations.test_writer.WriterTests) ... ERROR
+test_alias_deprecation_warning (timezones.tests.UTCAliasTests) ... FAIL
+test_timezone_module_dir_includes_utc (timezones.tests.UTCAliasTests) ... ok
+
+======================================================================
+ERROR: test_serialize_datetime (migrations.test_writer.WriterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662/tests/migrations/test_writer.py", line 537, in test_serialize_datetime
+    from django.utils.timezone import utc
+ImportError: cannot import name 'utc' from 'django.utils.timezone' (/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662/django/utils/timezone.py)
+
+======================================================================
+FAIL: test_alias_deprecation_warning (timezones.tests.UTCAliasTests)
+----------------------------------------------------------------------
+django.utils.deprecation.RemovedInDjango50Warning: The 'utc' attribute is deprecated. Use datetime.timezone.utc instead.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662/tests/timezones/tests.py", line 98, in test_alias_deprecation_warning
+    timezone.utc
+  File "/home/betterman/environments/miniconda3/envs/humanevo/lib/python3.9/contextlib.py", line 137, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662/django/test/testcases.py", line 800, in _assert_raises_or_warns_cm
+    self.assertIn(expected_message, str(getattr(cm, cm_attr)))
+AssertionError: 'The django.utils.timezone.utc alias is deprecated. Please update your code to use datetime.timezone.utc instead.' not found in "The 'utc' attribute is deprecated. Use datetime.timezone.utc instead."
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=1, errors=1)

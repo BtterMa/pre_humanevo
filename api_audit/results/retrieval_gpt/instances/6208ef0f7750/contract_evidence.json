@@ -1,0 +1,36 @@
+{
+  "base_commit": "fdf0f625216cc5a70d28a3ac9a41f41935f1827c",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "get_class_lookups",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py",
+          "relative_path": "django/db/models/query_utils.py",
+          "line": 212,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_class_lookups(cls):\n        class_lookups = [\n            parent.__dict__.get(\"class_lookups\", {}) for parent in inspect.getmro(cls)\n        ]\n        return cls.merge_dicts(class_lookups)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/query_utils.py",
+          "relative_path": "django/db/models/query_utils.py",
+          "line": 225,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    get_class_lookups = classmethod(get_class_lookups)\n\n    def get_lookup(self, lookup_name):\n        from django.db.models.lookups import Lookup\n\n        found = self._get_lookup(lookup_name)\n        if found is None and hasattr(self, \"output_field\"):\n            return self.output_field.get_lookup(lookup_name)\n        if found is not None and not issubclass(found, Lookup):\n            return None\n        return found\n\n    def get_transform(self, lookup_name):\n        from django.db.models.lookups import Transform\n\n        found = self._get_lookup(lookup_name)\n        if found is None and hasattr(self, \"output_field\"):\n            return self.output_field.get_transform(lookup_name)\n        if found is not None and not issubclass(found, Transform):\n            return None\n        return found\n\n    @staticmethod\n    def merge_dicts(dicts):\n        \"\"\"\n        Merge dicts in reverse to preference the order of the original list. e.g.,\n        merge_dicts([a, b]) will preference the keys in 'a' over those in 'b'.\n        \"\"\"\n        merged = {}\n        for d in reversed(dicts):\n            merged.update(d)\n        return merged\n\n    @classmethod\n    def _clear_cached_class_lookups(cls):\n        for subclass in subclasses(cls):\n            subclass.get_class_lookups.cache_clear()\n\n    def register_class_lookup(cls, lookup, lookup_name=None):\n        if lookup_name is None:\n            lookup_name = lookup.lookup_name\n        if \"class_lookups\" not in cls.__dict__:\n            cls.class_lookups = {}\n        cls.class_lookups[lookup_name] = lookup\n        cls._clear_cached_class_lookups()"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/6208ef0f7750/batch_source/django-fdf0f625216cc5a70d28a3ac9a41f41935f1827c/django/db/models/fields/related.py",
+          "relative_path": "django/db/models/fields/related.py",
+          "line": 861,
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def get_class_lookups(cls):\n        bases = inspect.getmro(cls)\n        bases = bases[: bases.index(ForeignObject) + 1]\n        class_lookups = [parent.__dict__.get(\"class_lookups\", {}) for parent in bases]\n        return cls.merge_dicts(class_lookups)\n"
+        }
+      ]
+    }
+  ]
+}

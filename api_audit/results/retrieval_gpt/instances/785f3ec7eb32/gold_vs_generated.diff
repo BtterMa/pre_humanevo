@@ -1,0 +1,26 @@
+--- reference
++++ generated
+@@ -11,18 +11,9 @@
+     Returns
+     -------
+     `object`
+-        The value in the ``key`` column of the row if present,
+-        ``default`` otherwise.
+-
+-    Examples
+-    --------
+-    >>> from astropy.table import Table
+-    >>> t = Table({"a": [2, 3, 5], "b": [7, 11, 13]})
+-    >>> t[0].get("a")
+-    2
+-    >>> t[1].get("b", 0)
+-    11
+-    >>> t[2].get("c", 0)
+-    0
++        The value in the ``key`` column of the row if present, ``default`` otherwise.
+     """
+-    return self[key] if key in self._table.columns else default
++    try:
++        return self[key]
++    except (KeyError, IndexError, ValueError):
++        return default

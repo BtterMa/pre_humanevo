@@ -1,0 +1,511 @@
+{
+  "instance_id": "093434a3ee9e",
+  "generation_line": 189,
+  "repo": "sympy/sympy",
+  "base_commit": "514579c655bf22e2af14f0743376ae1d7befe345",
+  "function_name": "def _set_linear_velocity(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 2,
+  "api_misuse_count": 2,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 2,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Point.pos_from",
+      "root_cause": "在 set_pos 建立连接之前查询两点位置。",
+      "evidence": "joint_position_precondition 消除 No Connecting Path，后续进入速度数值断言。",
+      "api_symbols": [
+        "pos_from",
+        "set_pos"
+      ],
+      "code_needles": [
+        "child_point.pos_from"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/generated.py",
+          "line": 10,
+          "text": "    rel_pos = child_point.pos_from(parent_point)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/contract_evidence.json",
+      "failed_tests": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint_advanced"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/controls.json",
+      "experiments": [
+        {
+          "stage": "joint_position_precondition",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_position_precondition.py",
+          "returncode": 1,
+          "target_calls": 2,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821891940169108_joint_position_precondition/test.log",
+          "failures": [
+            "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Point.set_vel / vel",
+      "root_cause": "将速度记录在 parent_interframe，却随后按 parent.frame 使用，破坏该项目速度查询上下文。",
+      "evidence": "joint_velocity_transport_api 只有传输 API 仍失败；joint_reference_frame_and_transport 修为相同父参考系后通过。",
+      "api_symbols": [
+        "set_vel",
+        "vel"
+      ],
+      "code_needles": [
+        "child_point.set_vel(parent_interframe"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/generated.py",
+          "line": 13,
+          "text": "    child_point.set_vel(parent_interframe, parent_point.vel(parent_interframe) + v_rel)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/contract_evidence.json",
+      "failed_tests": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint_advanced"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/controls.json",
+      "experiments": [
+        {
+          "stage": "joint_velocity_transport_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_velocity_transport_api.py",
+          "returncode": 1,
+          "target_calls": 3,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821992088132152_joint_velocity_transport_api/test.log",
+          "failures": [
+            "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "joint_reference_frame_and_transport",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_reference_frame_and_transport.py",
+          "returncode": 0,
+          "target_calls": 3,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822272150760689_joint_reference_frame_and_transport/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "Point.v2pt_theory",
+      "root_cause": "手工把 child_point 速度复制给 masscenter，遗漏刚体旋转导致的速度项。",
+      "evidence": "joint_reference_frame_only 已修其他已知条件仍在 masscenter 速度失败；加 v2pt_theory 的 joint_reference_frame_and_transport 原两项测试通过。",
+      "api_symbols": [
+        "v2pt_theory"
+      ],
+      "code_needles": [
+        "child_masscenter.set_vel(parent_frame"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/generated.py",
+          "line": 15,
+          "text": "    child_masscenter.set_vel(parent_frame, child_point.vel(parent_frame))"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/contract_evidence.json",
+      "failed_tests": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint_advanced"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/controls.json",
+      "experiments": [
+        {
+          "stage": "joint_reference_frame_only",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_reference_frame_only.py",
+          "returncode": 1,
+          "target_calls": 3,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822270862557952_joint_reference_frame_only/test.log",
+          "failures": [
+            "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "joint_reference_frame_and_transport",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_reference_frame_and_transport.py",
+          "returncode": 0,
+          "target_calls": 3,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822272150760689_joint_reference_frame_and_transport/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [
+    "将坐标时间导数当作独立广义速度，需单独改用 planar_speeds。"
+  ],
+  "limitations": [],
+  "review_note": "先查询未建立的点位置关系；普通速度符号修正后，又有参考系参数与手工刚体速度传输的独立问题。互补控制表明后两项都必须修正。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.552,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820404489787557_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820404489787557_gold/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820404489787557_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 2 passed, in 2.04 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.381,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792820408050545942_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint_advanced"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 2 exceptions, in 1.07 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "joint_position_precondition": {
+      "returncode": 1,
+      "seconds": 3.951,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821891940169108_joint_position_precondition/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821891940169108_joint_position_precondition/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821891940169108_joint_position_precondition/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 2.51 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_position_precondition.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_parent_velocity": {
+      "returncode": 1,
+      "seconds": 3.798,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821895900889093_joint_parent_velocity/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821895900889093_joint_parent_velocity/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821895900889093_joint_parent_velocity/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 2.48 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_parent_velocity.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_child_velocity": {
+      "returncode": 1,
+      "seconds": 3.455,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821899707093774_joint_child_velocity/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821899707093774_joint_child_velocity/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821899707093774_joint_child_velocity/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 2.03 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_child_velocity.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_position_and_speeds": {
+      "returncode": 1,
+      "seconds": 4.65,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821987411415324_joint_position_and_speeds/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821987411415324_joint_position_and_speeds/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821987411415324_joint_position_and_speeds/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 3.14 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_position_and_speeds.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_velocity_transport_api": {
+      "returncode": 1,
+      "seconds": 4.504,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821992088132152_joint_velocity_transport_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821992088132152_joint_velocity_transport_api/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792821992088132152_joint_velocity_transport_api/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 3.12 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_velocity_transport_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_reference_frame_only": {
+      "returncode": 1,
+      "seconds": 3.749,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822270862557952_joint_reference_frame_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822270862557952_joint_reference_frame_only/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822270862557952_joint_reference_frame_only/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_planar_joint"
+      ],
+      "test_summary_lines": [
+        "============= tests finished: 1 passed, 1 failed, in 2.44 seconds =============="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_reference_frame_only.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "joint_reference_frame_and_transport": {
+      "returncode": 0,
+      "seconds": 4.016,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822272150760689_joint_reference_frame_and_transport/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_source/sympy-514579c655bf22e2af14f0743376ae1d7befe345",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822272150760689_joint_reference_frame_and_transport/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_planar_joint_advanced"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/runs/1792822272150760689_joint_reference_frame_and_transport/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 2 passed, in 2.63 seconds ==================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/joint_reference_frame_and_transport.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/093434a3ee9e/batch_meta.json"
+  }
+}

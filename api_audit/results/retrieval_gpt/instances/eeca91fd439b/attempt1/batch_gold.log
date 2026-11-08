@@ -1,0 +1,320 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3
+EEEEE.EEEE....                                                           [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test__get_solcast[live/radiation_and_weather-params0-1234-json_response0] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 7
+  @pytest.mark.parametrize("endpoint,params,api_key,json_response", [
+      (
+          "live/radiation_and_weather",
+          dict(
+              latitude=-33.856784,
+              longitude=151.215297,
+              output_parameters='dni,ghi'
+          ),
+          "1234",
+          {'estimated_actuals':
+              [{'dni': 836, 'ghi': 561,
+                'period_end': '2023-09-18T05:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 866, 'ghi': 643,
+                'period_end': '2023-09-18T04:30:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 890, 'ghi': 713,
+                'period_end': '2023-09-18T04:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 909, 'ghi': 768,
+                'period_end': '2023-09-18T03:30:00.0000000Z', 'period': 'PT30M'}]
+           }
+      ),
+  ])
+  def test__get_solcast(requests_mock, endpoint, params, api_key, json_response):
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:7
+_ ERROR at setup of test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-True] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 57
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "live/radiation_and_weather",
+          pvlib.iotools.get_solcast_live,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=151.215297,
+              output_parameters='dni,ghi'
+          ),
+          {'estimated_actuals':
+              [{'dni': 836, 'ghi': 561,
+                'period_end': '2023-09-18T05:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 866, 'ghi': 643,
+                'period_end': '2023-09-18T04:30:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 890, 'ghi': 713,
+                'period_end': '2023-09-18T04:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 909, 'ghi': 768,
+                'period_end': '2023-09-18T03:30:00.0000000Z', 'period': 'PT30M'}]
+           }
+      ),
+  ])
+  def test_get_solcast_live(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:57
+_ ERROR at setup of test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-False] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 57
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "live/radiation_and_weather",
+          pvlib.iotools.get_solcast_live,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=151.215297,
+              output_parameters='dni,ghi'
+          ),
+          {'estimated_actuals':
+              [{'dni': 836, 'ghi': 561,
+                'period_end': '2023-09-18T05:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 866, 'ghi': 643,
+                'period_end': '2023-09-18T04:30:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 890, 'ghi': 713,
+                'period_end': '2023-09-18T04:00:00.0000000Z', 'period': 'PT30M'},
+               {'dni': 909, 'ghi': 768,
+                'period_end': '2023-09-18T03:30:00.0000000Z', 'period': 'PT30M'}]
+           }
+      ),
+  ])
+  def test_get_solcast_live(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:57
+_ ERROR at setup of test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-True] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 110
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "tmy/radiation_and_weather",
+          pvlib.iotools.get_solcast_tmy,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297
+          ),
+          {'estimated_actuals': [
+              {'dni': 151, 'ghi': 609,
+               'period_end': '2059-01-01T01:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 404,
+               'period_end': '2059-01-01T02:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 304,
+               'period_end': '2059-01-01T03:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 174,
+               'period_end': '2059-01-01T04:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 111,
+               'period_end': '2059-01-01T05:00:00.0000000Z', 'period': 'PT60M'}]
+           }
+      ),
+  ])
+  def test_get_solcast_tmy(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:110
+_ ERROR at setup of test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-False] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 110
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "tmy/radiation_and_weather",
+          pvlib.iotools.get_solcast_tmy,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297
+          ),
+          {'estimated_actuals': [
+              {'dni': 151, 'ghi': 609,
+               'period_end': '2059-01-01T01:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 404,
+               'period_end': '2059-01-01T02:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 304,
+               'period_end': '2059-01-01T03:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 174,
+               'period_end': '2059-01-01T04:00:00.0000000Z', 'period': 'PT60M'},
+              {'dni': 0, 'ghi': 111,
+               'period_end': '2059-01-01T05:00:00.0000000Z', 'period': 'PT60M'}]
+           }
+      ),
+  ])
+  def test_get_solcast_tmy(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:110
+_ ERROR at setup of test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 195
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "historic/radiation_and_weather",
+          pvlib.iotools.get_solcast_historic,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297,
+              start="2023-01-01T08:00",
+              duration="P1D",
+              period="PT1H",
+              output_parameters='dni'
+          ), {'estimated_actuals': [
+              {'dni': 822, 'period_end': '2023-01-01T09:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 918, 'period_end': '2023-01-01T10:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 772, 'period_end': '2023-01-01T11:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 574, 'period_end': '2023-01-01T12:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 494, 'period_end': '2023-01-01T13:00:00.0000000Z',
+               'period': 'PT60M'}
+          ]}
+      ),
+  ])
+  def test_get_solcast_historic(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:195
+_ ERROR at setup of test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 195
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "historic/radiation_and_weather",
+          pvlib.iotools.get_solcast_historic,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297,
+              start="2023-01-01T08:00",
+              duration="P1D",
+              period="PT1H",
+              output_parameters='dni'
+          ), {'estimated_actuals': [
+              {'dni': 822, 'period_end': '2023-01-01T09:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 918, 'period_end': '2023-01-01T10:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 772, 'period_end': '2023-01-01T11:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 574, 'period_end': '2023-01-01T12:00:00.0000000Z',
+               'period': 'PT60M'},
+              {'dni': 494, 'period_end': '2023-01-01T13:00:00.0000000Z',
+               'period': 'PT60M'}
+          ]}
+      ),
+  ])
+  def test_get_solcast_historic(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:195
+_ ERROR at setup of test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-True] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 249
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "forecast/radiation_and_weather",
+          pvlib.iotools.get_solcast_forecast,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297,
+              hours="5",
+              period="PT1H",
+              output_parameters='dni'
+          ), {
+              'forecast': [
+                  {'dni': 0, 'period_end': '2023-12-13T01:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 1, 'period_end': '2023-12-13T02:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 2, 'period_end': '2023-12-13T03:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 3, 'period_end': '2023-12-13T04:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 4, 'period_end': '2023-12-13T05:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 5, 'period_end': '2023-12-13T06:00:00.0000000Z',
+                   'period': 'PT1H'}
+              ]}
+      ),
+  ])
+  def test_get_solcast_forecast(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:249
+_ ERROR at setup of test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-False] _
+file /home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py, line 249
+  @pytest.mark.parametrize("map_variables", [True, False])
+  @pytest.mark.parametrize("endpoint,function,params,json_response", [
+      (
+          "forecast/radiation_and_weather",
+          pvlib.iotools.get_solcast_forecast,
+          dict(
+              api_key="1234",
+              latitude=-33.856784,
+              longitude=51.215297,
+              hours="5",
+              period="PT1H",
+              output_parameters='dni'
+          ), {
+              'forecast': [
+                  {'dni': 0, 'period_end': '2023-12-13T01:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 1, 'period_end': '2023-12-13T02:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 2, 'period_end': '2023-12-13T03:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 3, 'period_end': '2023-12-13T04:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 4, 'period_end': '2023-12-13T05:00:00.0000000Z',
+                   'period': 'PT1H'},
+                  {'dni': 5, 'period_end': '2023-12-13T06:00:00.0000000Z',
+                   'period': 'PT1H'}
+              ]}
+      ),
+  ])
+  def test_get_solcast_forecast(
+E       fixture 'requests_mock' not found
+>       available fixtures: adr_inverter_parameters, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cec_inverter_parameters, cec_module_cs5p_220m, cec_module_fs_495, cec_module_params, cec_module_spr_e20_327, doctest_namespace, expected_solpos, golden, golden_mst, monkeypatch, pvsyst_module_params, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, sam_data, sapm_module_params, sapm_temperature_cs5p_220m, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/home/betterman/projects/evaluation_gxy/evaluation/api_audit/eeca91fd439b/batch_source/pvlib-python-12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3/pvlib/tests/iotools/test_solcast.py:249
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED pvlib/tests/iotools/test_solcast.py::test_solcast2pvlib[in_df0-out_df0]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_forecast]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_live]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_tmy]
+PASSED pvlib/tests/iotools/test_solcast.py::test_raises_exception[get_solcast_historic]
+ERROR pvlib/tests/iotools/test_solcast.py::test__get_solcast[live/radiation_and_weather-params0-1234-json_response0]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-True]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_live[live/radiation_and_weather-get_solcast_live-params0-json_response0-False]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-True]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_tmy[tmy/radiation_and_weather-get_solcast_tmy-params0-json_response0-False]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-True]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_historic[historic/radiation_and_weather-get_solcast_historic-params0-json_response0-False]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-True]
+ERROR pvlib/tests/iotools/test_solcast.py::test_get_solcast_forecast[forecast/radiation_and_weather-get_solcast_forecast-params0-json_response0-False]
+5 passed, 9 errors in 0.19s

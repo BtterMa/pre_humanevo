@@ -1,0 +1,105 @@
+diff --git a/sympy/physics/vector/dyadic.py b/sympy/physics/vector/dyadic.py
+--- a/sympy/physics/vector/dyadic.py
++++ b/sympy/physics/vector/dyadic.py
+@@ -1,10 +1,11 @@
+ from sympy.core.backend import sympify, Add, ImmutableMatrix as Matrix
++from sympy.core.evalf import EvalfMixin, prec_to_dps
+ from sympy.printing.defaults import Printable
+ 
+ __all__ = ['Dyadic']
+ 
+ 
+-class Dyadic(Printable):
++class Dyadic(Printable, EvalfMixin):
+     """A Dyadic object.
+ 
+     See:
+@@ -17,6 +18,8 @@ class Dyadic(Printable):
+ 
+     """
+ 
++    is_number = False
++
+     def __init__(self, inlist):
+         """
+         Just like Vector's init, you shouldn't call this unless creating a
+@@ -55,6 +58,11 @@ def __init__(self, inlist):
+                 i -= 1
+             i += 1
+ 
++    @property
++    def func(self):
++        """Returns the class Dyadic. """
++        return Dyadic
++
+     def __add__(self, other):
+         """The add operator for Dyadic. """
+         other = _check_dyadic(other)
+@@ -521,6 +529,15 @@ def applyfunc(self, f):
+     dot = __and__
+     cross = __xor__
+ 
++    def _eval_evalf(self, prec):
++        if not self.args:
++            return self
++        new_args = []
++        for inlist in self.args:
++            new_inlist = list(inlist)
++            new_inlist[0] = inlist[0].evalf(n=prec_to_dps(prec))
++            new_args.append(tuple(new_inlist))
++        return Dyadic(new_args)
+ 
+ def _check_dyadic(other):
+     if not isinstance(other, Dyadic):
+diff --git a/sympy/physics/vector/vector.py b/sympy/physics/vector/vector.py
+--- a/sympy/physics/vector/vector.py
++++ b/sympy/physics/vector/vector.py
+@@ -3,11 +3,12 @@
+ from sympy import trigsimp
+ from sympy.printing.defaults import Printable
+ from sympy.utilities.misc import filldedent
++from sympy.core.evalf import EvalfMixin, prec_to_dps
+ 
+ __all__ = ['Vector']
+ 
+ 
+-class Vector(Printable):
++class Vector(Printable, EvalfMixin):
+     """The class used to define vectors.
+ 
+     It along with ReferenceFrame are the building blocks of describing a
+@@ -22,6 +23,7 @@ class Vector(Printable):
+     """
+ 
+     simp = False
++    is_number = False
+ 
+     def __init__(self, inlist):
+         """This is the constructor for the Vector class.  You shouldn't be
+@@ -52,6 +54,11 @@ def __init__(self, inlist):
+             if v != Matrix([0, 0, 0]):
+                 self.args.append((v, k))
+ 
++    @property
++    def func(self):
++        """Returns the class Vector. """
++        return Vector
++
+     def __hash__(self):
+         return hash(tuple(self.args))
+ 
+@@ -704,6 +711,14 @@ def free_symbols(self, reference_frame):
+ 
+         return self.to_matrix(reference_frame).free_symbols
+ 
++    def _eval_evalf(self, prec):
++        if not self.args:
++            return self
++        new_args = []
++        for mat, frame in self.args:
++            new_args.append([mat.evalf(n=prec_to_dps(prec)), frame])
++        return Vector(new_args)
++
+ 
+ class VectorTypeError(TypeError):
+ 

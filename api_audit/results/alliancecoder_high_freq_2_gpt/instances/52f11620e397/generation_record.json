@@ -1,0 +1,122 @@
+{
+  "instance_id": "52f11620e397",
+  "code": "def _convert_bodies(self):\n    converted = []\n    for body in self.bodies:\n        if isinstance(body, Body):\n            # A Body without a frame behaves like a Particle; otherwise RigidBody.\n            if getattr(body, 'frame', None) is None:\n                p = Particle(body.name, body.masscenter, body.mass)\n                p.potential_energy = body.potential_energy\n                converted.append(p)\n            else:\n                rb = RigidBody(body.name, body.masscenter, body.frame,\n                               body.mass, body.inertia)\n                rb.potential_energy = body.potential_energy\n                converted.append(rb)\n        else:\n            converted.append(body)\n    return converted",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "52f11620e397_30554",
+      "score": 0.32102131843566895,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "Parses the provided forcelist composed of items\nof the form (obj, force).\nReturns a tuple containing:\n    vel_list: The velocity (ang_vel for Frames, vel for Points) in\n            the provided reference frame.\n    f_list: The forces.\n\nUsed internally in the KanesMethod and LagrangesMethod classes.",
+      "signature": "def _f_list_parser(fl, ref_frame)",
+      "package": "sympy.physics.mechanics.functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/functions.py",
+      "frequency": 2,
+      "source_code": "def _f_list_parser(fl, ref_frame):\n    \"\"\"Parses the provided forcelist composed of items\n    of the form (obj, force).\n    Returns a tuple containing:\n        vel_list: The velocity (ang_vel for Frames, vel for Points) in\n                the provided reference frame.\n        f_list: The forces.\n\n    Used internally in the KanesMethod and LagrangesMethod classes.\n    \"\"\"\n    def flist_iter():\n        for pair in fl:\n            obj, force = pair\n            if isinstance(obj, ReferenceFrame):\n                yield obj.ang_vel_in(ref_frame), force\n            elif isinstance(obj, Point):\n                yield obj.vel(ref_frame), force\n            else:\n                raise TypeError('First entry in each forcelist pair must '\n                                'be a point or frame.')\n\n    if not fl:\n        vel_list, f_list = (), ()\n    else:\n        unzip = lambda l: list(zip(*l)) if l[0] else [(), ()]\n        vel_list, f_list = unzip(list(flist_iter()))\n    return vel_list, f_list"
+    },
+    {
+      "api_id": "52f11620e397_30569",
+      "score": 0.31842032074928284,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.mass(self, m)` sets the rigid body’s mass value by converting the provided input `m` into a SymPy expression (`sympify`) and storing it in the instance field `_mass`. Its purpose is to normalize numeric or symbolic mass inputs for symbolic mechanics workflows. The key input is `m` (any sympifiable object, e.g., number, symbol, expression); it returns no value and mutates object state as a side effect. An important constraint is that `m` must be compatible with `sympify`, otherwise conversion will fail.",
+      "signature": "RigidBody.mass(self, m)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 2,
+      "source_code": "def mass(self, m):\n        self._mass = sympify(m)"
+    },
+    {
+      "api_id": "52f11620e397_30568",
+      "score": 0.3163811266422272,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.mass(self)` is a simple accessor that returns the rigid body’s stored mass value from its internal `_mass` attribute. It takes no arguments beyond the instance (`self`), performs no computation or validation, and has no side effects; the output is exactly whatever value was previously assigned to `_mass` (typically a numeric mass).",
+      "signature": "RigidBody.mass(self)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 2,
+      "source_code": "def mass(self):\n        return self._mass"
+    },
+    {
+      "api_id": "52f11620e397_30558",
+      "score": 0.3095477819442749,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.frame` is a simple attribute assignment that stores a provided `frame` object on a `RigidBody` instance (`self.frame = frame`), giving the body its associated reference frame/state container. Its effective input is a single `frame` value supplied by surrounding constructor/setter logic; output is no return value, with the side effect of mutating instance state. No validation, transformation, or constraints are enforced at this line, so type/consistency requirements depend on external code.",
+      "signature": "RigidBody.frame",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 8,
+      "source_code": "self.frame = frame"
+    },
+    {
+      "api_id": "52f11620e397_30557",
+      "score": 0.2674882113933563,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.mass` is a straightforward instance attribute assignment that stores the body’s mass value: it takes the provided `mass` input and assigns it directly to `self.mass` with no validation, conversion, or computation. Its purpose is to persist the mass parameter on the `RigidBody` object for later use, producing no return value and no side effects beyond mutating that field; constraints are minimal and implicit, since any type/value can be assigned unless enforced elsewhere.",
+      "signature": "RigidBody.mass",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 2,
+      "source_code": "self.mass = mass"
+    },
+    {
+      "api_id": "52f11620e397_30556",
+      "score": 0.2652144432067871,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.masscenter` stores the body’s center-of-mass reference point by directly assigning the provided `masscenter` object to the instance (`self.masscenter = masscenter`). Its purpose is to track where the rigid body’s mass is considered concentrated for later dynamics/kinematics use; the key input is a `masscenter` value (typically a point-like object), and the effect is in-place state mutation on the `RigidBody` instance with no computed return value. No validation, transformation, or constraints are enforced in this snippet, so correctness/type consistency must be handled by callers.",
+      "signature": "RigidBody.masscenter",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 3,
+      "source_code": "self.masscenter = masscenter"
+    },
+    {
+      "api_id": "52f11620e397_30561",
+      "score": 0.26472312211990356,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.__init__(name, masscenter, frame, mass, inertia)` constructs a rigid-body object by validating that `name` is a string (raising `TypeError('Supply a valid name.')` otherwise), storing it internally as `_name`, and assigning the provided physical descriptors—`masscenter`, `mass`, `frame`, and `inertia`—through their respective properties/attributes; it also initializes `potential_energy` to `0` as a default state.",
+      "signature": "RigidBody.__init__(self, name, masscenter, frame, mass, inertia)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 5,
+      "source_code": "def __init__(self, name, masscenter, frame, mass, inertia):\n        if not isinstance(name, str):\n            raise TypeError('Supply a valid name.')\n        self._name = name\n        self.masscenter = masscenter\n        self.mass = mass\n        self.frame = frame\n        self.inertia = inertia\n        self.potential_energy = 0"
+    },
+    {
+      "api_id": "52f11620e397_30566",
+      "score": 0.2578660547733307,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.masscenter(self)` is a simple accessor that returns the rigid body’s stored mass-center value (`self._masscenter`) without computation or mutation. It takes no arguments beyond `self`, produces the current mass-center object/value as output, and has no side effects; its behavior is constrained entirely by whatever was previously assigned to `_masscenter` (including type/validity).",
+      "signature": "RigidBody.masscenter(self)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 3,
+      "source_code": "def masscenter(self):\n        return self._masscenter"
+    },
+    {
+      "api_id": "52f11620e397_30565",
+      "score": 0.2491404414176941,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.frame(self, F)` sets the rigid body’s associated reference frame, serving as a strict mutator for its internal `_frame` field. It takes one input `F`, which must be an instance of `ReferenceFrame`; if `F` is any other type, it raises a `TypeError` with a message indicating the frame must be a `ReferenceFrame` object. On success it has no return value and only the side effect of updating `self._frame`.",
+      "signature": "RigidBody.frame(self, F)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 8,
+      "source_code": "def frame(self, F):\n        if not isinstance(F, ReferenceFrame):\n            raise TypeError(\"RigdBody frame must be a ReferenceFrame object.\")\n        self._frame = F"
+    },
+    {
+      "api_id": "52f11620e397_30564",
+      "score": 0.23553568124771118,
+      "matched_api_need": "def _convert_bodies(self)\n\\\"\\\"\\\"Convert `Body` to `Particle` and `RigidBody`.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Convert bodies in the system to particles or rigid bodies as necessary.\\n\\n\\nParameters: None\\n\\n\\nRaises: None\\n\\n\\nReturns: list A list containing converted bodies. Each element in the list is either a Particle or a RigidBody object, depending on the type of the original body. \\\"\\\"\\\"",
+      "api_llm_docstring": "`RigidBody.frame(self)` is a simple accessor that returns the rigid body’s associated reference frame object stored in its internal `_frame` attribute. It takes no arguments besides the instance, performs no computation or validation, and has no side effects; it just exposes the currently stored frame as-is, so correctness depends on `_frame` having been properly initialized elsewhere.",
+      "signature": "RigidBody.frame(self)",
+      "package": "sympy.physics.mechanics.rigidbody",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/physics/mechanics/rigidbody.py",
+      "frequency": 8,
+      "source_code": "def frame(self):\n        return self._frame"
+    }
+  ]
+}

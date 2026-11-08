@@ -1,0 +1,20 @@
+{
+  "base_commit": "3e8695add7a25c8d70aeba7d6137496df02863fd",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "PermuteDims",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/9ae2bdd7beed/batch_source/sympy-3e8695add7a25c8d70aeba7d6137496df02863fd/sympy/tensor/array/expressions/array_expressions.py",
+          "relative_path": "sympy/tensor/array/expressions/array_expressions.py",
+          "line": 385,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class PermuteDims(_CodegenArrayAbstract):\n    r\"\"\"\n    Class to represent permutation of axes of arrays.\n\n    Examples\n    ========\n\n    >>> from sympy.tensor.array import permutedims\n    >>> from sympy import MatrixSymbol\n    >>> M = MatrixSymbol(\"M\", 3, 3)\n    >>> cg = permutedims(M, [1, 0])\n\n    The object ``cg`` represents the transposition of ``M``, as the permutation\n    ``[1, 0]`` will act on its indices by switching them:\n\n    `M_{ij} \\Rightarrow M_{ji}`\n\n    This is evident when transforming back to matrix form:\n\n    >>> from sympy.tensor.array.expressions.conv_array_to_matrix import convert_array_to_matrix\n    >>> convert_array_to_matrix(cg)\n    M.T\n\n    >>> N = MatrixSymbol(\"N\", 3, 2)\n    >>> cg = permutedims(N, [1, 0])\n    >>> cg.shape\n    (2, 3)\n\n    Permutations of tensor products are simplified in order to achieve a\n    standard form:\n\n    >>> from sympy.tensor.array import tensorproduct\n    >>> M = MatrixSymbol(\"M\", 4, 5)\n    >>> tp = tensorproduct(M, N)\n    >>> tp.shape\n    (4, 5, 3, 2)\n    >>> perm1 = permutedims(tp, [2, 3, 1, 0])\n\n    The args ``(M, N)`` have been sorted and the permutation has been\n    simplified, the expression is equivalent:\n\n    >>> perm1.expr.args\n    (N, M)\n    >>> perm1.shape\n    (3, 2, 5, 4)"
+        }
+      ]
+    }
+  ]
+}

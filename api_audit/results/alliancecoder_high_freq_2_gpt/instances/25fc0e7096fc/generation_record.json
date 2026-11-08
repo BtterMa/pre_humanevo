@@ -1,0 +1,122 @@
+{
+  "instance_id": "25fc0e7096fc",
+  "code": "def normalize_table_name(self, table_name):\n    cleaned = []\n    capitalize_next = True\n    for char in str(table_name):\n        if char.isalnum():\n            cleaned.append(char.upper() if capitalize_next else char.lower())\n            capitalize_next = False\n        else:\n            capitalize_next = True\n    normalized = \"\".join(cleaned)\n    if not normalized:\n        return \"Model\"\n    if normalized[0].isdigit():\n        normalized = \"Model\" + normalized\n    return normalized",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "25fc0e7096fc_5299",
+      "score": 0.4425356984138489,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseTable.table_name` stores the table identifier for a `BaseTable` instance, serving as the canonical name used to reference that table within the object’s behavior. It takes a single input value (`table_name`) and assigns it directly to the instance attribute (`self.table_name`) with no transformation, validation, or side effects beyond setting this field, so callers must provide an already-correct and meaningful table name.",
+      "signature": "BaseTable.table_name",
+      "package": "django.db.models.sql.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/sql/datastructures.py",
+      "frequency": 3,
+      "source_code": "self.table_name = table_name"
+    },
+    {
+      "api_id": "25fc0e7096fc_4398",
+      "score": 0.35892224311828613,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Take a model or a string of the form \"app_label.ModelName\" and return a\ncorresponding (\"app_label\", \"modelname\") tuple. If a tuple is passed in,\nassume it's a valid model tuple already and return it unchanged.",
+      "signature": "def make_model_tuple(model)",
+      "package": "django.db.models.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/utils.py",
+      "frequency": 3,
+      "source_code": "def make_model_tuple(model):\n    \"\"\"\n    Take a model or a string of the form \"app_label.ModelName\" and return a\n    corresponding (\"app_label\", \"modelname\") tuple. If a tuple is passed in,\n    assume it's a valid model tuple already and return it unchanged.\n    \"\"\"\n    try:\n        if isinstance(model, tuple):\n            model_tuple = model\n        elif isinstance(model, str):\n            app_label, model_name = model.split(\".\")\n            model_tuple = app_label, model_name.lower()\n        else:\n            model_tuple = model._meta.app_label, model._meta.model_name\n        assert len(model_tuple) == 2\n        return model_tuple\n    except (ValueError, AssertionError):\n        raise ValueError(\n            \"Invalid model reference '%s'. String model references \"\n            \"must be of the form 'app_label.ModelName'.\" % model\n        )"
+    },
+    {
+      "api_id": "25fc0e7096fc_5282",
+      "score": 0.3541340231895447,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Join.table_name` stores the name of the table involved in a join operation, with the constructor/initializer assigning the provided `table_name` input directly to the instance attribute (`self.table_name = table_name`). It takes a single value (presumably a string or table identifier), produces no computed return value, and has the side effect of mutating object state by setting this field; no validation, transformation, or constraints are enforced in the shown code.",
+      "signature": "Join.table_name",
+      "package": "django.db.models.sql.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/sql/datastructures.py",
+      "frequency": 3,
+      "source_code": "self.table_name = table_name"
+    },
+    {
+      "api_id": "25fc0e7096fc_4446",
+      "score": 0.28810328245162964,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Max.name` is a constant string property that identifies the API/entity as `\"Max\"`; it takes no inputs, performs no computation or side effects, and always returns the same immutable value, making it suitable wherever a fixed canonical name is needed.",
+      "signature": "Max.name",
+      "package": "django.db.models.aggregates",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/aggregates.py",
+      "frequency": 17,
+      "source_code": "name = \"Max\""
+    },
+    {
+      "api_id": "25fc0e7096fc_3178",
+      "score": 0.28763866424560547,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a ModelForm containing form fields for the given model. You can\noptionally pass a `form` argument to use as a starting point for\nconstructing the ModelForm.\n\n``fields`` is an optional list of field names. If provided, include only\nthe named fields in the returned fields. If omitted or '__all__', use all\nfields.\n\n``exclude`` is an optional list of field names. If provided, exclude the\nnamed fields from the returned fields, even if they are listed in the\n``fields`` argument.\n\n``widgets`` is a dictionary of model field names mapped to a widget.\n\n``localized_fields`` is a list of names of fields which should be localized.\n\n``formfield_callback`` is a callable that takes a model field and returns\na form field.\n\n``labels`` is a dictionary of model field names mapped to a label.\n\n``help_texts`` is a dictionary of model field names mapped to a help text.\n\n``error_messages`` is a dictionary of model field names mapped to a\ndictionary of error messages.\n\n``field_classes`` is a dictionary of model field names mapped to a form\nfield class.",
+      "signature": "def modelform_factory(model, form = ModelForm, fields = None, exclude = None, formfield_callback = None, widgets = None, localized_fields = None, labels = None, help_texts = None, error_messages = None, field_classes = None)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def modelform_factory(\n    model,\n    form=ModelForm,\n    fields=None,\n    exclude=None,\n    formfield_callback=None,\n    widgets=None,\n    localized_fields=None,\n    labels=None,\n    help_texts=None,\n    error_messages=None,\n    field_classes=None,\n):\n    \"\"\"\n    Return a ModelForm containing form fields for the given model. You can\n    optionally pass a `form` argument to use as a starting point for\n    constructing the ModelForm.\n\n    ``fields`` is an optional list of field names. If provided, include only\n    the named fields in the returned fields. If omitted or '__all__', use all\n    fields.\n\n    ``exclude`` is an optional list of field names. If provided, exclude the\n    named fields from the returned fields, even if they are listed in the\n    ``fields`` argument.\n\n    ``widgets`` is a dictionary of model field names mapped to a widget.\n\n    ``localized_fields`` is a list of names of fields which should be localized.\n\n    ``formfield_callback`` is a callable that takes a model field and returns\n    a form field.\n\n    ``labels`` is a dictionary of model field names mapped to a label.\n\n    ``help_texts`` is a dictionary of model field names mapped to a help text.\n\n    ``error_messages`` is a dictionary of model field names mapped to a\n    dictionary of error messages.\n\n    ``field_classes`` is a dictionary of model field names mapped to a form\n    field class.\n    \"\"\"\n    # Create the inner Meta class. FIXME: ideally, we should be able to\n    # construct a ModelForm without creating and passing in a temporary\n    # inner class.\n\n    # Build up a list of attributes that the Meta object will have.\n    attrs = {\"model\": model}\n    if fields is not None:\n        attrs[\"fields\"] = fields\n    if exclude is not None:\n        attrs[\"exclude\"] = exclude\n    if widgets is not None:\n        attrs[\"widgets\"] = widgets\n    if localized_fields is not None:\n        attrs[\"localized_fields\"] = localized_fields\n    if labels is not None:\n        attrs[\"labels\"] = labels\n    if help_texts is not None:\n        attrs[\"help_texts\"] = help_texts\n    if error_messages is not None:\n        attrs[\"error_messages\"] = error_messages\n    if field_classes is not None:\n        attrs[\"field_classes\"] = field_classes\n\n    # If parent form class already has an inner Meta, the Meta we're\n    # creating needs to inherit from the parent's inner meta.\n    bases = (form.Meta,) if hasattr(form, \"Meta\") else ()\n    Meta = type(\"Meta\", bases, attrs)\n    if formfield_callback:\n        Meta.formfield_callback = staticmethod(formfield_callback)\n    # Give this new form class a reasonable name.\n    class_name = model.__name__ + \"Form\"\n\n    # Class attributes for the new form class.\n    form_class_attrs = {\"Meta\": Meta}\n\n    if getattr(Meta, \"fields\", None) is None and getattr(Meta, \"exclude\", None) is None:\n        raise ImproperlyConfigured(\n            \"Calling modelform_factory without defining 'fields' or \"\n            \"'exclude' explicitly is prohibited.\"\n        )\n\n    # Instantiate type(form) in order to use the same metaclass as form.\n    return type(form)(class_name, (form,), form_class_attrs)"
+    },
+    {
+      "api_id": "25fc0e7096fc_1418",
+      "score": 0.2874603271484375,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a string of the translation of either the singular or plural,\nbased on the number.",
+      "signature": "def ngettext(singular, plural, number)",
+      "package": "django.utils.translation.trans_real",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/utils/translation/trans_real.py",
+      "frequency": 2,
+      "source_code": "def ngettext(singular, plural, number):\n    \"\"\"\n    Return a string of the translation of either the singular or plural,\n    based on the number.\n    \"\"\"\n    return do_ntranslate(singular, plural, number, \"ngettext\")"
+    },
+    {
+      "api_id": "25fc0e7096fc_10427",
+      "score": 0.2858092784881592,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This migration sequence updates the `contenttype` model by first setting human-readable model metadata (`verbose_name`/`verbose_name_plural`), then temporarily altering the `name` field to a nullable `CharField(max_length=100)` to support data transition, running a reverse-only data migration (`RunPython` with forward `noop` and reverse `add_legacy_name`, hinted with `model_name=\"contenttype\"`), and finally deleting the `name` field; net effect is schema cleanup/removal of `name` while preserving rollback behavior that can repopulate legacy values during reverse migration.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.contenttypes.migrations.0002_remove_content_type_name",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/contrib/contenttypes/migrations/0002_remove_content_type_name.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterModelOptions(\n            name=\"contenttype\",\n            options={\n                \"verbose_name\": \"content type\",\n                \"verbose_name_plural\": \"content types\",\n            },\n        ),\n        migrations.AlterField(\n            model_name=\"contenttype\",\n            name=\"name\",\n            field=models.CharField(max_length=100, null=True),\n        ),\n        migrations.RunPython(\n            migrations.RunPython.noop,\n            add_legacy_name,\n            hints={\"model_name\": \"contenttype\"},\n        ),\n        migrations.RemoveField(\n            model_name=\"contenttype\",\n            name=\"name\",\n        ),\n    ]"
+    },
+    {
+      "api_id": "25fc0e7096fc_6898",
+      "score": 0.28505387902259827,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `Table` wrapper by storing two provided values on the instance: `table` (the underlying table object or identifier) and `quote_name` (a flag or strategy indicating how the table name should be quoted). It takes these two positional inputs and performs no validation, transformation, or additional logic; the only side effect is setting `self.table` and `self.quote_name` attributes for later use.",
+      "signature": "Table.__init__(self, table, quote_name)",
+      "package": "django.db.backends.ddl_references",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/backends/ddl_references.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, table, quote_name):\n        self.table = table\n        self.quote_name = quote_name"
+    },
+    {
+      "api_id": "25fc0e7096fc_916",
+      "score": 0.28487932682037354,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Capitalize the first letter of a string.",
+      "signature": "def capfirst(x)",
+      "package": "django.utils.text",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/utils/text.py",
+      "frequency": 10,
+      "source_code": "def capfirst(x):\n    \"\"\"Capitalize the first letter of a string.\"\"\"\n    if not x:\n        return x\n    if not isinstance(x, str):\n        x = str(x)\n    return x[0].upper() + x[1:]"
+    },
+    {
+      "api_id": "25fc0e7096fc_4629",
+      "score": 0.27560871839523315,
+      "matched_api_need": "def normalize_table_name(self, table_name)\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Translate the table name to a Python-compatible model name.\\n\\n\\nParameters:\\n\\nself : instance\\n    The instance of the class.\\ntable_name : str\\n    The name of the table to be normalized.\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nstr\\n    The normalized table name without any special characters and capitalized.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the stored reference name as a quoted SQL identifier using the database connection’s `quote_name` operation. It takes a SQL compiler and connection, but only uses the connection; it produces a `(sql, params)` tuple where `sql` is the quoted `self.refs` value and `params` is an empty list. This is a pure formatting method with no side effects, and it relies on `self.refs` being a valid identifier-like value accepted by the backend’s quoting rules.",
+      "signature": "Ref.as_sql(self, compiler, connection)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__5.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def as_sql(self, compiler, connection):\n        return connection.ops.quote_name(self.refs), []"
+    }
+  ]
+}

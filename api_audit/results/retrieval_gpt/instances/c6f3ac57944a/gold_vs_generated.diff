@@ -1,0 +1,10 @@
+--- reference
++++ generated
+@@ -1,4 +1,5 @@
+ def allows_group_by_selected_pks_on_model(self, model):
+-    if not self.allows_group_by_selected_pks:
++    """Check if the database backend allows grouping by selected primary keys on a given model."""
++    if not getattr(self.features, "allows_group_by_selected_pks", False):
+         return False
+-    return model._meta.managed
++    return self.allow_migrate_model(self.db, model) if hasattr(self, "db") else True

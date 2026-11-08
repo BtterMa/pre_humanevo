@@ -1,0 +1,122 @@
+{
+  "instance_id": "eb1e33e8a81b",
+  "code": "def database_backwards(self, app_label, schema_editor, from_state, to_state):\n    # Swap index names so the backward operation performs the inverse rename.\n    self.old_name, self.new_name = self.new_name, self.old_name\n    try:\n        return self.database_forwards(app_label, schema_editor, from_state, to_state)\n    finally:\n        # Restore original names to avoid mutating operation state.\n        self.old_name, self.new_name = self.new_name, self.old_name",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "eb1e33e8a81b_9749",
+      "score": 0.3700489401817322,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration can run only after the `auth` app’s migration `0004_alter_user_username_opts` has been applied, establishing cross-app ordering in Django’s migration graph. Its purpose is to enforce prerequisite schema/state consistency; input is effectively the static list of `(app_label, migration_name)` tuples, and the side effect is migration execution sequencing (this migration is blocked until those dependencies are satisfied). Constraint: the dependency must reference an existing migration identifier in the target app.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0005_alter_user_last_login_null",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0005_alter_user_last_login_null.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0004_alter_user_username_opts\"),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_10160",
+      "score": 0.34301263093948364,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "This migration sequence updates the `contenttype` model by first setting human-readable model metadata (`verbose_name`/`verbose_name_plural`), then temporarily altering the `name` field to a nullable `CharField(max_length=100)` to support data transition, running a reverse-only data migration (`RunPython` with forward `noop` and reverse `add_legacy_name`, hinted with `model_name=\"contenttype\"`), and finally deleting the `name` field; net effect is schema cleanup/removal of `name` while preserving rollback behavior that can repopulate legacy values during reverse migration.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.contenttypes.migrations.0002_remove_content_type_name",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/contenttypes/migrations/0002_remove_content_type_name.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterModelOptions(\n            name=\"contenttype\",\n            options={\n                \"verbose_name\": \"content type\",\n                \"verbose_name_plural\": \"content types\",\n            },\n        ),\n        migrations.AlterField(\n            model_name=\"contenttype\",\n            name=\"name\",\n            field=models.CharField(max_length=100, null=True),\n        ),\n        migrations.RunPython(\n            migrations.RunPython.noop,\n            add_legacy_name,\n            hints={\"model_name\": \"contenttype\"},\n        ),\n        migrations.RemoveField(\n            model_name=\"contenttype\",\n            name=\"name\",\n        ),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9740",
+      "score": 0.3403743505477905,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines this migration’s executable steps as a single `migrations.RunPython` operation that runs `update_proxy_model_permissions` on apply and `revert_proxy_model_permissions` on rollback. Its purpose is to perform a data-level permission update for proxy models rather than schema changes. It takes no direct runtime inputs beyond Django’s migration context, produces no return value, and its side effects are database permission mutations; rollback is explicitly supported via the paired reverse function.",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0011_update_proxy_permissions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0011_update_proxy_permissions.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.RunPython(\n            update_proxy_model_permissions, revert_proxy_model_permissions\n        ),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9745",
+      "score": 0.3345024883747101,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `auth` app’s migration `0007_alter_validators_add_error_messages`, ensuring migration ordering across apps. Its purpose is to enforce prerequisite schema/state changes before this migration is applied; it takes no runtime inputs and produces no direct output beyond influencing Django’s migration planner/execution order. The key constraint is that the referenced app label and migration name must exist and remain accurate, or dependency resolution will fail.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0008_alter_user_username_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0008_alter_user_username_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0007_alter_validators_add_error_messages\"),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9750",
+      "score": 0.3236392140388489,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.operations` defines a Django schema migration step that alters the `last_login` field on the `user` model to a `DateTimeField` configured with `null=True`, `blank=True`, and `verbose_name=\"last login\"`. Its purpose is to update database/model field metadata and nullability for user login timestamps; it takes no runtime inputs, produces no direct return value, and has the side effect of changing the project’s migration state (and corresponding database column constraints/definition when applied).",
+      "signature": "Migration.operations",
+      "package": "django.contrib.auth.migrations.0005_alter_user_last_login_null",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0005_alter_user_last_login_null.py",
+      "frequency": 2,
+      "source_code": "operations = [\n        migrations.AlterField(\n            model_name=\"user\",\n            name=\"last_login\",\n            field=models.DateTimeField(\n                null=True, verbose_name=\"last login\", blank=True\n            ),\n        ),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_17",
+      "score": 0.3215080499649048,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Builds a URL path for a named view or callable by resolving it against the current or supplied URL configuration, optionally within nested namespaces and an application context. Inputs are `viewname` (string name with optional `:`-separated namespaces or a view callable), optional `urlconf`, positional `args`, keyword `kwargs`, and `current_app` for namespace disambiguation; missing `urlconf` defaults to the active URLconf, and missing `args`/`kwargs` default to empty collections. It returns the reversed URL string via the resolver using the current script prefix, and may raise `NoReverseMatch` if a namespace cannot be found or matched.",
+      "signature": "def reverse(viewname, urlconf = None, args = None, kwargs = None, current_app = None)",
+      "package": "django.urls.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/urls/base.py",
+      "frequency": 11,
+      "source_code": "def reverse(viewname, urlconf=None, args=None, kwargs=None, current_app=None):\n    if urlconf is None:\n        urlconf = get_urlconf()\n    resolver = get_resolver(urlconf)\n    args = args or []\n    kwargs = kwargs or {}\n\n    prefix = get_script_prefix()\n\n    if not isinstance(viewname, str):\n        view = viewname\n    else:\n        *path, view = viewname.split(\":\")\n\n        if current_app:\n            current_path = current_app.split(\":\")\n            current_path.reverse()\n        else:\n            current_path = None\n\n        resolved_path = []\n        ns_pattern = \"\"\n        ns_converters = {}\n        for ns in path:\n            current_ns = current_path.pop() if current_path else None\n            # Lookup the name to see if it could be an app identifier.\n            try:\n                app_list = resolver.app_dict[ns]\n                # Yes! Path part matches an app in the current Resolver.\n                if current_ns and current_ns in app_list:\n                    # If we are reversing for a particular app, use that\n                    # namespace.\n                    ns = current_ns\n                elif ns not in app_list:\n                    # The name isn't shared by one of the instances (i.e.,\n                    # the default) so pick the first instance as the default.\n                    ns = app_list[0]\n            except KeyError:\n                pass\n\n            if ns != current_ns:\n                current_path = None\n\n            try:\n                extra, resolver = resolver.namespace_dict[ns]\n                resolved_path.append(ns)\n                ns_pattern = ns_pattern + extra\n                ns_converters.update(resolver.pattern.converters)\n            except KeyError as key:\n                if resolved_path:\n                    raise NoReverseMatch(\n                        \"%s is not a registered namespace inside '%s'\"\n                        % (key, \":\".join(resolved_path))\n                    )\n                else:\n                    raise NoReverseMatch(\"%s is not a registered namespace\" % key)\n        if ns_pattern:\n            resolver = get_ns_resolver(\n                ns_pattern, resolver, tuple(ns_converters.items())\n            )\n\n    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)"
+    },
+    {
+      "api_id": "eb1e33e8a81b_4296",
+      "score": 0.3211468458175659,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a field instance given the name of a forward or reverse field.",
+      "signature": "Options.get_field(self, field_name)",
+      "package": "django.db.models.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/db/models/options.py",
+      "frequency": 5,
+      "source_code": "def get_field(self, field_name):\n        \"\"\"\n        Return a field instance given the name of a forward or reverse field.\n        \"\"\"\n        try:\n            # In order to avoid premature loading of the relation tree\n            # (expensive) we prefer checking if the field is a forward field.\n            return self._forward_fields_map[field_name]\n        except KeyError:\n            # If the app registry is not ready, reverse fields are\n            # unavailable, therefore we throw a FieldDoesNotExist exception.\n            if not self.apps.models_ready:\n                raise FieldDoesNotExist(\n                    \"%s has no field named '%s'. The app cache isn't ready yet, \"\n                    \"so if this is an auto-created related field, it won't \"\n                    \"be available yet.\" % (self.object_name, field_name)\n                )\n\n        try:\n            # Retrieve field instance by name from cached or just-computed\n            # field map.\n            return self.fields_map[field_name]\n        except KeyError:\n            raise FieldDoesNotExist(\n                \"%s has no field named '%s'\" % (self.object_name, field_name)\n            )"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9755",
+      "score": 0.319193959236145,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares this migration’s prerequisite migrations, ensuring execution order in Django’s migration system: it depends on the `auth` app’s migration `0009_alter_user_last_name_max_length`. It takes no runtime input and produces no direct output, but has the side effect of forcing this migration to run only after that specific auth migration has been applied, enforcing schema compatibility and preventing out-of-order migration application.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0010_alter_group_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0010_alter_group_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0009_alter_user_last_name_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9735",
+      "score": 0.3175869286060333,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after Django app `auth` migration `0008_alter_user_username_max_length`, ensuring ordering and schema compatibility with that prior auth change; it takes no runtime inputs, returns no value, and only affects migration graph resolution/execution order as metadata.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0009_alter_user_last_name_max_length",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0009_alter_user_last_name_max_length.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0008_alter_user_username_max_length\"),\n    ]"
+    },
+    {
+      "api_id": "eb1e33e8a81b_9757",
+      "score": 0.3160160481929779,
+      "matched_api_need": "def database_backwards(self, app_label, schema_editor, from_state, to_state)\n\\\"\\\"\\\"Apply database schema changes for a backward migration, swapping index names before and after migration.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the database state change backwards.\\n\\n\\nParameters:\\napp_label : str\\n    The app label of the application.\\nschema_editor : SchemaEditor\\n    The schema editor.\\nfrom_state : State\\n    The state before the migration.\\nto_state : State\\n    The state after the migration.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nNone\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Migration.dependencies` declares that this migration must run after the `auth` app’s migration `0003_alter_user_email_max_length`, ensuring Django applies migrations in a valid order. Its input is a static list of `(app_label, migration_name)` tuples, and its effect is purely orchestration: it adds a prerequisite edge in the migration graph rather than performing runtime logic itself. The key constraint is that the referenced app and migration name must exist and remain correctly named for migration resolution to succeed.",
+      "signature": "Migration.dependencies",
+      "package": "django.contrib.auth.migrations.0004_alter_user_username_opts",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.1/django/contrib/auth/migrations/0004_alter_user_username_opts.py",
+      "frequency": 4,
+      "source_code": "dependencies = [\n        (\"auth\", \"0003_alter_user_email_max_length\"),\n    ]"
+    }
+  ]
+}

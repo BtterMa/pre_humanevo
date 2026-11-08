@@ -1,0 +1,94 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', 'setup.py', 'build_ext', '--inplace', '-j', '2']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/ef2d127de37b/batch_source/astropy-2f29cfdaadfbf76cf0193e06e332de66f6675b8e
+Extension astropy.io.fits.hdu.compressed._compression contains source files (astropy/io/fits/hdu/compressed/src/compression.c, astropy/io/fits/hdu/compressed/src/unquantize.c) that are specified using an absolute path, which will not be supported in future.
+running build_ext
+Compiling astropy/table/_np_utils.pyx because it changed.
+[1/1] Cythonizing astropy/table/_np_utils.pyx
+Compiling astropy/table/_column_mixins.pyx because it changed.
+[1/1] Cythonizing astropy/table/_column_mixins.pyx
+building 'astropy.table._np_utils' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/table/_np_utils.c -o build/temp.linux-x86_64-cpython-311/astropy/table/_np_utils.o
+building 'astropy.table._column_mixins' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/table/_column_mixins.c -o build/temp.linux-x86_64-cpython-311/astropy/table/_column_mixins.o
+creating build/lib.linux-x86_64-cpython-311/astropy/table
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/table/_np_utils.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/table/_np_utils.cpython-311-x86_64-linux-gnu.so
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/table/_column_mixins.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/table/_column_mixins.cpython-311-x86_64-linux-gnu.so
+Compiling astropy/stats/_stats.pyx because it changed.
+[1/1] Cythonizing astropy/stats/_stats.pyx
+Compiling astropy/convolution/_convolve.pyx because it changed.
+[1/1] Cythonizing astropy/convolution/_convolve.pyx
+building 'astropy.stats._stats' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/stats/_stats.c -o build/temp.linux-x86_64-cpython-311/astropy/stats/_stats.o
+building 'astropy.convolution._convolve' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/convolution/_convolve.c -o build/temp.linux-x86_64-cpython-311/astropy/convolution/_convolve.o -UNDEBUG -fPIC
+In file included from astropy/convolution/_convolve.c:1271:
+astropy/convolution/src/convolve.h:88:19: warning: inline function ‘convolve3d’ declared but never defined
+   88 | FORCE_INLINE void convolve3d(DTYPE * const result,
+      |                   ^~~~~~~~~~
+astropy/convolution/src/convolve.h:74:19: warning: inline function ‘convolve2d’ declared but never defined
+   74 | FORCE_INLINE void convolve2d(DTYPE * const result,
+      |                   ^~~~~~~~~~
+astropy/convolution/src/convolve.h:60:19: warning: inline function ‘convolve1d’ declared but never defined
+   60 | FORCE_INLINE void convolve1d(DTYPE * const result,
+      |                   ^~~~~~~~~~
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/convolution/src/convolve.c -o build/temp.linux-x86_64-cpython-311/astropy/convolution/src/convolve.o -UNDEBUG -fPIC
+creating build/lib.linux-x86_64-cpython-311/astropy/convolution
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/convolution/_convolve.o build/temp.linux-x86_64-cpython-311/astropy/convolution/src/convolve.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/convolution/_convolve.cpython-311-x86_64-linux-gnu.so
+Compiling astropy/io/ascii/cparser.pyx because it changed.
+[1/1] Cythonizing astropy/io/ascii/cparser.pyx
+building 'astropy.io.ascii.cparser' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/io/ascii/cparser.c -o build/temp.linux-x86_64-cpython-311/astropy/io/ascii/cparser.o
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/stats/_stats.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/stats/_stats.cpython-311-x86_64-linux-gnu.so
+Compiling astropy/timeseries/periodograms/bls/_impl.pyx because it changed.
+[1/1] Cythonizing astropy/timeseries/periodograms/bls/_impl.pyx
+building 'astropy.timeseries.periodograms.bls._impl' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/timeseries/periodograms/bls/_impl.c -o build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/_impl.o
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/timeseries/periodograms/bls/bls.c -o build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/bls.o
+creating build/lib.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/_impl.o build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/bls.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/_impl.cpython-311-x86_64-linux-gnu.so
+Compiling astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.pyx because it changed.
+[1/1] Cythonizing astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.pyx
+building 'astropy.timeseries.periodograms.lombscargle.implementations.cython_impl' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.c -o build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.o
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/io/ascii/src/tokenizer.c -o build/temp.linux-x86_64-cpython-311/astropy/io/ascii/src/tokenizer.o
+astropy/io/ascii/src/tokenizer.c: In function ‘push’:
+astropy/io/ascii/src/tokenizer.c:124:54: warning: comparison of integer expressions of different signedness: ‘long int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  124 |     if (self->col_ptrs[col] - self->output_cols[col] >=
+      |                                                      ^~
+astropy/io/ascii/src/tokenizer.c: In function ‘tokenize’:
+astropy/io/ascii/src/tokenizer.c:424:42: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  424 |                     if (self->source_pos == -1
+      |                                          ^~
+creating build/lib.linux-x86_64-cpython-311/astropy/io/ascii
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/io/ascii/cparser.o build/temp.linux-x86_64-cpython-311/astropy/io/ascii/src/tokenizer.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/io/ascii/cparser.cpython-311-x86_64-linux-gnu.so
+Compiling ./astropy/cosmology/flrw/scalar_inv_efuncs.pyx because it changed.
+[1/1] Cythonizing ./astropy/cosmology/flrw/scalar_inv_efuncs.pyx
+building 'astropy.cosmology.flrw.scalar_inv_efuncs' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c ./astropy/cosmology/flrw/scalar_inv_efuncs.c -o build/temp.linux-x86_64-cpython-311/./astropy/cosmology/flrw/scalar_inv_efuncs.o
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.cpython-311-x86_64-linux-gnu.so
+Compiling ./astropy/io/fits/_utils.pyx because it changed.
+[1/1] Cythonizing ./astropy/io/fits/_utils.pyx
+building 'astropy.io.fits._utils' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -DNPY_TARGET_VERSION=NPY_1_21_API_VERSION -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/lib/python3.11/site-packages/numpy/core/include -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c ./astropy/io/fits/_utils.c -o build/temp.linux-x86_64-cpython-311/./astropy/io/fits/_utils.o
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/./astropy/io/fits/_utils.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/io/fits/_utils.cpython-311-x86_64-linux-gnu.so
+building 'astropy.compiler_version' extension
+x86_64-linux-gnu-gcc -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -g -fwrapv -O2 -fPIC -I/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/include -I/usr/include/python3.11 -c astropy/_compiler.c -o build/temp.linux-x86_64-cpython-311/astropy/_compiler.o
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/astropy/_compiler.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/compiler_version.cpython-311-x86_64-linux-gnu.so
+x86_64-linux-gnu-gcc -shared -Wl,-O1 -Wl,-Bsymbolic-functions -Wl,-Bsymbolic-functions -g -fwrapv -O2 build/temp.linux-x86_64-cpython-311/./astropy/cosmology/flrw/scalar_inv_efuncs.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/astropy/cosmology/flrw/scalar_inv_efuncs.cpython-311-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-311/astropy/table/_np_utils.cpython-311-x86_64-linux-gnu.so -> astropy/table
+copying build/lib.linux-x86_64-cpython-311/astropy/table/_column_mixins.cpython-311-x86_64-linux-gnu.so -> astropy/table
+copying build/lib.linux-x86_64-cpython-311/astropy/time/_parse_times.cpython-311-x86_64-linux-gnu.so -> astropy/time
+copying build/lib.linux-x86_64-cpython-311/astropy/stats/_fast_sigma_clip.cpython-311-x86_64-linux-gnu.so -> astropy/stats
+copying build/lib.linux-x86_64-cpython-311/astropy/stats/_stats.cpython-311-x86_64-linux-gnu.so -> astropy/stats
+copying build/lib.linux-x86_64-cpython-311/astropy/wcs/_wcs.cpython-311-x86_64-linux-gnu.so -> astropy/wcs
+copying build/lib.linux-x86_64-cpython-311/astropy/convolution/_convolve.cpython-311-x86_64-linux-gnu.so -> astropy/convolution
+copying build/lib.linux-x86_64-cpython-311/astropy/utils/_compiler.cpython-311-x86_64-linux-gnu.so -> astropy/utils
+copying build/lib.linux-x86_64-cpython-311/astropy/io/ascii/cparser.cpython-311-x86_64-linux-gnu.so -> astropy/io/ascii
+copying build/lib.linux-x86_64-cpython-311/astropy/io/votable/tablewriter.cpython-311-x86_64-linux-gnu.so -> astropy/io/votable
+copying build/lib.linux-x86_64-cpython-311/astropy/io/fits/hdu/compressed/_compression.cpython-311-x86_64-linux-gnu.so -> astropy/io/fits/hdu/compressed
+copying build/lib.linux-x86_64-cpython-311/astropy/timeseries/periodograms/bls/_impl.cpython-311-x86_64-linux-gnu.so -> astropy/timeseries/periodograms/bls
+copying build/lib.linux-x86_64-cpython-311/astropy/timeseries/periodograms/lombscargle/implementations/cython_impl.cpython-311-x86_64-linux-gnu.so -> astropy/timeseries/periodograms/lombscargle/implementations
+copying build/lib.linux-x86_64-cpython-311/astropy/utils/xml/_iterparser.cpython-311-x86_64-linux-gnu.so -> astropy/utils/xml
+copying build/lib.linux-x86_64-cpython-311/astropy/cosmology/flrw/scalar_inv_efuncs.cpython-311-x86_64-linux-gnu.so -> astropy/cosmology/flrw
+copying build/lib.linux-x86_64-cpython-311/astropy/io/fits/_utils.cpython-311-x86_64-linux-gnu.so -> astropy/io/fits
+copying build/lib.linux-x86_64-cpython-311/astropy/compiler_version.cpython-311-x86_64-linux-gnu.so -> astropy

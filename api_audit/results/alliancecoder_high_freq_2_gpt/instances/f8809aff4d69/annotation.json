@@ -1,0 +1,339 @@
+{
+  "instance_id": "f8809aff4d69",
+  "generation_line": 183,
+  "repo": "sympy/sympy",
+  "base_commit": "4063fa8437fc4319bdbdf1735075a2f9853f4498",
+  "function_name": "def register_handlerclass(self, classes, typ, on_ambiguity=ambiguity_register_error_ignore_dup)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 4,
+  "generated_target_calls": 1,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Dispatcher.add",
+      "root_cause": "把内部调度器注册接口猜成外层 register。",
+      "evidence": "dispatcher_register_receiver 改为 self._dispatcher.add，原4次调用所在测试通过。",
+      "api_symbols": [
+        "AssocOpDispatcher",
+        "add"
+      ],
+      "code_needles": [
+        "self.register("
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/generated.py",
+          "line": 7,
+          "text": "    self.register(classes, typ, on_ambiguity=on_ambiguity)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/generated.py",
+          "line": 8,
+          "text": "    self.register((classes[1], classes[0]), typ, on_ambiguity=on_ambiguity)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/contract_evidence.json",
+      "failed_tests": [],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820385139316073_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/controls.json",
+      "experiments": [
+        {
+          "stage": "dispatcher_register_receiver",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/dispatcher_register_receiver.py",
+          "returncode": 0,
+          "target_calls": 4,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792821850219422928_dispatcher_register_receiver/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "AssocOpDispatcher 没有 register，真正的注册对象是内部 Dispatcher。仅修正两处接收者后通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.109,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820383024410004_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820383024410004_gold/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_add_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_mul_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_power.py",
+          [
+            "test_power_dispatcher"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_evaluate"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_sort_key"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_sympify"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_of_matrices"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_doit_args"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matrix_Add_with_scalar"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matmul.py",
+          [
+            "test_construction_with_mul"
+          ]
+        ],
+        [
+          "sympy/multipledispatch/tests/test_dispatcher.py",
+          [
+            "test_ambiguity_register_error_ignore_dup"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820383024410004_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "======== tests finished: 11 passed, 1 expected to fail, in 0.37 seconds ========"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.04,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820385139316073_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820385139316073_generated/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_add_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_mul_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_power.py",
+          [
+            "test_power_dispatcher"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_evaluate"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_sort_key"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_sympify"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_of_matrices"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_doit_args"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matrix_Add_with_scalar"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matmul.py",
+          [
+            "test_construction_with_mul"
+          ]
+        ],
+        [
+          "sympy/multipledispatch/tests/test_dispatcher.py",
+          [
+            "test_ambiguity_register_error_ignore_dup"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792820385139316073_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "dispatcher_register_receiver": {
+      "returncode": 0,
+      "seconds": 1.957,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792821850219422928_dispatcher_register_receiver/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_source/sympy-4063fa8437fc4319bdbdf1735075a2f9853f4498",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792821850219422928_dispatcher_register_receiver/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_add_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_operations.py",
+          [
+            "test_mul_dispatcher"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_power.py",
+          [
+            "test_power_dispatcher"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_evaluate"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_sort_key"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_sympify"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matadd_of_matrices"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_doit_args"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matadd.py",
+          [
+            "test_matrix_Add_with_scalar"
+          ]
+        ],
+        [
+          "sympy/matrices/expressions/tests/test_matmul.py",
+          [
+            "test_construction_with_mul"
+          ]
+        ],
+        [
+          "sympy/multipledispatch/tests/test_dispatcher.py",
+          [
+            "test_ambiguity_register_error_ignore_dup"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/runs/1792821850219422928_dispatcher_register_receiver/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "======== tests finished: 11 passed, 1 expected to fail, in 0.36 seconds ========"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/dispatcher_register_receiver.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/f8809aff4d69/batch_meta.json"
+  }
+}

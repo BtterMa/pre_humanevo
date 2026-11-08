@@ -1,0 +1,122 @@
+{
+  "instance_id": "69f59c273b6e",
+  "code": "def remove_index(self, model, index):\n    if (\n        len(index.fields) == 1\n        and len(index.fields_orders) == 1\n        and not index.fields_orders[0]\n    ):\n        field_name = index.fields[0]\n        try:\n            field = model._meta.get_field(field_name)\n        except Exception:\n            field = None\n        if (\n            field is not None\n            and field.remote_field\n            and self._field_should_be_indexed(model, field)\n        ):\n            return\n    self.execute(index.remove_sql(model, self))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "69f59c273b6e_7072",
+      "score": 0.4178621470928192,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseDatabaseSchemaEditor._field_should_be_indexed(model, field)` is a boolean helper that decides whether a model field should get a regular database index: it returns `True` only when the field explicitly has `db_index=True` and is **not** marked `unique`; otherwise it returns `False`. It takes a model and field object as inputs (the model is unused in this logic), has no side effects, and enforces the constraint that unique fields are excluded from normal indexing (presumably because uniqueness already implies its own index behavior).",
+      "signature": "BaseDatabaseSchemaEditor._field_should_be_indexed(self, model, field)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 2,
+      "source_code": "def _field_should_be_indexed(self, model, field):\n        return field.db_index and not field.unique"
+    },
+    {
+      "api_id": "69f59c273b6e_8562",
+      "score": 0.3983801007270813,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "A required foreign key field on `LogEntry` linking each entry to a single user (`settings.AUTH_USER_MODEL`) with `CASCADE` deletion behavior, meaning the log entry is removed if the referenced user is deleted; it serves to identify who the entry belongs to and stores no custom output beyond the related user reference.",
+      "signature": "LogEntry.user",
+      "package": "django.contrib.admin.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/admin/models.py",
+      "frequency": 9,
+      "source_code": "user = models.ForeignKey(\n        settings.AUTH_USER_MODEL,\n        models.CASCADE,\n        verbose_name=_(\"user\"),\n    )"
+    },
+    {
+      "api_id": "69f59c273b6e_3163",
+      "score": 0.3287685513496399,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseInlineFormSet.get_default_prefix(cls)` is a class-level helper that computes the default form prefix for an inline formset based on its foreign-key relation: it asks `cls.fk.remote_field` for the reverse accessor name targeting `cls.model` via `get_accessor_name(model=cls.model)`, then strips any `\"+\"` characters from that name before returning it. It takes no explicit runtime inputs beyond class attributes (`fk` and `model`), returns a cleaned string prefix, and has no side effects; it assumes those class attributes are properly defined and that the relation exposes `remote_field.get_accessor_name(...)`.",
+      "signature": "BaseInlineFormSet.get_default_prefix(cls)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def get_default_prefix(cls):\n        return cls.fk.remote_field.get_accessor_name(model=cls.model).replace(\"+\", \"\")"
+    },
+    {
+      "api_id": "69f59c273b6e_7053",
+      "score": 0.323467493057251,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Remove a field from a model. Usually involves deleting a column,\nbut for M2Ms may involve deleting a table.",
+      "signature": "BaseDatabaseSchemaEditor.remove_field(self, model, field)",
+      "package": "django.db.backends.base.schema",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/backends/base/schema.py",
+      "frequency": 2,
+      "source_code": "def remove_field(self, model, field):\n        \"\"\"\n        Remove a field from a model. Usually involves deleting a column,\n        but for M2Ms may involve deleting a table.\n        \"\"\"\n        # Special-case implicit M2M tables\n        if field.many_to_many and field.remote_field.through._meta.auto_created:\n            return self.delete_model(field.remote_field.through)\n        # It might not actually have a column behind it\n        if field.db_parameters(connection=self.connection)[\"type\"] is None:\n            return\n        # Drop any FK constraints, MySQL requires explicit deletion\n        if field.remote_field:\n            fk_names = self._constraint_names(model, [field.column], foreign_key=True)\n            for fk_name in fk_names:\n                self.execute(self._delete_fk_sql(model, fk_name))\n        # Delete the column\n        sql = self.sql_delete_column % {\n            \"table\": self.quote_name(model._meta.db_table),\n            \"column\": self.quote_name(field.column),\n        }\n        self.execute(sql)\n        # Reset connection if required\n        if self.connection.features.connection_persists_old_columns:\n            self.connection.close()\n        # Remove all deferred statements referencing the deleted column.\n        for sql in list(self.deferred_sql):\n            if isinstance(sql, Statement) and sql.references_column(\n                model._meta.db_table, field.column\n            ):\n                self.deferred_sql.remove(sql)"
+    },
+    {
+      "api_id": "69f59c273b6e_8966",
+      "score": 0.30342644453048706,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`InlineModelAdmin.fk_name` is an optional configuration attribute (default `None`) on inline admin classes used to indicate which foreign key field links the inline model to its parent model; when left unset, the framework will infer the relationship automatically, but it should be explicitly set when multiple candidate foreign keys exist to avoid ambiguity.",
+      "signature": "InlineModelAdmin.fk_name",
+      "package": "django.contrib.admin.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/admin/options.py",
+      "frequency": 2,
+      "source_code": "fk_name = None"
+    },
+    {
+      "api_id": "69f59c273b6e_4065",
+      "score": 0.28494393825531006,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Check that self.model is compatible with target_opts. Compatibility\nis OK if:\n  1) model and opts match (where proxy inheritance is removed)\n  2) model is parent of opts' model or the other way around",
+      "signature": "def check_rel_lookup_compatibility(model, target_opts, field)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/query_utils.py",
+      "frequency": 2,
+      "source_code": "def check_rel_lookup_compatibility(model, target_opts, field):\n    \"\"\"\n    Check that self.model is compatible with target_opts. Compatibility\n    is OK if:\n      1) model and opts match (where proxy inheritance is removed)\n      2) model is parent of opts' model or the other way around\n    \"\"\"\n\n    def check(opts):\n        return (\n            model._meta.concrete_model == opts.concrete_model\n            or opts.concrete_model in model._meta.get_parent_list()\n            or model in opts.get_parent_list()\n        )\n\n    # If the field is a primary key, then doing a query against the field's\n    # model is ok, too. Consider the case:\n    # class Restaurant(models.Model):\n    #     place = OneToOneField(Place, primary_key=True):\n    # Restaurant.objects.filter(pk__in=Restaurant.objects.all()).\n    # If we didn't have the primary key check, then pk__in (== place__in) would\n    # give Place's opts as the target opts, but Restaurant isn't compatible\n    # with that. This logic applies only to primary keys, as when doing __in=qs,\n    # we are going to turn this into __in=qs.values('pk') later on.\n    return check(target_opts) or (\n        getattr(field, \"primary_key\", False) and check(field.model._meta)\n    )"
+    },
+    {
+      "api_id": "69f59c273b6e_5496",
+      "score": 0.2766547203063965,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OneToOneField.__init__(to, on_delete, to_field=None, **kwargs)` constructs a one-to-one relationship field by forcing `unique=True` and then delegating initialization to its parent relationship field class. Its main purpose is to define a foreign-key-like link where each target can be referenced by at most one source row. Key inputs are the related model/class (`to`), deletion behavior (`on_delete`), and an optional target column (`to_field`), plus extra field options in `kwargs`; however, any provided `unique` option is effectively overridden to `True`. The method returns no explicit value (standard constructor side effect: initializes the field instance).",
+      "signature": "OneToOneField.__init__(self, to, on_delete, to_field = None, **kwargs)",
+      "package": "django.db.models.fields.related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/related.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, to, on_delete, to_field=None, **kwargs):\n        kwargs[\"unique\"] = True\n        super().__init__(to, on_delete, to_field=to_field, **kwargs)"
+    },
+    {
+      "api_id": "69f59c273b6e_3167",
+      "score": 0.276192843914032,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Find and return the ForeignKey from model to parent if there is one\n(return None if can_fail is True and no such field exists). If fk_name is\nprovided, assume it is the name of the ForeignKey field. Unless can_fail is\nTrue, raise an exception if there isn't a ForeignKey from model to\nparent_model.",
+      "signature": "def _get_foreign_key(parent_model, model, fk_name = None, can_fail = False)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):\n    \"\"\"\n    Find and return the ForeignKey from model to parent if there is one\n    (return None if can_fail is True and no such field exists). If fk_name is\n    provided, assume it is the name of the ForeignKey field. Unless can_fail is\n    True, raise an exception if there isn't a ForeignKey from model to\n    parent_model.\n    \"\"\"\n    # avoid circular import\n    from django.db.models import ForeignKey\n\n    opts = model._meta\n    if fk_name:\n        fks_to_parent = [f for f in opts.fields if f.name == fk_name]\n        if len(fks_to_parent) == 1:\n            fk = fks_to_parent[0]\n            parent_list = parent_model._meta.get_parent_list()\n            if (\n                not isinstance(fk, ForeignKey)\n                or (\n                    # ForeignKey to proxy models.\n                    fk.remote_field.model._meta.proxy\n                    and fk.remote_field.model._meta.proxy_for_model not in parent_list\n                )\n                or (\n                    # ForeignKey to concrete models.\n                    not fk.remote_field.model._meta.proxy\n                    and fk.remote_field.model != parent_model\n                    and fk.remote_field.model not in parent_list\n                )\n            ):\n                raise ValueError(\n                    \"fk_name '%s' is not a ForeignKey to '%s'.\"\n                    % (fk_name, parent_model._meta.label)\n                )\n        elif not fks_to_parent:\n            raise ValueError(\n                \"'%s' has no field named '%s'.\" % (model._meta.label, fk_name)\n            )\n    else:\n        # Try to discover what the ForeignKey from model to parent_model is\n        parent_list = parent_model._meta.get_parent_list()\n        fks_to_parent = [\n            f\n            for f in opts.fields\n            if isinstance(f, ForeignKey)\n            and (\n                f.remote_field.model == parent_model\n                or f.remote_field.model in parent_list\n                or (\n                    f.remote_field.model._meta.proxy\n                    and f.remote_field.model._meta.proxy_for_model in parent_list\n                )\n            )\n        ]\n        if len(fks_to_parent) == 1:\n            fk = fks_to_parent[0]\n        elif not fks_to_parent:\n            if can_fail:\n                return\n            raise ValueError(\n                \"'%s' has no ForeignKey to '%s'.\"\n                % (\n                    model._meta.label,\n                    parent_model._meta.label,\n                )\n            )\n        else:\n            raise ValueError(\n                \"'%s' has more than one ForeignKey to '%s'. You must specify \"\n                \"a 'fk_name' attribute.\"\n                % (\n                    model._meta.label,\n                    parent_model._meta.label,\n                )\n            )\n    return fk"
+    },
+    {
+      "api_id": "69f59c273b6e_5663",
+      "score": 0.2757536470890045,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ForeignObjectRel.get_accessor_name(model=None)` computes the reverse accessor attribute name for a relationship, mainly for many-to-one or many-to-many reverse lookups: it chooses metadata from the provided `model` (for compatibility callers like formsets) or defaults to `self.related_model`, then returns `self.related_name` if explicitly set, otherwise falls back to `<model_name>_set` for multi-valued relations (`self.multiple=True`) or just `<model_name>` for single-valued ones; a key constraint is that for symmetrical self-referential many-to-many relations (`self.symmetrical` and `model == self.model`), it returns `None` to indicate no reverse accessor should be created.",
+      "signature": "ForeignObjectRel.get_accessor_name(self, model = None)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/fields/reverse_related.py",
+      "frequency": 3,
+      "source_code": "def get_accessor_name(self, model=None):\n        # This method encapsulates the logic that decides what name to give an\n        # accessor descriptor that retrieves related many-to-one or\n        # many-to-many objects. It uses the lowercased object_name + \"_set\",\n        # but this can be overridden with the \"related_name\" option. Due to\n        # backwards compatibility ModelForms need to be able to provide an\n        # alternate model. See BaseInlineFormSet.get_default_prefix().\n        opts = model._meta if model else self.related_model._meta\n        model = model or self.related_model\n        if self.multiple:\n            # If this is a symmetrical m2m relation on self, there is no\n            # reverse accessor.\n            if self.symmetrical and model == self.model:\n                return None\n        if self.related_name:\n            return self.related_name\n        return opts.model_name + (\"_set\" if self.multiple else \"\")"
+    },
+    {
+      "api_id": "69f59c273b6e_8965",
+      "score": 0.2726702392101288,
+      "matched_api_need": "def remove_index(self, model, index)\n\\\"\\\"\\\"Remove an index from a model, with special handling for foreign key indexes.\\n\\\"\\\"\\\"\n\\\"\\\"\\\"Remove an index from the model's database table.\\n\\n\\nParameters:\\n    model : Model\\n        The model from which the index should be removed.\\n    index : Index\\n        The index to be removed.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`InlineModelAdmin.model` is a class attribute used to specify which model an inline admin class is associated with; its default value is `None`, meaning no model is bound until a subclass or configuration sets it. It takes no runtime input itself and produces no direct output, but it serves as configuration state that downstream admin machinery relies on, so it must be set to a valid model class for functional inline behavior.",
+      "signature": "InlineModelAdmin.model",
+      "package": "django.contrib.admin.options",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/contrib/admin/options.py",
+      "frequency": 17,
+      "source_code": "model = None"
+    }
+  ]
+}

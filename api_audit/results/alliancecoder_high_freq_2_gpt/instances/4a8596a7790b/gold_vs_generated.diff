@@ -1,0 +1,58 @@
+--- reference
++++ generated
+@@ -1,29 +1,34 @@
+ def is_sq_maxrank_HNF(dm):
+-    r"""
++    """
+     Say whether a :py:class:`~.DomainMatrix` is in that special case of Hermite
+     Normal Form, in which the matrix is also square and of maximal rank.
++    """
++    m, n = dm.shape
++    if m != n:
++        return False
+ 
+-    Explanation
+-    ===========
++    K = dm.domain
++    zero = K.zero
+ 
+-    We commonly work with :py:class:`~.Submodule` instances whose matrix is in
+-    this form, and it can be useful to be able to check that this condition is
+-    satisfied.
++    # In square maximal-rank HNF the matrix is upper triangular with
++    # strictly positive diagonal entries and reduced entries above pivots:
++    # 0 <= a[i, j] < a[j, j] for i < j.
++    for i in range(n):
++        d = dm[i, i]
+ 
+-    For example this is the case with the :py:class:`~.Submodule` ``ZK``
+-    returned by :py:func:`~sympy.polys.numberfields.basis.round_two`, which
+-    represents the maximal order in a number field, and with ideals formed
+-    therefrom, such as ``2 * ZK``.
++        # Maximal rank requires all pivots nonzero; HNF requires positivity.
++        if d == zero or K.is_negative(d):
++            return False
+ 
+-    """
+-    if dm.domain.is_ZZ and dm.is_square and dm.is_upper:
+-        n = dm.shape[0]
+-        for i in range(n):
+-            d = dm[i, i].element
+-            if d <= 0:
++        # Entries below diagonal must be zero.
++        for j in range(i):
++            if dm[i, j] != zero:
+                 return False
+-            for j in range(i + 1, n):
+-                if not (0 <= dm[i, j].element < d):
+-                    return False
+-        return True
+-    return False
++
++        # Entries above diagonal must be reduced modulo the pivot.
++        for j in range(i + 1, n):
++            a = dm[i, j]
++            if K.is_negative(a) or not K.is_zero(a % d):
++                return False
++
++    return True

@@ -1,0 +1,46 @@
+--- reference
++++ generated
+@@ -1,27 +1,27 @@
+ def _prime_decomp_maximal_ideal(I, p, ZK):
+-    r"""
+-    We have reached the case where we have a maximal (hence prime) ideal *I*,
+-    which we know because the quotient ``O/I`` is a field.
++    """We have reached the case where we have a maximal (hence prime) ideal
++    *I*, which we know because the quotient ``O/I`` is a field.
+ 
+     Parameters
+-    ==========
+-
+-    I : :py:class:`~.Module`
++    ----------
++    I : Module
+         An ideal of ``O/pO``.
+     p : int
+         The rational prime being factored.
+-    ZK : :py:class:`~.Submodule`
++    ZK : Submodule
+         The maximal order.
+ 
+     Returns
+-    =======
++    -------
++    PrimeIdeal
++        Instance representing this prime ideal.
++    """
++    from sympy.polys.numberfields.primes import PrimeIdeal
+ 
+-    :py:class:`~.PrimeIdeal` instance representing this prime
++    if not isinstance(p, int):
++        p = int(p)
+ 
+-    """
+-    m, n = I.matrix.shape
+-    f = m - n
+-    G = ZK.matrix * I.matrix
+-    gens = [ZK.parent(G[:, j], denom=ZK.denom) for j in range(G.shape[1])]
+-    alpha = _two_elt_rep(gens, ZK, p, f=f)
+-    return PrimeIdeal(ZK, p, alpha, f)
++    if p <= 1:
++        raise ValueError("p must be a rational prime integer > 1")
++
++    return PrimeIdeal(ZK, p, I)

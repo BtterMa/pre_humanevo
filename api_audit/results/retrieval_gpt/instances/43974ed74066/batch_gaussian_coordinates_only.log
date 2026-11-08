@@ -1,0 +1,26 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/43974ed74066/runs/1792808569642679087_gaussian_coordinates_only/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        85393042
+hash randomization: off
+
+sympy/polys/domains/tests/test_domains.py[1] 
+test_gaussian_domains E                                                   [FAIL]
+
+
+________________________________________________________________________________
+_______ sympy/polys/domains/tests/test_domains.py:test_gaussian_domains ________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/tests/test_domains.py", line 791, in test_gaussian_domains
+    ZZ_I.gcd(a, b) == b
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/43974ed74066/batch_source/sympy-20358ad1d00438592b54451ddd372fd715e29733/sympy/polys/domains/gaussiandomains.py", line 295, in gcd
+    a, b = b, a % b
+TypeError: unsupported operand type(s) for %: 'GaussianInteger' and 'GaussianInteger'
+
+=========== tests finished: 0 passed, 1 exceptions, in 0.28 seconds ============
+DO *NOT* COMMIT!

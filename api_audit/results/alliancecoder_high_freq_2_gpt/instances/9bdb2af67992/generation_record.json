@@ -1,0 +1,122 @@
+{
+  "instance_id": "9bdb2af67992",
+  "code": "@classmethod\ndef from_dict(\n    cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\"\n) -> typing.Type[\"Schema\"]:\n    \"\"\"Generate a `Schema` class given a dictionary of fields.\n\n    :param dict fields: Dictionary mapping field names to field instances.\n    :param str name: Optional name for the class, which will appear in the\n        ``repr`` for the class.\n\n    Raises: None\n\n    Returns:\n        typing.Type[\"Schema\"]: The generated schema class.\n    \"\"\"\n    return type(name, (cls,), fields)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "9bdb2af67992_529",
+      "score": 0.5319193601608276,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a Schema instance from a Schema class or instance.\n\n:param type|Schema cls_or_instance: Marshmallow Schema class or instance.",
+      "signature": "def resolve_field_instance(cls_or_instance)",
+      "package": "src.marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/utils.py",
+      "frequency": 3,
+      "source_code": "def resolve_field_instance(cls_or_instance):\n    \"\"\"Return a Schema instance from a Schema class or instance.\n\n    :param type|Schema cls_or_instance: Marshmallow Schema class or instance.\n    \"\"\"\n    if isinstance(cls_or_instance, type):\n        if not issubclass(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance()\n    else:\n        if not isinstance(cls_or_instance, FieldABC):\n            raise FieldInstanceResolutionError\n        return cls_or_instance"
+    },
+    {
+      "api_id": "9bdb2af67992_134",
+      "score": 0.39823853969573975,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.__init__` constructs a validation exception object that captures both human-readable error details and related context for schema/field validation: it takes a required `message`, optional `field_name` (defaulting to `SCHEMA`), optional original `data`, optional partially `valid_data`, and arbitrary extra keyword metadata. If `message` is a `str` or `bytes`, it is normalized to a one-item list in `self.messages`; otherwise it is stored as provided (typically a list/dict of messages), while `self.field_name`, `self.data`, `self.valid_data`, and `self.kwargs` are set directly. It then calls the base `Exception` initializer with the original `message`, so the exception text reflects that input, with no other side effects.",
+      "signature": "ValidationError.__init__(self, message, field_name = SCHEMA, data = None, valid_data = None, **kwargs)",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/exceptions.py",
+      "frequency": 22,
+      "source_code": "def __init__(\n        self, message, field_name=SCHEMA, data=None, valid_data=None, **kwargs\n    ):\n        self.messages = [message] if isinstance(message, (str, bytes)) else message\n        self.field_name = field_name\n        self.data = data\n        self.valid_data = valid_data\n        self.kwargs = kwargs\n        super().__init__(message)"
+    },
+    {
+      "api_id": "9bdb2af67992_138",
+      "score": 0.3664654493331909,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldInstanceResolutionError` is a custom exception type used during schema/field resolution to signal invalid schema inputs: it should be raised when code expects something instantiable as a schema but receives a value that is neither a `Schema` class nor a `Schema` instance. It takes normal exception construction inputs (message/args), produces no return value, and its main side effect is interrupting control flow with an error that is both a `MarshmallowError` and a `TypeError`, allowing callers to catch it under either error hierarchy.",
+      "signature": "FieldInstanceResolutionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/exceptions.py",
+      "frequency": 3,
+      "source_code": "class FieldInstanceResolutionError(MarshmallowError, TypeError):\n    \"\"\"Raised when schema to instantiate is neither a Schema class nor an instance.\"\"\""
+    },
+    {
+      "api_id": "9bdb2af67992_126",
+      "score": 0.29692578315734863,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ErrorStore.store_error(messages, field_name=SCHEMA, index=None)` normalizes and merges new validation errors into `self.errors`: if the error is for a specific field (`field_name != SCHEMA`) or the provided `messages` is not a dict, it wraps the payload as `{field_name: messages}`; for schema-level errors (`field_name == SCHEMA`) with a dict payload, it keeps that dict at top level so multiple schema keys can merge directly. If `index` is provided, it further nests the error as `{index: ...}` (useful for list/item-scoped errors). It then updates state via `self.errors = merge_errors(self.errors, messages)`, so the method’s effect is in-place accumulation/merging of error structures rather than returning a value.",
+      "signature": "ErrorStore.store_error(self, messages, field_name = SCHEMA, index = None)",
+      "package": "src.marshmallow.error_store",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/error_store.py",
+      "frequency": 3,
+      "source_code": "def store_error(self, messages, field_name=SCHEMA, index=None):\n        # field error  -> store/merge error messages under field name key\n        # schema error -> if string or list, store/merge under _schema key\n        #              -> if dict, store/merge with other top-level keys\n        if field_name != SCHEMA or not isinstance(messages, dict):\n            messages = {field_name: messages}\n        if index is not None:\n            messages = {index: messages}\n        self.errors = merge_errors(self.errors, messages)"
+    },
+    {
+      "api_id": "9bdb2af67992_137",
+      "score": 0.28880539536476135,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`StringNotCollectionError` is a custom exception type used to signal a type-validation failure when code expects a collection (typically a list) of strings but receives a single string instead. It takes the standard exception constructor inputs (optional message/args) and produces no return value, with the side effect of interrupting normal flow when raised. By inheriting from both `MarshmallowError` and `TypeError`, it can be caught either as a Marshmallow validation error or as a Python type error, making it suitable for schema/serialization layers that enforce “list of strings” constraints.",
+      "signature": "StringNotCollectionError pass",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/exceptions.py",
+      "frequency": 2,
+      "source_code": "class StringNotCollectionError(MarshmallowError, TypeError):\n    \"\"\"Raised when a string is passed when a list of strings is expected.\"\"\""
+    },
+    {
+      "api_id": "9bdb2af67992_507",
+      "score": 0.21043141186237335,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if ``obj`` is a collection type, e.g list, tuple, queryset.",
+      "signature": "def is_collection(obj)",
+      "package": "src.marshmallow.utils",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/utils.py",
+      "frequency": 7,
+      "source_code": "def is_collection(obj):\n    \"\"\"Return True if ``obj`` is a collection type, e.g list, tuple, queryset.\"\"\"\n    return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)"
+    },
+    {
+      "api_id": "9bdb2af67992_327",
+      "score": 0.17968444526195526,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC.parent` is a simple state attribute (initialized to `None`) used to hold a reference to the field’s parent/owner object when one is assigned. It takes no inputs and performs no computation by itself; reading it returns the current parent reference (or `None` by default), and writing it mutates object/class state to record that relationship. The visible constraint is only that its default value is `None`, so callers should handle the “no parent set” case explicitly.",
+      "signature": "FieldABC.parent",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "parent = None"
+    },
+    {
+      "api_id": "9bdb2af67992_332",
+      "score": 0.14261148869991302,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`FieldABC._deserialize(self, value, attr, data, **kwargs)` is an abstract deserialization hook for a field type, intended to convert an input `value` into the field’s internal Python representation during loading; it takes the raw value plus field name/metadata (`attr`, `data`) and optional keyword arguments, and should return the deserialized value or raise an error on invalid input. In this base class it has no behavior and always raises `NotImplementedError`, so subclasses must override it to provide concrete conversion logic and any validation side effects.",
+      "signature": "FieldABC._deserialize(self, value, attr, data, **kwargs)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/base.py",
+      "frequency": 2,
+      "source_code": "def _deserialize(self, value, attr, data, **kwargs):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "9bdb2af67992_333",
+      "score": 0.14032380282878876,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SchemaABC.dump(self, obj, many=None)` is an abstract serialization hook intended to convert an input object (or collection) into a dumped representation, with `obj` as the value to serialize and optional `many` likely indicating single vs. multiple-item handling. In this base class it has no implementation and immediately raises `NotImplementedError`, so calling it directly always fails; subclasses must override it to provide actual dump behavior and define the concrete return format and any side effects.",
+      "signature": "SchemaABC.dump(self, obj, many = None)",
+      "package": "src.marshmallow.base",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/base.py",
+      "frequency": 3,
+      "source_code": "def dump(self, obj, many=None):\n        raise NotImplementedError"
+    },
+    {
+      "api_id": "9bdb2af67992_129",
+      "score": 0.11337602883577347,
+      "matched_api_need": "def from_dict(cls, fields: typing.Dict[str, ma_fields.Field], *, name: str = \"GeneratedSchema\") -> typing.Type[\"Schema\"]\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Generate a `Schema` class given a dictionary of fields.\\n\\n:param dict fields: Dictionary mapping field names to field instances. :param str name: Optional name for the class, which will appear in the `repr` for the class.\\n\\nRaises: None\\n\\nReturns: typing.Type\\[\"Schema\"\\]: The generated schema class.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ValidationError.messages` stores the validation error payload as a message list-like value: if the provided `message` is a single string or bytes object, it is normalized into a one-element list (`[message]`); otherwise it is assigned as-is (typically an existing iterable/list of messages). Its purpose is to provide a consistent container for one or multiple validation messages, with no additional transformation, validation, or side effects beyond this assignment.",
+      "signature": "ValidationError.messages",
+      "package": "src.marshmallow.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/marshmallow-code__marshmallow__3.0/src/marshmallow/exceptions.py",
+      "frequency": 8,
+      "source_code": "self.messages = [message] if isinstance(message, (str, bytes)) else message"
+    }
+  ]
+}

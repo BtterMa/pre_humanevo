@@ -1,0 +1,230 @@
+diff --git a/sympy/tensor/array/expressions/__init__.py b/sympy/tensor/array/expressions/__init__.py
+--- a/sympy/tensor/array/expressions/__init__.py
++++ b/sympy/tensor/array/expressions/__init__.py
+@@ -164,6 +164,7 @@
+     "Reshape",
+     "convert_array_to_matrix",
+     "convert_matrix_to_array",
++    "convert_array_to_indexed",
+     "convert_indexed_to_array",
+     "array_derive",
+ ]
+@@ -171,6 +172,7 @@
+ from sympy.tensor.array.expressions.array_expressions import ArrayTensorProduct, ArrayAdd, PermuteDims, ArrayDiagonal, \
+     ArrayContraction, Reshape, ArraySymbol, ArrayElement, ZeroArray, OneArray, ArrayElementwiseApplyFunc
+ from sympy.tensor.array.expressions.arrayexpr_derivatives import array_derive
++from sympy.tensor.array.expressions.conv_array_to_indexed import convert_array_to_indexed
+ from sympy.tensor.array.expressions.conv_array_to_matrix import convert_array_to_matrix
+ from sympy.tensor.array.expressions.conv_indexed_to_array import convert_indexed_to_array
+ from sympy.tensor.array.expressions.conv_matrix_to_array import convert_matrix_to_array
+diff --git a/sympy/tensor/array/expressions/array_expressions.py b/sympy/tensor/array/expressions/array_expressions.py
+--- a/sympy/tensor/array/expressions/array_expressions.py
++++ b/sympy/tensor/array/expressions/array_expressions.py
+@@ -37,7 +37,16 @@
+ 
+ 
+ class _ArrayExpr(Expr):
+-    shape : tTuple[Expr, ...]
++    shape: tTuple[Expr, ...]
++
++    def __getitem__(self, item):
++        if not isinstance(item, collections.abc.Iterable):
++            item = (item,)
++        ArrayElement._check_shape(self, item)
++        return self._get(item)
++
++    def _get(self, item):
++        return _get_array_element_or_slice(self, item)
+ 
+ 
+ class ArraySymbol(_ArrayExpr):
+@@ -61,9 +70,6 @@ def name(self):
+     def shape(self):
+         return self._args[1]
+ 
+-    def __getitem__(self, item):
+-        return ArrayElement(self, item)
+-
+     def as_explicit(self):
+         if not all(i.is_Integer for i in self.shape):
+             raise ValueError("cannot express explicit array with symbolic shape")
+@@ -71,7 +77,7 @@ def as_explicit(self):
+         return ImmutableDenseNDimArray(data).reshape(*self.shape)
+ 
+ 
+-class ArrayElement(_ArrayExpr):
++class ArrayElement(Expr):
+     """
+     An element of an array.
+     """
+@@ -87,13 +93,21 @@ def __new__(cls, name, indices):
+         if not isinstance(indices, collections.abc.Iterable):
+             indices = (indices,)
+         indices = _sympify(tuple(indices))
++        cls._check_shape(name, indices)
++        obj = Expr.__new__(cls, name, indices)
++        return obj
++
++    @classmethod
++    def _check_shape(cls, name, indices):
++        indices = tuple(indices)
+         if hasattr(name, "shape"):
++            index_error = IndexError("number of indices does not match shape of the array")
++            if len(indices) != len(name.shape):
++                raise index_error
+             if any((i >= s) == True for i, s in zip(indices, name.shape)):
+                 raise ValueError("shape is out of bounds")
+         if any((i < 0) == True for i in indices):
+             raise ValueError("shape contains negative values")
+-        obj = Expr.__new__(cls, name, indices)
+-        return obj
+ 
+     @property
+     def name(self):
+@@ -137,6 +151,9 @@ def as_explicit(self):
+             raise ValueError("Cannot return explicit form for symbolic shape.")
+         return ImmutableDenseNDimArray.zeros(*self.shape)
+ 
++    def _get(self, item):
++        return S.Zero
++
+ 
+ class OneArray(_ArrayExpr):
+     """
+@@ -159,6 +176,9 @@ def as_explicit(self):
+             raise ValueError("Cannot return explicit form for symbolic shape.")
+         return ImmutableDenseNDimArray([S.One for i in range(reduce(operator.mul, self.shape))]).reshape(*self.shape)
+ 
++    def _get(self, item):
++        return S.One
++
+ 
+ class _CodegenArrayAbstract(Basic):
+ 
+@@ -1916,3 +1936,7 @@ def _permute_dims(expr, permutation, **kwargs):
+ 
+ def _array_add(*args, **kwargs):
+     return ArrayAdd(*args, canonicalize=True, **kwargs)
++
++
++def _get_array_element_or_slice(expr, indices):
++    return ArrayElement(expr, indices)
+diff --git a/sympy/tensor/array/expressions/conv_array_to_indexed.py b/sympy/tensor/array/expressions/conv_array_to_indexed.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/tensor/array/expressions/conv_array_to_indexed.py
+@@ -0,0 +1,63 @@
++import collections.abc
++from itertools import accumulate
++
++from sympy import Mul, Sum, Dummy, Add
++from sympy.tensor.array.expressions import PermuteDims, ArrayAdd, ArrayElementwiseApplyFunc
++from sympy.tensor.array.expressions.array_expressions import ArrayTensorProduct, get_rank, ArrayContraction, \
++    ArrayDiagonal, get_shape, _get_array_element_or_slice, _ArrayExpr
++from sympy.tensor.array.expressions.utils import _apply_permutation_to_list
++
++
++def convert_array_to_indexed(expr, indices):
++    return _ConvertArrayToIndexed().do_convert(expr, indices)
++
++
++class _ConvertArrayToIndexed:
++
++    def __init__(self):
++        self.count_dummies: int = 0
++
++    def do_convert(self, expr, indices):
++        if isinstance(expr, ArrayTensorProduct):
++            cumul = list(accumulate([0] + [get_rank(arg) for arg in expr.args]))
++            indices_grp = [indices[cumul[i]:cumul[i+1]] for i in range(len(expr.args))]
++            return Mul.fromiter(self.do_convert(arg, ind) for arg, ind in zip(expr.args, indices_grp))
++        if isinstance(expr, ArrayContraction):
++            new_indices = [None for i in range(get_rank(expr.expr))]
++            limits = []
++            bottom_shape = get_shape(expr.expr)
++            for contraction_index_grp in expr.contraction_indices:
++                d = Dummy(f"d{self.count_dummies}")
++                self.count_dummies += 1
++                dim = bottom_shape[contraction_index_grp[0]]
++                limits.append((d, 0, dim-1))
++                for i in contraction_index_grp:
++                    new_indices[i] = d
++            j = 0
++            for i in range(len(new_indices)):
++                if new_indices[i] is None:
++                    new_indices[i] = indices[j]
++                    j += 1
++            newexpr = self.do_convert(expr.expr, new_indices)
++            return Sum(newexpr, *limits)
++        if isinstance(expr, ArrayDiagonal):
++            new_indices = [None for i in range(get_rank(expr.expr))]
++            ind_pos = expr._push_indices_down(expr.diagonal_indices, list(range(len(indices))), get_rank(expr))
++            for i, index in zip(ind_pos, indices):
++                if isinstance(i, collections.abc.Iterable):
++                    for j in i:
++                        new_indices[j] = index
++                else:
++                    new_indices[i] = index
++            newexpr = self.do_convert(expr.expr, new_indices)
++            return newexpr
++        if isinstance(expr, PermuteDims):
++            permuted_indices = _apply_permutation_to_list(expr.permutation, indices)
++            return self.do_convert(expr.expr, permuted_indices)
++        if isinstance(expr, ArrayAdd):
++            return Add.fromiter(self.do_convert(arg, indices) for arg in expr.args)
++        if isinstance(expr, _ArrayExpr):
++            return expr.__getitem__(tuple(indices))
++        if isinstance(expr, ArrayElementwiseApplyFunc):
++            return expr.function(self.do_convert(expr.expr, indices))
++        return _get_array_element_or_slice(expr, indices)
+diff --git a/sympy/tensor/array/expressions/conv_indexed_to_array.py b/sympy/tensor/array/expressions/conv_indexed_to_array.py
+--- a/sympy/tensor/array/expressions/conv_indexed_to_array.py
++++ b/sympy/tensor/array/expressions/conv_indexed_to_array.py
+@@ -1,5 +1,6 @@
+ from collections import defaultdict
+ 
++from sympy import Function
+ from sympy.combinatorics.permutations import _af_invert
+ from sympy.concrete.summations import Sum
+ from sympy.core.add import Add
+@@ -8,6 +9,7 @@
+ from sympy.core.power import Pow
+ from sympy.core.sorting import default_sort_key
+ from sympy.functions.special.tensor_functions import KroneckerDelta
++from sympy.tensor.array.expressions import ArrayElementwiseApplyFunc
+ from sympy.tensor.indexed import (Indexed, IndexedBase)
+ from sympy.combinatorics import Permutation
+ from sympy.matrices.expressions.matexpr import MatrixElement
+@@ -249,4 +251,7 @@ def _convert_indexed_to_array(expr):
+             diags = zip(*[(2*i, 2*i + 1) for i in range(expr.exp)])
+             arr = _array_diagonal(_array_tensor_product(*[subexpr for i in range(expr.exp)]), *diags)
+             return arr, subindices
++    if isinstance(expr, Function):
++        subexpr, subindices = _convert_indexed_to_array(expr.args[0])
++        return ArrayElementwiseApplyFunc(type(expr), subexpr), subindices
+     return expr, ()
+diff --git a/sympy/tensor/array/expressions/utils.py b/sympy/tensor/array/expressions/utils.py
+--- a/sympy/tensor/array/expressions/utils.py
++++ b/sympy/tensor/array/expressions/utils.py
+@@ -1,6 +1,7 @@
+ import bisect
+ from collections import defaultdict
+ 
++from sympy.combinatorics import Permutation
+ from sympy.core.containers import Tuple
+ from sympy.core.numbers import Integer
+ 
+@@ -110,3 +111,13 @@ def transform(j):
+             return j + shifts[-1] - len(shifts) + 1
+ 
+     return transform
++
++
++def _apply_permutation_to_list(perm: Permutation, target_list: list):
++    """
++    Permute a list according to the given permutation.
++    """
++    new_list = [None for i in range(perm.size)]
++    for i, e in enumerate(target_list):
++        new_list[perm(i)] = e
++    return new_list

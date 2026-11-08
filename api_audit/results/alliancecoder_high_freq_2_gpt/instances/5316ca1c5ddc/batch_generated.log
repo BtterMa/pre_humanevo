@@ -1,0 +1,127 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/runs/1792820103854443293_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django'
+Importing application invalid_models_tests
+Importing application basic
+Importing application migrations
+Importing application field_defaults
+Importing application schema
+Found 38 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, basic, contenttypes, field_defaults, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table basic_article
+    Creating table basic_featuredarticle
+    Creating table basic_selfref
+    Creating table basic_primarykeywithdefault
+    Creating table basic_primarykeywithdbdefault
+    Creating table basic_childprimarykeywithdefault
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table field_defaults_article
+    Creating table field_defaults_dbarticle
+    Creating table field_defaults_dbdefaults
+    Creating table field_defaults_dbdefaultsfunction
+    Creating table field_defaults_dbdefaultspk
+    Creating table field_defaults_dbdefaultsfk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, basic, contenttypes, field_defaults, invalid_models_tests, messages, migrations, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table basic_article
+    Creating table basic_featuredarticle
+    Creating table basic_selfref
+    Creating table basic_primarykeywithdefault
+    Creating table basic_primarykeywithdbdefault
+    Creating table basic_childprimarykeywithdefault
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table field_defaults_article
+    Creating table field_defaults_dbarticle
+    Creating table field_defaults_dbdefaults
+    Creating table field_defaults_dbdefaultsfunction
+    Creating table field_defaults_dbdefaultspk
+    Creating table field_defaults_dbdefaultsfk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/runs/1792820103854443293_generated/launch.py", line 19, in <module>
+    runpy.run_path('tests/runtests.py', run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/runtests.py", line 770, in <module>
+    failures = django_tests(
+               ^^^^^^^^^^^^^
+  File "tests/runtests.py", line 429, in django_tests
+    failures = test_runner.run_tests(test_labels)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/test/runner.py", line 1043, in run_tests
+    self.run_checks(databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/test/runner.py", line 966, in run_checks
+    call_command("check", verbosity=self.verbosity, databases=databases)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/base.py", line 458, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/commands/check.py", line 76, in handle
+    self.check(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/management/base.py", line 485, in check
+    all_issues = checks.run_checks(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/checks/registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/core/checks/model_checks.py", line 36, in check_all_models
+    errors.extend(model.check(**kwargs))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/base.py", line 1541, in check
+    *cls._check_fields(**kwargs),
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/base.py", line 1677, in _check_fields
+    errors.extend(field.check(**kwargs))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/fields/__init__.py", line 2788, in check
+    *super().check(**kwargs),
+     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/fields/__init__.py", line 2069, in check
+    *super().check(**kwargs),
+     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/fields/__init__.py", line 274, in check
+    *self._check_db_default(**kwargs),
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5316ca1c5ddc/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/fields/__init__.py", line 396, in _check_db_default
+    if self.db_default is models.NOT_PROVIDED:
+                          ^^^^^^
+NameError: name 'models' is not defined

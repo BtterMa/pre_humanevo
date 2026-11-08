@@ -1,0 +1,12 @@
+--- reference
++++ generated
+@@ -1,5 +1,6 @@
+ def get_instance_lookups(self):
+-    class_lookups = self.get_class_lookups()
+-    if instance_lookups := getattr(self, "instance_lookups", None):
+-        return {**class_lookups, **instance_lookups}
++    class_lookups = {}
++    for cls in reversed(self.__class__.__mro__):
++        class_lookups.update(getattr(cls, "class_lookups", {}))
++    class_lookups.update(getattr(self, "instance_lookups", {}) or {})
+     return class_lookups

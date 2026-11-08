@@ -1,0 +1,83 @@
+{
+  "instance_id": "684fe39f0375",
+  "generation_line": 87,
+  "repo": "sympy/sympy",
+  "base_commit": "69662b4fb4a9c585742da50ff33c5ba896108f23",
+  "function_name": "def _parse_Function(*args)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "把 Mathematica Slot 当成普通自由符号解析，产生零参数 Lambda；属于占位符绑定算法错误。"
+    }
+  ],
+  "review_note": "把 Mathematica Slot 当成普通自由符号解析，产生零参数 Lambda；属于占位符绑定算法错误。",
+  "limitations": [],
+  "execution_evidence": "instances/684fe39f0375/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.389,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_gold.log",
+      "target_calls": 5,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 3 passed, in 0.88 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.32,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_source/sympy-69662b4fb4a9c585742da50ff33c5ba896108f23",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_generated.log",
+      "target_calls": 1,
+      "observed_failure_mentions": [
+        "sympy/parsing/tests/test_mathematica.py:test_mathematica"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 2 passed, 1 exceptions, in 0.89 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/684fe39f0375/batch_meta.json"
+  }
+}

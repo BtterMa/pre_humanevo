@@ -1,0 +1,85 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        56604746
+hash randomization: off
+
+sympy/polys/tests/test_domainmatrix.py[50] 
+test_DDM_init ok
+test_DDM_getsetitem ok
+test_DDM_str ok
+test_DDM_eq ok
+test_DDM_zeros ok
+test_DDM_eye ok
+test_DDM_copy ok
+test_DDM_add ok
+test_DDM_sub ok
+test_DDM_neg ok
+test_DDM_mul ok
+test_DDM_matmul ok
+test_DDM_rref ok
+test_DDM_det ok
+test_DDM_inv ok
+test_DDM_lu ok
+test_DDM_lu_solve E
+test_DDM_charpoly ok
+test_ddm_iadd ok
+test_ddm_isub ok
+test_ddm_ineg ok
+test_ddm_imatmul ok
+test_ddm_irref ok
+test_ddm_idet ok
+test_ddm_inv ok
+test_ddm_ilu ok
+test_ddm_ilu_split ok
+test_ddm_ilu_solve ok
+test_ddm_charpoly ok
+test_DomainMatrix_init ok
+test_DomainMatrix_from_ddm ok
+test_DomainMatrix_from_list_sympy ok
+test_DomainMatrix_eq ok
+test_DomainMatrix_get_domain ok
+test_DomainMatrix_convert_to ok
+test_DomainMatrix_to_field ok
+test_DomainMatrix_unify ok
+test_DomainMatrix_to_Matrix ok
+test_DomainMatrix_repr ok
+test_DomainMatrix_add ok
+test_DomainMatrix_sub ok
+test_DomainMatrix_neg ok
+test_DomainMatrix_mul ok
+test_DomainMatrix_pow ok
+test_DomainMatrix_rref ok
+test_DomainMatrix_inv ok
+test_DomainMatrix_det ok
+test_DomainMatrix_lu ok
+test_DomainMatrix_lu_solve E
+test_DomainMatrix_charpoly ok                                             [FAIL]
+
+
+________________________________________________________________________________
+___________ sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve ___________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/tests/test_domainmatrix.py", line 300, in test_DDM_lu_solve
+    assert A.lu_solve(b) == x
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py", line 201, in lu_solve
+    return a.LUsolve(b)
+AttributeError: 'DDM' object has no attribute 'LUsolve'
+________________________________________________________________________________
+______ sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve _______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/tests/test_domainmatrix.py", line 961, in test_DomainMatrix_lu_solve
+    assert A.lu_solve(b) == x
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py", line 656, in lu_solve
+    sol = self.rep.lu_solve(rhs.rep)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py", line 201, in lu_solve
+    return a.LUsolve(b)
+AttributeError: 'DDM' object has no attribute 'LUsolve'
+
+=========== tests finished: 48 passed, 2 exceptions, in 0.28 seconds ===========
+DO *NOT* COMMIT!

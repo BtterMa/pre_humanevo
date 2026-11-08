@@ -1,0 +1,344 @@
+diff --git a/seaborn/_stats/base.py b/seaborn/_stats/base.py
+--- a/seaborn/_stats/base.py
++++ b/seaborn/_stats/base.py
+@@ -3,6 +3,7 @@
+ from collections.abc import Iterable
+ from dataclasses import dataclass
+ from typing import ClassVar, Any
++import warnings
+ 
+ from typing import TYPE_CHECKING
+ if TYPE_CHECKING:
+@@ -29,7 +30,7 @@ class Stat:
+     # value on the orient axis, but we would not in the latter case.
+     group_by_orient: ClassVar[bool] = False
+ 
+-    def _check_param_one_of(self, param: Any, options: Iterable[Any]) -> None:
++    def _check_param_one_of(self, param: str, options: Iterable[Any]) -> None:
+         """Raise when parameter value is not one of a specified set."""
+         value = getattr(self, param)
+         if value not in options:
+@@ -41,6 +42,18 @@ def _check_param_one_of(self, param: Any, options: Iterable[Any]) -> None:
+             ])
+             raise ValueError(err)
+ 
++    def _check_grouping_vars(
++        self, param: str, data_vars: list[str], stacklevel: int = 2,
++    ) -> None:
++        """Warn if vars are named in parameter without being present in the data."""
++        param_vars = getattr(self, param)
++        undefined = set(param_vars) - set(data_vars)
++        if undefined:
++            param = f"{self.__class__.__name__}.{param}"
++            names = ", ".join(f"{x!r}" for x in undefined)
++            msg = f"Undefined variable(s) passed for {param}: {names}."
++            warnings.warn(msg, stacklevel=stacklevel)
++
+     def __call__(
+         self,
+         data: DataFrame,
+diff --git a/seaborn/_stats/counting.py b/seaborn/_stats/counting.py
+--- a/seaborn/_stats/counting.py
++++ b/seaborn/_stats/counting.py
+@@ -1,6 +1,5 @@
+ from __future__ import annotations
+ from dataclasses import dataclass
+-from warnings import warn
+ from typing import ClassVar
+ 
+ import numpy as np
+@@ -86,7 +85,6 @@ class Hist(Stat):
+ 
+     Notes
+     -----
+-
+     The choice of bins for computing and plotting a histogram can exert
+     substantial influence on the insights that one is able to draw from the
+     visualization. If the bins are too large, they may erase important features.
+@@ -100,7 +98,6 @@ class Hist(Stat):
+     by setting the total number of bins to use, the width of each bin, or the
+     specific locations where the bins should break.
+ 
+-
+     Examples
+     --------
+     .. include:: ../docstrings/objects.Hist.rst
+@@ -215,12 +212,8 @@ def __call__(
+                 bin_groupby = GroupBy(grouping_vars)
+             else:
+                 bin_groupby = GroupBy(self.common_bins)
+-                undefined = set(self.common_bins) - set(grouping_vars)
+-                if undefined:
+-                    param = f"{self.__class__.__name__}.common_bins"
+-                    names = ", ".join(f"{x!r}" for x in undefined)
+-                    msg = f"Undefined variables(s) passed to `{param}`: {names}."
+-                    warn(msg)
++                self._check_grouping_vars("common_bins", grouping_vars)
++
+             data = bin_groupby.apply(
+                 data, self._get_bins_and_eval, orient, groupby, scale_type,
+             )
+@@ -229,16 +222,11 @@ def __call__(
+             data = self._normalize(data)
+         else:
+             if self.common_norm is False:
+-                norm_grouper = grouping_vars
++                norm_groupby = GroupBy(grouping_vars)
+             else:
+-                norm_grouper = self.common_norm
+-                undefined = set(self.common_norm) - set(grouping_vars)
+-                if undefined:
+-                    param = f"{self.__class__.__name__}.common_norm"
+-                    names = ", ".join(f"{x!r}" for x in undefined)
+-                    msg = f"Undefined variables(s) passed to `{param}`: {names}."
+-                    warn(msg)
+-            data = GroupBy(norm_grouper).apply(data, self._normalize)
++                norm_groupby = GroupBy(self.common_norm)
++                self._check_grouping_vars("common_norm", grouping_vars)
++            data = norm_groupby.apply(data, self._normalize)
+ 
+         other = {"x": "y", "y": "x"}[orient]
+         return data.assign(**{other: data[self.stat]})
+diff --git a/seaborn/_stats/density.py b/seaborn/_stats/density.py
+new file mode 100644
+--- /dev/null
++++ b/seaborn/_stats/density.py
+@@ -0,0 +1,214 @@
++from __future__ import annotations
++from dataclasses import dataclass
++from typing import Any, Callable
++
++import numpy as np
++from numpy import ndarray
++import pandas as pd
++from pandas import DataFrame
++try:
++    from scipy.stats import gaussian_kde
++    _no_scipy = False
++except ImportError:
++    from seaborn.external.kde import gaussian_kde
++    _no_scipy = True
++
++from seaborn._core.groupby import GroupBy
++from seaborn._core.scales import Scale
++from seaborn._stats.base import Stat
++
++
++@dataclass
++class KDE(Stat):
++    """
++    Compute a univariate kernel density estimate.
++
++    Parameters
++    ----------
++    bw_adjust : float
++        Factor that multiplicatively scales the value chosen using
++        `bw_method`. Increasing will make the curve smoother. See Notes.
++    bw_method : string, scalar, or callable
++        Method for determining the smoothing bandwidth to use. Passed directly
++        to :class:`scipy.stats.gaussian_kde`; see there for options.
++    common_norm : bool or list of variables
++        If `True`, normalize so that the areas of all curves sums to 1.
++        If `False`, normalize each curve independently. If a list, defines
++        variable(s) to group by and normalize within.
++    common_grid : bool or list of variables
++        If `True`, all curves will share the same evaluation grid.
++        If `False`, each evaluation grid is independent. If a list, defines
++        variable(s) to group by and share a grid within.
++    gridsize : int or None
++        Number of points in the evaluation grid. If None, the density is
++        evaluated at the original datapoints.
++    cut : float
++        Factor, multiplied by the kernel bandwidth, that determines how far
++        the evaluation grid extends past the extreme datapoints. When set to 0,
++        the curve is truncated at the data limits.
++    cumulative : bool
++        If True, estimate a cumulative distribution function. Requires scipy.
++
++    Notes
++    -----
++    The *bandwidth*, or standard deviation of the smoothing kernel, is an
++    important parameter. Much like histogram bin width, using the wrong
++    bandwidth can produce a distorted representation. Over-smoothing can erase
++    true features, while under-smoothing can create false ones. The default
++    uses a rule-of-thumb that works best for distributions that are roughly
++    bell-shaped. It is a good idea to check the default by varying `bw_adjust`.
++
++    Because the smoothing is performed with a Gaussian kernel, the estimated
++    density curve can extend to values that may not make sense. For example, the
++    curve may be drawn over negative values when data that are naturally
++    positive. The `cut` parameter can be used to control the evaluation range,
++    but datasets that have many observations close to a natural boundary may be
++    better served by a different method.
++
++    Similar distortions may arise when a dataset is naturally discrete or "spiky"
++    (containing many repeated observations of the same value). KDEs will always
++    produce a smooth curve, which could be misleading.
++
++    The units on the density axis are a common source of confusion. While kernel
++    density estimation produces a probability distribution, the height of the curve
++    at each point gives a density, not a probability. A probability can be obtained
++    only by integrating the density across a range. The curve is normalized so
++    that the integral over all possible values is 1, meaning that the scale of
++    the density axis depends on the data values.
++
++    If scipy is installed, its cython-accelerated implementation will be used.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.KDE.rst
++
++    """
++    bw_adjust: float = 1
++    bw_method: str | float | Callable[[gaussian_kde], float] = "scott"
++    common_norm: bool | list[str] = True
++    common_grid: bool | list[str] = True
++    gridsize: int | None = 200
++    cut: float = 3
++    cumulative: bool = False
++
++    def __post_init__(self):
++
++        if self.cumulative and _no_scipy:
++            raise RuntimeError("Cumulative KDE evaluation requires scipy")
++
++    def _check_var_list_or_boolean(self, param: str, grouping_vars: Any) -> None:
++        """Do input checks on grouping parameters."""
++        value = getattr(self, param)
++        if not (
++            isinstance(value, bool)
++            or (isinstance(value, list) and all(isinstance(v, str) for v in value))
++        ):
++            param_name = f"{self.__class__.__name__}.{param}"
++            raise TypeError(f"{param_name} must be a boolean or list of strings.")
++        self._check_grouping_vars(param, grouping_vars, stacklevel=3)
++
++    def _fit(self, data: DataFrame, orient: str) -> gaussian_kde:
++        """Fit and return a KDE object."""
++        # TODO need to handle singular data
++
++        fit_kws: dict[str, Any] = {"bw_method": self.bw_method}
++        if "weight" in data:
++            fit_kws["weights"] = data["weight"]
++        kde = gaussian_kde(data[orient], **fit_kws)
++        kde.set_bandwidth(kde.factor * self.bw_adjust)
++
++        return kde
++
++    def _get_support(self, data: DataFrame, orient: str) -> ndarray:
++        """Define the grid that the KDE will be evaluated on."""
++        if self.gridsize is None:
++            return data[orient].to_numpy()
++
++        kde = self._fit(data, orient)
++        bw = np.sqrt(kde.covariance.squeeze())
++        gridmin = data[orient].min() - bw * self.cut
++        gridmax = data[orient].max() + bw * self.cut
++        return np.linspace(gridmin, gridmax, self.gridsize)
++
++    def _fit_and_evaluate(
++        self, data: DataFrame, orient: str, support: ndarray
++    ) -> DataFrame:
++        """Transform single group by fitting a KDE and evaluating on a support grid."""
++        empty = pd.DataFrame(columns=[orient, "weight", "density"], dtype=float)
++        if len(data) < 2:
++            return empty
++        try:
++            kde = self._fit(data, orient)
++        except np.linalg.LinAlgError:
++            return empty
++
++        if self.cumulative:
++            s_0 = support[0]
++            density = np.array([kde.integrate_box_1d(s_0, s_i) for s_i in support])
++        else:
++            density = kde(support)
++
++        weight = data["weight"].sum()
++        return pd.DataFrame({orient: support, "weight": weight, "density": density})
++
++    def _transform(
++        self, data: DataFrame, orient: str, grouping_vars: list[str]
++    ) -> DataFrame:
++        """Transform multiple groups by fitting KDEs and evaluating."""
++        empty = pd.DataFrame(columns=[*data.columns, "density"], dtype=float)
++        if len(data) < 2:
++            return empty
++        try:
++            support = self._get_support(data, orient)
++        except np.linalg.LinAlgError:
++            return empty
++
++        grouping_vars = [x for x in grouping_vars if data[x].nunique() > 1]
++        if not grouping_vars:
++            return self._fit_and_evaluate(data, orient, support)
++        groupby = GroupBy(grouping_vars)
++        return groupby.apply(data, self._fit_and_evaluate, orient, support)
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        if "weight" not in data:
++            data = data.assign(weight=1)
++        data = data.dropna(subset=[orient, "weight"])
++
++        # Transform each group separately
++        grouping_vars = [str(v) for v in data if v in groupby.order]
++        if not grouping_vars or self.common_grid is True:
++            res = self._transform(data, orient, grouping_vars)
++        else:
++            if self.common_grid is False:
++                grid_vars = grouping_vars
++            else:
++                self._check_var_list_or_boolean("common_grid", grouping_vars)
++                grid_vars = [v for v in self.common_grid if v in grouping_vars]
++
++            res = (
++                GroupBy(grid_vars)
++                .apply(data, self._transform, orient, grouping_vars)
++            )
++
++        # Normalize, potentially within groups
++        if not grouping_vars or self.common_norm is True:
++            res = res.assign(group_weight=data["weight"].sum())
++        else:
++            if self.common_norm is False:
++                norm_vars = grouping_vars
++            else:
++                self._check_var_list_or_boolean("common_norm", grouping_vars)
++                norm_vars = [v for v in self.common_norm if v in grouping_vars]
++
++            res = res.join(
++                data.groupby(norm_vars)["weight"].sum().rename("group_weight"),
++                on=norm_vars,
++            )
++
++        res["density"] *= res.eval("weight / group_weight")
++        value = {"x": "y", "y": "x"}[orient]
++        res[value] = res["density"]
++        return res.drop(["weight", "group_weight"], axis=1)
+diff --git a/seaborn/external/kde.py b/seaborn/external/kde.py
+--- a/seaborn/external/kde.py
++++ b/seaborn/external/kde.py
+@@ -71,8 +71,7 @@
+ 
+ import numpy as np
+ from numpy import (asarray, atleast_2d, reshape, zeros, newaxis, dot, exp, pi,
+-                   sqrt, ravel, power, atleast_1d, squeeze, sum, transpose,
+-                   ones, cov)
++                   sqrt, power, atleast_1d, sum, ones, cov)
+ from numpy import linalg
+ 
+ 
+diff --git a/seaborn/objects.py b/seaborn/objects.py
+--- a/seaborn/objects.py
++++ b/seaborn/objects.py
+@@ -38,6 +38,7 @@
+ from seaborn._stats.base import Stat  # noqa: F401
+ from seaborn._stats.aggregation import Agg, Est  # noqa: F401
+ from seaborn._stats.counting import Count, Hist  # noqa: F401
++from seaborn._stats.density import KDE  # noqa: F401
+ from seaborn._stats.order import Perc  # noqa: F401
+ from seaborn._stats.regression import PolyFit  # noqa: F401
+ 

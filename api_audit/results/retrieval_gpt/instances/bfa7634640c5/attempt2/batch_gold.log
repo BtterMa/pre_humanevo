@@ -1,0 +1,47 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        97099179
+hash randomization: off
+
+sympy/physics/control/tests/test_control_plots.py[6] 
+test_errors ok
+test_pole_zero F
+test_bode ok
+test_impulse_response F
+test_step_response F
+test_ramp_response F                                                      [FAIL]
+
+
+________________________________________________________________________________
+_______ sympy/physics/control/tests/test_control_plots.py:test_pole_zero _______
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff/sympy/physics/control/tests/test_control_plots.py", line 99, in test_pole_zero
+    assert _to_tuple(*pole_zero_numerical_data(tf3)) == \
+AssertionError
+________________________________________________________________________________
+___ sympy/physics/control/tests/test_control_plots.py:test_impulse_response ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff/sympy/physics/control/tests/test_control_plots.py", line 192, in test_impulse_response
+    assert impulse_res_tester(tf3, exp3)
+AssertionError
+________________________________________________________________________________
+_____ sympy/physics/control/tests/test_control_plots.py:test_step_response _____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff/sympy/physics/control/tests/test_control_plots.py", line 241, in test_step_response
+    assert step_res_tester(tf3, exp3)
+AssertionError
+________________________________________________________________________________
+_____ sympy/physics/control/tests/test_control_plots.py:test_ramp_response _____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/bfa7634640c5/batch_source/sympy-4b940337dad8cc133a088192a06238fa3a235dff/sympy/physics/control/tests/test_control_plots.py", line 283, in test_ramp_response
+    assert ramp_res_tester(tf3, 10, exp3, 1.5)
+AssertionError
+
+============= tests finished: 2 passed, 4 failed, in 7.38 seconds ==============
+DO *NOT* COMMIT!

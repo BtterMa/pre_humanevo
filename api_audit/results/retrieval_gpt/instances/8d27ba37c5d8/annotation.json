@@ -1,0 +1,470 @@
+{
+  "instance_id": "8d27ba37c5d8",
+  "generation_line": 126,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "398783521383e7f0d9897da679e8c12061024f30",
+  "function_name": "def _resolve_msg_to_reason(func_name: str, reason: str, msg: Optional[str] = None) -> str",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 6,
+  "generated_target_calls": 10,
+  "api_misuse_count": 0,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "UnformattedWarning.format / KEYWORD_MSG_ARG",
+      "root_cause": "手工重写警告模板和类别，破坏项目警告协议。",
+      "code_location": "generated.py",
+      "api_availability": "历史精确源码，见 contract_evidence.json",
+      "evidence": "typed_warning_api_only 消除3个弃用警告测试失败，剩 fail/skip 同时传 reason,msg 的校验失败；warning_and_argument_guard 原11项测试全部通过。",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/generated.py",
+          "line": 6,
+          "text": "        warnings.warn("
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/generated.py",
+          "line": 8,
+          "text": "            DeprecationWarning,"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/contract_evidence.json",
+      "failed_tests": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809624469980373_generated/test.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    "缺少 reason/msg 互斥检查。"
+  ],
+  "review_note": "手工格式化/分类弃用警告，绕过 KEYWORD_MSG_ARG.format，输出内置 DeprecationWarning 而非 PytestDeprecationWarning。仅复用格式化 API 后这组警告测试通过；互斥参数校验遗漏另修。",
+  "limitations": [
+    "旧 pytest 与 pluggy1.6 的 teardown 不兼容；已在隔离环境固定 pluggy1.0，使参考实现通过。"
+  ],
+  "execution_evidence": "instances/8d27ba37c5d8/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.12,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/runs/1792809622346327226_gold/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809622346327226_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809622346327226_gold/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809622346327226_gold/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "11 passed, 126 deselected in 1.62s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.017,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/runs/1792809624469980373_generated/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809624469980373_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809624469980373_generated/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 10,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809624469980373_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_skip_with_msg_is_deprecated",
+        "FAILED testing/deprecated_test.py::TestSkipMsgArgumentDeprecated::test_fail_with_msg_is_deprecated",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "test_summary_lines": [
+        "======================== 1 skipped, 1 warning in 0.01s =========================",
+        "============================== 1 skipped in 0.01s ==============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "4 failed, 7 passed, 126 deselected in 1.64s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "typed_warning_api_only": {
+      "returncode": 1,
+      "seconds": 2.683,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/runs/1792809787894466717_typed_warning_api_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809787894466717_typed_warning_api_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809787894466717_typed_warning_api_only/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809787894466717_typed_warning_api_only/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - Fai...",
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py...",
+        "FAILED testing/test_skipping.py::test_fail_fails_with_msg_and_reason - Failed...",
+        "FAILED testing/test_skipping.py::test_skip_fails_with_msg_and_reason - Failed..."
+      ],
+      "test_summary_lines": [
+        "========================= 1 failed, 1 warning in 0.04s =========================",
+        "============================== 1 skipped in 0.01s ==============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "2 failed, 9 passed, 126 deselected in 2.17s"
+      ],
+      "log_exists": true
+    },
+    "warning_and_argument_guard": {
+      "returncode": 0,
+      "seconds": 2.289,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/runs/1792809790587132172_warning_and_argument_guard/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv_pytest70/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809790587132172_warning_and_argument_guard/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_source/pytest-398783521383e7f0d9897da679e8c12061024f30",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809790587132172_warning_and_argument_guard/test.log",
+      "selection": [
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_skip_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_fail_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/deprecated_test.py",
+          [
+            "TestSkipMsgArgumentDeprecated",
+            "test_exit_with_msg_is_deprecated"
+          ]
+        ],
+        [
+          "testing/test_main.py",
+          [
+            "test_wrap_session_exit_sessionfinish"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_using_reason_works_ok"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_fail_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_skip_fails_with_msg_and_reason"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_msg_and_reason_fails"
+          ]
+        ],
+        [
+          "testing/test_skipping.py",
+          [
+            "test_exit_with_reason_works_ok"
+          ]
+        ]
+      ],
+      "target_calls": 6,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/runs/1792809790587132172_warning_and_argument_guard/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED test_fail_with_msg_is_deprecated.py::test_failing_msg - Failed: failedmsg",
+        "FAILED test_fail_using_reason_works_ok.py::test_failing_reason - Failed: fail...",
+        "FAILED test_fail_fails_with_msg_and_reason.py::test_fail_both_arguments - _py...",
+        "FAILED test_skip_fails_with_msg_and_reason.py::test_skip_both_arguments - _py...",
+        "FAILED test_exit_with_msg_and_reason_fails.py::test_exit_both_arguments - _py..."
+      ],
+      "test_summary_lines": [
+        "============================== 1 skipped in 0.01s ==============================",
+        "============================== 1 failed in 0.01s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.02s ===============================",
+        "============================== 1 failed in 0.01s ==============================="
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/8d27ba37c5d8/batch_meta.json"
+  }
+}

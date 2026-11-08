@@ -1,0 +1,101 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889
+......F.F..................                                              [100%]
+=================================== FAILURES ===================================
+_________________________ TestKDE.test_gridsize[None] __________________________
+tests/_stats/test_density.py:51: in test_gridsize
+    res = KDE(gridsize=gridsize)(df, gb, ori, {})
+seaborn/_stats/density.py:237: in __call__
+    res = self._transform(data, orient, grouping_vars)
+seaborn/_stats/density.py:216: in _transform
+    support = self._get_support(data, orient)
+seaborn/_stats/density.py:154: in _get_support
+    return np.linspace(start, stop, int(support))
+E   TypeError: int() argument must be a string, a bytes-like object or a number, not 'NoneType'
+_____________________________ TestKDE.test_cut[2] ______________________________
+tests/_stats/test_density.py:67: in test_cut
+    assert res[ori].min() == pytest.approx(vals.min() - bw * cut, abs=1e-2)
+E   assert -4.79093719487091 == -4.801942449508717 ± 1.0e-02
+E     comparison failed
+E     Obtained: -4.79093719487091
+E     Expected: -4.801942449508717 ± 1.0e-02
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    family = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:68: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    size = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:72: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    name = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:76: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    value = Regex(
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:80: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    families = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:87: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    point_sizes = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:94: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    property = (
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:127: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    self._parser.parseString(pattern)
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+../../../.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:134: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    self._parser.resetCache()
+
+../../../.venv/lib/python3.9/site-packages/matplotlib/_mathtext.py:29
+  /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/lib/python3.9/site-packages/matplotlib/_mathtext.py:29: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/_stats/test_counting.py::TestHist::test_common_norm_warning
+PASSED tests/_stats/test_counting.py::TestHist::test_common_bins_warning
+PASSED tests/_stats/test_density.py::TestKDE::test_columns[x]
+PASSED tests/_stats/test_density.py::TestKDE::test_columns[y]
+PASSED tests/_stats/test_density.py::TestKDE::test_gridsize[20]
+PASSED tests/_stats/test_density.py::TestKDE::test_gridsize[30]
+PASSED tests/_stats/test_density.py::TestKDE::test_cut[1]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_grid[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_grid[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_norm_variables
+PASSED tests/_stats/test_density.py::TestKDE::test_common_input_checks[norm]
+PASSED tests/_stats/test_density.py::TestKDE::test_common_input_checks[grid]
+PASSED tests/_stats/test_density.py::TestKDE::test_bw_adjust
+PASSED tests/_stats/test_density.py::TestKDE::test_bw_method_scalar
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative[True]
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative[False]
+PASSED tests/_stats/test_density.py::TestKDE::test_cumulative_requires_scipy
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals0]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals1]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals2]
+PASSED tests/_stats/test_density.py::TestKDE::test_singular[vals3]
+PASSED tests/_stats/test_density.py::TestKDE::test_missing[y]
+PASSED tests/_stats/test_density.py::TestKDE::test_missing[weight]
+FAILED tests/_stats/test_density.py::TestKDE::test_gridsize[None] - TypeError...
+FAILED tests/_stats/test_density.py::TestKDE::test_cut[2] - assert -4.7909371...
+2 failed, 25 passed, 18 warnings in 2.69s

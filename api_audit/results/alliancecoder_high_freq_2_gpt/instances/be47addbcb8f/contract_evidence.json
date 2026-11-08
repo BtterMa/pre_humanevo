@@ -1,0 +1,31 @@
+{
+  "base_commit": "bf4695466d742f301f361b8d0c8168c5c4bdf889",
+  "commit_sha": "f0a69dac74433b57090dc923736093af36a97920",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_fit",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889/seaborn/_stats/density.py",
+          "relative_path": "seaborn/_stats/density.py",
+          "line": 110,
+          "qualified_name": "KDE._fit",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _fit(self, data: DataFrame, orient: str) -> gaussian_kde:\n        \"\"\"Fit and return a KDE object.\"\"\"\n        # TODO need to handle singular data\n\n        fit_kws: dict[str, Any] = {\"bw_method\": self.bw_method}\n        if \"weight\" in data:\n            fit_kws[\"weights\"] = data[\"weight\"]\n        kde = gaussian_kde(data[orient], **fit_kws)\n        kde.set_bandwidth(kde.factor * self.bw_adjust)\n\n        return kde\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/be47addbcb8f/batch_source/seaborn-bf4695466d742f301f361b8d0c8168c5c4bdf889/seaborn/_statistics.py",
+          "relative_path": "seaborn/_statistics.py",
+          "line": 136,
+          "qualified_name": "KDE._fit",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _fit(self, fit_data, weights=None):\n        \"\"\"Fit the scipy kde while adding bw_adjust logic and version check.\"\"\"\n        fit_kws = {\"bw_method\": self.bw_method}\n        if weights is not None:\n            fit_kws[\"weights\"] = weights\n\n        kde = gaussian_kde(fit_data, **fit_kws)\n        kde.set_bandwidth(kde.factor * self.bw_adjust)\n\n        return kde\n"
+        }
+      ]
+    }
+  ]
+}

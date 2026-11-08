@@ -1,0 +1,122 @@
+{
+  "instance_id": "29db0c6782db",
+  "code": "def _is_pytz_zone(tz):\n    \"\"\"Check if a timezone object is a pytz zone.\"\"\"\n    if tz is None:\n        return False\n    module = getattr(tz.__class__, \"__module__\", \"\")\n    if module.startswith(\"pytz\"):\n        return True\n    return hasattr(tz, \"zone\") and hasattr(tz, \"localize\") and hasattr(tz, \"normalize\")",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "29db0c6782db_1237",
+      "score": 0.4806208610534668,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.datetime.\n\nThis function supports time zone offsets. When the input contains one,\nthe output uses a timezone with a fixed offset from UTC.\n\nRaise ValueError if the input is well formatted but not a valid datetime.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_datetime(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_datetime(value):\n    \"\"\"Parse a string and return a datetime.datetime.\n\n    This function supports time zone offsets. When the input contains one,\n    the output uses a timezone with a fixed offset from UTC.\n\n    Raise ValueError if the input is well formatted but not a valid datetime.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.datetime.fromisoformat(value)\n    except ValueError:\n        if match := datetime_re.match(value):\n            kw = match.groupdict()\n            kw['microsecond'] = kw['microsecond'] and kw['microsecond'].ljust(6, '0')\n            tzinfo = kw.pop('tzinfo')\n            if tzinfo == 'Z':\n                tzinfo = utc\n            elif tzinfo is not None:\n                offset_mins = int(tzinfo[-2:]) if len(tzinfo) > 3 else 0\n                offset = 60 * int(tzinfo[1:3]) + offset_mins\n                if tzinfo[0] == '-':\n                    offset = -offset\n                tzinfo = get_fixed_timezone(offset)\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.datetime(**kw, tzinfo=tzinfo)"
+    },
+    {
+      "api_id": "29db0c6782db_1236",
+      "score": 0.472683846950531,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.time.\n\nThis function doesn't support time zone offsets.\n\nRaise ValueError if the input is well formatted but not a valid time.\nReturn None if the input isn't well formatted, in particular if it\ncontains an offset.",
+      "signature": "def parse_time(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 2,
+      "source_code": "def parse_time(value):\n    \"\"\"Parse a string and return a datetime.time.\n\n    This function doesn't support time zone offsets.\n\n    Raise ValueError if the input is well formatted but not a valid time.\n    Return None if the input isn't well formatted, in particular if it\n    contains an offset.\n    \"\"\"\n    try:\n        # The fromisoformat() method takes time zone info into account and\n        # returns a time with a tzinfo component, if possible. However, there\n        # are no circumstances where aware datetime.time objects make sense, so\n        # remove the time zone offset.\n        return datetime.time.fromisoformat(value).replace(tzinfo=None)\n    except ValueError:\n        if match := time_re.match(value):\n            kw = match.groupdict()\n            kw['microsecond'] = kw['microsecond'] and kw['microsecond'].ljust(6, '0')\n            kw = {k: int(v) for k, v in kw.items() if v is not None}\n            return datetime.time(**kw)"
+    },
+    {
+      "api_id": "29db0c6782db_7723",
+      "score": 0.3161514401435852,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.from_datetime(cls, dt)` is a class factory that converts a standard datetime-like object into an `Oracle_datetime` instance by directly copying its calendar and time fields. It expects `dt` to expose `year`, `month`, `day`, `hour`, `minute`, `second`, and `microsecond` attributes, and returns a newly constructed `Oracle_datetime` with those exact values. It performs no validation, timezone handling, normalization, or other side effects beyond instantiating and returning the object.",
+      "signature": "Oracle_datetime.from_datetime(cls, dt)",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/oracle/utils.py",
+      "frequency": 3,
+      "source_code": "def from_datetime(cls, dt):\n        return Oracle_datetime(\n            dt.year, dt.month, dt.day,\n            dt.hour, dt.minute, dt.second, dt.microsecond,\n        )"
+    },
+    {
+      "api_id": "29db0c6782db_3283",
+      "score": 0.31276535987854004,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`DateTimeField.prepare_value(self, value)` normalizes a field value before further form handling by converting timezone-aware `datetime.datetime` inputs into the current active timezone via `to_current_timezone`; for any non-`datetime` input, it returns the value unchanged. Its purpose is display/preparation consistency for datetime form values, with no visible side effects beyond producing the possibly converted value, and it only applies timezone conversion when the input is specifically a `datetime.datetime` instance.",
+      "signature": "DateTimeField.prepare_value(self, value)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/fields.py",
+      "frequency": 6,
+      "source_code": "def prepare_value(self, value):\n        if isinstance(value, datetime.datetime):\n            value = to_current_timezone(value)\n        return value"
+    },
+    {
+      "api_id": "29db0c6782db_1235",
+      "score": 0.27660518884658813,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Parse a string and return a datetime.date.\n\nRaise ValueError if the input is well formatted but not a valid date.\nReturn None if the input isn't well formatted.",
+      "signature": "def parse_date(value)",
+      "package": "django.utils.dateparse",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/dateparse.py",
+      "frequency": 3,
+      "source_code": "def parse_date(value):\n    \"\"\"Parse a string and return a datetime.date.\n\n    Raise ValueError if the input is well formatted but not a valid date.\n    Return None if the input isn't well formatted.\n    \"\"\"\n    try:\n        return datetime.date.fromisoformat(value)\n    except ValueError:\n        if match := date_re.match(value):\n            kw = {k: int(v) for k, v in match.groupdict().items()}\n            return datetime.date(**kw)"
+    },
+    {
+      "api_id": "29db0c6782db_3897",
+      "score": 0.276281476020813,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a `CheckConstraint` with a required `check` expression and `name`. It stores the provided `check`, verifies that it is a conditional `Q`-like/boolean expression by requiring `check.conditional` to be truthy, and raises `TypeError` if not. If valid, it delegates to the parent constraint initializer with the given `name`.",
+      "signature": "CheckConstraint.__init__(self)",
+      "package": "django.db.models.constraints",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/constraints.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, *, check, name):\n        self.check = check\n        if not getattr(check, 'conditional', False):\n            raise TypeError(\n                'CheckConstraint.check must be a Q instance or boolean '\n                'expression.'\n            )\n        super().__init__(name)"
+    },
+    {
+      "api_id": "29db0c6782db_862",
+      "score": 0.2578526437282562,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Format the time to match the RFC1123 date format as specified by HTTP\nRFC7231 section 7.1.1.1.\n\n`epoch_seconds` is a floating point number expressed in seconds since the\nepoch, in UTC - such as that outputted by time.time(). If set to None, it\ndefaults to the current time.\n\nOutput a string in the format 'Wdy, DD Mon YYYY HH:MM:SS GMT'.",
+      "signature": "def http_date(epoch_seconds = None)",
+      "package": "django.utils.http",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/http.py",
+      "frequency": 3,
+      "source_code": "def http_date(epoch_seconds=None):\n    \"\"\"\n    Format the time to match the RFC1123 date format as specified by HTTP\n    RFC7231 section 7.1.1.1.\n\n    `epoch_seconds` is a floating point number expressed in seconds since the\n    epoch, in UTC - such as that outputted by time.time(). If set to None, it\n    defaults to the current time.\n\n    Output a string in the format 'Wdy, DD Mon YYYY HH:MM:SS GMT'.\n    \"\"\"\n    return formatdate(epoch_seconds, usegmt=True)"
+    },
+    {
+      "api_id": "29db0c6782db_7722",
+      "score": 0.23370298743247986,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Oracle_datetime.input_size` defines the expected Oracle bind/input type for datetime values, setting it to `Database.TIMESTAMP`. Its purpose is to tell the database driver that values handled by this API should be bound as timestamp fields (date/time precision), influencing parameter binding behavior during SQL execution. It takes no runtime inputs itself (it is a class/module attribute), produces no direct return value, and has the side effect of enforcing timestamp typing where this attribute is used; the key constraint is that consumers must be compatible with Oracle `TIMESTAMP` semantics.",
+      "signature": "Oracle_datetime.input_size",
+      "package": "django.db.backends.oracle.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/backends/oracle/utils.py",
+      "frequency": 2,
+      "source_code": "input_size = Database.TIMESTAMP"
+    },
+    {
+      "api_id": "29db0c6782db_872",
+      "score": 0.23330248892307281,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return ``True`` if the url uses an allowed host and a safe scheme.\n\nAlways return ``False`` on an empty url.\n\nIf ``require_https`` is ``True``, only 'https' will be considered a valid\nscheme, as opposed to 'http' and 'https' with the default, ``False``.\n\nNote: \"True\" doesn't entail that a URL is \"safe\". It may still be e.g.\nquoted incorrectly. Ensure to also use django.utils.encoding.iri_to_uri()\non the path component of untrusted URLs.",
+      "signature": "def url_has_allowed_host_and_scheme(url, allowed_hosts, require_https = False)",
+      "package": "django.utils.http",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/http.py",
+      "frequency": 3,
+      "source_code": "def url_has_allowed_host_and_scheme(url, allowed_hosts, require_https=False):\n    \"\"\"\n    Return ``True`` if the url uses an allowed host and a safe scheme.\n\n    Always return ``False`` on an empty url.\n\n    If ``require_https`` is ``True``, only 'https' will be considered a valid\n    scheme, as opposed to 'http' and 'https' with the default, ``False``.\n\n    Note: \"True\" doesn't entail that a URL is \"safe\". It may still be e.g.\n    quoted incorrectly. Ensure to also use django.utils.encoding.iri_to_uri()\n    on the path component of untrusted URLs.\n    \"\"\"\n    if url is not None:\n        url = url.strip()\n    if not url:\n        return False\n    if allowed_hosts is None:\n        allowed_hosts = set()\n    elif isinstance(allowed_hosts, str):\n        allowed_hosts = {allowed_hosts}\n    # Chrome treats \\ completely as / in paths but it could be part of some\n    # basic auth credentials so we need to check both URLs.\n    return (\n        _url_has_allowed_host_and_scheme(url, allowed_hosts, require_https=require_https) and\n        _url_has_allowed_host_and_scheme(url.replace('\\\\', '/'), allowed_hosts, require_https=require_https)\n    )"
+    },
+    {
+      "api_id": "29db0c6782db_733",
+      "score": 0.2267749309539795,
+      "matched_api_need": "def _is_pytz_zone(tz)\n\\\"\\\"\\\"Check if a timezone object is a pytz zone.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Check if a given timezone object is a pytz timezone.\\n\\n\\nParameters:\\n    tz : timezone\\n        The timezone object to check.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    bool\\n        True if the timezone object is a pytz timezone, False otherwise.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a tuple of two booleans: (\n    `True` if i18n_patterns() (LocalePrefixPattern) is used in the URLconf,\n    `True` if the default language should be prefixed\n)",
+      "signature": "def is_language_prefix_patterns_used(urlconf)",
+      "package": "django.conf.urls.i18n",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/conf/urls/i18n.py",
+      "frequency": 2,
+      "source_code": "def is_language_prefix_patterns_used(urlconf):\n    \"\"\"\n    Return a tuple of two booleans: (\n        `True` if i18n_patterns() (LocalePrefixPattern) is used in the URLconf,\n        `True` if the default language should be prefixed\n    )\n    \"\"\"\n    for url_pattern in get_resolver(urlconf).url_patterns:\n        if isinstance(url_pattern.pattern, LocalePrefixPattern):\n            return True, url_pattern.pattern.prefix_default_language\n    return False, False"
+    }
+  ]
+}

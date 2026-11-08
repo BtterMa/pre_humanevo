@@ -1,0 +1,122 @@
+{
+  "instance_id": "cba28b89eb85",
+  "code": "def fdiff(self, argindex=1):\n    if argindex == 1:\n        return self.func(self.args[0], self.args[1] + 1)\n    raise ArgumentIndexError(self, argindex)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "cba28b89eb85_7641",
+      "score": 0.6556757688522339,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Derivative.expr(self)` is a simple accessor that returns the underlying expression being differentiated, specifically the first positional argument stored in `self._args` (`self._args[0]`). Its purpose is to expose the base expression of a derivative object; it takes no additional inputs, produces that expression as output, and has no side effects. A visible constraint is that the derivative instance must have at least one argument in `_args`, since the method directly indexes position 0.",
+      "signature": "Derivative.expr(self)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/core/function.py",
+      "frequency": 6,
+      "source_code": "def expr(self):\n        return self._args[0]"
+    },
+    {
+      "api_id": "cba28b89eb85_2249",
+      "score": 0.5760058164596558,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.",
+      "signature": "SingularityFunction.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.singularity_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/functions/special/singularity_functions.py",
+      "frequency": 3,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        \"\"\"\n\n        if argindex == 1:\n            x = sympify(self.args[0])\n            a = sympify(self.args[1])\n            n = sympify(self.args[2])\n            if n == 0 or n == -1:\n                return self.func(x, a, n-1)\n            elif n.is_positive:\n                return n*self.func(x, a, n-1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "cba28b89eb85_1401",
+      "score": 0.5546095371246338,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Get the first derivative of the argument to Abs().\n\nExamples\n========\n\n>>> from sympy.abc import x\n>>> from sympy.functions import Abs\n>>> Abs(-x).fdiff()\nsign(x)",
+      "signature": "Abs.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.elementary.complexes",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/functions/elementary/complexes.py",
+      "frequency": 31,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Get the first derivative of the argument to Abs().\n\n        Examples\n        ========\n\n        >>> from sympy.abc import x\n        >>> from sympy.functions import Abs\n        >>> Abs(-x).fdiff()\n        sign(x)\n        \"\"\"\n        if argindex == 1:\n            return sign(self.args[0])\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "cba28b89eb85_2189",
+      "score": 0.5371854901313782,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the first derivative of a DiracDelta Function.\n\nExplanation\n===========\n\nThe difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\nuser-level function and ``fdiff()`` is an object method. ``fdiff()`` is\na convenience method available in the ``Function`` class. It returns\nthe derivative of the function without considering the chain rule.\n``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\ncalls ``fdiff()`` internally to compute the derivative of the function.\n\nExamples\n========\n\n>>> from sympy import DiracDelta, diff\n>>> from sympy.abc import x\n\n>>> DiracDelta(x).fdiff()\nDiracDelta(x, 1)\n\n>>> DiracDelta(x, 1).fdiff()\nDiracDelta(x, 2)\n\n>>> DiracDelta(x**2 - 1).fdiff()\nDiracDelta(x**2 - 1, 1)\n\n>>> diff(DiracDelta(x, 1)).fdiff()\nDiracDelta(x, 3)\n\nParameters\n==========\n\nargindex : integer\n    degree of derivative",
+      "signature": "DiracDelta.fdiff(self, argindex = 1)",
+      "package": "sympy.functions.special.delta_functions",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/functions/special/delta_functions.py",
+      "frequency": 7,
+      "source_code": "def fdiff(self, argindex=1):\n        \"\"\"\n        Returns the first derivative of a DiracDelta Function.\n\n        Explanation\n        ===========\n\n        The difference between ``diff()`` and ``fdiff()`` is: ``diff()`` is the\n        user-level function and ``fdiff()`` is an object method. ``fdiff()`` is\n        a convenience method available in the ``Function`` class. It returns\n        the derivative of the function without considering the chain rule.\n        ``diff(function, x)`` calls ``Function._eval_derivative`` which in turn\n        calls ``fdiff()`` internally to compute the derivative of the function.\n\n        Examples\n        ========\n\n        >>> from sympy import DiracDelta, diff\n        >>> from sympy.abc import x\n\n        >>> DiracDelta(x).fdiff()\n        DiracDelta(x, 1)\n\n        >>> DiracDelta(x, 1).fdiff()\n        DiracDelta(x, 2)\n\n        >>> DiracDelta(x**2 - 1).fdiff()\n        DiracDelta(x**2 - 1, 1)\n\n        >>> diff(DiracDelta(x, 1)).fdiff()\n        DiracDelta(x, 3)\n\n        Parameters\n        ==========\n\n        argindex : integer\n            degree of derivative\n\n        \"\"\"\n        if argindex == 1:\n            #I didn't know if there is a better way to handle default arguments\n            k = 0\n            if len(self.args) > 1:\n                k = self.args[1]\n            return self.func(self.args[0], k + 1)\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "cba28b89eb85_1508",
+      "score": 0.5344605445861816,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Max.fdiff(argindex)` computes the partial derivative of a symbolic `Max(...)` expression with respect to one of its arguments, using 1-based indexing for `argindex`: if valid (`1 <= argindex <= len(args)`), it returns a SymPy `Heaviside` term that is 1 when the selected argument is at least as large as the competing maximum and 0 otherwise; for exactly two arguments it simplifies to `Heaviside(selected - other)`, and for more than two it uses `Heaviside(selected - Max(all_other_args))`. It creates a reduced argument tuple excluding the differentiated argument in the multi-argument case, and raises `ArgumentIndexError(self, argindex)` when the index is out of range.",
+      "signature": "Max.fdiff(self, argindex)",
+      "package": "sympy.functions.elementary.miscellaneous",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/functions/elementary/miscellaneous.py",
+      "frequency": 23,
+      "source_code": "def fdiff( self, argindex ):\n        from sympy import Heaviside\n        n = len(self.args)\n        if 0 < argindex and argindex <= n:\n            argindex -= 1\n            if n == 2:\n                return Heaviside(self.args[argindex] - self.args[1 - argindex])\n            newargs = tuple([self.args[i] for i in range(n) if i != argindex])\n            return Heaviside(self.args[argindex] - Max(*newargs))\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "cba28b89eb85_7811",
+      "score": 0.5322311520576477,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Expr.diff(self, *symbols, **assumptions)` is a convenience method for constructing a symbolic derivative of an expression: it forwards the expression (`self`) plus any differentiation targets in `symbols` (e.g., variables and optional orders) into `Derivative(...)`. It ensures the keyword assumption `evaluate` defaults to `True` unless explicitly provided, so derivatives are evaluated by default when possible. The method returns a `Derivative` object (possibly already simplified/evaluated depending on `evaluate`) and has no other side effects beyond creating that symbolic derivative representation.",
+      "signature": "Expr.diff(self, *symbols, **assumptions)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/core/expr.py",
+      "frequency": 56,
+      "source_code": "def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return Derivative(self, *symbols, **assumptions)"
+    },
+    {
+      "api_id": "cba28b89eb85_1516",
+      "score": 0.527633547782898,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Min.fdiff(self, argindex)` computes the first derivative of a symbolic `Min(...)` expression with respect to one of its positional arguments (1-based index). It validates that `argindex` is in `1..len(self.args)` and raises `ArgumentIndexError(self, argindex)` otherwise. For two arguments, it returns `Heaviside(other_arg - selected_arg)`, and for more than two it removes the selected argument, forms `Min(*remaining_args)`, and returns `Heaviside(Min(*remaining_args) - selected_arg)`. The method is pure (no mutation), imports/uses SymPy’s `Heaviside`, and encodes the piecewise derivative behavior via a Heaviside step expression.",
+      "signature": "Min.fdiff(self, argindex)",
+      "package": "sympy.functions.elementary.miscellaneous",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/functions/elementary/miscellaneous.py",
+      "frequency": 20,
+      "source_code": "def fdiff( self, argindex ):\n        from sympy import Heaviside\n        n = len(self.args)\n        if 0 < argindex and argindex <= n:\n            argindex -= 1\n            if n == 2:\n                return Heaviside( self.args[1-argindex] - self.args[argindex] )\n            newargs = tuple([ self.args[i] for i in range(n) if i != argindex])\n            return Heaviside( Min(*newargs) - self.args[argindex] )\n        else:\n            raise ArgumentIndexError(self, argindex)"
+    },
+    {
+      "api_id": "cba28b89eb85_4508",
+      "score": 0.5213900804519653,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BooleanFunction.diff(self, *symbols, **assumptions)` creates and returns a symbolic derivative object of the boolean function with respect to the provided differentiation symbols, forwarding any derivative assumptions/options; if no `evaluate` option is supplied, it defaults to `True` so differentiation is evaluated immediately when possible. It does not mutate the original function and has no side effects beyond constructing `Derivative(self, *symbols, **assumptions)`.",
+      "signature": "BooleanFunction.diff(self, *symbols, **assumptions)",
+      "package": "sympy.logic.boolalg",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/logic/boolalg.py",
+      "frequency": 7,
+      "source_code": "def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return Derivative(self, *symbols, **assumptions)"
+    },
+    {
+      "api_id": "cba28b89eb85_30700",
+      "score": 0.5199670195579529,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Order.variables(self)` returns the names of bound variables associated with an order expression, excluding the first argument (which is treated specially, likely as the ordered value itself): if `self.args` has elements beyond index 0, it produces a tuple of each subsequent argument’s first element (`x[0]`), otherwise it returns an empty tuple; it has no side effects and assumes each extra argument is indexable with a variable name/value at position 0.",
+      "signature": "Order.variables(self)",
+      "package": "sympy.series.order",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/series/order.py",
+      "frequency": 9,
+      "source_code": "def variables(self):\n        if self.args[1:]:\n            return tuple(x[0] for x in self.args[1:])\n        else:\n            return ()"
+    },
+    {
+      "api_id": "cba28b89eb85_30699",
+      "score": 0.4877626299858093,
+      "matched_api_need": "def fdiff(self, argindex=1)\n\\\"\\\"\\\"Returns the first derivative of this function.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Returns the first derivative of this function.\\n\\n\\nParameters:\\n    argindex : int, optional\\n        Index specifying which variable to differentiate with respect to.\\n\\n\\n Raises:\\n    ArgumentIndexError\\n        If the argument index is not valid for this function.\\n\\n\\n Returns:\\n    expr\\n        The first derivative of the function.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Order.expr(self)` is a simple accessor that returns the first element of the instance’s `args` collection (`self.args[0]`), likely exposing the primary expression or operand associated with an `Order` object. It takes no parameters beyond `self`, produces that first stored argument as its output, and has no side effects (it does not modify state). A key constraint is that `self.args` must be an indexable sequence with at least one element, otherwise indexing will fail (for example, with an out-of-range error).",
+      "signature": "Order.expr(self)",
+      "package": "sympy.series.order",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.7/sympy/series/order.py",
+      "frequency": 12,
+      "source_code": "def expr(self):\n        return self.args[0]"
+    }
+  ]
+}

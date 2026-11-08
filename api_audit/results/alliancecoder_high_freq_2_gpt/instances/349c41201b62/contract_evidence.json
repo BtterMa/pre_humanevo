@@ -1,0 +1,44 @@
+{
+  "base_commit": "599f3e2cda50ab084915ffd08edb5ad6cad61415",
+  "commit_sha": "7414704e88d73dafbcfbb85f9bc54cb6111439d3",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "Query",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 171,
+          "qualified_name": "Query",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class Query(BaseExpression):\n    \"\"\"A single SQL query.\"\"\"\n\n    alias_prefix = \"T\"\n    empty_result_set_value = None\n    subq_aliases = frozenset([alias_prefix])\n\n    compiler = \"SQLCompiler\"\n\n    base_table_class = BaseTable\n    join_class = Join\n\n    default_cols = True\n    default_ordering = True\n    standard_ordering = True\n\n    filter_is_sticky = False\n    subquery = False\n\n    # SQL-related attributes.\n    # Select and related select clauses are expressions to use in the SELECT\n    # clause of the query. The select is used for cases where we want to set up\n    # the select clause to contain other than default fields (values(),\n    # subqueries...). Note that annotations go to annotations dictionary.\n    select = ()\n    # The group_by attribute can have one of the following forms:\n    #  - None: no group by at all in the query\n    #  - A tuple of expressions: group by (at least) those expressions.\n    #    String refs are also allowed for now.\n    #  - True: group by all select fields of the model\n    # See compiler.get_group_by() for details.\n    group_by = None\n    order_by = ()\n    low_mark = 0  # Used for offset/limit.\n    high_mark = None  # Used for offset/limit.\n    distinct = False\n    distinct_fields = ()\n    select_for_update = False\n    select_for_update_nowait = False\n    select_for_update_skip_locked = False\n    select_for_update_of = ()\n    select_for_no_key_update = False\n    select_related = False\n    has_select_fields = False\n    # Arbitrary limit for select_related to prevents infinite recursion.",
+          "constructors": [
+            {
+              "line": 244,
+              "signature": "def __init__(self, model, alias_cols=True)",
+              "excerpt": "    def __init__(self, model, alias_cols=True):\n        self.model = model\n        self.alias_refcount = {}\n        # alias_map is the most important data structure regarding joins.\n        # It's used for recording which joins exist in the query and what\n        # types they are. The key is the alias of the joined table (possibly\n        # the table name) and the value is a Join-like object (see\n        # sql.datastructures.Join for more information).\n        self.alias_map = {}\n        # Whether to provide alias to columns during reference resolving.\n        self.alias_cols = alias_cols\n        # Sometimes the query contains references to aliases in outer queries (as\n        # a result of split_exclude). Correct alias quoting needs to know these\n        # aliases too.\n        # Map external tables to whether they are aliased.\n        self.external_aliases = {}\n        self.table_map = {}  # Maps table names to list of aliases.\n        self.used_aliases = set()\n\n        self.where = WhereNode()\n        # Maps alias -> Annotation Expression.\n        self.annotations = {}\n        # These are for extensions. The contents are more or less appended\n        # verbatim to the appropriate clause.\n        self.extra = {}  # Maps col_alias -> (col_sql, params).\n\n        self._filtered_relations = {}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "get_compiler",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/349c41201b62/batch_source/django-599f3e2cda50ab084915ffd08edb5ad6cad61415/django/db/models/sql/query.py",
+          "relative_path": "django/db/models/sql/query.py",
+          "line": 309,
+          "qualified_name": "Query.get_compiler",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def get_compiler(self, using=None, connection=None, elide_empty=True):\n        if using is None and connection is None:\n            raise ValueError(\"Need either using or connection\")\n        if using:\n            connection = connections[using]\n        return connection.ops.compiler(self.compiler)(\n            self, connection, using, elide_empty\n        )\n"
+        }
+      ]
+    }
+  ]
+}

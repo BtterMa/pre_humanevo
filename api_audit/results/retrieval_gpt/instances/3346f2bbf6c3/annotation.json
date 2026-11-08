@@ -1,0 +1,109 @@
+{
+  "instance_id": "3346f2bbf6c3",
+  "generation_line": 35,
+  "repo": "marshmallow-code/marshmallow",
+  "base_commit": "1be1b0cd7cacb42b0d547c3e9bc0d94704bbed1e",
+  "function_name": "def __call__(self, value: typing.Any) -> typing.Any",
+  "review_status": "passed_not_further_audited",
+  "reference_test_status": 0,
+  "generated_test_status": 0,
+  "reference_target_calls": 9,
+  "generated_target_calls": 9,
+  "api_misuse_count": null,
+  "api_clone_count": null,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [],
+  "review_note": "选定测试通过且观察到目标函数执行；依任务要求停止深入失败归因，完整 API 数量为 null。",
+  "limitations": [
+    "选定测试通过且观察到目标函数执行；依任务要求停止深入失败归因，完整 API 数量为 null。",
+    "Not a completed exhaustive API defect count."
+  ],
+  "execution_evidence": "instances/3346f2bbf6c3/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.881,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3346f2bbf6c3/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3346f2bbf6c3/batch_source/marshmallow-1be1b0cd7cacb42b0d547c3e9bc0d94704bbed1e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_source/marshmallow-1be1b0cd7cacb42b0d547c3e9bc0d94704bbed1e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_gold.log",
+      "selection": [
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_email_field_deserialization"
+          ]
+        ],
+        [
+          "tests/test_validate.py",
+          [
+            "test_and"
+          ]
+        ]
+      ],
+      "target_calls": 9,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 1 warning in 1.23s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 0,
+      "seconds": 1.733,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3346f2bbf6c3/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/3346f2bbf6c3/batch_source/marshmallow-1be1b0cd7cacb42b0d547c3e9bc0d94704bbed1e",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_source/marshmallow-1be1b0cd7cacb42b0d547c3e9bc0d94704bbed1e",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_generated.log",
+      "selection": [
+        [
+          "tests/test_deserialization.py",
+          [
+            "TestFieldDeserialization",
+            "test_email_field_deserialization"
+          ]
+        ],
+        [
+          "tests/test_validate.py",
+          [
+            "test_and"
+          ]
+        ]
+      ],
+      "target_calls": 9,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 1 warning in 1.12s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/3346f2bbf6c3/batch_meta.json"
+  }
+}

@@ -1,0 +1,17 @@
+--- reference
++++ generated
+@@ -1,10 +1,7 @@
+ def conditional_expression_supported_in_where_clause(self, expression):
+     """
+-    Oracle supports only EXISTS(...) or filters in the WHERE clause, others
+-    must be compared with True.
++    Check if a conditional expression is supported in the WHERE clause.
+     """
+-    if isinstance(expression, Exists):
+-        return True
+-    if isinstance(expression, ExpressionWrapper) and isinstance(expression.expression, Q):
+-        return True
+-    return False
++    return getattr(expression, "conditional", False) and (
++        getattr(expression, "contains_aggregate", False) is False
++    )

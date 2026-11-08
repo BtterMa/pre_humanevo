@@ -1,0 +1,44 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django'
+Importing application i18n
+Found 4 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_unprefixed_language_with_accept_language (i18n.tests.UnprefixedDefaultLanguageTests)
+'Accept-Language' is respected. ... ok
+test_unprefixed_language_with_cookie_language (i18n.tests.UnprefixedDefaultLanguageTests)
+A language set in the cookies is respected. ... ok
+test_unprefixed_language_with_non_valid_language (i18n.tests.UnprefixedDefaultLanguageTests) ... ERROR
+test_get_language_from_request_null (i18n.tests.CountrySpecificLanguageTests) ... ok
+
+======================================================================
+ERROR: test_unprefixed_language_with_non_valid_language (i18n.tests.UnprefixedDefaultLanguageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/tests/i18n/tests.py", line 2152, in test_unprefixed_language_with_non_valid_language
+    response = self.client.get("/simple/", HTTP_ACCEPT_LANGUAGE="fi")
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/test/client.py", line 839, in get
+    response = super().get(path, data=data, secure=secure, **extra)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/test/client.py", line 427, in get
+    return self.generic(
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/test/client.py", line 544, in generic
+    return self.request(**r)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/test/client.py", line 813, in request
+    self.check_exception(response)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/test/client.py", line 666, in check_exception
+    raise exc_value
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/utils/deprecation.py", line 136, in __call__
+    response = self.process_request(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/middleware/locale.py", line 40, in process_request
+    language = self.get_fallback_language(request)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/31489056e091/batch_source/django-004f985b918d5ea36fbed9b050459dd22edaf396/django/middleware/locale.py", line 28, in get_fallback_language
+    return get_supported_language_variant(settings.LANGUAGE_CODE)
+NameError: name 'get_supported_language_variant' is not defined
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.100s
+
+FAILED (errors=1)

@@ -1,0 +1,56 @@
+{
+  "instance_id": "65a699905c02",
+  "code": "def schlick_diffuse(surface_tilt):\n    \"\"\"Determine the incidence angle modifiers (IAM) for diffuse sky and\n    ground-reflected irradiance on a tilted surface using the Schlick\n    incident angle model.\n\n    Parameters\n    ----------\n    surface_tilt : numeric\n        Surface tilt angle measured from horizontal (e.g. surface facing up\n        = 0, surface facing horizon = 90). [degrees]\n\n    Returns\n    -------\n    iam_sky : numeric\n        The incident angle modifier for sky diffuse.\n    iam_ground : numeric\n        The incident angle modifier for ground-reflected diffuse.\n    \"\"\"\n    # Effective incidence angles for isotropic diffuse components:\n    # sky:    AOI_sky    = 59.7 - 0.1388*tilt + 0.001497*tilt^2\n    # ground: AOI_ground = 90.0 - 0.5788*tilt + 0.002693*tilt^2\n    aoi_sky = 59.7 - 0.1388 * surface_tilt + 0.001497 * surface_tilt ** 2\n    aoi_ground = 90.0 - 0.5788 * surface_tilt + 0.002693 * surface_tilt ** 2\n\n    # Schlick IAM model: IAM = 1 - (1 - cos(AOI))^5\n    iam_sky = 1 - (1 - cosd(aoi_sky)) ** 5\n    iam_ground = 1 - (1 - cosd(aoi_ground)) ** 5\n\n    return iam_sky, iam_ground",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def schlick_diffuse(surface_tilt)\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\n\\nParameters:\\n\\nsurface_tilt : numeric\\n    Surface tilt angle measured from horizontal (e.g. surface facing up = 0, surface facing horizon = 90). [degrees]\\n\\nReturns:\\n\\niam_sky : numeric\\n    The incident angle modifier for sky diffuse.\\n\\niam_ground : numeric\\n    The incident angle modifier for ground-reflected diffuse.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n"
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "65a699905c02_315",
+      "score": 0.3527761697769165,
+      "matched_api_need": "def schlick_diffuse(surface_tilt)\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\n\\nParameters:\\n\\nsurface_tilt : numeric\\n    Surface tilt angle measured from horizontal (e.g. surface facing up = 0, surface facing horizon = 90). [degrees]\\n\\nReturns:\\n\\niam_sky : numeric\\n    The incident angle modifier for sky diffuse.\\n\\niam_ground : numeric\\n    The incident angle modifier for ground-reflected diffuse.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Sine with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Sin of the angle",
+      "signature": "def sind(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 12,
+      "source_code": "def sind(angle):\n    \"\"\"\n    Sine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Sin of the angle\n    \"\"\"\n\n    res = np.sin(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "65a699905c02_317",
+      "score": 0.31727299094200134,
+      "matched_api_need": "def schlick_diffuse(surface_tilt)\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\n\\nParameters:\\n\\nsurface_tilt : numeric\\n    Surface tilt angle measured from horizontal (e.g. surface facing up = 0, surface facing horizon = 90). [degrees]\\n\\nReturns:\\n\\niam_sky : numeric\\n    The incident angle modifier for sky diffuse.\\n\\niam_ground : numeric\\n    The incident angle modifier for ground-reflected diffuse.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Inverse Sine returning an angle in degrees\n\nParameters\n----------\nnumber : float\n    Input number\n\nReturns\n-------\nresult : float\n    arcsin result",
+      "signature": "def asind(number)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 2,
+      "source_code": "def asind(number):\n    \"\"\"\n    Inverse Sine returning an angle in degrees\n\n    Parameters\n    ----------\n    number : float\n        Input number\n\n    Returns\n    -------\n    result : float\n        arcsin result\n    \"\"\"\n\n    res = np.degrees(np.arcsin(number))\n    return res"
+    },
+    {
+      "api_id": "65a699905c02_314",
+      "score": 0.30800512433052063,
+      "matched_api_need": "def schlick_diffuse(surface_tilt)\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\n\\nParameters:\\n\\nsurface_tilt : numeric\\n    Surface tilt angle measured from horizontal (e.g. surface facing up = 0, surface facing horizon = 90). [degrees]\\n\\nReturns:\\n\\niam_sky : numeric\\n    The incident angle modifier for sky diffuse.\\n\\niam_ground : numeric\\n    The incident angle modifier for ground-reflected diffuse.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Cosine with angle input in degrees\n\nParameters\n----------\nangle : float or array-like\n    Angle in degrees\n\nReturns\n-------\nresult : float or array-like\n    Cosine of the angle",
+      "signature": "def cosd(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 21,
+      "source_code": "def cosd(angle):\n    \"\"\"\n    Cosine with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float or array-like\n        Angle in degrees\n\n    Returns\n    -------\n    result : float or array-like\n        Cosine of the angle\n    \"\"\"\n\n    res = np.cos(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "65a699905c02_316",
+      "score": 0.2708568871021271,
+      "matched_api_need": "def schlick_diffuse(surface_tilt)\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Determine the incidence angle modifiers (IAM) for diffuse sky and ground-reflected irradiance on a tilted surface using the Schlick incident angle model.\\n\\nParameters:\\n\\nsurface_tilt : numeric\\n    Surface tilt angle measured from horizontal (e.g. surface facing up = 0, surface facing horizon = 90). [degrees]\\n\\nReturns:\\n\\niam_sky : numeric\\n    The incident angle modifier for sky diffuse.\\n\\niam_ground : numeric\\n    The incident angle modifier for ground-reflected diffuse.\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Tan with angle input in degrees\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Tan of the angle",
+      "signature": "def tand(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.8/pvlib/tools.py",
+      "frequency": 5,
+      "source_code": "def tand(angle):\n    \"\"\"\n    Tan with angle input in degrees\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Tan of the angle\n    \"\"\"\n\n    res = np.tan(np.radians(angle))\n    return res"
+    }
+  ]
+}

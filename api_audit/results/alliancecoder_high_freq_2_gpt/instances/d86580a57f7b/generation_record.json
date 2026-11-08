@@ -1,0 +1,34 @@
+{
+  "instance_id": "d86580a57f7b",
+  "code": "def _apply_attr(self, attrname):\n    \"\"\"Apply a given attribute to the left-hand side and/or right-hand side of a relation, returning the updated relation.\"\"\"\n    if self.side == \"lhs\":\n        return self.rel.func(getattr(self.rel.lhs, attrname), self.rel.rhs)\n    if self.side == \"rhs\":\n        return self.rel.func(self.rel.lhs, getattr(self.rel.rhs, attrname))\n    return self.rel.func(getattr(self.rel.lhs, attrname), getattr(self.rel.rhs, attrname))",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _apply_attr(self, attrname)\n\\\"\\\"\\\"Apply a given attribute to the left-hand side and/or right-hand side of a relation, returning the updated relation.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\n\\nParameters:\\nattrname : str\\nThe name of the attribute to apply to the left-hand side and/or right-hand side of the relation.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nobject\\nThe result of applying the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d86580a57f7b_17164",
+      "score": 0.3752540349960327,
+      "matched_api_need": "def _apply_attr(self, attrname)\n\\\"\\\"\\\"Apply a given attribute to the left-hand side and/or right-hand side of a relation, returning the updated relation.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\n\\nParameters:\\nattrname : str\\nThe name of the attribute to apply to the left-hand side and/or right-hand side of the relation.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nobject\\nThe result of applying the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SideProxy.rel` is a simple stored attribute whose purpose is to hold a relationship/reference value on a `SideProxy` instance; it takes a single input `rel` during initialization/assignment and sets `self.rel` to that exact value with no transformation, validation, or additional logic, producing no direct return value and no side effects beyond mutating instance state, so any type or correctness constraints are external to this line and must be enforced by caller or surrounding code.",
+      "signature": "SideProxy.rel",
+      "package": "sympy.equation.sideproxy",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/equation/sideproxy.py",
+      "frequency": 5,
+      "source_code": "self.rel = rel"
+    },
+    {
+      "api_id": "d86580a57f7b_17165",
+      "score": 0.3416966199874878,
+      "matched_api_need": "def _apply_attr(self, attrname)\n\\\"\\\"\\\"Apply a given attribute to the left-hand side and/or right-hand side of a relation, returning the updated relation.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Apply the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\n\\nParameters:\\nattrname : str\\nThe name of the attribute to apply to the left-hand side and/or right-hand side of the relation.\\n\\n\\nRaises:\\nNone\\n\\n\\nReturns:\\nobject\\nThe result of applying the specified attribute to the left-hand side and/or right-hand side of the relation.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SideProxy.side` stores the provided `side` value on the instance, acting as a simple attribute assignment used to preserve or expose side-related state for later access; its key input is a single value (`side`) of unconstrained type, and the immediate output is none (no return value), with the sole side effect being mutation of object state via `self.side = side`; no validation, transformation, or constraints are visible beyond requiring a valid instance context (`self`).",
+      "signature": "SideProxy.side",
+      "package": "sympy.equation.sideproxy",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.9/sympy/equation/sideproxy.py",
+      "frequency": 5,
+      "source_code": "self.side = side"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_launch_generated.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        43604256
+hash randomization: off
+
+sympy/matrices/expressions/tests/test_blockmatrix.py[1] 
+test_BlockDiagMatrix ok                                                     [OK]
+
+sympy/matrices/tests/test_commonmatrix.py[1] 
+test_todok E                                                              [FAIL]
+
+sympy/matrices/tests/test_graph.py[1] 
+test_connected_components E                                               [FAIL]
+
+
+________________________________________________________________________________
+_____________ sympy/matrices/tests/test_commonmatrix.py:test_todok _____________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/tests/test_commonmatrix.py", line 115, in test_todok
+    assert m1.todok() == m2.todok() == m3.todok() == m4.todok() == \
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/common.py", line 625, in todok
+    return self._eval_todok()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/common.py", line 195, in _eval_todok
+    return {(i, j): v for i, j, v in self.row_list()}
+AttributeError: 'MutableDenseMatrix' object has no attribute 'row_list'
+________________________________________________________________________________
+_________ sympy/matrices/tests/test_graph.py:test_connected_components _________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/tests/test_graph.py", line 24, in test_connected_components
+    cc = M.connected_components()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/matrices.py", line 2256, in connected_components
+    return _connected_components(self)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/graph.py", line 36, in _connected_components
+    E = sorted(M.todok().keys())
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/common.py", line 625, in todok
+    return self._eval_todok()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/620c9c332101/batch_source/sympy-63ab534ebc9bb8fa47ca80aea5a1b0eca743fb9e/sympy/matrices/common.py", line 195, in _eval_todok
+    return {(i, j): v for i, j, v in self.row_list()}
+AttributeError: 'MutableDenseMatrix' object has no attribute 'row_list'
+
+=========== tests finished: 1 passed, 2 exceptions, in 0.37 seconds ============
+DO *NOT* COMMIT!

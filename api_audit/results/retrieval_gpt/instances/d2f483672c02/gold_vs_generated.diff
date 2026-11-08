@@ -1,0 +1,41 @@
+--- reference
++++ generated
+@@ -1,22 +1,19 @@
+ def _minimize(residual_function, guess, bounds, xtol):
+-    if xtol is not None:
+-        options = {'xtol': xtol}
+-    else:
+-        options = None
+-    with np.errstate(invalid='ignore'):
+-        optimize_result = minimize(residual_function, guess, method="powell",
+-                                   bounds=bounds, options=options)
++    """Optimize parameters using the Powell method."""
++    try:
++        from scipy.optimize import minimize
++    except ImportError as e:
++        raise ImportError("scipy is required for _minimize.") from e
+ 
+-    if not optimize_result.success:
+-        try:
+-            message = "Optimizer exited unsuccessfully:" \
+-                      + optimize_result.message
+-        except AttributeError:
+-            message = "Optimizer exited unsuccessfully: \
+-                       No message explaining the failure was returned. \
+-                       If you would like to see this message, please \
+-                       update your scipy version (try version 1.8.0 \
+-                       or beyond)."
+-        raise RuntimeError(message)
++    result = minimize(
++        residual_function,
++        x0=guess,
++        method='Powell',
++        bounds=bounds,
++        tol=xtol
++    )
+ 
+-    return optimize_result
++    if not result.success:
++        raise RuntimeError(result.message)
++
++    return result.x

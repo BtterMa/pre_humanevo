@@ -1,0 +1,122 @@
+{
+  "instance_id": "7f2253d7e228",
+  "code": "def _handle_empty_point(self, geom):\n    if geom.geom_type == \"Point\" and geom.empty:\n        if geom.srid is None:\n            raise ValueError(\n                \"Empty point is not representable in WKB. \"\n                \"Set a valid SRID so it can be represented as POINT(NaN NaN).\"\n            )\n        return geom.__class__(\"POINT (NaN NaN)\", srid=geom.srid)\n    return geom",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7f2253d7e228_9598",
+      "score": 0.4500183165073395,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The base constructor for GEOS geometry objects, and may take the\nfollowing inputs:\n\n * strings:\n    - WKT\n    - HEXEWKB (a PostGIS-specific canonical form)\n    - GeoJSON (requires GDAL)\n * buffer:\n    - WKB\n\nThe `srid` keyword is used to specify the Source Reference Identifier\n(SRID) number for this Geometry.  If not set, the SRID will be None.",
+      "signature": "GEOSGeometry.__init__(self, geo_input, srid = None)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/geometry.py",
+      "frequency": 10,
+      "source_code": "def __init__(self, geo_input, srid=None):\n        \"\"\"\n        The base constructor for GEOS geometry objects, and may take the\n        following inputs:\n\n         * strings:\n            - WKT\n            - HEXEWKB (a PostGIS-specific canonical form)\n            - GeoJSON (requires GDAL)\n         * buffer:\n            - WKB\n\n        The `srid` keyword is used to specify the Source Reference Identifier\n        (SRID) number for this Geometry.  If not set, the SRID will be None.\n        \"\"\"\n        if isinstance(geo_input, bytes):\n            geo_input = force_text(geo_input)\n        if isinstance(geo_input, six.string_types):\n            wkt_m = wkt_regex.match(geo_input)\n            if wkt_m:\n                # Handling WKT input.\n                if wkt_m.group('srid'):\n                    srid = int(wkt_m.group('srid'))\n                g = wkt_r().read(force_bytes(wkt_m.group('wkt')))\n            elif hex_regex.match(geo_input):\n                # Handling HEXEWKB input.\n                g = wkb_r().read(force_bytes(geo_input))\n            elif json_regex.match(geo_input):\n                # Handling GeoJSON input.\n                g = wkb_r().read(gdal.OGRGeometry(geo_input).wkb)\n            else:\n                raise ValueError('String or unicode input unrecognized as WKT EWKT, and HEXEWKB.')\n        elif isinstance(geo_input, GEOM_PTR):\n            # When the input is a pointer to a geometry (GEOM_PTR).\n            g = geo_input\n        elif isinstance(geo_input, six.memoryview):\n            # When the input is a buffer (WKB).\n            g = wkb_r().read(geo_input)\n        elif isinstance(geo_input, GEOSGeometry):\n            g = capi.geom_clone(geo_input.ptr)\n        else:\n            # Invalid geometry type.\n            raise TypeError('Improper geometry input type: %s' % str(type(geo_input)))\n\n        if g:\n            # Setting the pointer object with a valid pointer.\n            self.ptr = g\n        else:\n            raise GEOSException('Could not initialize GEOS Geometry with given input.')\n\n        # Post-initialization setup.\n        self._post_init(srid)"
+    },
+    {
+      "api_id": "7f2253d7e228_9640",
+      "score": 0.4037429988384247,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Gets the SRID for the geometry, returns None if no SRID is set.",
+      "signature": "GEOSGeometry.srid(self)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/geometry.py",
+      "frequency": 4,
+      "source_code": "def srid(self):\n        \"Gets the SRID for the geometry, returns None if no SRID is set.\"\n        s = capi.geos_get_srid(self.ptr)\n        if s == 0:\n            return None\n        else:\n            return s"
+    },
+    {
+      "api_id": "7f2253d7e228_9657",
+      "score": 0.39594894647598267,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Requires GDAL. Transforms the geometry according to the given\ntransformation object, which may be an integer SRID, and WKT or\nPROJ.4 string. By default, the geometry is transformed in-place and\nnothing is returned. However if the `clone` keyword is set, then this\ngeometry will not be modified and a transformed clone will be returned\ninstead.",
+      "signature": "GEOSGeometry.transform(self, ct, clone = False)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/geometry.py",
+      "frequency": 2,
+      "source_code": "def transform(self, ct, clone=False):\n        \"\"\"\n        Requires GDAL. Transforms the geometry according to the given\n        transformation object, which may be an integer SRID, and WKT or\n        PROJ.4 string. By default, the geometry is transformed in-place and\n        nothing is returned. However if the `clone` keyword is set, then this\n        geometry will not be modified and a transformed clone will be returned\n        instead.\n        \"\"\"\n        srid = self.srid\n\n        if ct == srid:\n            # short-circuit where source & dest SRIDs match\n            if clone:\n                return self.clone()\n            else:\n                return\n\n        if isinstance(ct, gdal.CoordTransform):\n            # We don't care about SRID because CoordTransform presupposes\n            # source SRS.\n            srid = None\n        elif srid is None or srid < 0:\n            raise GEOSException(\"Calling transform() with no SRID set is not supported\")\n\n        # Creating an OGR Geometry, which is then transformed.\n        g = gdal.OGRGeometry(self.wkb, srid)\n        g.transform(ct)\n        # Getting a new GEOS pointer\n        ptr = wkb_r().read(g.wkb)\n        if clone:\n            # User wants a cloned transformed geometry returned.\n            return GEOSGeometry(ptr, srid=g.srid)\n        if ptr:\n            # Reassigning pointer, and performing post-initialization setup\n            # again due to the reassignment.\n            capi.destroy_geom(self.ptr)\n            self.ptr = ptr\n            self._post_init(g.srid)\n        else:\n            raise GEOSException('Transformed WKB was invalid.')"
+    },
+    {
+      "api_id": "7f2253d7e228_9343",
+      "score": 0.39584237337112427,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Creates a GDAL OSR Spatial Reference object from the given input.\nThe input may be string of OGC Well Known Text (WKT), an integer\nEPSG code, a PROJ.4 string, and/or a projection \"well known\" shorthand\nstring (one of 'WGS84', 'WGS72', 'NAD27', 'NAD83').",
+      "signature": "SpatialReference.__init__(self, srs_input = '', srs_type = 'user')",
+      "package": "django.contrib.gis.gdal.srs",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/gdal/srs.py",
+      "frequency": 16,
+      "source_code": "def __init__(self, srs_input='', srs_type='user'):\n        \"\"\"\n        Creates a GDAL OSR Spatial Reference object from the given input.\n        The input may be string of OGC Well Known Text (WKT), an integer\n        EPSG code, a PROJ.4 string, and/or a projection \"well known\" shorthand\n        string (one of 'WGS84', 'WGS72', 'NAD27', 'NAD83').\n        \"\"\"\n\n        if srs_type == 'wkt':\n            self.ptr = capi.new_srs(c_char_p(b''))\n            self.import_wkt(srs_input)\n            return\n        elif isinstance(srs_input, six.string_types):\n            try:\n                # If SRID is a string, e.g., '4326', then make acceptable\n                # as user input.\n                srid = int(srs_input)\n                srs_input = 'EPSG:%d' % srid\n            except ValueError:\n                pass\n        elif isinstance(srs_input, six.integer_types):\n            # EPSG integer code was input.\n            srs_type = 'epsg'\n        elif isinstance(srs_input, self.ptr_type):\n            srs = srs_input\n            srs_type = 'ogr'\n        else:\n            raise TypeError('Invalid SRS type \"%s\"' % srs_type)\n\n        if srs_type == 'ogr':\n            # Input is already an SRS pointer.\n            srs = srs_input\n        else:\n            # Creating a new SRS pointer, using the string buffer.\n            buf = c_char_p(b'')\n            srs = capi.new_srs(buf)\n\n        # If the pointer is NULL, throw an exception.\n        if not srs:\n            raise SRSException('Could not create spatial reference from: %s' % srs_input)\n        else:\n            self.ptr = srs\n\n        # Importing from either the user input string or an integer SRID.\n        if srs_type == 'user':\n            self.import_user_input(srs_input)\n        elif srs_type == 'epsg':\n            self.import_epsg(srs_input)"
+    },
+    {
+      "api_id": "7f2253d7e228_9754",
+      "score": 0.39432117342948914,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`PreparedGeometry.__init__(geom)` constructs a prepared GEOS geometry wrapper for faster spatial operations by taking an existing geometry object, validating that `geom` is a `GEOSGeometry` instance, and creating a prepared pointer via `capi.geos_prepare(geom.ptr)`. It stores the original geometry in `self._base_geom` as a lifetime guard to prevent garbage collection (and potential crashes) while the prepared object exists, sets the prepared native handle on `self.ptr`, and raises `TypeError` if the input is not a `GEOSGeometry`.",
+      "signature": "PreparedGeometry.__init__(self, geom)",
+      "package": "django.contrib.gis.geos.prepared",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/prepared.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, geom):\n        # Keeping a reference to the original geometry object to prevent it\n        # from being garbage collected which could then crash the prepared one\n        # See #21662\n        self._base_geom = geom\n        from .geometry import GEOSGeometry\n        if not isinstance(geom, GEOSGeometry):\n            raise TypeError\n        self.ptr = capi.geos_prepare(geom.ptr)"
+    },
+    {
+      "api_id": "7f2253d7e228_9342",
+      "score": 0.3619579076766968,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`SpatialReference.ptr` initializes and stores a low-level native handle for a spatial reference object by calling `capi.new_srs` with an empty C string (`c_char_p(b'')`). Its purpose is to create a fresh, blank SRS pointer managed by the C API and attach it to the instance (`self.ptr`) for later geospatial operations. It takes no user-provided inputs at this assignment point, returns no direct value, and its primary side effect is allocating/obtaining underlying native state; a key constraint is that it depends on the external C binding (`capi`) and uses an empty initializer rather than preloaded WKT/definition text.",
+      "signature": "SpatialReference.ptr",
+      "package": "django.contrib.gis.gdal.srs",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/gdal/srs.py",
+      "frequency": 14,
+      "source_code": "self.ptr = capi.new_srs(c_char_p(b''))"
+    },
+    {
+      "api_id": "7f2253d7e228_9641",
+      "score": 0.3561951220035553,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Sets the SRID for the geometry.",
+      "signature": "GEOSGeometry.srid(self, srid)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/geometry.py",
+      "frequency": 4,
+      "source_code": "def srid(self, srid):\n        \"Sets the SRID for the geometry.\"\n        capi.geos_set_srid(self.ptr, 0 if srid is None else srid)"
+    },
+    {
+      "api_id": "7f2253d7e228_9607",
+      "score": 0.34591591358184814,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`GEOSGeometry.from_gml(cls, gml_string)` is a class method that constructs a GEOS geometry from a GML representation by delegating parsing to GDAL/OGR: it takes a single input `gml_string` (the GML text), calls `gdal.OGRGeometry.from_gml(gml_string)`, and returns that parsed object’s `.geos` geometry instance. Its behavior is a thin conversion wrapper with no additional validation, transformation, or side effects beyond whatever parsing/errors the underlying GDAL call may produce (e.g., invalid GML handling).",
+      "signature": "GEOSGeometry.from_gml(cls, gml_string)",
+      "package": "django.contrib.gis.geos.geometry",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/geometry.py",
+      "frequency": 2,
+      "source_code": "def from_gml(cls, gml_string):\n        return gdal.OGRGeometry.from_gml(gml_string).geos"
+    },
+    {
+      "api_id": "7f2253d7e228_9823",
+      "score": 0.3443300724029541,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "The Point object may be initialized with either a tuple, or individual\nparameters.\n\nFor Example:\n>>> p = Point((5, 23)) # 2D point, passed in as a tuple\n>>> p = Point(5, 23, 8) # 3D point, passed in with individual parameters",
+      "signature": "Point.__init__(self, x = None, y = None, z = None, srid = None)",
+      "package": "django.contrib.gis.geos.point",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/geos/point.py",
+      "frequency": 15,
+      "source_code": "def __init__(self, x=None, y=None, z=None, srid=None):\n        \"\"\"\n        The Point object may be initialized with either a tuple, or individual\n        parameters.\n\n        For Example:\n        >>> p = Point((5, 23)) # 2D point, passed in as a tuple\n        >>> p = Point(5, 23, 8) # 3D point, passed in with individual parameters\n        \"\"\"\n        if x is None:\n            coords = []\n        elif isinstance(x, (tuple, list)):\n            # Here a tuple or list was passed in under the `x` parameter.\n            coords = x\n        elif isinstance(x, six.integer_types + (float,)) and isinstance(y, six.integer_types + (float,)):\n            # Here X, Y, and (optionally) Z were passed in individually, as parameters.\n            if isinstance(z, six.integer_types + (float,)):\n                coords = [x, y, z]\n            else:\n                coords = [x, y]\n        else:\n            raise TypeError('Invalid parameters given for Point initialization.')\n\n        point = self._create_point(len(coords), coords)\n\n        # Initializing using the address returned from the GEOS\n        #  createPoint factory.\n        super(Point, self).__init__(point, srid=srid)"
+    },
+    {
+      "api_id": "7f2253d7e228_9329",
+      "score": 0.34223508834838867,
+      "matched_api_need": "def _handle_empty_point(self, geom)\n\\\"\\\"\\\"Handle empty points by replacing them with POINT(NaN NaN) for PostGIS or raising a ValueError if the SRID is not specified.\\\"\\\"\\\"\\n\n\\\"\\\"\\\"Handle the case where the given geometry is an empty point.\\n\\n\\nParameters:\\n    geom: Geometry\\n        The geometry to handle.\\n\\n\\nRaises:\\n    ValueError\\n        If the geometry is an empty point and it's not representable in WKB format.\\n\\n\\nReturns:\\n    Geometry\\n        The modified geometry.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns WKT representing a Polygon for this envelope.",
+      "signature": "Envelope.wkt(self)",
+      "package": "django.contrib.gis.gdal.envelope",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__1.11/django/contrib/gis/gdal/envelope.py",
+      "frequency": 2,
+      "source_code": "def wkt(self):\n        \"Returns WKT representing a Polygon for this envelope.\"\n        # TODO: Fix significant figures.\n        return 'POLYGON((%s %s,%s %s,%s %s,%s %s,%s %s))' % \\\n               (self.min_x, self.min_y, self.min_x, self.max_y,\n                self.max_x, self.max_y, self.max_x, self.min_y,\n                self.min_x, self.min_y)"
+    }
+  ]
+}

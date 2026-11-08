@@ -1,0 +1,122 @@
+{
+  "instance_id": "7688b6ef5255",
+  "code": "def get_group_by_cols(self):\n    cols = []\n    for source in self.get_source_expressions():\n        cols.extend(source.get_group_by_cols())\n    return cols",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7688b6ef5255_4544",
+      "score": 0.7099384069442749,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.get_group_by_cols(self, alias=None)` is a minimal helper that reports which columns/expressions this reference contributes to SQL `GROUP BY` construction: it always returns a single-item list containing the current `Ref` instance (`[self]`). The optional `alias` parameter is accepted but ignored, so behavior does not vary with input. It has no side effects, performs no validation or transformation, and guarantees a list output suitable for callers that aggregate group-by columns from expressions.",
+      "signature": "Ref.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        return [self]"
+    },
+    {
+      "api_id": "7688b6ef5255_4703",
+      "score": 0.7021096348762512,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Lookup.get_group_by_cols(alias=None)` aggregates SQL grouping dependencies from a lookup expression by traversing its child/source expressions and concatenating each child’s `get_group_by_cols()` result into a single list. Its purpose is to expose all columns that must appear in `GROUP BY` due to this lookup node. The only parameter, `alias`, is accepted but not used in this implementation. It returns a flat list of group-by column expressions and has no side effects; behavior depends on `get_source_expressions()` returning iterable child expressions that implement `get_group_by_cols()`.",
+      "signature": "Lookup.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.lookups",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/lookups.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        cols = []\n        for source in self.get_source_expressions():\n            cols.extend(source.get_group_by_cols())\n        return cols"
+    },
+    {
+      "api_id": "7688b6ef5255_4519",
+      "score": 0.6556085348129272,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Value.get_group_by_cols(self, alias=None)` is a helper used in query-building contexts to report which columns this value contributes to a SQL `GROUP BY`; for this `Value` implementation it always returns an empty list, meaning it adds no grouping columns. It accepts an optional `alias` argument (unused here), has no side effects, and imposes no constraints beyond returning `[]` consistently regardless of input.",
+      "signature": "Value.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        return []"
+    },
+    {
+      "api_id": "7688b6ef5255_4571",
+      "score": 0.6342266798019409,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`When.get_group_by_cols(alias=None)` collects and returns the GROUP BY-compatible columns from all of the `When` expression’s child/source expressions, because a `When` clause itself is not a complete SQL expression that can be grouped directly. It takes an optional `alias` parameter but does not use it, iterates through `self.get_source_expressions()`, aggregates each child’s `get_group_by_cols()` result into a single list, and returns that flattened list without other side effects.",
+      "signature": "When.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        # This is not a complete expression and cannot be used in GROUP BY.\n        cols = []\n        for source in self.get_source_expressions():\n            cols.extend(source.get_group_by_cols())\n        return cols"
+    },
+    {
+      "api_id": "7688b6ef5255_4585",
+      "score": 0.5954539775848389,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Case.get_group_by_cols(self, alias=None)` returns the columns that should be used in a SQL `GROUP BY` context for a `Case` expression, with fallback behavior based on whether explicit case branches exist. If `self.cases` is empty, it delegates to `self.default.get_group_by_cols(alias)`, using the default expression’s grouping columns; otherwise, it calls the superclass implementation (`super().get_group_by_cols(alias)`) to compute grouping columns from the full case expression. The only input is an optional `alias`, passed through unchanged, and the method has no visible side effects beyond returning the appropriate group-by column list/structure.",
+      "signature": "Case.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        if not self.cases:\n            return self.default.get_group_by_cols(alias)\n        return super().get_group_by_cols(alias)"
+    },
+    {
+      "api_id": "7688b6ef5255_4030",
+      "score": 0.3767227530479431,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Q.resolve_expression()` turns a `Q` filter object into a SQL expression clause within a given query context, primarily for using `Q` as an expression rather than as a row-filtering condition. It takes a target `query` plus join/control flags (`allow_joins`, `reuse`, `summarize`, `for_save`), delegates clause construction to `query._add_q(...)` with `split_subq=False` and `check_filterable=False`, receives both the built clause and any newly added joins, then promotes those joins to LEFT OUTER via `query.promote_joins(joins)` to avoid unintentionally filtering out rows; it returns the resulting clause and mutates the query’s join state as a side effect.",
+      "signature": "Q.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/query_utils.py",
+      "frequency": 12,
+      "source_code": "def resolve_expression(\n        self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False\n    ):\n        # We must promote any new joins to left outer joins so that when Q is\n        # used as an expression, rows aren't filtered due to joins.\n        clause, joins = query._add_q(\n            self,\n            reuse,\n            allow_joins=allow_joins,\n            split_subq=False,\n            check_filterable=False,\n        )\n        query.promote_joins(joins)\n        return clause"
+    },
+    {
+      "api_id": "7688b6ef5255_5303",
+      "score": 0.36975598335266113,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the columns that should be used when this query is grouped. If an `alias` is provided, it returns a single `Ref(alias, self)` reference instead of inspecting columns. Otherwise it gathers external columns via `get_external_cols()`: if any external column is marked `possibly_multivalued`, it falls back to returning `[self]`; if not, it returns the external columns directly. The method is pure and has no side effects.",
+      "signature": "Query.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        if alias:\n            return [Ref(alias, self)]\n        external_cols = self.get_external_cols()\n        if any(col.possibly_multivalued for col in external_cols):\n            return [self]\n        return external_cols"
+    },
+    {
+      "api_id": "7688b6ef5255_5282",
+      "score": 0.3348599672317505,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Query.exists(self, using, limit=True)` builds and returns a cloned query optimized for SQL existence checks (i.e., “does any row match?”) without executing it: it strips normal selected columns unless the query is both `distinct` and sliced, and if `group_by` is enabled it first selects concrete model fields and resets grouping aliases to keep references valid before clearing the select list. For `UNION` compound queries, it recursively rewrites each subquery via `exists()`, using the database connection’s `supports_slicing_ordering_in_compound` feature to decide whether subqueries may be limited. It always removes ordering, optionally applies `LIMIT 1` when `limit=True`, and adds a constant annotation (`Value(1)` as `\"a\"`), yielding a query object with modified internal state intended solely for efficient existence probing.",
+      "signature": "Query.exists(self, using, limit = True)",
+      "package": "django.db.models.sql.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/sql/query.py",
+      "frequency": 2,
+      "source_code": "def exists(self, using, limit=True):\n        q = self.clone()\n        if not (q.distinct and q.is_sliced):\n            if q.group_by is True:\n                q.add_fields(\n                    (f.attname for f in self.model._meta.concrete_fields), False\n                )\n                # Disable GROUP BY aliases to avoid orphaning references to the\n                # SELECT clause which is about to be cleared.\n                q.set_group_by(allow_aliases=False)\n            q.clear_select_clause()\n        if q.combined_queries and q.combinator == \"union\":\n            limit_combined = connections[\n                using\n            ].features.supports_slicing_ordering_in_compound\n            q.combined_queries = tuple(\n                combined_query.exists(using, limit=limit_combined)\n                for combined_query in q.combined_queries\n            )\n        q.clear_ordering(force=True)\n        if limit:\n            q.set_limits(high=1)\n        q.add_annotation(Value(1), \"a\")\n        return q"
+    },
+    {
+      "api_id": "7688b6ef5255_4615",
+      "score": 0.31927216053009033,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.set_source_expressions(self, exprs)` updates an `OrderBy` node’s underlying sort expression by taking the first element of the provided `exprs` sequence and assigning it to `self.expression`; it is a mutating setter with no return value, expects `exprs` to be indexable and non-empty, and ignores any additional elements beyond index 0.",
+      "signature": "OrderBy.set_source_expressions(self, exprs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def set_source_expressions(self, exprs):\n        self.expression = exprs[0]"
+    },
+    {
+      "api_id": "7688b6ef5255_4486",
+      "score": 0.3076409697532654,
+      "matched_api_need": "def get_group_by_cols(self)\n\\\"\\\"\\\"Return the group by columns obtained from source expressions.\\\"\\\"\\\"\\n\n\n\\\"\\\"\\\"Return the group by columns for the query.\\n\\n\\nParameters:\\n\\nNone\\n\\n\\nRaises:\\n\\nNone\\n\\n\\nReturns:\\n\\nlist\\n    A list of group by columns for the query.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`F.asc(**kwargs)` is a convenience method that creates and returns an `OrderBy` expression configured to sort the current expression/object (`self`) in ascending order. Its primary input is the target expression instance plus optional keyword arguments forwarded directly to `OrderBy` for additional ordering options. It has no visible side effects in this implementation and simply wraps `self` into a new ordering object; behavior and valid constraints depend on what `OrderBy` accepts via `kwargs`.",
+      "signature": "F.asc(self, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def asc(self, **kwargs):\n        return OrderBy(self, **kwargs)"
+    }
+  ]
+}

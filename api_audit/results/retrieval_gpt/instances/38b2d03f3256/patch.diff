@@ -1,0 +1,410 @@
+diff --git a/sympy/__init__.py b/sympy/__init__.py
+--- a/sympy/__init__.py
++++ b/sympy/__init__.py
+@@ -54,7 +54,7 @@ def __sympy_debug():
+         Wild, Dummy, symbols, var, Number, Float, Rational, Integer,
+         NumberSymbol, RealNumber, igcd, ilcm, seterr, E, I, nan, oo, pi, zoo,
+         AlgebraicNumber, comp, mod_inverse, Pow, integer_nthroot, integer_log,
+-        Mul, prod, Add, Mod, Rel, Eq, Ne, Lt, Le, Gt, Ge, Equality,
++        trailing, Mul, prod, Add, Mod, Rel, Eq, Ne, Lt, Le, Gt, Ge, Equality,
+         GreaterThan, LessThan, Unequality, StrictGreaterThan, StrictLessThan,
+         vectorize, Lambda, WildFunction, Derivative, diff, FunctionClass,
+         Function, Subs, expand, PoleError, count_ops, expand_mul, expand_log,
+@@ -137,7 +137,7 @@ def __sympy_debug():
+         randprime, Sieve, sieve, primorial, cycle_length, composite,
+         compositepi, isprime, divisors, proper_divisors, factorint,
+         multiplicity, perfect_power, pollard_pm1, pollard_rho, primefactors,
+-        totient, trailing, divisor_count, proper_divisor_count, divisor_sigma,
++        totient, divisor_count, proper_divisor_count, divisor_sigma,
+         factorrat, reduced_totient, primenu, primeomega,
+         mersenne_prime_exponent, is_perfect, is_mersenne_prime, is_abundant,
+         is_deficient, is_amicable, abundance, npartitions, is_primitive_root,
+@@ -266,7 +266,7 @@ def __sympy_debug():
+     'Symbol', 'Wild', 'Dummy', 'symbols', 'var', 'Number', 'Float',
+     'Rational', 'Integer', 'NumberSymbol', 'RealNumber', 'igcd', 'ilcm',
+     'seterr', 'E', 'I', 'nan', 'oo', 'pi', 'zoo', 'AlgebraicNumber', 'comp',
+-    'mod_inverse', 'Pow', 'integer_nthroot', 'integer_log', 'Mul', 'prod',
++    'mod_inverse', 'Pow', 'integer_nthroot', 'integer_log', 'trailing', 'Mul', 'prod',
+     'Add', 'Mod', 'Rel', 'Eq', 'Ne', 'Lt', 'Le', 'Gt', 'Ge', 'Equality',
+     'GreaterThan', 'LessThan', 'Unequality', 'StrictGreaterThan',
+     'StrictLessThan', 'vectorize', 'Lambda', 'WildFunction', 'Derivative',
+@@ -364,7 +364,7 @@ def __sympy_debug():
+     'Sieve', 'sieve', 'primorial', 'cycle_length', 'composite', 'compositepi',
+     'isprime', 'divisors', 'proper_divisors', 'factorint', 'multiplicity',
+     'perfect_power', 'pollard_pm1', 'pollard_rho', 'primefactors', 'totient',
+-    'trailing', 'divisor_count', 'proper_divisor_count', 'divisor_sigma',
++    'divisor_count', 'proper_divisor_count', 'divisor_sigma',
+     'factorrat', 'reduced_totient', 'primenu', 'primeomega',
+     'mersenne_prime_exponent', 'is_perfect', 'is_mersenne_prime',
+     'is_abundant', 'is_deficient', 'is_amicable', 'abundance', 'npartitions',
+diff --git a/sympy/core/__init__.py b/sympy/core/__init__.py
+--- a/sympy/core/__init__.py
++++ b/sympy/core/__init__.py
+@@ -12,7 +12,7 @@
+     RealNumber, igcd, ilcm, seterr, E, I, nan, oo, pi, zoo, \
+     AlgebraicNumber, comp, mod_inverse
+ from .power import Pow
+-from .intfunc import integer_nthroot, integer_log, num_digits
++from .intfunc import integer_nthroot, integer_log, num_digits, trailing
+ from .mul import Mul, prod
+ from .add import Add
+ from .mod import Mod
+@@ -61,7 +61,7 @@
+ 
+     'Pow',
+ 
+-    'integer_nthroot', 'integer_log', 'num_digits',
++    'integer_nthroot', 'integer_log', 'num_digits', 'trailing',
+ 
+     'Mul', 'prod',
+ 
+diff --git a/sympy/core/intfunc.py b/sympy/core/intfunc.py
+--- a/sympy/core/intfunc.py
++++ b/sympy/core/intfunc.py
+@@ -14,7 +14,7 @@
+ 
+ from .sympify import sympify
+ from .singleton import S
+-from sympy.external.gmpy import gcd as number_gcd, lcm as number_lcm, sqrt, iroot
++from sympy.external.gmpy import gcd as number_gcd, lcm as number_lcm, sqrt, iroot, bit_scan1
+ from sympy.utilities.misc import as_int, filldedent
+ 
+ 
+@@ -134,11 +134,6 @@ def integer_log(n, b):
+     return d - (n_ > n), (n_ == n or n_//b == n)
+ 
+ 
+-_small_trailing = [0] * 256
+-for j in range(1, 8):
+-    _small_trailing[1 << j :: 1 << (j + 1)] = [j] * (1 << (7 - j))
+-
+-
+ def trailing(n):
+     """Count the number of trailing zero digits in the binary
+     representation of n, i.e. determine the largest power of 2
+@@ -158,35 +153,9 @@ def trailing(n):
+     sympy.ntheory.factor_.multiplicity
+ 
+     """
+-    n = abs(int(n))
+     if not n:
+         return 0
+-    low_byte = n & 0xFF
+-    if low_byte:
+-        return _small_trailing[low_byte]
+-
+-    t = 8
+-    n >>= 8
+-    # 2**m is quick for z up through 2**30
+-    z = n.bit_length() - 1
+-    if n == 1 << z:
+-        return z + t
+-
+-    if z < 300:
+-        # fixed 8-byte reduction
+-        while not n & 0xFF:
+-            n >>= 8
+-            t += 8
+-    else:
+-        # binary reduction important when there might be a large
+-        # number of trailing 0s
+-        p = z >> 1
+-        while not n & 0xFF:
+-            while n & ((1 << p) - 1):
+-                p >>= 1
+-            n >>= p
+-            t += p
+-    return t + _small_trailing[n & 0xFF]
++    return bit_scan1(int(n))
+ 
+ 
+ @lru_cache(1024)
+diff --git a/sympy/external/gmpy.py b/sympy/external/gmpy.py
+--- a/sympy/external/gmpy.py
++++ b/sympy/external/gmpy.py
+@@ -8,6 +8,8 @@
+ from .pythonmpq import PythonMPQ
+ 
+ from .ntheory import (
++    bit_scan1 as python_bit_scan1,
++    bit_scan0 as python_bit_scan0,
+     factorial as python_factorial,
+     sqrt as python_sqrt,
+     sqrtrem as python_sqrtrem,
+@@ -45,6 +47,8 @@
+     # MPZ is either gmpy.mpz or int.
+     'MPZ',
+ 
++    'bit_scan1',
++    'bit_scan0',
+     'factorial',
+     'sqrt',
+     'is_square',
+@@ -141,6 +145,8 @@
+     MPZ = gmpy.mpz
+     MPQ = gmpy.mpq
+ 
++    bit_scan1 = gmpy.bit_scan1
++    bit_scan0 = gmpy.bit_scan0
+     factorial = gmpy.fac
+     sqrt = gmpy.isqrt
+     is_square = gmpy.is_square
+@@ -167,6 +173,8 @@ def iroot(x, n):
+     MPZ = flint.fmpz # type: ignore
+     MPQ = flint.fmpq # type: ignore
+ 
++    bit_scan1 = python_bit_scan1
++    bit_scan0 = python_bit_scan0
+     factorial = python_factorial
+ 
+     def sqrt(x):
+@@ -210,6 +218,8 @@ def iroot(x, n):
+     MPZ = int
+     MPQ = PythonMPQ
+ 
++    bit_scan1 = python_bit_scan1
++    bit_scan0 = python_bit_scan0
+     factorial = python_factorial
+     sqrt = python_sqrt
+     is_square = python_is_square
+diff --git a/sympy/external/ntheory.py b/sympy/external/ntheory.py
+--- a/sympy/external/ntheory.py
++++ b/sympy/external/ntheory.py
+@@ -9,6 +9,47 @@
+ import mpmath.libmp as mlib
+ 
+ 
++_small_trailing = [0] * 256
++for j in range(1, 8):
++    _small_trailing[1 << j :: 1 << (j + 1)] = [j] * (1 << (7 - j))
++
++
++def bit_scan1(x, n=0):
++    if not x:
++        return
++    x = abs(x >> n)
++    low_byte = x & 0xFF
++    if low_byte:
++        return _small_trailing[low_byte] + n
++
++    t = 8 + n
++    x >>= 8
++    # 2**m is quick for z up through 2**30
++    z = x.bit_length() - 1
++    if x == 1 << z:
++        return z + t
++
++    if z < 300:
++        # fixed 8-byte reduction
++        while not x & 0xFF:
++            x >>= 8
++            t += 8
++    else:
++        # binary reduction important when there might be a large
++        # number of trailing 0s
++        p = z >> 1
++        while not x & 0xFF:
++            while x & ((1 << p) - 1):
++                p >>= 1
++            x >>= p
++            t += p
++    return t + _small_trailing[x & 0xFF]
++
++
++def bit_scan0(x, n=0):
++    return bit_scan1(x + (1 << n), n)
++
++
+ def factorial(x):
+     """Return x!."""
+     return int(mlib.ifac(int(x)))
+@@ -145,11 +186,8 @@ def kronecker(x, y):
+         return 1
+     sign = -1 if y < 0 and x < 0 else 1
+     y = abs(y)
+-    # We want to calculate s = trailing(y)
+-    s = 0
+-    while y % 2 == 0:
+-        y >>= 1
+-        s += 1
++    s = bit_scan1(y)
++    y >>= s
+     if s % 2 and x % 8 in [3, 5]:
+         sign = -sign
+     return sign * jacobi(x, y)
+diff --git a/sympy/ntheory/__init__.py b/sympy/ntheory/__init__.py
+--- a/sympy/ntheory/__init__.py
++++ b/sympy/ntheory/__init__.py
+@@ -7,7 +7,7 @@
+ from .primetest import isprime, is_gaussian_prime
+ from .factor_ import divisors, proper_divisors, factorint, multiplicity, \
+     multiplicity_in_factorial, perfect_power, pollard_pm1, pollard_rho, \
+-    primefactors, totient, trailing, \
++    primefactors, totient, \
+     divisor_count, proper_divisor_count, divisor_sigma, factorrat, \
+     reduced_totient, primenu, primeomega, mersenne_prime_exponent, \
+     is_perfect, is_mersenne_prime, is_abundant, is_deficient, is_amicable, \
+@@ -35,7 +35,7 @@
+ 
+ 
+     'divisors', 'proper_divisors', 'factorint', 'multiplicity', 'perfect_power',
+-    'pollard_pm1', 'pollard_rho', 'primefactors', 'totient', 'trailing',
++    'pollard_pm1', 'pollard_rho', 'primefactors', 'totient',
+     'divisor_count', 'proper_divisor_count', 'divisor_sigma', 'factorrat',
+     'reduced_totient', 'primenu', 'primeomega', 'mersenne_prime_exponent',
+     'is_perfect', 'is_mersenne_prime', 'is_abundant', 'is_deficient', 'is_amicable',
+diff --git a/sympy/ntheory/factor_.py b/sympy/ntheory/factor_.py
+--- a/sympy/ntheory/factor_.py
++++ b/sympy/ntheory/factor_.py
+@@ -13,11 +13,11 @@
+ from sympy.core.logic import fuzzy_and
+ from sympy.core.mul import Mul
+ from sympy.core.numbers import Rational, Integer
+-from sympy.core.intfunc import trailing, integer_log, num_digits
++from sympy.core.intfunc import integer_log, num_digits
+ from sympy.core.power import Pow
+ from sympy.core.random import _randint
+ from sympy.core.singleton import S
+-from sympy.external.gmpy import SYMPY_INTS, gcd, lcm, sqrt as isqrt, sqrtrem, iroot
++from sympy.external.gmpy import SYMPY_INTS, gcd, lcm, sqrt as isqrt, sqrtrem, iroot, bit_scan1
+ from .primetest import isprime
+ from .generate import sieve, primerange, nextprime
+ from .digits import digits
+@@ -255,7 +255,7 @@ def multiplicity(p, n):
+     if n == 0:
+         raise ValueError('no such integer exists: multiplicity of %s is not-defined' %(n))
+     if p == 2:
+-        return trailing(n)
++        return bit_scan1(n)
+     if p < 2:
+         raise ValueError('p must be an integer, 2 or larger, but got %s' % p)
+     if p == n:
+@@ -456,7 +456,7 @@ def perfect_power(n, candidates=None, big=True, factor=True):
+         candidates = sorted([i for i in candidates
+             if min_possible <= i < max_possible])
+         if n%2 == 0:
+-            e = trailing(n)
++            e = bit_scan1(n)
+             candidates = [i for i in candidates if e%i == 0]
+         if big:
+             candidates = reversed(candidates)
+@@ -477,7 +477,7 @@ def _factors():
+         if factor and n % fac == 0:
+             # find what the potential power is
+             if fac == 2:
+-                e = trailing(n)
++                e = bit_scan1(n)
+             else:
+                 e = multiplicity(fac, n)
+             # if it's a trivial power we are done
+@@ -881,7 +881,7 @@ def done(n, d):
+         return n, 0
+ 
+     d = 2
+-    m = trailing(n)
++    m = bit_scan1(n)
+     if m:
+         factors[d] = m
+         n >>= m
+diff --git a/sympy/ntheory/primetest.py b/sympy/ntheory/primetest.py
+--- a/sympy/ntheory/primetest.py
++++ b/sympy/ntheory/primetest.py
+@@ -6,8 +6,7 @@
+ from itertools import count
+ 
+ from sympy.core.sympify import sympify
+-from sympy.core.intfunc import trailing
+-from sympy.external.gmpy import gmpy as _gmpy, jacobi, is_square as gmpy_is_square
++from sympy.external.gmpy import gmpy as _gmpy, jacobi, is_square as gmpy_is_square, bit_scan1
+ from sympy.utilities.misc import as_int
+ 
+ 
+@@ -41,7 +40,7 @@ def is_euler_pseudoprime(n, b):
+ 
+     n = as_int(n)
+     r = n - 1
+-    c = pow(b, r >> trailing(r), n)
++    c = pow(b, r >> bit_scan1(r), n)
+ 
+     if c == 1:
+         return True
+@@ -136,7 +135,7 @@ def mr(n, bases):
+     if n < 2:
+         return False
+     # remove powers of 2 from n-1 (= t * 2**s)
+-    s = trailing(n - 1)
++    s = bit_scan1(n - 1)
+     t = n >> s
+     for base in bases:
+         # Bases >= n are wrapped, bases < 2 are invalid
+@@ -466,7 +465,7 @@ def is_strong_lucas_prp(n):
+         return False
+ 
+     # remove powers of 2 from n+1 (= k * 2**s)
+-    s = trailing(n + 1)
++    s = bit_scan1(n + 1)
+     k = (n + 1) >> s
+ 
+     U, V, Qk = _lucas_sequence(n, P, Q, k)
+@@ -539,7 +538,7 @@ def is_extra_strong_lucas_prp(n):
+         return False
+ 
+     # remove powers of 2 from n+1 (= k * 2**s)
+-    s = trailing(n + 1)
++    s = bit_scan1(n + 1)
+     k = (n + 1) >> s
+ 
+     U, V, _ = _lucas_sequence(n, P, Q, k)
+diff --git a/sympy/ntheory/residue_ntheory.py b/sympy/ntheory/residue_ntheory.py
+--- a/sympy/ntheory/residue_ntheory.py
++++ b/sympy/ntheory/residue_ntheory.py
+@@ -2,12 +2,11 @@
+ 
+ from sympy.core.function import Function
+ from sympy.core.singleton import S
+-from sympy.external.gmpy import gcd, invert, sqrt, legendre, jacobi, kronecker
++from sympy.external.gmpy import gcd, invert, sqrt, legendre, jacobi, kronecker, bit_scan1
+ from sympy.polys import Poly
+ from sympy.polys.domains import ZZ
+ from sympy.polys.galoistools import gf_crt1, gf_crt2, linear_congruence, gf_csolve
+ from .primetest import isprime
+-from sympy.core.intfunc import trailing
+ from .factor_ import factorint, multiplicity, perfect_power
+ from .modular import crt
+ from sympy.utilities.misc import as_int
+@@ -462,7 +461,7 @@ def _sqrt_mod_tonelli_shanks(a, p):
+     .. [1] R. Crandall and C. Pomerance "Prime Numbers", 2nd Ed., page 101
+ 
+     """
+-    s = trailing(p - 1)
++    s = bit_scan1(p - 1)
+     t = p >> s
+     # find a non-quadratic residue
+     while 1:
+@@ -746,13 +745,13 @@ def is_quad_residue(a, p):
+         return True
+     # Since we want to compute the Jacobi symbol,
+     # we separate p into the odd part and the rest.
+-    t = trailing(p)
++    t = bit_scan1(p)
+     if t:
+         # The existence of a solution to a power of 2 is determined
+         # using the logic of `p==2` in `_sqrt_mod_prime_power` and `_sqrt_mod1`.
+         a_ = a % (1 << t)
+         if a_:
+-            r = trailing(a_)
++            r = bit_scan1(a_)
+             if r % 2 or (a_ >> r) & 6:
+                 return False
+         p >>= t
+@@ -835,8 +834,8 @@ def _is_nthpow_residue_bign_prime_power(a, n, p, k):
+         return pow(a, f // gcd(f, n), pow(p, k)) == 1
+     if n & 1:
+         return True
+-    c = trailing(n)
+-    return a % pow(2, min(c + 2, k)) == 1
++    c = min(bit_scan1(n) + 2, k)
++    return a % pow(2, c) == 1
+ 
+ 
+ def _nthroot_mod1(s, q, p, all_roots):

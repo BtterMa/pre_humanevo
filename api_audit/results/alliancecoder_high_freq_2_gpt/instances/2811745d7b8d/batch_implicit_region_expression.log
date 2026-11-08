@@ -1,0 +1,40 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/runs/1792821827201761239_implicit_region_expression/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        23520207
+hash randomization: off
+
+sympy/core/tests/test_args.py[1] 
+test_sympy__vector__vector__VectorMul ok                                    [OK]
+
+sympy/vector/tests/test_implicitregion.py[4] 
+test_ImplicitRegion ok
+test_regular_point E
+test_singular_points_and_multiplicty ok
+test_rational_parametrization E                                           [FAIL]
+
+
+________________________________________________________________________________
+_________ sympy/vector/tests/test_implicitregion.py:test_regular_point _________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/tests/test_implicitregion.py", line 22, in test_regular_point
+    r1.regular_point() == (-4,)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/implicitregion.py", line 75, in regular_point
+    x, y = self.variables
+ValueError: not enough values to unpack (expected 2, got 1)
+________________________________________________________________________________
+___ sympy/vector/tests/test_implicitregion.py:test_rational_parametrization ____
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/tests/test_implicitregion.py", line 57, in test_rational_parametrization
+    raises(NotImplementedError, lambda: circle2.rational_parametrization())
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/testing/pytest.py", line 97, in raises
+    raise Failed("DID NOT RAISE")
+sympy.testing.pytest.Failed: DID NOT RAISE
+
+=========== tests finished: 3 passed, 2 exceptions, in 5.83 seconds ============
+DO *NOT* COMMIT!

@@ -1,0 +1,29 @@
+{
+  "base_commit": "ce69e34bd646558bb44ea92cecfd98b345a0b3e0",
+  "commit_sha": "115a978fceac4c4de2f9fc70ce19001c3f6d6918",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "IndexName",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/108c995b953c/batch_source/django-ce69e34bd646558bb44ea92cecfd98b345a0b3e0/django/db/backends/ddl_references.py",
+          "relative_path": "django/db/backends/ddl_references.py",
+          "line": 103,
+          "qualified_name": "IndexName",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "class IndexName(TableColumns):\n    \"\"\"Hold a reference to an index name.\"\"\"\n\n    def __init__(self, table, columns, suffix, create_index_name):\n        self.suffix = suffix\n        self.create_index_name = create_index_name\n        super().__init__(table, columns)\n\n    def __str__(self):\n        return self.create_index_name(self.table, self.columns, self.suffix)\n\n\nclass IndexColumns(Columns):\n    def __init__(self, table, columns, quote_name, col_suffixes=(), opclasses=()):\n        self.opclasses = opclasses\n        super().__init__(table, columns, quote_name, col_suffixes)\n\n    def __str__(self):\n        def col_str(column, idx):\n            # Index.__init__() guarantees that self.opclasses is the same\n            # length as self.columns.\n            col = \"{} {}\".format(self.quote_name(column), self.opclasses[idx])\n            try:\n                suffix = self.col_suffixes[idx]\n                if suffix:\n                    col = \"{} {}\".format(col, suffix)\n            except IndexError:\n                pass\n            return col\n\n        return \", \".join(\n            col_str(column, idx) for idx, column in enumerate(self.columns)\n        )\n\n\nclass ForeignKeyName(TableColumns):\n    \"\"\"Hold a reference to a foreign key name.\"\"\"\n\n    def __init__(\n        self,\n        from_table,\n        from_columns,\n        to_table,\n        to_columns,\n        suffix_template,",
+          "constructors": [
+            {
+              "line": 106,
+              "signature": "def __init__(self, table, columns, suffix, create_index_name)",
+              "excerpt": "    def __init__(self, table, columns, suffix, create_index_name):\n        self.suffix = suffix\n        self.create_index_name = create_index_name\n        super().__init__(table, columns)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

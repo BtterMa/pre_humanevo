@@ -1,0 +1,56 @@
+{
+  "instance_id": "d2f483672c02",
+  "code": "def _minimize(residual_function, guess, bounds, xtol):\n    \"\"\"Optimize parameters using the Powell method.\"\"\"\n\n    result = optimize.minimize(\n        residual_function,\n        guess,\n        method='Powell',\n        bounds=bounds,\n        options={'xtol': xtol}\n    )\n\n    if not result.success:\n        raise RuntimeError(\n            \"Optimization with Powell method failed: {}\".format(result.message)\n        )\n\n    return result.x",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _minimize(residual_function, guess, bounds, xtol)\n\\\"\\\"\\\"Optimize parameters using the Powell method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Minimize a function using the Powell method.\\n\\nDetailed description of the functionality of the given method\\n\\n\\nParameters:\\nresidual_function : callable\\n    The function to minimize.\\nguess : list\\n    Initial guess for the minimization.\\nbounds : list\\n    Bounds for each parameter.\\nxtol : float\\n    Tolerance for convergence in the optimization.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n"
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d2f483672c02_283",
+      "score": 0.09932167828083038,
+      "matched_api_need": "def _minimize(residual_function, guess, bounds, xtol)\n\\\"\\\"\\\"Optimize parameters using the Powell method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Minimize a function using the Powell method.\\n\\nDetailed description of the functionality of the given method\\n\\n\\nParameters:\\nresidual_function : callable\\n    The function to minimize.\\nguess : list\\n    Initial guess for the minimization.\\nbounds : list\\n    Bounds for each parameter.\\nxtol : float\\n    Tolerance for convergence in the optimization.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric tangent with angle input in degrees.\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Tan of the angle",
+      "signature": "def tand(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 4,
+      "source_code": "def tand(angle):\n    \"\"\"\n    Trigonometric tangent with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Tan of the angle\n    \"\"\"\n    res = np.tan(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "d2f483672c02_282",
+      "score": 0.08481037616729736,
+      "matched_api_need": "def _minimize(residual_function, guess, bounds, xtol)\n\\\"\\\"\\\"Optimize parameters using the Powell method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Minimize a function using the Powell method.\\n\\nDetailed description of the functionality of the given method\\n\\n\\nParameters:\\nresidual_function : callable\\n    The function to minimize.\\nguess : list\\n    Initial guess for the minimization.\\nbounds : list\\n    Bounds for each parameter.\\nxtol : float\\n    Tolerance for convergence in the optimization.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric sine with angle input in degrees.\n\nParameters\n----------\nangle : float\n    Angle in degrees\n\nReturns\n-------\nresult : float\n    Sin of the angle",
+      "signature": "def sind(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 14,
+      "source_code": "def sind(angle):\n    \"\"\"\n    Trigonometric sine with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float\n        Angle in degrees\n\n    Returns\n    -------\n    result : float\n        Sin of the angle\n    \"\"\"\n    res = np.sin(np.radians(angle))\n    return res"
+    },
+    {
+      "api_id": "d2f483672c02_285",
+      "score": 0.08274144679307938,
+      "matched_api_need": "def _minimize(residual_function, guess, bounds, xtol)\n\\\"\\\"\\\"Optimize parameters using the Powell method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Minimize a function using the Powell method.\\n\\nDetailed description of the functionality of the given method\\n\\n\\nParameters:\\nresidual_function : callable\\n    The function to minimize.\\nguess : list\\n    Initial guess for the minimization.\\nbounds : list\\n    Bounds for each parameter.\\nxtol : float\\n    Tolerance for convergence in the optimization.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric inverse cosine returning an angle in degrees.\n\nParameters\n----------\nnumber : float\n    Input number\n\nReturns\n-------\nresult : float\n    arccos result",
+      "signature": "def acosd(number)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 2,
+      "source_code": "def acosd(number):\n    \"\"\"\n    Trigonometric inverse cosine returning an angle in degrees.\n\n    Parameters\n    ----------\n    number : float\n        Input number\n\n    Returns\n    -------\n    result : float\n        arccos result\n    \"\"\"\n    res = np.degrees(np.arccos(number))\n    return res"
+    },
+    {
+      "api_id": "d2f483672c02_281",
+      "score": 0.03973209485411644,
+      "matched_api_need": "def _minimize(residual_function, guess, bounds, xtol)\n\\\"\\\"\\\"Optimize parameters using the Powell method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Minimize a function using the Powell method.\\n\\nDetailed description of the functionality of the given method\\n\\n\\nParameters:\\nresidual_function : callable\\n    The function to minimize.\\nguess : list\\n    Initial guess for the minimization.\\nbounds : list\\n    Bounds for each parameter.\\nxtol : float\\n    Tolerance for convergence in the optimization.\\n\\n\\nRaises:\\n\\n\\n:   Returns:\\n \\\"\\\"\\\"\\n",
+      "api_llm_docstring": "Trigonometric cosine with angle input in degrees.\n\nParameters\n----------\nangle : float or array-like\n    Angle in degrees\n\nReturns\n-------\nresult : float or array-like\n    Cosine of the angle",
+      "signature": "def cosd(angle)",
+      "package": "pvlib.tools",
+      "file_path": "HumanEvo/evaluation/testbed/pvlib__pvlib-python__0.9/pvlib/tools.py",
+      "frequency": 25,
+      "source_code": "def cosd(angle):\n    \"\"\"\n    Trigonometric cosine with angle input in degrees.\n\n    Parameters\n    ----------\n    angle : float or array-like\n        Angle in degrees\n\n    Returns\n    -------\n    result : float or array-like\n        Cosine of the angle\n    \"\"\"\n    res = np.cos(np.radians(angle))\n    return res"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "base_commit": "4652f1f0aa459a7b980441d629648707c32e36bf",
+  "commit_sha": "92309e53d9921a60e667656d8dd65e59eb5cf81c",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "serve",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/handlers.py",
+          "relative_path": "django/contrib/staticfiles/handlers.py",
+          "line": 47,
+          "qualified_name": "StaticFilesHandlerMixin.serve",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def serve(self, request):\n        \"\"\"Serve the request path.\"\"\"\n        return serve(request, self.file_path(request.path), insecure=True)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/views/static.py",
+          "relative_path": "django/views/static.py",
+          "line": 19,
+          "qualified_name": "serve",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def serve(request, path, document_root=None, show_indexes=False):\n    \"\"\"\n    Serve static files below a given point in the directory structure.\n\n    To use, put a URL pattern such as::\n\n        from django.views.static import serve\n\n        path('<path:path>', serve, {'document_root': '/path/to/my/files/'})\n\n    in your URLconf. You must provide the ``document_root`` param. You may\n    also set ``show_indexes`` to ``True`` if you'd like to serve a basic index\n    of the directory.  This index view will use the template hardcoded below,\n    but if you'd like to override it, you can create a template called\n    ``static/directory_index.html``.\n    \"\"\"\n    path = posixpath.normpath(path).lstrip('/')\n    fullpath = Path(safe_join(document_root, path))\n    if fullpath.is_dir():\n        if show_indexes:\n            return directory_index(path, fullpath)\n        raise Http404(_(\"Directory indexes are not allowed here.\"))\n    if not fullpath.exists():\n        raise Http404(_('“%(path)s” does not exist') % {'path': fullpath})\n    # Respect the If-Modified-Since header.\n    statobj = fullpath.stat()\n    if not was_modified_since(request.META.get('HTTP_IF_MODIFIED_SINCE'),\n                              statobj.st_mtime, statobj.st_size):\n        return HttpResponseNotModified()\n    content_type, encoding = mimetypes.guess_type(str(fullpath))\n    content_type = content_type or 'application/octet-stream'\n    response = FileResponse(fullpath.open('rb'), content_type=content_type)\n    response[\"Last-Modified\"] = http_date(statobj.st_mtime)\n    if encoding:\n        response[\"Content-Encoding\"] = encoding\n    return response\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/test/testcases.py",
+          "relative_path": "django/test/testcases.py",
+          "line": 1369,
+          "qualified_name": "FSFilesHandler.serve",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def serve(self, request):\n        os_rel_path = self.file_path(request.path)\n        os_rel_path = posixpath.normpath(unquote(os_rel_path))\n        # Emulate behavior of django.contrib.staticfiles.views.serve() when it\n        # invokes staticfiles' finders functionality.\n        # TODO: Modify if/when that internal API is refactored\n        final_rel_path = os_rel_path.replace('\\\\', '/').lstrip('/')\n        return serve(request, final_rel_path, document_root=self.get_base_dir())\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/contrib/staticfiles/views.py",
+          "relative_path": "django/contrib/staticfiles/views.py",
+          "line": 15,
+          "qualified_name": "serve",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def serve(request, path, insecure=False, **kwargs):\n    \"\"\"\n    Serve static files below a given point in the directory structure or\n    from locations inferred from the staticfiles finders.\n\n    To use, put a URL pattern such as::\n\n        from django.contrib.staticfiles import views\n\n        path('<path:path>', views.serve)\n\n    in your URLconf.\n\n    It uses the django.views.static.serve() view to serve the found files.\n    \"\"\"\n    if not settings.DEBUG and not insecure:\n        raise Http404\n    normalized_path = posixpath.normpath(path).lstrip('/')\n    absolute_path = finders.find(normalized_path)\n    if not absolute_path:\n        if path.endswith('/') or path == '':\n            raise Http404(\"Directory indexes are not allowed here.\")\n        raise Http404(\"'%s' could not be found\" % path)\n    document_root, path = os.path.split(absolute_path)\n    return static.serve(request, path, document_root=document_root, **kwargs)"
+        }
+      ]
+    },
+    {
+      "symbol": "response_for_exception",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/44c8031cb036/batch_source/django-4652f1f0aa459a7b980441d629648707c32e36bf/django/core/handlers/exception.py",
+          "relative_path": "django/core/handlers/exception.py",
+          "line": 54,
+          "qualified_name": "response_for_exception",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def response_for_exception(request, exc):\n    if isinstance(exc, Http404):\n        if settings.DEBUG:\n            response = debug.technical_404_response(request, exc)\n        else:\n            response = get_exception_response(request, get_resolver(get_urlconf()), 404, exc)\n\n    elif isinstance(exc, PermissionDenied):\n        response = get_exception_response(request, get_resolver(get_urlconf()), 403, exc)\n        log_response(\n            'Forbidden (Permission denied): %s', request.path,\n            response=response,\n            request=request,\n            exc_info=sys.exc_info(),\n        )\n\n    elif isinstance(exc, MultiPartParserError):\n        response = get_exception_response(request, get_resolver(get_urlconf()), 400, exc)\n        log_response(\n            'Bad request (Unable to parse request body): %s', request.path,\n            response=response,\n            request=request,\n            exc_info=sys.exc_info(),\n        )\n\n    elif isinstance(exc, SuspiciousOperation):\n        if isinstance(exc, (RequestDataTooBig, TooManyFieldsSent)):\n            # POST data can't be accessed again, otherwise the original\n            # exception would be raised.\n            request._mark_post_parse_error()\n\n        # The request logger receives events for any problematic request\n        # The security logger receives events for all SuspiciousOperations\n        security_logger = logging.getLogger('django.security.%s' % exc.__class__.__name__)\n        security_logger.error(\n            str(exc),\n            extra={'status_code': 400, 'request': request},\n        )\n        if settings.DEBUG:\n            response = debug.technical_500_response(request, *sys.exc_info(), status_code=400)\n        else:\n            response = get_exception_response(request, get_resolver(get_urlconf()), 400, exc)\n\n    elif isinstance(exc, SystemExit):\n        # Allow sys.exit() to actually exit. See tickets #1023 and #4701"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+diff --git a/sympy/polys/matrices/domainmatrix.py b/sympy/polys/matrices/domainmatrix.py
+--- a/sympy/polys/matrices/domainmatrix.py
++++ b/sympy/polys/matrices/domainmatrix.py
+@@ -20,6 +20,10 @@
+ 
+ from .sdm import SDM
+ 
++from .domainscalar import DomainScalar
++
++from sympy.polys.domains import ZZ
++
+ 
+ class DomainMatrix:
+     r"""
+@@ -530,12 +534,18 @@ def __mul__(A, B):
+             return A.matmul(B)
+         elif B in A.domain:
+             return A.from_rep(A.rep * B)
++        elif isinstance(B, DomainScalar):
++            A, B = A.unify(B)
++            return A.scalarmul(B)
+         else:
+             return NotImplemented
+ 
+     def __rmul__(A, B):
+         if B in A.domain:
+             return A.from_rep(A.rep * B)
++        elif isinstance(B, DomainScalar):
++            A, B = A.unify(B)
++            return A.scalarmul(B)
+         else:
+             return NotImplemented
+ 
+@@ -770,6 +780,31 @@ def matmul(A, B):
+         A._check('*', B, A.shape[1], B.shape[0])
+         return A.from_rep(A.rep.matmul(B.rep))
+ 
++    def scalarmul(A, lamda):
++        if lamda.element == lamda.domain.zero:
++            m, n = A.shape
++            return DomainMatrix([[lamda.domain.zero]*n]*m, (m, n), A.domain)
++        if lamda.element == lamda.domain.one:
++            return A
++
++        return A.mul(lamda.element)
++
++    def __truediv__(A, lamda):
++        """ Method for Scalar Divison"""
++        if isinstance(lamda, int):
++            lamda = DomainScalar(ZZ(lamda), ZZ)
++
++        if not isinstance(lamda, DomainScalar):
++            return NotImplemented
++
++        A, lamda = A.to_field().unify(lamda)
++        if lamda.element == lamda.domain.zero:
++            raise ZeroDivisionError
++        if lamda.element == lamda.domain.one:
++            return A.to_field()
++
++        return A.mul(1 / lamda.element)
++
+     def pow(A, n):
+         r"""
+         Computes A**n
+diff --git a/sympy/polys/matrices/domainscalar.py b/sympy/polys/matrices/domainscalar.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/polys/matrices/domainscalar.py
+@@ -0,0 +1,113 @@
++"""
++
++Module for the DomainScalar class.
++
++A DomainScalar represents an element which is in a particular
++Domain. The idea is that the DomainScalar class provides the
++convenience routines for unifying elements with different domains.
++
++It assists in Scalar Multiplication and getitem for DomainMatrix.
++
++"""
++from ..constructor import construct_domain
++
++from sympy.polys.domains import Domain, ZZ
++
++
++class DomainScalar:
++    r"""
++    docstring
++    """
++
++    def __new__(cls, element, domain):
++        if not isinstance(domain, Domain):
++            raise TypeError("domain should be of type Domain")
++        if not domain.of_type(element):
++            raise TypeError("element %s should be in domain %s" % (element, domain))
++        return cls.new(element, domain)
++
++    @classmethod
++    def new(cls, element, domain):
++        obj = super().__new__(cls)
++        obj.element = element
++        obj.domain = domain
++        return obj
++
++    def __repr__(self):
++        return repr(self.element)
++
++    @classmethod
++    def from_sympy(cls, expr):
++        [domain, [element]] = construct_domain([expr])
++        return cls.new(element, domain)
++
++    def to_domain(self, domain):
++        element = domain.convert_from(self.element, self.domain)
++        return self.new(element, domain)
++
++    def convert_to(self, domain):
++        return self.to_domain(domain)
++
++    def unify(self, other):
++        domain = self.domain.unify(other.domain)
++        return self.to_domain(domain), other.to_domain(domain)
++
++    def __add__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        self, other = self.unify(other)
++        return self.new(self.element + other.element, self.domain)
++
++    def __sub__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        self, other = self.unify(other)
++        return self.new(self.element - other.element, self.domain)
++
++    def __mul__(self, other):
++        if not isinstance(other, DomainScalar):
++            if isinstance(other, int):
++                other = DomainScalar(ZZ(other), ZZ)
++            else:
++                return NotImplemented
++
++        self, other = self.unify(other)
++        return self.new(self.element * other.element, self.domain)
++
++    def __floordiv__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        self, other = self.unify(other)
++        return self.new(self.domain.quo(self.element, other.element), self.domain)
++
++    def __mod__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        self, other = self.unify(other)
++        return self.new(self.domain.rem(self.element, other.element), self.domain)
++
++    def __divmod__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        self, other = self.unify(other)
++        q, r = self.domain.div(self.element, other.element)
++        return (self.new(q, self.domain), self.new(r, self.domain))
++
++    def __pow__(self, n):
++        if not isinstance(n, int):
++            return NotImplemented
++        return self.new(self.element**n, self.domain)
++
++    def __pos__(self):
++        return self.new(+self.element, self.domain)
++
++    def __eq__(self, other):
++        if not isinstance(other, DomainScalar):
++            return NotImplemented
++        return self.element == other.element and self.domain == other.domain
++
++    def is_zero(self):
++        return self.element == self.domain.zero
++
++    def is_one(self):
++        return self.element == self.domain.one

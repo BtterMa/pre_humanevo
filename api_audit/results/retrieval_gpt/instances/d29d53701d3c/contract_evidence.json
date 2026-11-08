@@ -1,0 +1,34 @@
+{
+  "base_commit": "a0fa401b0a3db402a4ad740f14674560aba78f19",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "orient_body_fixed",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py",
+          "relative_path": "sympy/physics/vector/frame.py",
+          "line": 822,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def orient_body_fixed(self, parent, angles, rotation_order):\n        \"\"\"Rotates this reference frame relative to the parent reference frame\n        by right hand rotating through three successive body fixed simple axis\n        rotations. Each subsequent axis of rotation is about the \"body fixed\"\n        unit vectors of a new intermediate reference frame. This type of\n        rotation is also referred to rotating through the `Euler and Tait-Bryan\n        Angles`_.\n\n        .. _Euler and Tait-Bryan Angles: https://en.wikipedia.org/wiki/Euler_angles\n\n        The computed angular velocity in this method is by default expressed in\n        the child's frame, so it is most preferable to use ``u1 * child.x + u2 *\n        child.y + u3 * child.z`` as generalized speeds.\n\n        Parameters\n        ==========\n\n        parent : ReferenceFrame\n            Reference frame that this reference frame will be rotated relative\n            to.\n        angles : 3-tuple of sympifiable\n            Three angles in radians used for the successive rotations.\n        rotation_order : 3 character string or 3 digit integer\n            Order of the rotations about each intermediate reference frames'\n            unit vectors. The Euler rotation about the X, Z', X'' axes can be\n            specified by the strings ``'XZX'``, ``'131'``, or the integer\n            ``131``. There are 12 unique valid rotation orders (6 Euler and 6\n            Tait-Bryan): zxz, xyx, yzy, zyz, xzx, yxy, xyz, yzx, zxy, xzy, zyx,\n            and yxz.\n\n        Warns\n        ======\n\n        UserWarning\n            If the orientation creates a kinematic loop.\n\n        Examples\n        ========\n\n        Setup variables for the examples:\n\n        >>> from sympy import symbols\n        >>> from sympy.physics.vector import ReferenceFrame\n        >>> q1, q2, q3 = symbols('q1, q2, q3')\n        >>> N = ReferenceFrame('N')"
+        }
+      ]
+    },
+    {
+      "symbol": "orient_space_fixed",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19/sympy/physics/vector/frame.py",
+          "relative_path": "sympy/physics/vector/frame.py",
+          "line": 922,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def orient_space_fixed(self, parent, angles, rotation_order):\n        \"\"\"Rotates this reference frame relative to the parent reference frame\n        by right hand rotating through three successive space fixed simple axis\n        rotations. Each subsequent axis of rotation is about the \"space fixed\"\n        unit vectors of the parent reference frame.\n\n        The computed angular velocity in this method is by default expressed in\n        the child's frame, so it is most preferable to use ``u1 * child.x + u2 *\n        child.y + u3 * child.z`` as generalized speeds.\n\n        Parameters\n        ==========\n        parent : ReferenceFrame\n            Reference frame that this reference frame will be rotated relative\n            to.\n        angles : 3-tuple of sympifiable\n            Three angles in radians used for the successive rotations.\n        rotation_order : 3 character string or 3 digit integer\n            Order of the rotations about the parent reference frame's unit\n            vectors. The order can be specified by the strings ``'XZX'``,\n            ``'131'``, or the integer ``131``. There are 12 unique valid\n            rotation orders.\n\n        Warns\n        ======\n\n        UserWarning\n            If the orientation creates a kinematic loop.\n\n        Examples\n        ========\n\n        Setup variables for the examples:\n\n        >>> from sympy import symbols\n        >>> from sympy.physics.vector import ReferenceFrame\n        >>> q1, q2, q3 = symbols('q1, q2, q3')\n        >>> N = ReferenceFrame('N')\n        >>> B = ReferenceFrame('B')\n        >>> B1 = ReferenceFrame('B1')\n        >>> B2 = ReferenceFrame('B2')\n        >>> B3 = ReferenceFrame('B3')\n\n        >>> B.orient_space_fixed(N, (q1, q2, q3), '312')\n        >>> B.dcm(N)"
+        }
+      ]
+    }
+  ]
+}

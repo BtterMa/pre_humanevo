@@ -1,0 +1,122 @@
+{
+  "instance_id": "1d0ebea552eb",
+  "code": "def _print_Pow(self, expr, **kwargs):\n    from sympy import Rational, S\n\n    PREC = precedence(expr)\n    if expr.exp is S.Half and not rational:\n        return \"sqrt(%s)\" % self._print(expr.base, **kwargs)\n    if expr.exp is S.NegativeOne:\n        return '%s/%s' % ('1', self.parenthesize(expr.base, PREC, strict=False))\n    if expr.exp is Rational(1, 3) and not rational:\n        return \"cbrt(%s)\" % self._print(expr.base, **kwargs)\n    if expr.exp.is_Rational and expr.exp.p == 1 and expr.exp.q != 1 and not rational:\n        return \"%s**(%s)\" % (\n            self.parenthesize(expr.base, PREC, strict=False),\n            self._print(expr.exp, **kwargs)\n        )\n    return '%s**%s' % (\n        self.parenthesize(expr.base, PREC, strict=False),\n        self.parenthesize(expr.exp, PREC, strict=False)\n    )",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "1d0ebea552eb_7446",
+      "score": 0.5058248043060303,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Wrapper around expand that only uses the power_exp hint.\n\nSee the expand docstring for more information.\n\nExamples\n========\n\n>>> from sympy import expand_power_exp\n>>> from sympy.abc import x, y\n>>> expand_power_exp(x**(y + 2))\nx**2*x**y",
+      "signature": "def expand_power_exp(expr, deep = True)",
+      "package": "sympy.core.function",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/function.py",
+      "frequency": 4,
+      "source_code": "def expand_power_exp(expr, deep=True):\n    \"\"\"\n    Wrapper around expand that only uses the power_exp hint.\n\n    See the expand docstring for more information.\n\n    Examples\n    ========\n\n    >>> from sympy import expand_power_exp\n    >>> from sympy.abc import x, y\n    >>> expand_power_exp(x**(y + 2))\n    x**2*x**y\n    \"\"\"\n    return sympify(expr).expand(deep=deep, complex=False, basic=False,\n    log=False, mul=False, power_exp=True, power_base=False, multinomial=False)"
+    },
+    {
+      "api_id": "1d0ebea552eb_7715",
+      "score": 0.4856562912464142,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return base and exp of self.\n\nIf base is 1/Integer, then return Integer, -exp. If this extra\nprocessing is not needed, the base and exp properties will\ngive the raw arguments\n\nExamples\n========\n\n>>> from sympy import Pow, S\n>>> p = Pow(S.Half, 2, evaluate=False)\n>>> p.as_base_exp()\n(2, -2)\n>>> p.args\n(1/2, 2)",
+      "signature": "Pow.as_base_exp(self)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/power.py",
+      "frequency": 29,
+      "source_code": "def as_base_exp(self):\n        \"\"\"Return base and exp of self.\n\n        If base is 1/Integer, then return Integer, -exp. If this extra\n        processing is not needed, the base and exp properties will\n        give the raw arguments\n\n        Examples\n        ========\n\n        >>> from sympy import Pow, S\n        >>> p = Pow(S.Half, 2, evaluate=False)\n        >>> p.as_base_exp()\n        (2, -2)\n        >>> p.args\n        (1/2, 2)\n\n        \"\"\"\n\n        b, e = self.args\n        if b.is_Rational and b.p == 1 and b.q != 1:\n            return Integer(b.q), -e\n        return b, e"
+    },
+    {
+      "api_id": "1d0ebea552eb_12615",
+      "score": 0.47039487957954407,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatPow.exp(self)` is a simple accessor on a matrix-power expression object that returns the exponent component of the power, i.e., the second element in `self.args` (`self.args[1]`); it takes no additional inputs beyond the instance, produces that stored exponent value directly with no transformation, and has no side effects, with the key constraint that `self.args` must be indexable and contain at least two elements in the expected base/exponent layout.",
+      "signature": "MatPow.exp(self)",
+      "package": "sympy.matrices.expressions.matpow",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/expressions/matpow.py",
+      "frequency": 2,
+      "source_code": "def exp(self):\n        return self.args[1]"
+    },
+    {
+      "api_id": "1d0ebea552eb_12613",
+      "score": 0.46658292412757874,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MatPow.__new__(cls, base, exp)` constructs a symbolic matrix-power expression by first sympifying both arguments, enforcing that `base` is a matrix-like symbolic object (`base.is_Matrix` must be true), and then delegating creation to the superclass constructor with `(base, exp)`; its main purpose is input normalization and validation, raising a `TypeError` if the base is not a matrix, with no additional side effects beyond object creation.",
+      "signature": "MatPow.__new__(cls, base, exp)",
+      "package": "sympy.matrices.expressions.matpow",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/matrices/expressions/matpow.py",
+      "frequency": 4,
+      "source_code": "def __new__(cls, base, exp):\n        base = _sympify(base)\n        if not base.is_Matrix:\n            raise TypeError(\"Function parameter should be a matrix\")\n        exp = _sympify(exp)\n        return super(MatPow, cls).__new__(cls, base, exp)"
+    },
+    {
+      "api_id": "1d0ebea552eb_7266",
+      "score": 0.45832502841949463,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Mul.as_powers_dict(self)` builds and returns a dictionary-like mapping from each base factor in a multiplication expression to its total exponent by iterating through `self.args`, collecting each term’s own power dictionary, and summing exponents for matching bases; it takes no extra inputs beyond the `Mul` instance, has no external side effects, and relies on each term supporting `as_powers_dict()` while using additive exponent combination (initialized with `0` via `defaultdict(int)`) to flatten nested multiplicative structure into a single base→exponent representation.",
+      "signature": "Mul.as_powers_dict(self)",
+      "package": "sympy.core.mul",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/mul.py",
+      "frequency": 3,
+      "source_code": "def as_powers_dict(self):\n        d = defaultdict(int)\n        for term in self.args:\n            for b, e in term.as_powers_dict().items():\n                d[b] += e\n        return d"
+    },
+    {
+      "api_id": "1d0ebea552eb_5162",
+      "score": 0.45554205775260925,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the precedence of a given object according to the\ntraditional rules of mathematics.\n\nThis is the precedence for the LaTeX and pretty printer.",
+      "signature": "def precedence_traditional(item)",
+      "package": "sympy.printing.precedence",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/printing/precedence.py",
+      "frequency": 17,
+      "source_code": "def precedence_traditional(item):\n    \"\"\"Returns the precedence of a given object according to the\n    traditional rules of mathematics.\n\n    This is the precedence for the LaTeX and pretty printer.\n    \"\"\"\n    # Integral, Sum, Product, Limit have the precedence of Mul in LaTeX,\n    # the precedence of Atom for other printers:\n    from sympy import Integral, Sum, Product, Limit, Derivative, Transpose, Adjoint\n    from sympy.core.expr import UnevaluatedExpr\n    from sympy.tensor.functions import TensorProduct\n\n    if isinstance(item, UnevaluatedExpr):\n        return precedence_traditional(item.args[0])\n\n    n = item.__class__.__name__\n    if n in PRECEDENCE_TRADITIONAL:\n        return PRECEDENCE_TRADITIONAL[n]\n\n    return precedence(item)"
+    },
+    {
+      "api_id": "1d0ebea552eb_7520",
+      "score": 0.4534902572631836,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return self as a dictionary of factors with each factor being\ntreated as a power. The keys are the bases of the factors and the\nvalues, the corresponding exponents. The resulting dictionary should\nbe used with caution if the expression is a Mul and contains non-\ncommutative factors since the order that they appeared will be lost in\nthe dictionary.\n\nSee Also\n========\nas_ordered_factors: An alternative for noncommutative applications,\n                    returning an ordered list of factors.\nargs_cnc: Similar to as_ordered_factors, but guarantees separation\n          of commutative and noncommutative factors.",
+      "signature": "Expr.as_powers_dict(self)",
+      "package": "sympy.core.expr",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/expr.py",
+      "frequency": 3,
+      "source_code": "def as_powers_dict(self):\n        \"\"\"Return self as a dictionary of factors with each factor being\n        treated as a power. The keys are the bases of the factors and the\n        values, the corresponding exponents. The resulting dictionary should\n        be used with caution if the expression is a Mul and contains non-\n        commutative factors since the order that they appeared will be lost in\n        the dictionary.\n\n        See Also\n        ========\n        as_ordered_factors: An alternative for noncommutative applications,\n                            returning an ordered list of factors.\n        args_cnc: Similar to as_ordered_factors, but guarantees separation\n                  of commutative and noncommutative factors.\n        \"\"\"\n        d = defaultdict(int)\n        d.update(dict([self.as_base_exp()]))\n        return d"
+    },
+    {
+      "api_id": "1d0ebea552eb_7694",
+      "score": 0.4418383836746216,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Pow.exp(self)` is a simple accessor on a power-expression object that returns the exponent component by reading and returning `self._args[1]`; its purpose is to expose the second stored argument (base is implied at index 0) without computation, validation, or transformation, so the key input is the instance state (`self._args`), the output is the raw exponent object/value, and an important constraint is that `_args` must be an indexable sequence with at least two elements arranged in the expected `[base, exponent]` order.",
+      "signature": "Pow.exp(self)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/power.py",
+      "frequency": 47,
+      "source_code": "def exp(self):\n        return self._args[1]"
+    },
+    {
+      "api_id": "1d0ebea552eb_6655",
+      "score": 0.4381600320339203,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the expression as a string.\n\nFor large expressions where speed is a concern, use the setting\norder='none'. If abbrev=True setting is used then units are printed in\nabbreviated form.\n\nExamples\n========\n\n>>> from sympy import symbols, Eq, sstr\n>>> a, b = symbols('a b')\n>>> sstr(Eq(a + b, 0))\n'Eq(a + b, 0)'",
+      "signature": "def sstr(expr, **settings)",
+      "package": "sympy.printing.str",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/printing/str.py",
+      "frequency": 14,
+      "source_code": "def sstr(expr, **settings):\n    \"\"\"Returns the expression as a string.\n\n    For large expressions where speed is a concern, use the setting\n    order='none'. If abbrev=True setting is used then units are printed in\n    abbreviated form.\n\n    Examples\n    ========\n\n    >>> from sympy import symbols, Eq, sstr\n    >>> a, b = symbols('a b')\n    >>> sstr(Eq(a + b, 0))\n    'Eq(a + b, 0)'\n    \"\"\"\n\n    p = StrPrinter(settings)\n    s = p.doprint(expr)\n\n    return s"
+    },
+    {
+      "api_id": "1d0ebea552eb_7692",
+      "score": 0.4366809129714966,
+      "matched_api_need": "def _print_Pow(self, expr, **kwargs)\n\\\"\\\"\\\"Prints a mathematical expression representing a power operation, considering different cases for the exponent.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Prints a power expression in a formatted string.\\n\\n\\nParameters:\\n    expr : Expr\\n        The power expression to be printed.\\n    **kwargs : dict\\n        Additional keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    str\\n        A formatted string representing the power expression.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Pow.__new__(cls, b, e, evaluate=None)` constructs a symbolic power expression `b**e`, first sympifying base/exponent and optionally simplifying when `evaluate` (defaulting to global evaluation mode) is true. It handles key special cases up front (`e=ComplexInfinity -> NaN`, `e=0 -> 1`, `e=1 -> b`, `0**-1 -> ComplexInfinity`, any `NaN` operand -> `NaN`, `1**±∞ -> NaN` else `1`), normalizes negative numeric/symbolic bases for integer exponents (e.g., even exponents absorb sign; odd exponents may return `-Pow(-b,e)`), and tries to rewrite forms equivalent to `E**(...)` by recognizing logarithmic denominators (including complex-branch `log` forms and `exp_polar` exceptions). It then delegates to `b._eval_power(e)` for type-specific power evaluation; if unresolved, it creates a raw `Expr`-based `Pow`, runs constructor postprocessors, and sets commutativity from both operands. Side effects are limited to canonicalization/simplification and possible return of non-`Pow` objects when simplification or postprocessing resolves the expression.",
+      "signature": "Pow.__new__(cls, b, e, evaluate = None)",
+      "package": "sympy.core.power",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.5/sympy/core/power.py",
+      "frequency": 48,
+      "source_code": "def __new__(cls, b, e, evaluate=None):\n        if evaluate is None:\n            evaluate = global_evaluate[0]\n        from sympy.functions.elementary.exponential import exp_polar\n\n        b = _sympify(b)\n        e = _sympify(e)\n        if evaluate:\n            if e is S.ComplexInfinity:\n                return S.NaN\n            if e is S.Zero:\n                return S.One\n            elif e is S.One:\n                return b\n            elif e == -1 and not b:\n                return S.ComplexInfinity\n            # Only perform autosimplification if exponent or base is a Symbol or number\n            elif (b.is_Symbol or b.is_number) and (e.is_Symbol or e.is_number) and\\\n                e.is_integer and _coeff_isneg(b):\n                if e.is_even:\n                    b = -b\n                elif e.is_odd:\n                    return -Pow(-b, e)\n            if S.NaN in (b, e):  # XXX S.NaN**x -> S.NaN under assumption that x != 0\n                return S.NaN\n            elif b is S.One:\n                if abs(e).is_infinite:\n                    return S.NaN\n                return S.One\n            else:\n                # recognize base as E\n                if not e.is_Atom and b is not S.Exp1 and not isinstance(b, exp_polar):\n                    from sympy import numer, denom, log, sign, im, factor_terms\n                    c, ex = factor_terms(e, sign=False).as_coeff_Mul()\n                    den = denom(ex)\n                    if isinstance(den, log) and den.args[0] == b:\n                        return S.Exp1**(c*numer(ex))\n                    elif den.is_Add:\n                        s = sign(im(b))\n                        if s.is_Number and s and den == \\\n                                log(-factor_terms(b, sign=False)) + s*S.ImaginaryUnit*S.Pi:\n                            return S.Exp1**(c*numer(ex))\n\n                obj = b._eval_power(e)\n                if obj is not None:\n                    return obj\n        obj = Expr.__new__(cls, b, e)\n        obj = cls._exec_constructor_postprocessors(obj)\n        if not isinstance(obj, Pow):\n            return obj\n        obj.is_commutative = (b.is_commutative and e.is_commutative)\n        return obj"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv311/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/runs/1792819932607771064_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6f4b6612125f/batch_source/astropy-a3c27114b964dd287f078c8d14cd10574ae4fba2
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+...............F..x.F.x.F.x.F.x.F.x.F..F.x.F.x.F.x.F.x.F.x.F             [100%]
+=================================== FAILURES ===================================
+_____________ Test_cosmology_equal.test_cosmology_equal_equivalent _____________
+astropy/cosmology/funcs/tests/test_comparison.py:175: in test_cosmology_equal_equivalent
+    assert cosmology_equal(cosmo, cosmo_eqvxflat, allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(FlatLambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), allow_equivalent=True)
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[astropy.row] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <Row index=0>\n  cosmology     name        H0        Om0    Tcmb0    Neff      m_nu      Ob0  \n                       k...--- ------- ------- ----------- -------\nFlatLambdaCDM Planck18        67.66 0.30966  2.7255   3.046 0.0 .. 0.06 0.04897, format=[None, 'astropy.row'], allow_equivalent=True)
+__ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[yaml] ___
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), "!astropy.cosmology.flrw.FlatLambdaCDM\nH0: !astropy.units.Quantity\n  unit: !astropy.units.Unit {unit: km / (Mpc s)}\...llaboration 2018, 2020, A&A, 641, A6  (Paper\n    VI), Table 2 (TT, TE, EE + lowE + lensing + BAO)']\nname: Planck18\n", format=[None, 'yaml'], allow_equivalent=True)
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[mapping] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), {'H0': <Quantity 67.66 km / (Mpc s)>, 'Neff': 3.046, 'Ob0': 0.04897, 'Om0': 0.30966, ...}, format=[None, 'mapping'], allow_equivalent=True)
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[astropy.model] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <FlatLambdaCDMCosmologyComovingDistanceModel(H0=67.66 km / (Mpc s), Om0=0.30966, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.  , 0.  , 0.06] eV, Ob0=0.04897, name='Planck18')>, format=[None, 'astropy.model'], allow_equivalent=True)
+_ Test_cosmology_equal.test_cosmology_equal_equivalent_format_specify[astropy.table] _
+astropy/cosmology/funcs/tests/test_comparison.py:208: in test_cosmology_equal_equivalent_format_specify
+    assert cosmology_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is True
+E   assert False is True
+E    +  where False = cosmology_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <QTable length=1>\n  name        H0        Om0    Tcmb0    Neff      m_nu      Ob0  \n         km / (Mpc s)            K...--------- ------- ------- ------- ----------- -------\nPlanck18        67.66 0.30966  2.7255   3.046 0.0 .. 0.06 0.04897, format=[None, 'astropy.table'], allow_equivalent=True)
+_________ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent _________
+astropy/cosmology/funcs/tests/test_comparison.py:229: in test_cosmology_not_equal_equivalent
+    assert _cosmology_not_equal(cosmo, cosmo_eqvxflat, allow_equivalent=False) is True
+E   assert False is True
+E    +  where False = _cosmology_not_equal(FlatLambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), allow_equivalent=False)
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.row] _
+astropy/cosmology/funcs/tests/test_comparison.py:258: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is False
+E   assert True is False
+E    +  where True = _cosmology_not_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <Row index=0>\n  cosmology     name        H0        Om0    Tcmb0    Neff      m_nu      Ob0  \n                       k...--- ------- ------- ----------- -------\nFlatLambdaCDM Planck18        67.66 0.30966  2.7255   3.046 0.0 .. 0.06 0.04897, format=[None, 'astropy.row'], allow_equivalent=True)
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[yaml] _
+astropy/cosmology/funcs/tests/test_comparison.py:258: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is False
+E   assert True is False
+E    +  where True = _cosmology_not_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), "!astropy.cosmology.flrw.FlatLambdaCDM\nH0: !astropy.units.Quantity\n  unit: !astropy.units.Unit {unit: km / (Mpc s)}\...llaboration 2018, 2020, A&A, 641, A6  (Paper\n    VI), Table 2 (TT, TE, EE + lowE + lensing + BAO)']\nname: Planck18\n", format=[None, 'yaml'], allow_equivalent=True)
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[mapping] _
+astropy/cosmology/funcs/tests/test_comparison.py:258: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is False
+E   assert True is False
+E    +  where True = _cosmology_not_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), {'H0': <Quantity 67.66 km / (Mpc s)>, 'Neff': 3.046, 'Ob0': 0.04897, 'Om0': 0.30966, ...}, format=[None, 'mapping'], allow_equivalent=True)
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.model] _
+astropy/cosmology/funcs/tests/test_comparison.py:258: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is False
+E   assert True is False
+E    +  where True = _cosmology_not_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <FlatLambdaCDMCosmologyComovingDistanceModel(H0=67.66 km / (Mpc s), Om0=0.30966, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.  , 0.  , 0.06] eV, Ob0=0.04897, name='Planck18')>, format=[None, 'astropy.model'], allow_equivalent=True)
+_ Test_cosmology_not_equal.test_cosmology_not_equal_equivalent_format_specify[astropy.table] _
+astropy/cosmology/funcs/tests/test_comparison.py:258: in test_cosmology_not_equal_equivalent_format_specify
+    assert _cosmology_not_equal(cosmo_eqvxflat, converted, format=[None, format], allow_equivalent=True) is False
+E   assert True is False
+E    +  where True = _cosmology_not_equal(LambdaCDM(name="Planck18", H0=67.66 km / (Mpc s), Om0=0.30966, Ode0=0.6888463055445441, Tcmb0=2.7255 K, Neff=3.046, m_nu=[0.   0.   0.06] eV, Ob0=0.04897), <QTable length=1>\n  name        H0        Om0    Tcmb0    Neff      m_nu      Ob0  \n         km / (Mpc s)            K...--------- ------- ------- ------- ----------- -------\nPlanck18        67.66 0.30966  2.7255   3.046 0.0 .. 0.06 0.04897, format=[None, 'astropy.table'], allow_equivalent=True)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_shortcut
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_convert[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_vectorized[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_wrong_format
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_format_error_noncosmology_cant_convert
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_parse_format::test_parse_formats_vectorized
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_simple
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_too_many_cosmo
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_error[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_specify[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_simple
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_too_many_cosmo
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.row]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[yaml]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[mapping]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.model]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_error[astropy.table]
+PASSED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_specify[astropy.table]
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.row] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[yaml] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[mapping] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.model] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_format_auto[astropy.table] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.row] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[yaml] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[mapping] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.model] - reason: cannot autoidentify
+XFAIL astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_format_auto[astropy.table] - reason: cannot autoidentify
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[yaml]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[mapping]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.model]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_equal::test_cosmology_equal_equivalent_format_specify[astropy.table]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.row]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[yaml]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[mapping]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.model]
+FAILED astropy/cosmology/funcs/tests/test_comparison.py::Test_cosmology_not_equal::test_cosmology_not_equal_equivalent_format_specify[astropy.table]
+12 failed, 38 passed, 29 deselected, 10 xfailed in 2.40s

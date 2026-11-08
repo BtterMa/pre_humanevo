@@ -1,0 +1,160 @@
+{
+  "instance_id": "dbae772db290",
+  "generation_line": 180,
+  "repo": "pytest-dev/pytest",
+  "base_commit": "646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a",
+  "function_name": "def pytest_sessionfinish(session, exitstatus: Union[int, ExitCode])",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 3,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    {
+      "category": "non_api_failure",
+      "description": "根据不存在的 basetemp_policy/basetemp 字段判断清理，未使用该历史版本的内部保留策略状态；主要为内部数据布局/功能实现错误。"
+    }
+  ],
+  "review_note": "根据不存在的 basetemp_policy/basetemp 字段判断清理，未使用该历史版本的内部保留策略状态；主要为内部数据布局/功能实现错误。",
+  "limitations": [],
+  "execution_evidence": "instances/dbae772db290/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 0.938,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/dbae772db290/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/dbae772db290/batch_source/pytest-646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_source/pytest-646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_gold.log",
+      "selection": [
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestConfigTmpPath",
+            "test_policy_failed_removes_only_passed_dir"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestConfigTmpPath",
+            "test_policy_failed_removes_basedir_when_all_passed"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestNumberedDir",
+            "test_cleanup_keep_0"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "test_tmp_path_factory_create_directory_with_safe_permissions"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "test_tmp_path_factory_fixes_up_world_readable_permissions"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "observed_failure_mentions": [
+        "FAILED test_policy_failed_removes_only_passed_dir.py::test_2 - assert 0 == 1"
+      ],
+      "test_summary_lines": [
+        "========================= 1 failed, 1 passed in 0.04s ==========================",
+        "============================== 1 passed in 0.01s ===============================",
+        "5 passed, 32 deselected in 0.32s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.738,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/dbae772db290/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/dbae772db290/batch_source/pytest-646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_source/pytest-646a46e5f4b1f1ae5a06dcbc91fcdebfc235a28a",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_generated.log",
+      "selection": [
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestConfigTmpPath",
+            "test_policy_failed_removes_only_passed_dir"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestConfigTmpPath",
+            "test_policy_failed_removes_basedir_when_all_passed"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "TestNumberedDir",
+            "test_cleanup_keep_0"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "test_tmp_path_factory_create_directory_with_safe_permissions"
+          ]
+        ],
+        [
+          "testing/test_tmpdir.py",
+          [
+            "test_tmp_path_factory_fixes_up_world_readable_permissions"
+          ]
+        ]
+      ],
+      "target_calls": 3,
+      "observed_failure_mentions": [
+        "FAILED test_policy_failed_removes_only_passed_dir.py::test_2 - assert 0 == 1",
+        "FAILED testing/test_tmpdir.py::TestConfigTmpPath::test_policy_failed_removes_basedir_when_all_passed"
+      ],
+      "test_summary_lines": [
+        "============================== 1 passed in 0.01s ===============================",
+        "========================= 1 failed, 1 passed in 0.04s ==========================",
+        "1 failed, 4 passed, 32 deselected in 0.29s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/dbae772db290/batch_meta.json"
+  }
+}

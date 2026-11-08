@@ -1,0 +1,116 @@
+{
+  "instance_id": "eb3be230bbd2",
+  "generation_line": 171,
+  "repo": "sympy/sympy",
+  "base_commit": "19ed9ef7c0eb8a6e135ef66289c0cb896d800dee",
+  "function_name": "def is_nilpotent_number(n)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 12,
+  "generated_target_calls": 5,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "拒绝合法 SymPy Integer/整值数字，并将数论条件的指数配对写反。手工试除分解可以复用 factorint，但该分解本身未证明导致当前失败；记录输入与数学判定错误。"
+  ],
+  "limitations": [],
+  "review_note": "拒绝合法 SymPy Integer/整值数字，并将数论条件的指数配对写反。手工试除分解可以复用 factorint，但该分解本身未证明导致当前失败；记录输入与数学判定错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.777,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820332284118111_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820332284118111_gold/test.log",
+      "selection": [
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_nilpotent_number"
+          ]
+        ],
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_abelian_number"
+          ]
+        ],
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_cyclic_number"
+          ]
+        ]
+      ],
+      "target_calls": 12,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820332284118111_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 3 passed, in 0.22 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.617,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820334062874097_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_source/sympy-19ed9ef7c0eb8a6e135ef66289c0cb896d800dee",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820334062874097_generated/test.log",
+      "selection": [
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_nilpotent_number"
+          ]
+        ],
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_abelian_number"
+          ]
+        ],
+        [
+          "sympy/combinatorics/tests/test_group_numbers.py",
+          [
+            "test_is_cyclic_number"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/runs/1792820334062874097_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/combinatorics/tests/test_group_numbers.py:test_is_abelian_number",
+        "sympy/combinatorics/tests/test_group_numbers.py:test_is_cyclic_number"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 1 passed, 2 exceptions, in 0.20 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/eb3be230bbd2/batch_meta.json"
+  }
+}

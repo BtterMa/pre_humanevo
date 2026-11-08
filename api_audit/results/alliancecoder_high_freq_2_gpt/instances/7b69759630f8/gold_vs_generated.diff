@@ -1,0 +1,18 @@
+--- reference
++++ generated
+@@ -1,5 +1,11 @@
+ def matrix_derive(expr, x):
+-    from sympy.codegen.array_utils import parse_matrix_expression, recognize_matrix_expression
+-    ce = parse_matrix_expression(expr)
+-    dce = array_derive(ce, x)
+-    return recognize_matrix_expression(dce).doit()
++    """Derive a matrix expression with respect to a variable. """
++    try:
++        d = expr.diff(x)
++    except ValueError:
++        try:
++            from sympy import Function
++            d = Function('D')(expr, x)
++        except Exception:
++            d = None
++    return str(d)

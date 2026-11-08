@@ -1,0 +1,122 @@
+{
+  "instance_id": "1253e9373e78",
+  "code": "def get_formset_kwargs(self, request, obj, inline, prefix):\n    \"\"\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\"\"\"\n\n    kwargs = {\n        \"instance\": obj,\n        \"prefix\": prefix,\n        \"queryset\": inline.get_queryset(request),\n    }\n    if request.method == \"POST\":\n        kwargs.update(\n            {\n                \"data\": request.POST.copy(),\n                \"files\": request.FILES,\n                \"save_as_new\": \"_saveasnew\" in request.POST,\n            }\n        )\n    return kwargs",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "1253e9373e78_2994",
+      "score": 0.42396998405456543,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a FormSet class for the given Django model class.",
+      "signature": "def modelformset_factory(model, form = ModelForm, formfield_callback = None, formset = BaseModelFormSet, extra = 1, can_delete = False, can_order = False, max_num = None, fields = None, exclude = None, widgets = None, validate_max = False, localized_fields = None, labels = None, help_texts = None, error_messages = None, min_num = None, validate_min = False, field_classes = None, absolute_max = None, can_delete_extra = True)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def modelformset_factory(model, form=ModelForm, formfield_callback=None,\n                         formset=BaseModelFormSet, extra=1, can_delete=False,\n                         can_order=False, max_num=None, fields=None, exclude=None,\n                         widgets=None, validate_max=False, localized_fields=None,\n                         labels=None, help_texts=None, error_messages=None,\n                         min_num=None, validate_min=False, field_classes=None,\n                         absolute_max=None, can_delete_extra=True):\n    \"\"\"Return a FormSet class for the given Django model class.\"\"\"\n    meta = getattr(form, 'Meta', None)\n    if (getattr(meta, 'fields', fields) is None and\n            getattr(meta, 'exclude', exclude) is None):\n        raise ImproperlyConfigured(\n            \"Calling modelformset_factory without defining 'fields' or \"\n            \"'exclude' explicitly is prohibited.\"\n        )\n\n    form = modelform_factory(model, form=form, fields=fields, exclude=exclude,\n                             formfield_callback=formfield_callback,\n                             widgets=widgets, localized_fields=localized_fields,\n                             labels=labels, help_texts=help_texts,\n                             error_messages=error_messages, field_classes=field_classes)\n    FormSet = formset_factory(form, formset, extra=extra, min_num=min_num, max_num=max_num,\n                              can_order=can_order, can_delete=can_delete,\n                              validate_min=validate_min, validate_max=validate_max,\n                              absolute_max=absolute_max, can_delete_extra=can_delete_extra)\n    FormSet.model = model\n    return FormSet"
+    },
+    {
+      "api_id": "1253e9373e78_3001",
+      "score": 0.4197433292865753,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseInlineFormSet.get_default_prefix(cls)` computes the default formset prefix for an inline relationship by asking the formset’s foreign key (`cls.fk`) for its reverse accessor name on `cls.model` via `remote_field.get_accessor_name(model=...)`, then removing any `'+'` characters from that name. It takes only the class (`cls`) and returns a cleaned string prefix; it has no side effects, but it depends on `cls.fk`, `cls.model`, and a valid related-field accessor implementation being present.",
+      "signature": "BaseInlineFormSet.get_default_prefix(cls)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def get_default_prefix(cls):\n        return cls.fk.remote_field.get_accessor_name(model=cls.model).replace('+', '')"
+    },
+    {
+      "api_id": "1253e9373e78_2976",
+      "score": 0.4092431366443634,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseModelFormSet.__init__` initializes a model-backed formset by capturing an optional `queryset` of model instances to edit and optional `initial` values for extra forms (stored as `self.initial_extra`), then delegating core formset setup to its superclass with `data`, `files`, `auto_id`, `prefix`, and any additional keyword options. Its main side effects are setting `self.queryset` and `self.initial_extra`; it does not process validation itself here. A key constraint is that `initial` is keyword-only, while all other parameters are forwarded unchanged to the parent initializer.",
+      "signature": "BaseModelFormSet.__init__(self, data = None, files = None, auto_id = 'id_%s', prefix = None, queryset = None, **kwargs)",
+      "package": "django.forms.models",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/models.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None,\n                 queryset=None, *, initial=None, **kwargs):\n        self.queryset = queryset\n        self.initial_extra = initial\n        super().__init__(**{'data': data, 'files': files, 'auto_id': auto_id, 'prefix': prefix, **kwargs})"
+    },
+    {
+      "api_id": "1253e9373e78_3099",
+      "score": 0.3917815685272217,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseFormSet.add_prefix(self, index)` builds the canonical field-name prefix for a form within a formset by concatenating the formset’s `self.prefix` and the given `index` with a hyphen (e.g., `\"items-0\"`). Its key input is `index` (typically a form position identifier), and it depends on `self.prefix` already being set; it returns a string and has no side effects. The method performs no validation or type coercion beyond Python string formatting, so output is a direct `\"<prefix>-<index>\"` representation.",
+      "signature": "BaseFormSet.add_prefix(self, index)",
+      "package": "django.forms.formsets",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/formsets.py",
+      "frequency": 2,
+      "source_code": "def add_prefix(self, index):\n        return '%s-%s' % (self.prefix, index)"
+    },
+    {
+      "api_id": "1253e9373e78_3070",
+      "score": 0.34779784083366394,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a formset instance, recording whether it is bound from submitted `data` or `files`, setting its `prefix` (or default prefix), `auto_id`, `data`, `files`, `initial` values, per-form `form_kwargs`, and `error_class`, and clearing cached errors; it also builds the `error_messages` mapping by merging `default_error_messages` from the class MRO and then overriding with any supplied `error_messages`. Missing `data`/`files` are replaced with empty dicts, and `prefix` falls back to `get_default_prefix()`.",
+      "signature": "BaseFormSet.__init__(self, data = None, files = None, auto_id = 'id_%s', prefix = None, initial = None, error_class = ErrorList, form_kwargs = None, error_messages = None)",
+      "package": "django.forms.formsets",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/formsets.py",
+      "frequency": 5,
+      "source_code": "def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None,\n                 initial=None, error_class=ErrorList, form_kwargs=None,\n                 error_messages=None):\n        self.is_bound = data is not None or files is not None\n        self.prefix = prefix or self.get_default_prefix()\n        self.auto_id = auto_id\n        self.data = data or {}\n        self.files = files or {}\n        self.initial = initial\n        self.form_kwargs = form_kwargs or {}\n        self.error_class = error_class\n        self._errors = None\n        self._non_form_errors = None\n\n        messages = {}\n        for cls in reversed(type(self).__mro__):\n            messages.update(getattr(cls, 'default_error_messages', {}))\n        if error_messages is not None:\n            messages.update(error_messages)\n        self.error_messages = messages"
+    },
+    {
+      "api_id": "1253e9373e78_8567",
+      "score": 0.3439329266548157,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a Django admin field-based list filter for a specific model field and lookup path. It stores the field and field path, sets the filter title from the field’s `verbose_name` if available (otherwise the path), then delegates setup to the parent filter class with the request, parameters, model, and admin. After initialization, it consumes any expected filter parameters from `params`, removes them, and records normalized values in `self.used_parameters` via `prepare_lookup_value`. Side effects include mutating `params` and populating internal state; the method does not return a value.",
+      "signature": "FieldListFilter.__init__(self, field, request, params, model, model_admin, field_path)",
+      "package": "django.contrib.admin.filters",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/contrib/admin/filters.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, field, request, params, model, model_admin, field_path):\n        self.field = field\n        self.field_path = field_path\n        self.title = getattr(field, 'verbose_name', field_path)\n        super().__init__(request, params, model, model_admin)\n        for p in self.expected_parameters():\n            if p in params:\n                value = params.pop(p)\n                self.used_parameters[p] = prepare_lookup_value(p, value)"
+    },
+    {
+      "api_id": "1253e9373e78_1595",
+      "score": 0.3364904522895813,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ContextMixin.get_context_data(**kwargs)` builds and returns the template/render context dictionary for a view by ensuring a `'view'` entry points to the current instance (`self`) unless already provided, then merging in `self.extra_context` if it is not `None`. Inputs are arbitrary keyword arguments plus optional `self.extra_context`; output is the updated `kwargs` dict (mutated in place). Key constraints: caller-supplied `'view'` is preserved because `setdefault` is used, but keys in `extra_context` overwrite existing keys in `kwargs` due to `update()`.",
+      "signature": "ContextMixin.get_context_data(self, **kwargs)",
+      "package": "django.views.generic.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/views/generic/base.py",
+      "frequency": 2,
+      "source_code": "def get_context_data(self, **kwargs):\n        kwargs.setdefault('view', self)\n        if self.extra_context is not None:\n            kwargs.update(self.extra_context)\n        return kwargs"
+    },
+    {
+      "api_id": "1253e9373e78_12",
+      "score": 0.33112746477127075,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return a URL appropriate for the arguments passed.\n\nThe arguments could be:\n\n    * A model: the model's `get_absolute_url()` function will be called.\n\n    * A view name, possibly with arguments: `urls.reverse()` will be used\n      to reverse-resolve the name.\n\n    * A URL, which will be returned as-is.",
+      "signature": "def resolve_url(to, *args, **kwargs)",
+      "package": "django.shortcuts",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/shortcuts.py",
+      "frequency": 9,
+      "source_code": "def resolve_url(to, *args, **kwargs):\n    \"\"\"\n    Return a URL appropriate for the arguments passed.\n\n    The arguments could be:\n\n        * A model: the model's `get_absolute_url()` function will be called.\n\n        * A view name, possibly with arguments: `urls.reverse()` will be used\n          to reverse-resolve the name.\n\n        * A URL, which will be returned as-is.\n    \"\"\"\n    # If it's a model, use get_absolute_url()\n    if hasattr(to, 'get_absolute_url'):\n        return to.get_absolute_url()\n\n    if isinstance(to, Promise):\n        # Expand the lazy instance, as it can cause issues when it is passed\n        # further to some Python functions like urlparse.\n        to = str(to)\n\n    # Handle relative URLs\n    if isinstance(to, str) and to.startswith(('./', '../')):\n        return to\n\n    # Next try a reverse URL resolution.\n    try:\n        return reverse(to, args=args, kwargs=kwargs)\n    except NoReverseMatch:\n        # If this is a callable, re-raise.\n        if callable(to):\n            raise\n        # If this doesn't \"feel\" like a URL, re-raise.\n        if '/' not in to and '.' not in to:\n            raise\n\n    # Finally, fall back and assume it's a URL\n    return to"
+    },
+    {
+      "api_id": "1253e9373e78_3140",
+      "score": 0.33043426275253296,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an integer form field with optional numeric bounds, storing `max_value` and `min_value`, then delegating common setup to the parent field while adjusting widget behavior for localization: if `localize=True` and the default widget is `NumberInput`, it swaps to the superclass’s non-number widget because localized numeric HTML input is poorly supported by browsers. Inputs are keyword-only `max_value`, `min_value`, plus generic field `**kwargs`; side effects include mutating `kwargs` before `super().__init__` and appending `MaxValueValidator`/`MinValueValidator` to `self.validators` when corresponding bounds are provided.",
+      "signature": "IntegerField.__init__(self, **kwargs)",
+      "package": "django.forms.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/forms/fields.py",
+      "frequency": 3,
+      "source_code": "def __init__(self, *, max_value=None, min_value=None, **kwargs):\n        self.max_value, self.min_value = max_value, min_value\n        if kwargs.get('localize') and self.widget == NumberInput:\n            # Localized number input is not well supported on most browsers\n            kwargs.setdefault('widget', super().widget)\n        super().__init__(**kwargs)\n\n        if max_value is not None:\n            self.validators.append(validators.MaxValueValidator(max_value))\n        if min_value is not None:\n            self.validators.append(validators.MinValueValidator(min_value))"
+    },
+    {
+      "api_id": "1253e9373e78_5359",
+      "score": 0.3271191418170929,
+      "matched_api_need": "def get_formset_kwargs(self, request, obj, inline, prefix)\n\\\"\\\"\\\"Retrieve the keyword arguments for a formset based on the request, object, inline, and prefix.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the keyword arguments for creating a formset.\\n\\n\\nParameters:\\n    request : HttpRequest\\n        The HTTP request.\\n    obj : Model\\n        The parent object instance.\\n    inline : InlineModelAdmin\\n        The inline model admin instance.\\n    prefix : str\\n        The prefix for the formset.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    dict\\n        A dictionary containing the parameters required for creating the formset.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ForeignObjectRel.get_accessor_name(model=None)` computes the reverse accessor attribute name for related objects (many-to-one or many-to-many), primarily for ORM relation descriptors and formset naming compatibility. It optionally accepts an alternate `model` (otherwise uses `self.related_model`) and inspects that model’s `_meta.model_name`; for multi-valued relations (`self.multiple`) it normally appends `\"_set\"`, while single-valued relations use just the model name. If a custom `self.related_name` is defined, that value overrides default naming. A key constraint is that for symmetrical self-referential many-to-many relations (`self.symmetrical` and `model == self.model`), it returns `None`, meaning no reverse accessor is created.",
+      "signature": "ForeignObjectRel.get_accessor_name(self, model = None)",
+      "package": "django.db.models.fields.reverse_related",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/fields/reverse_related.py",
+      "frequency": 3,
+      "source_code": "def get_accessor_name(self, model=None):\n        # This method encapsulates the logic that decides what name to give an\n        # accessor descriptor that retrieves related many-to-one or\n        # many-to-many objects. It uses the lowercased object_name + \"_set\",\n        # but this can be overridden with the \"related_name\" option. Due to\n        # backwards compatibility ModelForms need to be able to provide an\n        # alternate model. See BaseInlineFormSet.get_default_prefix().\n        opts = model._meta if model else self.related_model._meta\n        model = model or self.related_model\n        if self.multiple:\n            # If this is a symmetrical m2m relation on self, there is no reverse accessor.\n            if self.symmetrical and model == self.model:\n                return None\n        if self.related_name:\n            return self.related_name\n        return opts.model_name + ('_set' if self.multiple else '')"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "base_commit": "9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+  "commit_sha": "75ea4b93e61d0e5b65ef83df50f6ff3862a0e6e4",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "lu",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py",
+          "relative_path": "sympy/polys/domainmatrix.py",
+          "line": 166,
+          "qualified_name": "DDM.lu",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def lu(a):\n        \"\"\"L, U decomposition of a\"\"\"\n        m, n = a.shape\n        K = a.domain\n\n        U = a.copy()\n        L = a.eye(m, K)\n        swaps = ddm_ilu_split(L, U, K)\n\n        return L, U, swaps\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py",
+          "relative_path": "sympy/polys/domainmatrix.py",
+          "line": 629,
+          "qualified_name": "DomainMatrix.lu",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def lu(self):\n        if not self.domain.is_Field:\n            raise ValueError('Not a field')\n        L, U, swaps = self.rep.lu()\n        return self.from_ddm(L), self.from_ddm(U), swaps\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/simplify/hyperexpand.py",
+          "relative_path": "sympy/simplify/hyperexpand.py",
+          "line": 2312,
+          "qualified_name": "lu",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "                lu = li[-1]\n                di = [l - k for (l, k) in zip(li, ki)]\n\n                # We first work out the integrand:\n                s = Dummy('s')\n                integrand = z**s\n                for b in bm:\n                    if not Mod(b, 1) and b.is_Number:\n                        b = int(round(b))\n                    integrand *= gamma(b - s)\n                for a in an:\n                    integrand *= gamma(1 - a + s)\n                for b in bq:\n                    integrand /= gamma(1 - b + s)\n                for a in ap:\n                    integrand /= gamma(a - s)\n\n                # Now sum the finitely many residues:\n                # XXX This speeds up some cases - is it a good idea?\n                integrand = expand_func(integrand)\n                for r in range(int(round(lu))):\n                    resid = residue(integrand, s, b_ + r)\n                    resid = apply_operators(resid, ops, lambda f: z*f.diff(z))\n                    res -= resid\n\n                # Now the hypergeometric term.\n                au = b_ + lu\n                k = polar_lift(S.NegativeOne**(len(ao) + len(bo) + 1))\n                harg = k*zfinal\n                premult = (t/k)**au\n                nap = [1 + au - a for a in list(an) + list(ap)] + [1]\n                nbq = [1 + au - b for b in list(bm) + list(bq)]\n\n                hyp = _hyperexpand(Hyper_Function(nap, nbq), harg, ops,\n                                   t, premult, au, rewrite=None)\n\n                C = S.NegativeOne**(lu)/factorial(lu)\n                for i in range(u):\n                    C *= S.NegativeOne**di[i]/rf(lu - li[i] + 1, di[i])\n                for a in an:\n                    C *= gamma(1 - a + au)\n                for b in bo:\n                    C *= gamma(b - au)\n                for a in ao:\n                    C /= gamma(a - au)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/matrices/decompositions.py",
+          "relative_path": "sympy/matrices/decompositions.py",
+          "line": 945,
+          "qualified_name": "lu",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    lu        = M.as_mutable()\n    row_swaps = []\n\n    pivot_col = 0\n\n    for pivot_row in range(0, lu.rows - 1):\n        # Search for pivot. Prefer entry that iszeropivot determines\n        # is nonzero, over entry that iszeropivot cannot guarantee\n        # is  zero.\n        # XXX ``_find_reasonable_pivot`` uses slow zero testing. Blocked by bug #10279\n        # Future versions of LUdecomposition_simple can pass iszerofunc and simpfunc\n        # to _find_reasonable_pivot().\n        # In pass 3 of _find_reasonable_pivot(), the predicate in ``if x.equals(S.Zero):``\n        # calls sympy.simplify(), and not the simplification function passed in via\n        # the keyword argument simpfunc.\n        iszeropivot = True\n\n        while pivot_col != M.cols and iszeropivot:\n            sub_col = (lu[r, pivot_col] for r in range(pivot_row, M.rows))\n\n            pivot_row_offset, pivot_value, is_assumed_non_zero, ind_simplified_pairs =\\\n                _find_reasonable_pivot_naive(sub_col, iszerofunc, simpfunc)\n\n            iszeropivot = pivot_value is None\n\n            if iszeropivot:\n                # All candidate pivots in this column are zero.\n                # Proceed to next column.\n                pivot_col += 1\n\n        if rankcheck and pivot_col != pivot_row:\n            # All entries including and below the pivot position are\n            # zero, which indicates that the rank of the matrix is\n            # strictly less than min(num rows, num cols)\n            # Mimic behavior of previous implementation, by throwing a\n            # ValueError.\n            raise ValueError(\"Rank of matrix is strictly less than\"\n                                \" number of rows or columns.\"\n                                \" Pass keyword argument\"\n                                \" rankcheck=False to compute\"\n                                \" the LU decomposition of this matrix.\")\n\n        candidate_pivot_row = None if pivot_row_offset is None else pivot_row + pivot_row_offset\n\n        if candidate_pivot_row is None and iszeropivot:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/matrices/expressions/factorizations.py",
+          "relative_path": "sympy/matrices/expressions/factorizations.py",
+          "line": 34,
+          "qualified_name": "lu",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def lu(expr):\n    return LofLU(expr), UofLU(expr)\n"
+        }
+      ]
+    },
+    {
+      "symbol": "ddm_ilu_solve",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py",
+          "relative_path": "sympy/polys/domainmatrix.py",
+          "line": 398,
+          "qualified_name": "ddm_ilu_solve",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "def ddm_ilu_solve(x, L, U, swaps, b):\n    \"\"\"x  <--  solve(L*U*x = swaps(b))\"\"\"\n    m = len(U)\n    if not m:\n        return\n    n = len(U[0])\n\n    m2 = len(b)\n    if not m2:\n        raise DDMShapeError(\"Shape mismtch\")\n    o = len(b[0])\n\n    if m != m2:\n        raise DDMShapeError(\"Shape mismtch\")\n    if m < n:\n        raise NotImplementedError(\"Underdetermined\")\n\n    if swaps:\n        b = [row[:] for row in b]\n        for i1, i2 in swaps:\n            b[i1], b[i2] = b[i2], b[i1]\n\n    # solve Ly = b\n    y = [[None] * o for _ in range(m)]\n    for k in range(o):\n        for i in range(m):\n            rhs = b[i][k]\n            for j in range(i):\n                rhs -= L[i][j] * y[j][k]\n            y[i][k] = rhs\n\n    if m > n:\n        for i in range(n, m):\n            for j in range(o):\n                if y[i][j]:\n                    raise NonInvertibleMatrixError\n\n    # Solve Ux = y\n    for k in range(o):\n        for i in reversed(range(n)):\n            if not U[i][i]:\n                raise NonInvertibleMatrixError\n            rhs = y[i][k]\n            for j in range(i+1, n):\n                rhs -= U[i][j] * x[j][k]"
+        }
+      ]
+    },
+    {
+      "symbol": "_check",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/polys/domainmatrix.py",
+          "relative_path": "sympy/polys/domainmatrix.py",
+          "line": 103,
+          "qualified_name": "DDM._check",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    def _check(cls, a, op, b, ashape, bshape):\n        if a.domain != b.domain:\n            msg = \"Domain mismatch: %s %s %s\" % (a.domain, op, b.domain)\n            raise DDMDomainError(msg)\n        if ashape != bshape:\n            msg = \"Shape mismatch: %s %s %s\" % (a.shape, op, b.shape)\n            raise DDMShapeError(msg)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/core/power.py",
+          "relative_path": "sympy/core/power.py",
+          "line": 757,
+          "qualified_name": "Pow._eval_subs._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "        def _check(ct1, ct2, old):\n            \"\"\"Return (bool, pow, remainder_pow) where, if bool is True, then the\n            exponent of Pow `old` will combine with `pow` so the substitution\n            is valid, otherwise bool will be False.\n\n            For noncommutative objects, `pow` will be an integer, and a factor\n            `Pow(old.base, remainder_pow)` needs to be included. If there is\n            no such factor, None is returned. For commutative objects,\n            remainder_pow is always None.\n\n            cti are the coefficient and terms of an exponent of self or old\n            In this _eval_subs routine a change like (b**(2*x)).subs(b**x, y)\n            will give y**2 since (b**x)**2 == b**(2*x); if that equality does\n            not hold then the substitution should not occur so `bool` will be\n            False.\n\n            \"\"\"\n            coeff1, terms1 = ct1\n            coeff2, terms2 = ct2\n            if terms1 == terms2:\n                if old.is_commutative:\n                    # Allow fractional powers for commutative objects\n                    pow = coeff1/coeff2\n                    try:\n                        as_int(pow, strict=False)\n                        combines = True\n                    except ValueError:\n                        combines = isinstance(Pow._eval_power(\n                            Pow(*old.as_base_exp(), evaluate=False),\n                            pow), (Pow, exp, Symbol))\n                    return combines, pow, None\n                else:\n                    # With noncommutative symbols, substitute only integer powers\n                    if not isinstance(terms1, tuple):\n                        terms1 = (terms1,)\n                    if not all(term.is_integer for term in terms1):\n                        return False, None, None\n\n                    try:\n                        # Round pow toward zero\n                        pow, remainder = divmod(as_int(coeff1), as_int(coeff2))\n                        if pow < 0 and remainder != 0:\n                            pow += 1\n                            remainder -= as_int(coeff2)\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/codegen/ast.py",
+          "relative_path": "sympy/codegen/ast.py",
+          "line": 1032,
+          "qualified_name": "Type._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check(self, value):\n        pass\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/codegen/ast.py",
+          "relative_path": "sympy/codegen/ast.py",
+          "line": 1116,
+          "qualified_name": "_SizedIntType._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check(self, value):\n        if value < self.min:\n            raise ValueError(\"Value is too small: %d < %d\" % (value, self.min))\n        if value > self.max:\n            raise ValueError(\"Value is too big: %d > %d\" % (value, self.max))\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/codegen/ast.py",
+          "relative_path": "sympy/codegen/ast.py",
+          "line": 1257,
+          "qualified_name": "FloatType._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check(self, value):\n        if value < -self.max:\n            raise ValueError(\"Value is too small: %d < %d\" % (value, -self.max))\n        if value > self.max:\n            raise ValueError(\"Value is too big: %d > %d\" % (value, self.max))\n        if abs(value) < self.tiny:\n            raise ValueError(\"Smallest (absolute) value for data type bigger than new value.\")\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/codegen/ast.py",
+          "relative_path": "sympy/codegen/ast.py",
+          "line": 1275,
+          "qualified_name": "ComplexBaseType._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check(self, value):\n        from sympy.functions import re, im\n        super()._check(re(value))\n        super()._check(im(value))\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c/sympy/calculus/util.py",
+          "relative_path": "sympy/calculus/util.py",
+          "line": 410,
+          "qualified_name": "periodicity._check",
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def _check(orig_f, period):\n        '''Return the checked period or raise an error.'''\n        new_f = orig_f.subs(symbol, symbol + period)\n        if new_f.equals(orig_f):\n            return period\n        else:\n            raise NotImplementedError(filldedent('''\n                The period of the given function cannot be verified.\n                When `%s` was replaced with `%s + %s` in `%s`, the result\n                was `%s` which was not recognized as being the same as\n                the original function.\n                So either the period was wrong or the two forms were\n                not recognized as being equal.\n                Set check=False to obtain the value.''' %\n                (symbol, symbol, period, orig_f, new_f)))\n"
+        }
+      ]
+    }
+  ]
+}

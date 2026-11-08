@@ -1,0 +1,114 @@
+{
+  "instance_id": "7b1a278f5abe",
+  "generation_line": 91,
+  "repo": "django/django",
+  "base_commit": "2a0116266c4d81bd1cc4e3ea20efe9a7874f481b",
+  "function_name": "def resolve_expression(self, *args, **kwargs)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 17,
+  "generated_target_calls": 17,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把聚合排序列表 self.ordering 误写成单一 self.expression，ArrayAgg 没有该属性。没有对排序表达式执行必要处理；普通数据结构与功能错误。"
+  ],
+  "limitations": [],
+  "review_note": "把聚合排序列表 self.ordering 误写成单一 self.expression，ArrayAgg 没有该属性。没有对排序表达式执行必要处理；普通数据结构与功能错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.921,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820135019376643_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820135019376643_gold/test.log",
+      "selection": [
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_charfield",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_charfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_integerfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_booleanfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_string_agg_charfield",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_string_agg_charfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_orderable_agg_alternative_fields",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_json_agg"
+      ],
+      "target_calls": 17,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820135019376643_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 8 tests in 0.051s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.862,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820138943037102_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_source/django-2a0116266c4d81bd1cc4e3ea20efe9a7874f481b",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820138943037102_generated/test.log",
+      "selection": [
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_charfield",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_charfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_integerfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_array_agg_booleanfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_string_agg_charfield",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_string_agg_charfield_ordering",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_orderable_agg_alternative_fields",
+        "postgres_tests.test_aggregates.TestGeneralAggregate.test_json_agg"
+      ],
+      "target_calls": 17,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/runs/1792820138943037102_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_array_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate)",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=True), expected_output=['Foo4', 'Foo3', 'Foo2', 'Foo1'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=False), expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(char_field), expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=[F(boolean_field), OrderBy(F(char_field), descending=True)], expected_output=['Foo4', 'Foo2', 'Foo3', 'Foo1'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=(F(boolean_field), OrderBy(F(char_field), descending=True)), expected_output=['Foo4', 'Foo2', 'Foo3', 'Foo1'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering='char_field', expected_output=['Foo1', 'Foo2', 'Foo3', 'Foo4'])",
+        "ERROR: test_array_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering='-char_field', expected_output=['Foo4', 'Foo3', 'Foo2', 'Foo1'])",
+        "ERROR: test_array_agg_integerfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate)",
+        "ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(boolean_field), descending=False), expected_output=[False, False, True, True])",
+        "ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(boolean_field), descending=True), expected_output=[True, True, False, False])",
+        "ERROR: test_array_agg_booleanfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(boolean_field), expected_output=[False, False, True, True])",
+        "ERROR: test_string_agg_charfield (postgres_tests.test_aggregates.TestGeneralAggregate)",
+        "ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=True), expected_output='Foo4;Foo3;Foo2;Foo1')",
+        "ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=OrderBy(F(char_field), descending=False), expected_output='Foo1;Foo2;Foo3;Foo4')",
+        "ERROR: test_string_agg_charfield_ordering (postgres_tests.test_aggregates.TestGeneralAggregate) (ordering=F(char_field), expected_output='Foo1;Foo2;Foo3;Foo4')",
+        "ERROR: test_orderable_agg_alternative_fields (postgres_tests.test_aggregates.TestGeneralAggregate)",
+        "FAILED (errors=17)"
+      ],
+      "test_summary_lines": [
+        "Ran 8 tests in 0.031s",
+        "FAILED (errors=17)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/7b1a278f5abe/batch_meta.json"
+  }
+}

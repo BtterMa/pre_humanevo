@@ -1,0 +1,34 @@
+--- reference
++++ generated
+@@ -1,15 +1,20 @@
+ def __truediv__(A, lamda):
+-    """ Method for Scalar Divison"""
+-    if isinstance(lamda, int):
+-        lamda = DomainScalar(ZZ(lamda), ZZ)
++    """Method for Scalar Division
+ 
+-    if not isinstance(lamda, DomainScalar):
+-        return NotImplemented
++    Parameters:
++        A : object
++            The numerator.
++        lamda : object
++            The denominator.
+ 
+-    A, lamda = A.to_field().unify(lamda)
+-    if lamda.element == lamda.domain.zero:
+-        raise ZeroDivisionError
+-    if lamda.element == lamda.domain.one:
+-        return A.to_field()
++    Raises:
++        ZeroDivisionError
++            If the denominator is zero.
+ 
+-    return A.mul(1 / lamda.element)
++    Returns:
++        object
++            The result of the scalar division.
++    """
++    if lamda == 0:
++        raise ZeroDivisionError("division by zero")
++    return A / lamda

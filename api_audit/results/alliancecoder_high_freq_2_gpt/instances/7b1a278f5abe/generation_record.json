@@ -1,0 +1,122 @@
+{
+  "instance_id": "7b1a278f5abe",
+  "code": "def resolve_expression(self, *args, **kwargs):\n    self.expression = self.expression.resolve_expression(*args, **kwargs)\n    return super().resolve_expression(*args, **kwargs)",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "7b1a278f5abe_4140",
+      "score": 0.47499483823776245,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes an `OrderBy` object for sorting by a given expression, with optional descending order and explicit null placement. It takes an `expression` plus boolean flags `descending`, `nulls_first`, and `nulls_last`, stores them on the instance, and performs validation: `nulls_first` and `nulls_last` cannot both be true, and `expression` must provide a `resolve_expression` attribute or a `ValueError` is raised.",
+      "signature": "OrderBy.__init__(self, expression, descending = False, nulls_first = False, nulls_last = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 9,
+      "source_code": "def __init__(self, expression, descending=False, nulls_first=False, nulls_last=False):\n        if nulls_first and nulls_last:\n            raise ValueError('nulls_first and nulls_last are mutually exclusive')\n        self.nulls_first = nulls_first\n        self.nulls_last = nulls_last\n        self.descending = descending\n        if not hasattr(expression, 'resolve_expression'):\n            raise ValueError('expression must be an expression type')\n        self.expression = expression"
+    },
+    {
+      "api_id": "7b1a278f5abe_4143",
+      "score": 0.3878915309906006,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.get_source_expressions(self)` returns the ordering node’s underlying source expression as a single-item list, specifically `[self.expression]`. Its purpose is to expose child expression nodes in a uniform list form for expression-tree traversal/manipulation APIs. It takes no arguments beyond `self`, produces no side effects, and assumes the instance has an `expression` attribute; the output is always a list wrapper rather than the raw expression.",
+      "signature": "OrderBy.get_source_expressions(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def get_source_expressions(self):\n        return [self.expression]"
+    },
+    {
+      "api_id": "7b1a278f5abe_4138",
+      "score": 0.3579326272010803,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.expression` stores the ordering expression used by an `OrderBy` instance; it takes a single input (`expression`) and assigns it directly to the instance field (`self.expression`) without transformation or validation. Its purpose is to retain the sort key/specification for later query-building or ordering logic, with the side effect of mutating object state. Constraints are minimal and implicit: any expected type/structure must be enforced by callers or downstream consumers, since this assignment itself applies no checks.",
+      "signature": "OrderBy.expression",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "self.expression = expression"
+    },
+    {
+      "api_id": "7b1a278f5abe_4028",
+      "score": 0.33412283658981323,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`desc(self, **kwargs)` creates and returns an `OrderBy` wrapper around the current expression/object (`self`) configured for descending sort order (`descending=True`), forwarding any additional keyword options to `OrderBy`; it does not mutate `self` directly and serves as a fluent API helper for constructing descending ordering clauses.",
+      "signature": "F.desc(self, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def desc(self, **kwargs):\n        return OrderBy(self, descending=True, **kwargs)"
+    },
+    {
+      "api_id": "7b1a278f5abe_3636",
+      "score": 0.3323541283607483,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Return True if this field should be used to descend deeper for\nselect_related() purposes. Used by both the query construction code\n(sql.query.fill_related_selections()) and the model instance creation code\n(query.get_klass_info()).\n\nArguments:\n * field - the field to be checked\n * restricted - a boolean field, indicating if the field list has been\n   manually restricted using a requested clause)\n * requested - The select_related() dictionary.\n * load_fields - the set of fields to be loaded on this model\n * reverse - boolean, True if we are checking a reverse select related",
+      "signature": "def select_related_descend(field, restricted, requested, load_fields, reverse = False)",
+      "package": "django.db.models.query_utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/query_utils.py",
+      "frequency": 2,
+      "source_code": "def select_related_descend(field, restricted, requested, load_fields, reverse=False):\n    \"\"\"\n    Return True if this field should be used to descend deeper for\n    select_related() purposes. Used by both the query construction code\n    (sql.query.fill_related_selections()) and the model instance creation code\n    (query.get_klass_info()).\n\n    Arguments:\n     * field - the field to be checked\n     * restricted - a boolean field, indicating if the field list has been\n       manually restricted using a requested clause)\n     * requested - The select_related() dictionary.\n     * load_fields - the set of fields to be loaded on this model\n     * reverse - boolean, True if we are checking a reverse select related\n    \"\"\"\n    if not field.remote_field:\n        return False\n    if field.remote_field.parent_link and not reverse:\n        return False\n    if restricted:\n        if reverse and field.related_query_name() not in requested:\n            return False\n        if not reverse and field.name not in requested:\n            return False\n    if not restricted and field.null:\n        return False\n    if load_fields:\n        if field.attname not in load_fields:\n            if restricted and field.name in requested:\n                raise InvalidQuery(\"Field %s.%s cannot be both deferred\"\n                                   \" and traversed using select_related\"\n                                   \" at the same time.\" %\n                                   (field.model._meta.object_name, field.name))\n    return True"
+    },
+    {
+      "api_id": "7b1a278f5abe_4078",
+      "score": 0.32534849643707275,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.resolve_expression()` is a no-op resolver for reference expressions: it exists to satisfy the expression API but does not transform or re-resolve anything, because the underlying `source` expression is assumed to have already been resolved. It accepts standard resolution-context parameters (`query`, `allow_joins`, `reuse`, `summarize`, `for_save`) but ignores them all, always returning the same `Ref` instance (`self`) with no side effects, joins, validation, or query-state changes.",
+      "signature": "Ref.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        # The sub-expression `source` has already been resolved, as this is\n        # just a reference to the name of `source`.\n        return self"
+    },
+    {
+      "api_id": "7b1a278f5abe_4142",
+      "score": 0.31805241107940674,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.set_source_expressions(self, exprs)` updates an `OrderBy` node’s underlying sort expression by taking the first element of the provided `exprs` sequence and assigning it to `self.expression`; it is a mutating setter with no return value, expects `exprs` to be indexable and non-empty, and ignores any additional elements beyond index 0.",
+      "signature": "OrderBy.set_source_expressions(self, exprs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def set_source_expressions(self, exprs):\n        self.expression = exprs[0]"
+    },
+    {
+      "api_id": "7b1a278f5abe_4024",
+      "score": 0.3057710528373718,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Arguments:\n * name: the name of the field this expression references",
+      "signature": "F.__init__(self, name)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 9,
+      "source_code": "def __init__(self, name):\n        \"\"\"\n        Arguments:\n         * name: the name of the field this expression references\n        \"\"\"\n        self.name = name"
+    },
+    {
+      "api_id": "7b1a278f5abe_4144",
+      "score": 0.3026261627674103,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.as_sql()` generates the SQL fragment for an `ORDER BY` expression, compiling the wrapped expression via `compiler.compile(self.expression)` and injecting it into a formatting template along with sort direction (`ASC`/`DESC` based on `self.descending`) and any `extra_context` placeholders. If no explicit `template` is passed, it augments the default template with `NULLS LAST` or `NULLS FIRST` when `self.nulls_last`/`self.nulls_first` is set, then validates backend support with `connection.ops.check_expression_support(self)`. It returns a tuple of `(sql_string, params)`, where `sql_string` is right-stripped and rendered from the chosen template, and `params` are duplicated by the number of `%(expression)s` occurrences in the template to keep parameter counts aligned when the compiled expression is interpolated multiple times.",
+      "signature": "OrderBy.as_sql(self, compiler, connection, template = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 7,
+      "source_code": "def as_sql(self, compiler, connection, template=None, **extra_context):\n        if not template:\n            if self.nulls_last:\n                template = '%s NULLS LAST' % self.template\n            elif self.nulls_first:\n                template = '%s NULLS FIRST' % self.template\n        connection.ops.check_expression_support(self)\n        expression_sql, params = compiler.compile(self.expression)\n        placeholders = {\n            'expression': expression_sql,\n            'ordering': 'DESC' if self.descending else 'ASC',\n            **extra_context,\n        }\n        template = template or self.template\n        params *= template.count('%(expression)s')\n        return (template % placeholders).rstrip(), params"
+    },
+    {
+      "api_id": "7b1a278f5abe_4147",
+      "score": 0.30104589462280273,
+      "matched_api_need": "def resolve_expression(self, *args, **kwargs)\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering and then calling the superclass's resolve_expression method.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Resolve the expression by recursively resolving each expression in the ordering list.\\n\\n\\nParameters:\\n    *args\\n        Variable length argument list.\\n    **kwargs\\n        Arbitrary keyword arguments.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    Expression\\n        The resolved expression after recursively resolving each expression in the ordering list.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.get_group_by_cols(self)` collects the columns that should participate in `GROUP BY` from an `OrderBy` expression by iterating over all child/source expressions (`self.get_source_expressions()`), calling each child’s `get_group_by_cols()`, and concatenating those results into a single list. Its only input is the current `OrderBy` instance and its nested expressions; it returns a flat list (possibly empty) in source-expression traversal order, with no deduplication or filtering, and has no side effects beyond constructing and returning that new list.",
+      "signature": "OrderBy.get_group_by_cols(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__2.2/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self):\n        cols = []\n        for source in self.get_source_expressions():\n            cols.extend(source.get_group_by_cols())\n        return cols"
+    }
+  ]
+}

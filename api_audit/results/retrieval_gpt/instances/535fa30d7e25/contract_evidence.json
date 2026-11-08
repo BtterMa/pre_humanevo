@@ -1,0 +1,44 @@
+{
+  "base_commit": "c660b079b6472920662ca4a0c731751a0342448c",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "from_table",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/io/votable/tree.py",
+          "relative_path": "astropy/io/votable/tree.py",
+          "line": 3008,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def from_table(cls, votable, table):\n        \"\"\"\n        Create a `Table` instance from a given `astropy.table.Table`\n        instance.\n        \"\"\"\n        kwargs = {}\n        for key in ['ID', 'name', 'ref', 'ucd', 'utype']:\n            val = table.meta.get(key)\n            if val is not None:\n                kwargs[key] = val\n        new_table = cls(votable, **kwargs)\n        if 'description' in table.meta:\n            new_table.description = table.meta['description']\n\n        for colname in table.colnames:\n            column = table[colname]\n            new_table.fields.append(Field.from_table_column(votable, column))\n\n        if table.mask is None:\n            new_table.array = ma.array(np.asarray(table))\n        else:\n            new_table.array = ma.array(np.asarray(table),\n                                       mask=np.asarray(table.mask))\n\n        return new_table\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/io/votable/tree.py",
+          "relative_path": "astropy/io/votable/tree.py",
+          "line": 3833,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def from_table(cls, table, table_id=None):\n        \"\"\"\n        Create a `VOTableFile` instance from a given\n        `astropy.table.Table` instance.\n\n        Parameters\n        ----------\n        table_id : str, optional\n            Set the given ID attribute on the returned Table instance.\n        \"\"\"\n        votable_file = cls()\n        resource = Resource()\n        votable = Table.from_table(votable_file, table)\n        if table_id is not None:\n            votable.ID = table_id\n        resource.tables.append(votable)\n        votable_file.resources.append(resource)\n        return votable_file"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/io/votable/table.py",
+          "relative_path": "astropy/io/votable/table.py",
+          "line": 345,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def from_table(table, table_id=None):\n    \"\"\"\n    Given an `~astropy.table.Table` object, return a\n    `~astropy.io.votable.tree.VOTableFile` file structure containing\n    just that single table.\n\n    Parameters\n    ----------\n    table : `~astropy.table.Table` instance\n\n    table_id : str, optional\n        If not `None`, set the given id on the returned\n        `~astropy.io.votable.tree.Table` instance.\n\n    Returns\n    -------\n    votable : `~astropy.io.votable.tree.VOTableFile` instance\n    \"\"\"\n    return tree.VOTableFile.from_table(table, table_id=table_id)\n\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/535fa30d7e25/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/cosmology/io/table.py",
+          "relative_path": "astropy/cosmology/io/table.py",
+          "line": 14,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def from_table(table, index=None, *, move_to_meta=False, cosmology=None):\n    \"\"\"Instantiate a `~astropy.cosmology.Cosmology` from a |QTable|.\n\n    Parameters\n    ----------\n    table : `~astropy.table.Table`\n        The object to parse into a |Cosmology|.\n    index : int, str, or None, optional\n        Needed to select the row in tables with multiple rows. ``index`` can be\n        an integer for the row number or, if the table is indexed by a column,\n        the value of that column. If the table is not indexed and ``index``\n        is a string, the \"name\" column is used as the indexing column.\n\n    move_to_meta : bool (optional, keyword-only)\n        Whether to move keyword arguments that are not in the Cosmology class'\n        signature to the Cosmology's metadata. This will only be applied if the\n        Cosmology does NOT have a keyword-only argument (e.g. ``**kwargs``).\n        Arguments moved to the metadata will be merged with existing metadata,\n        preferring specified metadata in the case of a merge conflict\n        (e.g. for ``Cosmology(meta={'key':10}, key=42)``, the ``Cosmology.meta``\n        will be ``{'key': 10}``).\n\n    cosmology : str, `~astropy.cosmology.Cosmology` class, or None (optional, keyword-only)\n        The cosmology class (or string name thereof) to use when constructing\n        the cosmology instance. The class also provides default parameter values,\n        filling in any non-mandatory arguments missing in 'table'.\n\n    Returns\n    -------\n    `~astropy.cosmology.Cosmology` subclass instance\n\n    Examples\n    --------\n    To see loading a `~astropy.cosmology.Cosmology` from a Table with\n    ``from_table``, we will first make a |QTable| using\n    :func:`~astropy.cosmology.Cosmology.to_format`.\n\n        >>> from astropy.cosmology import Cosmology, Planck18\n        >>> ct = Planck18.to_format(\"astropy.table\")\n        >>> ct\n        <QTable length=1>\n          name        H0        Om0    Tcmb0    Neff      m_nu      Ob0\n                 km / (Mpc s)            K                 eV\n          str8     float64    float64 float64 float64  float64[3] float64\n        -------- ------------ ------- ------- ------- ----------- -------"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "instance_id": "52f11620e397",
+  "generation_line": 163,
+  "repo": "sympy/sympy",
+  "base_commit": "391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+  "function_name": "def _convert_bodies(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 5,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "Body.is_rigidbody / inertia",
+      "root_cause": "没有满足惯量接口的刚体前置条件。",
+      "evidence": "body_kind_guard 保留 RigidBody 构造及其他代码，仅改判别条件，10项项目测试通过。body_inertia_precondition 是未改变代码的无效早期实验，不作因果证据。",
+      "api_symbols": [
+        "Body",
+        "inertia"
+      ],
+      "code_needles": [
+        "getattr(body, 'frame'",
+        "body.inertia"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/generated.py",
+          "line": 6,
+          "text": "            if getattr(body, 'frame', None) is None:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/generated.py",
+          "line": 12,
+          "text": "                               body.mass, body.inertia)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/contract_evidence.json",
+      "failed_tests": [
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints",
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_simple_pedulum"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820292429721749_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/controls.json",
+      "experiments": [
+        {
+          "stage": "body_inertia_precondition",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/body_inertia_precondition.py",
+          "returncode": 1,
+          "target_calls": 5,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821822881822736_body_inertia_precondition/test.log",
+          "failures": [
+            "sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints",
+            "sympy/physics/mechanics/tests/test_jointsmethod.py:test_simple_pedulum"
+          ],
+          "unchanged_from_generated": true,
+          "syntactically_valid": true
+        },
+        {
+          "stage": "body_kind_guard",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/body_kind_guard.py",
+          "returncode": 0,
+          "target_calls": 5,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821987407415998_body_kind_guard/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "Body 的 frame 不表示它一定是刚体；在非刚体 Body 上读取惯量接口，访问未初始化 _inertia。只改用 is_rigidbody 前提后原测试通过。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 6.797,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820288094396364_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820288094396364_gold/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820288094396364_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 5.17 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 4.64,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820292429721749_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820292429721749_generated/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792820292429721749_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints",
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_simple_pedulum"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 7 passed, 3 exceptions, in 2.92 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "body_inertia_precondition": {
+      "returncode": 1,
+      "seconds": 4.314,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821822881822736_body_inertia_precondition/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821822881822736_body_inertia_precondition/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821822881822736_body_inertia_precondition/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_two_dof_joints",
+        "sympy/physics/mechanics/tests/test_jointsmethod.py:test_simple_pedulum"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 7 passed, 3 exceptions, in 2.71 seconds ============"
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/body_inertia_precondition.py",
+      "unchanged_from_generated": true,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "body_kind_guard": {
+      "returncode": 0,
+      "seconds": 6.168,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821987407415998_body_kind_guard/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821987407415998_body_kind_guard/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821987407415998_body_kind_guard/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 4.59 seconds =================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/body_kind_guard.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "body_and_inertia_argument": {
+      "returncode": 0,
+      "seconds": 6.092,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821993605537475_body_and_inertia_argument/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_source/sympy-391f1c0503cbe3ecb1f9ab3d5a7ea02976c8f2db",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821993605537475_body_and_inertia_argument/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_custom_rigid_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_body.py",
+          [
+            "test_particle_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointsmethod"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_jointmethod_duplicate_coordinates_speeds"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_complete_simple_double_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_two_dof_joints"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_simple_pedulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_jointsmethod.py",
+          [
+            "test_chaos_pendulum"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_kane.py",
+          [
+            "test_one_dof"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/runs/1792821993605537475_body_and_inertia_argument/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 10 passed, in 4.73 seconds =================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/body_and_inertia_argument.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/52f11620e397/batch_meta.json"
+  }
+}

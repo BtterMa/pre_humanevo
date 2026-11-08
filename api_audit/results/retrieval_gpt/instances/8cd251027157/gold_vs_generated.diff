@@ -1,0 +1,28 @@
+--- reference
++++ generated
+@@ -1,5 +1,5 @@
+ def is_isomorphism_possible(a, b):
+-    """Returns `True` if there is a chance for isomorphism. """
++    """Returns `True` if there is a chance for isomorphism."""
+     n = a.minpoly.degree()
+     m = b.minpoly.degree()
+ 
+@@ -12,11 +12,15 @@
+     da = a.minpoly.discriminant()
+     db = b.minpoly.discriminant()
+ 
+-    i, k, half = 1, m//n, db//2
++    i, k, half = 1, m // n, db // 2
+ 
+     while True:
+-        p = sieve[i]
+-        P = p**k
++        try:
++            p = sieve[i]
++        except Exception:
++            break
++
++        P = p ** k
+ 
+         if P > half:
+             break

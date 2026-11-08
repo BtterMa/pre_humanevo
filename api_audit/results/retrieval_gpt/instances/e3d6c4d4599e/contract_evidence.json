@@ -1,0 +1,28 @@
+{
+  "base_commit": "68ef274bc505cd44f305c03cbf84cf08826200a8",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "allow_migrate_model",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/e3d6c4d4599e/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8/django/db/utils.py",
+          "relative_path": "django/db/utils.py",
+          "line": 267,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def allow_migrate_model(self, db, model):\n        return self.allow_migrate(\n            db,\n            model._meta.app_label,\n            model_name=model._meta.model_name,\n            model=model,\n        )\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/e3d6c4d4599e/batch_source/django-68ef274bc505cd44f305c03cbf84cf08826200a8/django/db/migrations/operations/base.py",
+          "relative_path": "django/db/migrations/operations/base.py",
+          "line": 117,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def allow_migrate_model(self, connection_alias, model):\n        \"\"\"\n        Return whether or not a model may be migrated.\n\n        This is a thin wrapper around router.allow_migrate_model() that\n        preemptively rejects any proxy, swapped out, or unmanaged model.\n        \"\"\"\n        if not model._meta.can_migrate(connection_alias):\n            return False\n\n        return router.allow_migrate_model(connection_alias, model)\n"
+        }
+      ]
+    }
+  ]
+}

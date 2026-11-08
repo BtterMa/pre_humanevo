@@ -1,0 +1,21 @@
+--- reference
++++ generated
+@@ -1,12 +1,7 @@
+ def _full_implications_lines(self):
+-    yield 'full_implications = dict( ['
+-    for fact in sorted(self.defined_facts):
+-        for value in (True, False):
+-            yield f'    # Implications of {fact} = {value}:'
+-            yield f'    (({fact!r}, {value!r}), set( ('
+-            implications = self.full_implications[(fact, value)]
+-            for implied in sorted(implications):
+-                yield f'        {implied!r},'
+-            yield '       ) ),'
+-            yield '     ),'
+-    yield ' ] ) # full_implications'
++    """Yield lines to construct a dictionary of full implications based on defined facts."""
++    for fact in getattr(self, "facts", []):
++        if hasattr(self, "_fact_to_full_implications_line"):
++            yield self._fact_to_full_implications_line(fact)
++        else:
++            yield fact

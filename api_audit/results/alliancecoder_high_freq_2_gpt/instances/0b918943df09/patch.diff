@@ -1,0 +1,110 @@
+diff --git a/django/db/backends/base/features.py b/django/db/backends/base/features.py
+--- a/django/db/backends/base/features.py
++++ b/django/db/backends/base/features.py
+@@ -306,6 +306,8 @@ class BaseDatabaseFeatures:
+     # Does value__d__contains={'f': 'g'} (without a list around the dict) match
+     # {'d': [{'f': 'g'}]}?
+     json_key_contains_list_matching_requires_list = False
++    # Does the backend support JSONObject() database function?
++    has_json_object_function = True
+ 
+     # Does the backend support column collations?
+     supports_collation_on_charfield = True
+diff --git a/django/db/backends/oracle/features.py b/django/db/backends/oracle/features.py
+--- a/django/db/backends/oracle/features.py
++++ b/django/db/backends/oracle/features.py
+@@ -94,3 +94,8 @@ def supports_collation_on_charfield(self):
+                     return False
+                 raise
+             return True
++
++    @cached_property
++    def has_json_object_function(self):
++        # Oracle < 18 supports JSON_OBJECT() but it's not fully functional.
++        return self.connection.oracle_version >= (18,)
+diff --git a/django/db/backends/sqlite3/features.py b/django/db/backends/sqlite3/features.py
+--- a/django/db/backends/sqlite3/features.py
++++ b/django/db/backends/sqlite3/features.py
+@@ -79,3 +79,4 @@ def supports_json_field(self):
+         return True
+ 
+     can_introspect_json_field = property(operator.attrgetter('supports_json_field'))
++    has_json_object_function = property(operator.attrgetter('supports_json_field'))
+diff --git a/django/db/models/functions/__init__.py b/django/db/models/functions/__init__.py
+--- a/django/db/models/functions/__init__.py
++++ b/django/db/models/functions/__init__.py
+@@ -1,4 +1,6 @@
+-from .comparison import Cast, Coalesce, Collate, Greatest, Least, NullIf
++from .comparison import (
++    Cast, Coalesce, Collate, Greatest, JSONObject, Least, NullIf,
++)
+ from .datetime import (
+     Extract, ExtractDay, ExtractHour, ExtractIsoWeekDay, ExtractIsoYear,
+     ExtractMinute, ExtractMonth, ExtractQuarter, ExtractSecond, ExtractWeek,
+@@ -22,7 +24,7 @@
+ 
+ __all__ = [
+     # comparison and conversion
+-    'Cast', 'Coalesce', 'Collate', 'Greatest', 'Least', 'NullIf',
++    'Cast', 'Coalesce', 'Collate', 'Greatest', 'JSONObject', 'Least', 'NullIf',
+     # datetime
+     'Extract', 'ExtractDay', 'ExtractHour', 'ExtractMinute', 'ExtractMonth',
+     'ExtractQuarter', 'ExtractSecond', 'ExtractWeek', 'ExtractIsoWeekDay',
+diff --git a/django/db/models/functions/comparison.py b/django/db/models/functions/comparison.py
+--- a/django/db/models/functions/comparison.py
++++ b/django/db/models/functions/comparison.py
+@@ -1,5 +1,7 @@
+ """Database functions that do comparisons or type conversions."""
++from django.db import NotSupportedError
+ from django.db.models.expressions import Func, Value
++from django.db.models.fields.json import JSONField
+ from django.utils.regex_helper import _lazy_re_compile
+ 
+ 
+@@ -112,6 +114,46 @@ def as_sqlite(self, compiler, connection, **extra_context):
+         return super().as_sqlite(compiler, connection, function='MAX', **extra_context)
+ 
+ 
++class JSONObject(Func):
++    function = 'JSON_OBJECT'
++    output_field = JSONField()
++
++    def __init__(self, **fields):
++        expressions = []
++        for key, value in fields.items():
++            expressions.extend((Value(key), value))
++        super().__init__(*expressions)
++
++    def as_sql(self, compiler, connection, **extra_context):
++        if not connection.features.has_json_object_function:
++            raise NotSupportedError(
++                'JSONObject() is not supported on this database backend.'
++            )
++        return super().as_sql(compiler, connection, **extra_context)
++
++    def as_postgresql(self, compiler, connection, **extra_context):
++        return self.as_sql(
++            compiler,
++            connection,
++            function='JSONB_BUILD_OBJECT',
++            **extra_context,
++        )
++
++    def as_oracle(self, compiler, connection, **extra_context):
++        class ArgJoiner:
++            def join(self, args):
++                args = [' VALUE '.join(arg) for arg in zip(args[::2], args[1::2])]
++                return ', '.join(args)
++
++        return self.as_sql(
++            compiler,
++            connection,
++            arg_joiner=ArgJoiner(),
++            template='%(function)s(%(expressions)s RETURNING CLOB)',
++            **extra_context,
++        )
++
++
+ class Least(Func):
+     """
+     Return the minimum expression.

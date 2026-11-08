@@ -1,0 +1,30 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/runs/1792820396079507482_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        73946096
+hash randomization: off
+
+sympy/physics/mechanics/tests/test_joint.py[1] 
+test_weld_joint E                                                         [FAIL]
+
+
+________________________________________________________________________________
+_________ sympy/physics/mechanics/tests/test_joint.py:test_weld_joint __________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677/sympy/physics/mechanics/tests/test_joint.py", line 1066, in test_weld_joint
+    W = WeldJoint('W', P, C)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677/sympy/physics/mechanics/joint.py", line 2135, in __init__
+    super().__init__(name, parent, child, [], [], parent_point,
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677/sympy/physics/mechanics/joint.py", line 194, in __init__
+    self._set_linear_velocity()
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/8df66f64b574/batch_source/sympy-5794faca9bb071c6075cd43bb91fcabcfc67a677/sympy/physics/mechanics/joint.py", line 2159, in _set_linear_velocity
+    for i, joint in enumerate(self._joints):
+AttributeError: 'WeldJoint' object has no attribute '_joints'
+
+=========== tests finished: 0 passed, 1 exceptions, in 0.95 seconds ============
+DO *NOT* COMMIT!

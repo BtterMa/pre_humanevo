@@ -1,0 +1,113 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_launch_gold.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/2c7d5490e605/batch_source/pytest-fbfd4b50050080413c8faca5368b9cb9b1ac9313
+....                                                                     [100%]
+==================================== PASSES ====================================
+_________________________ test_without_date_format_log _________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-6/test_without_date_format_log0
+collected 1 item
+
+test_without_date_format_log.py F                                        [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        logger.warning('text')
+>       assert False
+E       assert False
+
+test_without_date_format_log.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  test_without_date_format_log:test_without_date_format_log.py:6 text
+=========================== short test summary info ============================
+FAILED test_without_date_format_log.py::test_foo - assert False
+============================== 1 failed in 0.04s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_without_date_format_log:test_without_date_format_log.py:6 text
+_____________________________ test_date_format_log _____________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-6/test_date_format_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_log.py F                                                [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        logger.warning('text')
+>       assert False
+E       assert False
+
+test_date_format_log.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+2026-10-24 09:58:36; WARNING; text
+=========================== short test summary info ============================
+FAILED test_date_format_log.py::test_foo - assert False
+============================== 1 failed in 0.02s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_log:test_date_format_log.py:6 text
+________________________ test_date_format_percentf_log _________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-6/test_date_format_percentf_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_percentf_log.py F                                       [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        logger.warning('text')
+>       assert False
+E       assert False
+
+test_date_format_percentf_log.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+2026-10-24 09:58:36.824128; WARNING; text
+=========================== short test summary info ============================
+FAILED test_date_format_percentf_log.py::test_foo - assert False
+============================== 1 failed in 0.01s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_percentf_log:test_date_format_percentf_log.py:6 text
+_______________________ test_date_format_percentf_tz_log _______________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.4, pluggy-1.6.0
+rootdir: /tmp/pytest-of-betterman/pytest-6/test_date_format_percentf_tz_log0
+configfile: tox.ini
+collected 1 item
+
+test_date_format_percentf_tz_log.py F                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_foo ___________________________________
+
+    def test_foo():
+        logger.warning('text')
+>       assert False
+E       assert False
+
+test_date_format_percentf_tz_log.py:7: AssertionError
+------------------------------ Captured log call -------------------------------
+2026-10-24 09:58:36.921458+0800; WARNING; text
+=========================== short test summary info ============================
+FAILED test_date_format_percentf_tz_log.py::test_foo - assert False
+============================== 1 failed in 0.02s ===============================
+------------------------------ Captured log call -------------------------------
+WARNING  test_date_format_percentf_tz_log:test_date_format_percentf_tz_log.py:6 text
+=========================== short test summary info ============================
+PASSED testing/logging/test_reporting.py::test_without_date_format_log
+PASSED testing/logging/test_reporting.py::test_date_format_log
+PASSED testing/logging/test_reporting.py::test_date_format_percentf_log
+PASSED testing/logging/test_reporting.py::test_date_format_percentf_tz_log
+4 passed, 43 deselected in 0.47s

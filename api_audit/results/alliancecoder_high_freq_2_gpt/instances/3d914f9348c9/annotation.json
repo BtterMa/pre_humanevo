@@ -1,0 +1,89 @@
+{
+  "instance_id": "3d914f9348c9",
+  "generation_line": 40,
+  "repo": "django/django",
+  "base_commit": "83c803f161044fbfbfcd9a0c94ca93dc131be662",
+  "function_name": "def __getattr__(name)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 14,
+  "generated_target_calls": 14,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "datetime 被模块 imports 绑定为 datetime 类，datetime.timezone.utc 名称层级不符；另有弃用警告文本差异。涉及标准库，排除项目 API 误用。"
+  ],
+  "limitations": [],
+  "review_note": "datetime 被模块 imports 绑定为 datetime 类，datetime.timezone.utc 名称层级不符；另有弃用警告文本差异。涉及标准库，排除项目 API 误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.227,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820007788004243_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820007788004243_gold/test.log",
+      "selection": [
+        "migrations.test_writer.WriterTests.test_serialize_datetime",
+        "timezones.tests.UTCAliasTests.test_alias_deprecation_warning",
+        "timezones.tests.UTCAliasTests.test_timezone_module_dir_includes_utc"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820007788004243_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.359s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.944,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820009018392423_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_source/django-83c803f161044fbfbfcd9a0c94ca93dc131be662",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820009018392423_generated/test.log",
+      "selection": [
+        "migrations.test_writer.WriterTests.test_serialize_datetime",
+        "timezones.tests.UTCAliasTests.test_alias_deprecation_warning",
+        "timezones.tests.UTCAliasTests.test_timezone_module_dir_includes_utc"
+      ],
+      "target_calls": 14,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/runs/1792820009018392423_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_serialize_datetime (migrations.test_writer.WriterTests)",
+        "FAIL: test_alias_deprecation_warning (timezones.tests.UTCAliasTests)",
+        "FAILED (failures=1, errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.005s",
+        "FAILED (failures=1, errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/3d914f9348c9/batch_meta.json"
+  }
+}

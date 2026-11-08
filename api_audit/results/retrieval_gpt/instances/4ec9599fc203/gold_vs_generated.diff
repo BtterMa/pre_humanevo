@@ -1,0 +1,74 @@
+--- reference
++++ generated
+@@ -1,25 +1,51 @@
+ def get_multi_comps(self, jd1, jd2):
+-    jd, remainder = two_sum(jd1, jd2)
+-    days = int(np.floor(jd))
+-    jd -= days
+-    jd += remainder
++    """Calculate multiple time components from Julian dates and fix overflow.
+ 
+-    hours = int(np.floor(jd * 24.0))
+-    jd -= hours / 24.0
+-    mins = int(np.floor(jd * 1440.0))
+-    jd -= mins / 1440.0
+-    secs = np.round(jd * 86400.0, self.precision)
++    Calculate multiple time components from Julian dates.
+ 
+-    comp_vals = [days, hours, mins, secs]
+-    if secs >= 60.0:
+-        self.fix_comp_vals_overflow(comp_vals)
++    Parameters:
++    jd1 : float
++        Julian date 1.
++    jd2 : float
++        Julian date 2.
+ 
+-    comps = [
+-        f"{comp_val}{name}"
+-        for comp_val, name in zip(comp_vals, ("d", "hr", "min", "s"))
+-        if comp_val != 0
+-    ]
+-    if not comps:
+-        comps = ["0.0s"]
++    Returns:
++    list
++        A list of strings representing the time components (days, hours, minutes, seconds)
++        calculated from the Julian dates.
++    """
++    import math
+ 
+-    return comps
++    days = float(jd1) + float(jd2)
++    total_seconds = days * 86400.0
++
++    sign = -1 if total_seconds < 0 else 1
++    total_seconds = abs(total_seconds)
++
++    days_i = int(total_seconds // 86400)
++    rem = total_seconds - days_i * 86400
++
++    hours_i = int(rem // 3600)
++    rem -= hours_i * 3600
++
++    minutes_i = int(rem // 60)
++    seconds = rem - minutes_i * 60
++
++    seconds = round(seconds, 9)
++    if seconds >= 60.0:
++        seconds -= 60.0
++        minutes_i += 1
++    if minutes_i >= 60:
++        minutes_i -= 60
++        hours_i += 1
++    if hours_i >= 24:
++        hours_i -= 24
++        days_i += 1
++
++    if sign < 0:
++        days_i = -days_i
++        hours_i = -hours_i
++        minutes_i = -minutes_i
++        seconds = -seconds
++
++    return [str(days_i), str(hours_i), str(minutes_i), str(seconds)]

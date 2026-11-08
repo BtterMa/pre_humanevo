@@ -1,0 +1,63 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.env36/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7f2253d7e228/runs/1792808266439248887_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/7f2253d7e228/batch_source/django-181f492ad021aeb43105aa9d38106ad7baf00211
+Testing against Django installed in '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/7f2253d7e228/batch_source/django-181f492ad021aeb43105aa9d38106ad7baf00211/django'
+Importing application gis_tests
+Importing application geogapp
+Importing application geoapp
+Importing application gis_migrations
+Importing application maps
+Importing application rasterapp
+Importing application geoadmin
+Importing application relatedapp
+Importing application inspectapp
+Importing application geos_tests
+Importing application distapp
+Importing application layermap
+Importing application geo3d
+Importing application gdal_tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, distapp, gdal_tests, geo3d, geoadmin, geoapp, geogapp, geos_tests, gis_tests, inspectapp, layermap, maps, messages, rasterapp, relatedapp, sessions, staticfiles
+  Apply all migrations: admin, gis_migrations, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying gis_migrations.0001_initial... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, distapp, gdal_tests, geo3d, geoadmin, geoapp, geogapp, geos_tests, gis_tests, inspectapp, layermap, maps, messages, rasterapp, relatedapp, sessions, staticfiles
+  Apply all migrations: admin, gis_migrations, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying gis_migrations.0001_initial... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique...test_empty_geometries (gis_tests.geoapp.tests.GeoModelTest) ... skipped "Database doesn't support feature(s): gis_enabled"
+test_empty_point_wkb (gis_tests.geos_tests.test_io.GEOSIOTest) ... skipped 'Geos is required.'
+test_empty_polygon_wkb (gis_tests.geos_tests.test_io.GEOSIOTest) ... skipped 'Geos is required.'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK (skipped=3)
+ OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...

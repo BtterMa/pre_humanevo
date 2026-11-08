@@ -1,0 +1,63 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/runs/1792820188406296665_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/d4ee9f58e586/batch_source/pytest-6c2feb75d2c4bb01aa145f8b85f7fb09fe4133cf
+..FF....FF.F                                                             [100%]
+=================================== FAILURES ===================================
+_______________ TestGroupContains.test_contains_exception_match ________________
+testing/code/test_excinfo.py:467: in test_contains_exception_match
+    assert exc_info.group_contains(RuntimeError, match=r"^exception message$")
+src/_pytest/_code/code.py:791: in group_contains
+    return self._group_contains(self.value, expected_exception, match, depth)
+src/_pytest/_code/code.py:754: in _group_contains
+    if self._check_match(exc, match):
+E   AttributeError: 'ExceptionInfo' object has no attribute '_check_match'
+____________ TestGroupContains.test_doesnt_contain_exception_match _____________
+testing/code/test_excinfo.py:473: in test_doesnt_contain_exception_match
+    assert not exc_info.group_contains(RuntimeError, match=r"^exception message$")
+src/_pytest/_code/code.py:791: in group_contains
+    return self._group_contains(self.value, expected_exception, match, depth)
+src/_pytest/_code/code.py:754: in _group_contains
+    if self._check_match(exc, match):
+E   AttributeError: 'ExceptionInfo' object has no attribute '_check_match'
+_______ TestGroupContains.test_contains_exception_match_unlimited_depth ________
+testing/code/test_excinfo.py:505: in test_contains_exception_match_unlimited_depth
+    assert exc_info.group_contains(RuntimeError, match=r"^exception message$")
+src/_pytest/_code/code.py:791: in group_contains
+    return self._group_contains(self.value, expected_exception, match, depth)
+src/_pytest/_code/code.py:735: in _group_contains
+    if self._group_contains(
+src/_pytest/_code/code.py:754: in _group_contains
+    if self._check_match(exc, match):
+E   AttributeError: 'ExceptionInfo' object has no attribute '_check_match'
+__________ TestGroupContains.test_contains_exception_match_at_depth_1 __________
+testing/code/test_excinfo.py:511: in test_contains_exception_match_at_depth_1
+    assert exc_info.group_contains(
+src/_pytest/_code/code.py:791: in group_contains
+    return self._group_contains(self.value, expected_exception, match, depth)
+src/_pytest/_code/code.py:754: in _group_contains
+    if self._check_match(exc, match):
+E   AttributeError: 'ExceptionInfo' object has no attribute '_check_match'
+________ TestGroupContains.test_contains_exception_match_specific_depth ________
+testing/code/test_excinfo.py:531: in test_contains_exception_match_specific_depth
+    assert exc_info.group_contains(
+src/_pytest/_code/code.py:791: in group_contains
+    return self._group_contains(self.value, expected_exception, match, depth)
+src/_pytest/_code/code.py:735: in _group_contains
+    if self._group_contains(
+src/_pytest/_code/code.py:754: in _group_contains
+    if self._check_match(exc, match):
+E   AttributeError: 'ExceptionInfo' object has no attribute '_check_match'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_type
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_type
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_type_unlimited_depth
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_type_at_depth_1
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_type_past_depth
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_type_specific_depth
+PASSED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_match_past_depth
+FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match
+FAILED testing/code/test_excinfo.py::TestGroupContains::test_doesnt_contain_exception_match
+FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_unlimited_depth
+FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_at_depth_1
+FAILED testing/code/test_excinfo.py::TestGroupContains::test_contains_exception_match_specific_depth
+5 failed, 7 passed, 166 deselected in 1.13s

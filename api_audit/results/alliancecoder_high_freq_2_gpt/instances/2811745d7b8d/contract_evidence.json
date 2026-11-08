@@ -1,0 +1,29 @@
+{
+  "base_commit": "9104980668755d0611af1de37d06e8401a0e2f98",
+  "commit_sha": "fd0cd316ef4d354772ac243902582602bd79b2f5",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "ImplicitRegion",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/2811745d7b8d/batch_source/sympy-9104980668755d0611af1de37d06e8401a0e2f98/sympy/vector/implicitregion.py",
+          "relative_path": "sympy/vector/implicitregion.py",
+          "line": 9,
+          "qualified_name": "ImplicitRegion",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "class ImplicitRegion(Basic):\n    \"\"\"\n    Represents an implicit region in space.\n\n    Example\n    =======\n\n    >>> from sympy import Eq\n    >>> from sympy.abc import x, y, z, t\n    >>> from sympy.vector import ImplicitRegion\n\n    >>> ImplicitRegion((x, y), x**2 + y**2 - 4)\n    ImplicitRegion((x, y), x**2 + y**2 - 4)\n    >>> ImplicitRegion((x, y), Eq(y*x, 1))\n    ImplicitRegion((x, y), x*y - 1)\n\n    >>> parabola = ImplicitRegion((x, y), y**2 - 4*x)\n    >>> parabola.degree\n    2\n    >>> parabola.equation\n    -4*x + y**2\n    >>> parabola.rational_parametrization(t)\n    (4/t**2, 4/t)\n\n    >>> r = ImplicitRegion((x, y, z), Eq(z, x**2 + y**2))\n    >>> r.variables\n    (x, y, z)\n    >>> r.singular_points()\n    FiniteSet((0, 0, 0))\n    >>> r.regular_point()\n    (-10, -10, 200)\n\n    Parameters\n    ==========\n\n    variables: tuple to map variables in implicit equation to base scalars.\n\n    equation: An expression or Eq denoting the implicit equation of the region.\n\n    \"\"\"\n    def __new__(cls, variables, equation):\n        if not isinstance(variables, Tuple):\n            variables = Tuple(*variables)\n\n        if isinstance(equation, Eq):",
+          "constructors": [
+            {
+              "line": 49,
+              "signature": "def __new__(cls, variables, equation)",
+              "excerpt": "    def __new__(cls, variables, equation):\n        if not isinstance(variables, Tuple):\n            variables = Tuple(*variables)\n\n        if isinstance(equation, Eq):\n            equation = equation.lhs - equation.rhs\n\n        return super().__new__(cls, variables, equation)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

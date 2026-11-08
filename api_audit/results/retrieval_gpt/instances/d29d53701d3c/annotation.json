@@ -1,0 +1,233 @@
+{
+  "instance_id": "d29d53701d3c",
+  "generation_line": 168,
+  "repo": "sympy/sympy",
+  "base_commit": "a0fa401b0a3db402a4ad740f14674560aba78f19",
+  "function_name": "def _orient_frames(self)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 11,
+  "generated_target_calls": 5,
+  "api_misuse_count": 1,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "root_cause": "向要求有效角度序列的定向API传入 None，没有使用默认广义坐标。",
+      "api": "ReferenceFrame.orient_body_fixed / orient_space_fixed",
+      "code_location": "generated.py",
+      "api_availability": "历史任务构造出的项目源码，见 task.json、batch_meta.json 和 batch_gold_module.py",
+      "evidence": "先修正错误字段名后观察到 NoneType 不能迭代；再仅补默认角度选择后相同11次目标调用所在测试通过；见 joint_attributes_only、joint_default_angles。",
+      "failed_tests_log": "batch_execution.json",
+      "local_fix_and_retest": "controls.json",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/generated.py",
+          "line": 29,
+          "text": "        child.orient_body_fixed(parent, self.amounts, self.rot_order)"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/generated.py",
+          "line": 31,
+          "text": "        child.orient_space_fixed(parent, self.amounts, self.rot_order)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/contract_evidence.json",
+      "failed_tests": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_coords",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_orient_body"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_generated.log",
+      "experiment_index": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/controls.json",
+      "experiment_note": "controls.json 保存所有中间步骤，成功步骤不一定只改一个因素；以 evidence 描述的分步对照为准。"
+    }
+  ],
+  "other_errors": [
+    {
+      "category": "nonexistent_joint_attributes",
+      "description": "rot_type/amounts/rot_order 应取该历史版本的 _rot_type/_amounts/_rot_order。"
+    }
+  ],
+  "review_note": "向要求有效角度序列的定向API传入 None，没有使用默认广义坐标。",
+  "limitations": [],
+  "execution_evidence": "instances/d29d53701d3c/batch_execution.json",
+  "control_evidence": [
+    "controls.json"
+  ],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 18.083,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_gold.log",
+      "target_calls": 11,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 5 passed, in 15.94 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.172,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_generated.log",
+      "target_calls": 5,
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_coords",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_orient_body"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 5 exceptions, in 1.70 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "joint_attributes_only": {
+      "returncode": 1,
+      "seconds": 4.031,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/runs/1792807870220243998_joint_attributes_only/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807870220243998_joint_attributes_only/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807870220243998_joint_attributes_only/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_speeds_as_derivative_terms"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_coords"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_orient_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_orient_space"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807870220243998_joint_attributes_only/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_coords",
+        "sympy/physics/mechanics/tests/test_joint.py:test_spherical_joint_orient_body"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 0 passed, 5 exceptions, in 1.80 seconds ============"
+      ],
+      "log_exists": true
+    },
+    "joint_default_angles": {
+      "returncode": 0,
+      "seconds": 13.167,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/runs/1792807871838931798_joint_default_angles/launch.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807871838931798_joint_default_angles/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_source/sympy-a0fa401b0a3db402a4ad740f14674560aba78f19",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807871838931798_joint_default_angles/test.log",
+      "selection": [
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_speeds_as_derivative_terms"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_coords"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_orient_body"
+          ]
+        ],
+        [
+          "sympy/physics/mechanics/tests/test_joint.py",
+          [
+            "test_spherical_joint_orient_space"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/runs/1792807871838931798_joint_default_angles/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 5 passed, in 11.49 seconds =================="
+      ],
+      "log_exists": true
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/d29d53701d3c/batch_meta.json"
+  }
+}

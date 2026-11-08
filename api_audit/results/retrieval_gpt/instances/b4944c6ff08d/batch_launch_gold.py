@@ -1,0 +1,17 @@
+import sys, json, atexit, os, threading
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b4944c6ff08d/batch_source/django-069bee7c1232458a0f13c2e30daa8df99dbd3680/src')
+sys.path.insert(0, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b4944c6ff08d/batch_source/django-069bee7c1232458a0f13c2e30daa8df99dbd3680')
+sys.path.insert(1, '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b4944c6ff08d/batch_source/django-069bee7c1232458a0f13c2e30daa8df99dbd3680/tests')
+counts={"target_calls":0}
+def profile(frame,event,arg):
+    if event=="call" and frame.f_code.co_name=='conditional_expression_supported_in_where_clause' and os.path.realpath(frame.f_code.co_filename)=='/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b4944c6ff08d/batch_source/django-069bee7c1232458a0f13c2e30daa8df99dbd3680/django/db/backends/oracle/operations.py' and 613<=frame.f_code.co_firstlineno<=622: counts["target_calls"]+=1
+def save():
+    sys.setprofile(None)
+    from pathlib import Path
+    Path('/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/b4944c6ff08d/batch_gold_coverage.json').write_text(json.dumps(counts))
+atexit.register(save)
+sys.setprofile(profile)
+threading.setprofile(profile)
+import runpy
+sys.argv=['runtests.py', 'expressions.tests', 'expressions_case.tests', '--settings=test_sqlite', '--parallel=1', '--verbosity=2', '--noinput']
+runpy.run_path('tests/runtests.py', run_name='__main__')

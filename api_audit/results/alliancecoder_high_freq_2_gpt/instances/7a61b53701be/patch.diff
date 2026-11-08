@@ -1,0 +1,170 @@
+diff --git a/django/contrib/postgres/indexes.py b/django/contrib/postgres/indexes.py
+--- a/django/contrib/postgres/indexes.py
++++ b/django/contrib/postgres/indexes.py
+@@ -18,9 +18,9 @@ def max_name_length(self):
+         # indexes.
+         return Index.max_name_length - len(Index.suffix) + len(self.suffix)
+ 
+-    def create_sql(self, model, schema_editor, using=''):
++    def create_sql(self, model, schema_editor, using='', **kwargs):
+         self.check_supported(schema_editor)
+-        statement = super().create_sql(model, schema_editor, using=' USING %s' % self.suffix)
++        statement = super().create_sql(model, schema_editor, using=' USING %s' % self.suffix, **kwargs)
+         with_params = self.get_with_params()
+         if with_params:
+             statement.parts['extra'] = 'WITH (%s) %s' % (
+diff --git a/django/contrib/postgres/operations.py b/django/contrib/postgres/operations.py
+--- a/django/contrib/postgres/operations.py
++++ b/django/contrib/postgres/operations.py
+@@ -1,7 +1,9 @@
+ from django.contrib.postgres.signals import (
+     get_citext_oids, get_hstore_oids, register_type_handlers,
+ )
++from django.db.migrations import AddIndex, RemoveIndex
+ from django.db.migrations.operations.base import Operation
++from django.db.utils import NotSupportedError
+ 
+ 
+ class CreateExtension(Operation):
+@@ -75,3 +77,61 @@ class UnaccentExtension(CreateExtension):
+ 
+     def __init__(self):
+         self.name = 'unaccent'
++
++
++class NotInTransactionMixin:
++    def _ensure_not_in_transaction(self, schema_editor):
++        if schema_editor.connection.in_atomic_block:
++            raise NotSupportedError(
++                'The %s operation cannot be executed inside a transaction '
++                '(set atomic = False on the migration).'
++                % self.__class__.__name__
++            )
++
++
++class AddIndexConcurrently(NotInTransactionMixin, AddIndex):
++    """Create an index using PostgreSQL's CREATE INDEX CONCURRENTLY syntax."""
++    atomic = False
++
++    def describe(self):
++        return 'Concurrently create index %s on field(s) %s of model %s' % (
++            self.index.name,
++            ', '.join(self.index.fields),
++            self.model_name,
++        )
++
++    def database_forwards(self, app_label, schema_editor, from_state, to_state):
++        self._ensure_not_in_transaction(schema_editor)
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, model):
++            schema_editor.add_index(model, self.index, concurrently=True)
++
++    def database_backwards(self, app_label, schema_editor, from_state, to_state):
++        self._ensure_not_in_transaction(schema_editor)
++        model = from_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, model):
++            schema_editor.remove_index(model, self.index, concurrently=True)
++
++
++class RemoveIndexConcurrently(NotInTransactionMixin, RemoveIndex):
++    """Remove an index using PostgreSQL's DROP INDEX CONCURRENTLY syntax."""
++    atomic = False
++
++    def describe(self):
++        return 'Concurrently remove index %s from %s' % (self.name, self.model_name)
++
++    def database_forwards(self, app_label, schema_editor, from_state, to_state):
++        self._ensure_not_in_transaction(schema_editor)
++        model = from_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, model):
++            from_model_state = from_state.models[app_label, self.model_name_lower]
++            index = from_model_state.get_index_by_name(self.name)
++            schema_editor.remove_index(model, index, concurrently=True)
++
++    def database_backwards(self, app_label, schema_editor, from_state, to_state):
++        self._ensure_not_in_transaction(schema_editor)
++        model = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, model):
++            to_model_state = to_state.models[app_label, self.model_name_lower]
++            index = to_model_state.get_index_by_name(self.name)
++            schema_editor.add_index(model, index, concurrently=True)
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -959,9 +959,9 @@ def create_index_name(*args, **kwargs):
+             condition=(' WHERE ' + condition) if condition else '',
+         )
+ 
+-    def _delete_index_sql(self, model, name):
++    def _delete_index_sql(self, model, name, sql=None):
+         return Statement(
+-            self.sql_delete_index,
++            sql or self.sql_delete_index,
+             table=Table(model._meta.db_table, self.quote_name),
+             name=self.quote_name(name),
+         )
+diff --git a/django/db/backends/postgresql/schema.py b/django/db/backends/postgresql/schema.py
+--- a/django/db/backends/postgresql/schema.py
++++ b/django/db/backends/postgresql/schema.py
+@@ -13,7 +13,11 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
+     sql_set_sequence_owner = 'ALTER SEQUENCE %(sequence)s OWNED BY %(table)s.%(column)s'
+ 
+     sql_create_index = "CREATE INDEX %(name)s ON %(table)s%(using)s (%(columns)s)%(extra)s%(condition)s"
++    sql_create_index_concurrently = (
++        "CREATE INDEX CONCURRENTLY %(name)s ON %(table)s%(using)s (%(columns)s)%(extra)s%(condition)s"
++    )
+     sql_delete_index = "DROP INDEX IF EXISTS %(name)s"
++    sql_delete_index_concurrently = "DROP INDEX CONCURRENTLY IF EXISTS %(name)s"
+ 
+     sql_create_column_inline_fk = 'REFERENCES %(to_table)s(%(to_column)s)%(deferrable)s'
+     # Setting the constraint to IMMEDIATE runs any deferred checks to allow
+@@ -157,3 +161,24 @@ def _index_columns(self, table, columns, col_suffixes, opclasses):
+         if opclasses:
+             return IndexColumns(table, columns, self.quote_name, col_suffixes=col_suffixes, opclasses=opclasses)
+         return super()._index_columns(table, columns, col_suffixes, opclasses)
++
++    def add_index(self, model, index, concurrently=False):
++        self.execute(index.create_sql(model, self, concurrently=concurrently), params=None)
++
++    def remove_index(self, model, index, concurrently=False):
++        self.execute(index.remove_sql(model, self, concurrently=concurrently))
++
++    def _delete_index_sql(self, model, name, sql=None, concurrently=False):
++        sql = self.sql_delete_index_concurrently if concurrently else self.sql_delete_index
++        return super()._delete_index_sql(model, name, sql)
++
++    def _create_index_sql(
++        self, model, fields, *, name=None, suffix='', using='',
++        db_tablespace=None, col_suffixes=(), sql=None, opclasses=(),
++        condition=None, concurrently=False,
++    ):
++        sql = self.sql_create_index if not concurrently else self.sql_create_index_concurrently
++        return super()._create_index_sql(
++            model, fields, name=name, suffix=suffix, using=using, db_tablespace=db_tablespace,
++            col_suffixes=col_suffixes, sql=sql, opclasses=opclasses, condition=condition,
++        )
+diff --git a/django/db/models/indexes.py b/django/db/models/indexes.py
+--- a/django/db/models/indexes.py
++++ b/django/db/models/indexes.py
+@@ -49,17 +49,18 @@ def _get_condition_sql(self, model, schema_editor):
+         # it's handled outside of that class, the work is done here.
+         return sql % tuple(map(schema_editor.quote_value, params))
+ 
+-    def create_sql(self, model, schema_editor, using=''):
++    def create_sql(self, model, schema_editor, using='', **kwargs):
+         fields = [model._meta.get_field(field_name) for field_name, _ in self.fields_orders]
+         col_suffixes = [order[1] for order in self.fields_orders]
+         condition = self._get_condition_sql(model, schema_editor)
+         return schema_editor._create_index_sql(
+             model, fields, name=self.name, using=using, db_tablespace=self.db_tablespace,
+             col_suffixes=col_suffixes, opclasses=self.opclasses, condition=condition,
++            **kwargs,
+         )
+ 
+-    def remove_sql(self, model, schema_editor):
+-        return schema_editor._delete_index_sql(model, self.name)
++    def remove_sql(self, model, schema_editor, **kwargs):
++        return schema_editor._delete_index_sql(model, self.name, **kwargs)
+ 
+     def deconstruct(self):
+         path = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)

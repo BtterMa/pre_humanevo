@@ -1,0 +1,1419 @@
+{
+  "instance_id": "73d3f1ba0625",
+  "generation_line": 146,
+  "repo": "sympy/sympy",
+  "base_commit": "9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+  "function_name": "def lu_solve(a, b)",
+  "review_status": "confirmed_api_issue",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 15,
+  "generated_target_calls": 2,
+  "api_misuse_count": 1,
+  "api_clone_count": 1,
+  "confirmed_api_misuse_lower_bound": 1,
+  "confirmed_api_clone_lower_bound": 1,
+  "issues": [
+    {
+      "category": "api_misuse",
+      "status": "confirmed",
+      "api": "DDM.lu / ddm_ilu_solve",
+      "root_cause": "混用普通 Matrix 与 DDM 的求解接口。",
+      "evidence": "ddm_lu_api 修正 LU 调用后只剩兼容性检查失败。",
+      "api_symbols": [
+        "lu",
+        "ddm_ilu_solve"
+      ],
+      "code_needles": [
+        "a.LUsolve(b)"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/generated.py",
+          "line": 25,
+          "text": "    return a.LUsolve(b)"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/contract_evidence.json",
+      "failed_tests": [
+        "sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve",
+        "sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/controls.json",
+      "experiments": [
+        {
+          "stage": "ddm_lu_api",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/ddm_lu_api.py",
+          "returncode": 1,
+          "target_calls": 8,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821811896834288_ddm_lu_api/test.log",
+          "failures": [
+            "sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve",
+            "sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve"
+          ],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    },
+    {
+      "category": "api_clone",
+      "status": "confirmed",
+      "api": "DDM._check",
+      "root_cause": "手工兼容性检查没有遵守项目形状/域/异常契约。",
+      "evidence": "ddm_lu_and_check 在上一控制基础只改检查为 _check，原测试通过（15次调用）。",
+      "api_symbols": [
+        "_check"
+      ],
+      "code_needles": [
+        "if a.cols",
+        "raise ValueError"
+      ],
+      "api_availability": "精确 base_commit 加任务源码补丁；见 contract_evidence.json，不使用未来版本 API。",
+      "generated_locations": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/generated.py",
+          "line": 23,
+          "text": "    if a.cols != b.rows:"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/generated.py",
+          "line": 24,
+          "text": "        raise ValueError(\"The dimensions of a and b are incompatible for matrix multiplication.\")"
+        }
+      ],
+      "api_definitions": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/contract_evidence.json",
+      "failed_tests": [
+        "sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve",
+        "sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve"
+      ],
+      "failure_log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/test.log",
+      "local_fix_and_retest": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/controls.json",
+      "experiments": [
+        {
+          "stage": "ddm_lu_and_check",
+          "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/ddm_lu_and_check.py",
+          "returncode": 0,
+          "target_calls": 15,
+          "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821813742255335_ddm_lu_and_check/test.log",
+          "failures": [],
+          "unchanged_from_generated": false,
+          "syntactically_valid": true
+        }
+      ]
+    }
+  ],
+  "other_errors": [],
+  "limitations": [],
+  "review_note": "两个独立问题：调用 DDM 没有的 LUsolve；手工维度检查又误把矩阵列数与 RHS 行数比较，异常协议也不符。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_execution.json",
+  "controls_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/controls.json",
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.99,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231622762999_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231622762999_gold/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_getsetitem"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_str"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_zeros"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eye"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_copy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_matmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_iadd"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_isub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ineg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_imatmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_idet"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_split"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_ddm"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_get_domain"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_field"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_unify"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_repr"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_pow"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_charpoly"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231622762999_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 50 passed, in 0.26 seconds =================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.965,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_getsetitem"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_str"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_zeros"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eye"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_copy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_matmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_iadd"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_isub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ineg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_imatmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_idet"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_split"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_ddm"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_get_domain"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_field"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_unify"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_repr"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_pow"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_charpoly"
+          ]
+        ]
+      ],
+      "target_calls": 2,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792820231100713959_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve",
+        "sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 48 passed, 2 exceptions, in 0.28 seconds ==========="
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {
+    "ddm_lu_api": {
+      "returncode": 1,
+      "seconds": 1.81,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821811896834288_ddm_lu_api/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821811896834288_ddm_lu_api/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_getsetitem"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_str"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_zeros"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eye"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_copy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_matmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_iadd"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_isub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ineg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_imatmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_idet"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_split"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_ddm"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_get_domain"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_field"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_unify"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_repr"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_pow"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_charpoly"
+          ]
+        ]
+      ],
+      "target_calls": 8,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821811896834288_ddm_lu_api/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/polys/tests/test_domainmatrix.py:test_DDM_lu_solve",
+        "sympy/polys/tests/test_domainmatrix.py:test_DomainMatrix_lu_solve"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 48 passed, 2 exceptions, in 0.25 seconds ==========="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/ddm_lu_api.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    },
+    "ddm_lu_and_check": {
+      "returncode": 0,
+      "seconds": 1.751,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821813742255335_ddm_lu_and_check/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_source/sympy-9547fa20eae7f8c9bf475b393e9191b36a9b748c",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821813742255335_ddm_lu_and_check/test.log",
+      "selection": [
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_getsetitem"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_str"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_zeros"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_eye"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_copy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_matmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DDM_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_iadd"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_isub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ineg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_imatmul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_idet"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_split"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_ilu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_ddm_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_init"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_ddm"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_from_list_sympy"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eq"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_get_domain"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_convert_to"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_field"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_unify"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_to_Matrix"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_repr"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_add"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_sub"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_neg"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_mul"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_pow"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_det"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_lu_solve"
+          ]
+        ],
+        [
+          "sympy/polys/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_charpoly"
+          ]
+        ]
+      ],
+      "target_calls": 15,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/runs/1792821813742255335_ddm_lu_and_check/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 50 passed, in 0.27 seconds =================="
+      ],
+      "log_exists": true,
+      "code_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/ddm_lu_and_check.py",
+      "unchanged_from_generated": false,
+      "syntactically_valid": true,
+      "diagnostic_instrumentation": false
+    }
+  },
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/73d3f1ba0625/batch_meta.json"
+  }
+}

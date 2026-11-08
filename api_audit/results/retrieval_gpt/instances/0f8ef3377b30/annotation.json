@@ -1,0 +1,108 @@
+{
+  "instance_id": "0f8ef3377b30",
+  "generation_line": 11,
+  "repo": "pvlib/pvlib-python",
+  "base_commit": "eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+  "function_name": "def schlick(aoi)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 11,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "Schlick IAM 的归一化公式错误：额外引入 R0=0.04，数值断言不符。只有 NumPy 运算，没有已执行的项目 API 误调用。"
+  ],
+  "review_note": "Schlick IAM 的归一化公式错误：额外引入 R0=0.04，数值断言不符。只有 NumPy 运算，没有已执行的项目 API 误调用。",
+  "limitations": [],
+  "execution_evidence": "instances/0f8ef3377b30/batch_execution.json",
+  "control_evidence": [],
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.742,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0f8ef3377b30/batch_launch_gold.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_launch_gold.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0f8ef3377b30/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_gold.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_schlick"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_schlick_diffuse"
+          ]
+        ]
+      ],
+      "target_calls": 11,
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "2 passed, 7 warnings in 0.06s"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.036,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0f8ef3377b30/batch_launch_generated.py"
+      ],
+      "relocated_command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_launch_generated.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/0f8ef3377b30/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "relocated_cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_source/pvlib-python-eefc35ccecfa92b4eebd19f96f5044f79e6b0bcf",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_generated.log",
+      "selection": [
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_schlick"
+          ]
+        ],
+        [
+          "pvlib/tests/test_iam.py",
+          [
+            "test_schlick_diffuse"
+          ]
+        ]
+      ],
+      "target_calls": 4,
+      "observed_failure_mentions": [
+        "FAILED pvlib/tests/test_iam.py::test_schlick - AssertionError:"
+      ],
+      "test_summary_lines": [
+        "1 failed, 1 passed, 7 warnings in 0.29s"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/task.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/gold_vs_generated.diff",
+    "environment_and_source": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/0f8ef3377b30/batch_meta.json"
+  }
+}

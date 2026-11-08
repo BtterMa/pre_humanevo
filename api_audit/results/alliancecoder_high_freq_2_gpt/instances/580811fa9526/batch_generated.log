@@ -1,0 +1,37 @@
+COMMAND: ['/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python', '/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820284707383698_generated/launch.py']
+CWD: /home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435
+============================= test process starts ==============================
+executable:         /home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python  (3.9.23-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              1.23.5
+random seed:        9362588
+hash randomization: off
+
+sympy/core/tests/test_args.py[3] 
+test_sympy__stats__matrix_distributions__MatrixPSpace ok
+test_sympy__stats__matrix_distributions__MatrixDistribution ok
+test_sympy__stats__matrix_distributions__MatrixGammaDistribution ok         [OK]
+
+sympy/stats/tests/test_matrix_distributions.py[2] 
+test_MatrixPSpace ok
+test_MatrixGamma E                                                        [FAIL]
+
+sympy/stats/tests/test_random_matrix.py[1] 
+test_GaussianEnsemble ok                                                    [OK]
+
+
+________________________________________________________________________________
+_______ sympy/stats/tests/test_matrix_distributions.py:test_MatrixGamma ________
+Traceback (most recent call last):
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435/sympy/stats/tests/test_matrix_distributions.py", line 22, in test_MatrixGamma
+    assert density(M)(X).doit() == num/(4*pi*sqrt(Determinant(X)))
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435/sympy/stats/matrix_distributions.py", line 61, in __call__
+    return self.pdf(expr)
+  File "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435/sympy/stats/matrix_distributions.py", line 95, in pdf
+    if not isinstance(x, (Matrix, MatrixSymbol)):
+NameError: name 'Matrix' is not defined
+
+=========== tests finished: 5 passed, 1 exceptions, in 0.73 seconds ============
+DO *NOT* COMMIT!

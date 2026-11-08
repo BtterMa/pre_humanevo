@@ -1,0 +1,151 @@
+{
+  "instance_id": "580811fa9526",
+  "generation_line": 160,
+  "repo": "sympy/sympy",
+  "base_commit": "47670c187a2088fef92c540b6525594af7fed435",
+  "function_name": "def pdf(self, x)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 5,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "把 MatrixGammaDistribution 的密度当多元 Student-t，引用不存在 mu/sigma/dof 和未导入 Matrix。整个概率模型错误，不把未执行到的矩阵方法机械计 API 缺陷。"
+  ],
+  "limitations": [],
+  "review_note": "把 MatrixGammaDistribution 的密度当多元 Student-t，引用不存在 mu/sigma/dof 和未导入 Matrix。整个概率模型错误，不把未执行到的矩阵方法机械计 API 缺陷。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.548,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820281156784643_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820281156784643_gold/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixPSpace"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixDistribution"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixGammaDistribution"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_matrix_distributions.py",
+          [
+            "test_MatrixPSpace"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_matrix_distributions.py",
+          [
+            "test_MatrixGamma"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_random_matrix.py",
+          [
+            "test_GaussianEnsemble"
+          ]
+        ]
+      ],
+      "target_calls": 5,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820281156784643_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "================== tests finished: 6 passed, in 1.87 seconds ==================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 2.297,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820284707383698_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_source/sympy-47670c187a2088fef92c540b6525594af7fed435",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820284707383698_generated/test.log",
+      "selection": [
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixPSpace"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixDistribution"
+          ]
+        ],
+        [
+          "sympy/core/tests/test_args.py",
+          [
+            "test_sympy__stats__matrix_distributions__MatrixGammaDistribution"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_matrix_distributions.py",
+          [
+            "test_MatrixPSpace"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_matrix_distributions.py",
+          [
+            "test_MatrixGamma"
+          ]
+        ],
+        [
+          "sympy/stats/tests/test_random_matrix.py",
+          [
+            "test_GaussianEnsemble"
+          ]
+        ]
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/runs/1792820284707383698_generated/coverage.json",
+      "observed_failure_mentions": [
+        "sympy/stats/tests/test_matrix_distributions.py:test_MatrixGamma"
+      ],
+      "test_summary_lines": [
+        "=========== tests finished: 5 passed, 1 exceptions, in 0.73 seconds ============"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/580811fa9526/batch_meta.json"
+  }
+}

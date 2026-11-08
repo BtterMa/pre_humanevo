@@ -1,0 +1,122 @@
+{
+  "instance_id": "5ef6fdf32513",
+  "code": "def _get_index_expressions(self, model, schema_editor):\n    expressions = []\n    for expression in self.expressions:\n        expression = expression.resolve_expression(\n            model._base_manager.all().query,\n            allow_joins=False,\n        )\n        expressions.append(expression)\n    return expressions",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "5ef6fdf32513_4302",
+      "score": 0.3292786478996277,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.get_source_expressions(self)` returns the expression nodes that act as this reference’s input dependencies, specifically a one-item list containing `self.source`. It takes no arguments beyond the instance, performs no mutation or external side effects, and always produces a list structure (even when there is only a single source), so callers can treat it uniformly with APIs that may return multiple source expressions.",
+      "signature": "Ref.get_source_expressions(self)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 5,
+      "source_code": "def get_source_expressions(self):\n        return [self.source]"
+    },
+    {
+      "api_id": "5ef6fdf32513_5596",
+      "score": 0.32725101709365845,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Field.get_col(alias, output_field=None)` returns a column expression for a model field, primarily used when building SQL references. If `output_field` is not provided, it defaults to the field instance itself. When the requested table alias differs from the field’s model table name, or when a different `output_field` is requested, it creates and returns a new `django.db.models.expressions.Col(alias, field, output_field)` object; otherwise it returns the field’s precomputed `cached_col` for efficiency. This method has no external side effects beyond constructing/importing `Col`, and it assumes the field is bound to a model with `_meta.db_table` and a valid `cached_col`.",
+      "signature": "Field.get_col(self, alias, output_field = None)",
+      "package": "django.db.models.fields",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/fields/__init__.py",
+      "frequency": 5,
+      "source_code": "def get_col(self, alias, output_field=None):\n        if output_field is None:\n            output_field = self\n        if alias != self.model._meta.db_table or output_field != self:\n            from django.db.models.expressions import Col\n            return Col(alias, self, output_field)\n        else:\n            return self.cached_col"
+    },
+    {
+      "api_id": "5ef6fdf32513_4247",
+      "score": 0.2750084102153778,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Arguments:\n * name: the name of the field this expression references",
+      "signature": "F.__init__(self, name)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def __init__(self, name):\n        \"\"\"\n        Arguments:\n         * name: the name of the field this expression references\n        \"\"\"\n        self.name = name"
+    },
+    {
+      "api_id": "5ef6fdf32513_4256",
+      "score": 0.26588326692581177,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`ResolvedOuterRef.resolve_expression()` delegates to its superclass to resolve the outer-reference expression into a column-like expression object, then annotates that resolved object with a `possibly_multivalued` flag based on whether the original reference name contains Django’s lookup separator (`LOOKUP_SEP`, typically `\"__\"`), and returns the annotated expression. Its purpose is to mark outer-ref resolutions that may span related joins; side effects are limited to mutating the returned expression object by setting this attribute. A visible constraint/todo is that this heuristic is acknowledged as imprecise and should eventually distinguish true multivalued relations (many-to-many/one-to-many) from non-multivalued joins.",
+      "signature": "ResolvedOuterRef.resolve_expression(self, *args, **kwargs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, *args, **kwargs):\n        col = super().resolve_expression(*args, **kwargs)\n        # FIXME: Rename possibly_multivalued to multivalued and fix detection\n        # for non-multivalued JOINs (e.g. foreign key fields). This should take\n        # into account only many-to-many and one-to-many relationships.\n        col.possibly_multivalued = LOOKUP_SEP in self.name\n        return col"
+    },
+    {
+      "api_id": "5ef6fdf32513_4374",
+      "score": 0.263396292924881,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderBy.set_source_expressions(self, exprs)` updates an `OrderBy` node’s underlying sort expression by taking the first element of the provided `exprs` sequence and assigning it to `self.expression`; it is a mutating setter with no return value, expects `exprs` to be indexable and non-empty, and ignores any additional elements beyond index 0.",
+      "signature": "OrderBy.set_source_expressions(self, exprs)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def set_source_expressions(self, exprs):\n        self.expression = exprs[0]"
+    },
+    {
+      "api_id": "5ef6fdf32513_4249",
+      "score": 0.2632143497467041,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`resolve_expression` on `F` delegates field/expression resolution to the query engine: it takes an optional `query` context plus join/reuse/summarization flags (`allow_joins`, `reuse`, `summarize`, and an unused `for_save` parameter in this implementation), and returns whatever `query.resolve_ref(self.name, allow_joins, reuse, summarize)` returns—typically a query-specific resolved reference expression for this `F` object’s `name`. Its key constraint is that `query` must provide `resolve_ref`; this method adds no extra logic, validation, or side effects beyond forwarding arguments.",
+      "signature": "F.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 8,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None,\n                           summarize=False, for_save=False):\n        return query.resolve_ref(self.name, allow_joins, reuse, summarize)"
+    },
+    {
+      "api_id": "5ef6fdf32513_4275",
+      "score": 0.2606281638145447,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Func.as_sql()` renders a SQL function/expression call by first validating backend support (`connection.ops.check_expression_support(self)`), compiling each item in `self.source_expressions` via `compiler.compile()` into SQL fragments and a flat parameter list, then interpolating those fragments into a format template. It merges context from `self.extra` and `**extra_context`, resolves `function` with precedence of explicit method argument over init-time extra over class default (`self.function`), and similarly resolves `template` and `arg_joiner` from explicit arguments then context then class defaults. It stores the joined argument SQL under both `expressions` and `field` keys and returns a tuple `(rendered_sql_string, params)`; side effects are limited to support checking and local context construction, with key constraints being the precedence rules and requirement that source expressions be compilable.",
+      "signature": "Func.as_sql(self, compiler, connection, function = None, template = None, arg_joiner = None, **extra_context)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 6,
+      "source_code": "def as_sql(self, compiler, connection, function=None, template=None, arg_joiner=None, **extra_context):\n        connection.ops.check_expression_support(self)\n        sql_parts = []\n        params = []\n        for arg in self.source_expressions:\n            arg_sql, arg_params = compiler.compile(arg)\n            sql_parts.append(arg_sql)\n            params.extend(arg_params)\n        data = {**self.extra, **extra_context}\n        # Use the first supplied value in this order: the parameter to this\n        # method, a value supplied in __init__()'s **extra (the value in\n        # `data`), or the value defined on the class.\n        if function is not None:\n            data['function'] = function\n        else:\n            data.setdefault('function', self.function)\n        template = template or data.get('template', self.template)\n        arg_joiner = arg_joiner or data.get('arg_joiner', self.arg_joiner)\n        data['expressions'] = data['field'] = arg_joiner.join(sql_parts)\n        return template % data, params"
+    },
+    {
+      "api_id": "5ef6fdf32513_4206",
+      "score": 0.2551709711551666,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Provide the chance to do any preprocessing or validation before being\nadded to the query.\n\nArguments:\n * query: the backend query implementation\n * allow_joins: boolean allowing or denying use of joins\n   in this query\n * reuse: a set of reusable joins for multijoins\n * summarize: a terminal aggregate clause\n * for_save: whether this expression about to be used in a save or update\n\nReturn: an Expression to be added to the query.",
+      "signature": "BaseExpression.resolve_expression(self, query = None, allow_joins = True, reuse = None, summarize = False, for_save = False)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 4,
+      "source_code": "def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):\n        \"\"\"\n        Provide the chance to do any preprocessing or validation before being\n        added to the query.\n\n        Arguments:\n         * query: the backend query implementation\n         * allow_joins: boolean allowing or denying use of joins\n           in this query\n         * reuse: a set of reusable joins for multijoins\n         * summarize: a terminal aggregate clause\n         * for_save: whether this expression about to be used in a save or update\n\n        Return: an Expression to be added to the query.\n        \"\"\"\n        c = self.copy()\n        c.is_summary = summarize\n        c.set_source_expressions([\n            expr.resolve_expression(query, allow_joins, reuse, summarize)\n            if expr else None\n            for expr in c.get_source_expressions()\n        ])\n        return c"
+    },
+    {
+      "api_id": "5ef6fdf32513_4307",
+      "score": 0.2507014274597168,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Ref.get_group_by_cols(self, alias=None)` is a minimal helper that reports which columns/expressions this reference contributes to SQL `GROUP BY` construction: it always returns a single-item list containing the current `Ref` instance (`[self]`). The optional `alias` parameter is accepted but ignored, so behavior does not vary with input. It has no side effects, performs no validation or transformation, and guarantees a list output suitable for callers that aggregate group-by columns from expressions.",
+      "signature": "Ref.get_group_by_cols(self, alias = None)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 2,
+      "source_code": "def get_group_by_cols(self, alias=None):\n        return [self]"
+    },
+    {
+      "api_id": "5ef6fdf32513_4214",
+      "score": 0.24906015396118164,
+      "matched_api_need": "def _get_index_expressions(self, model, schema_editor)\n\\\"\\\"\\\"Retrieve the index expressions for a given model and schema editor.\\n\\\"\\\"\\\"\n\n\\\"\\\"\\\"Get the index expressions for the given model.\\n\\n\\nParameters:\\n    model : Model\\n        The model for which index expressions are being retrieved.\\n    schema_editor : SchemaEditor\\n        The schema editor instance.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    ExpressionList\\n        A list of index expressions resolved for the given model.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`BaseExpression.get_lookup(self, lookup)` is a thin delegating method used to resolve a lookup operation name for an expression by asking the expression’s `output_field`; it takes a single lookup identifier (typically a string such as a lookup name), forwards it to `self.output_field.get_lookup(lookup)`, and returns whatever lookup class/object that field returns, with no extra processing, validation, or side effects beyond requiring that `output_field` implements `get_lookup`.",
+      "signature": "BaseExpression.get_lookup(self, lookup)",
+      "package": "django.db.models.expressions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/expressions.py",
+      "frequency": 3,
+      "source_code": "def get_lookup(self, lookup):\n        return self.output_field.get_lookup(lookup)"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "base_commit": "c660b079b6472920662ca4a0c731751a0342448c",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "to_table",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/c2356069e9d1/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/io/votable/tree.py",
+          "relative_path": "astropy/io/votable/tree.py",
+          "line": 2958,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_table(self, use_names_over_ids=False):\n        \"\"\"\n        Convert this VO Table to an `astropy.table.Table` instance.\n\n        Parameters\n        ----------\n        use_names_over_ids : bool, optional\n           When `True` use the ``name`` attributes of columns as the\n           names of columns in the `astropy.table.Table` instance.\n           Since names are not guaranteed to be unique, this may cause\n           some columns to be renamed by appending numbers to the end.\n           Otherwise (default), use the ID attributes as the column\n           names.\n\n        .. warning::\n           Variable-length array fields may not be restored\n           identically when round-tripping through the\n           `astropy.table.Table` instance.\n        \"\"\"\n        from astropy.table import Table\n\n        meta = {}\n        for key in ['ID', 'name', 'ref', 'ucd', 'utype', 'description']:\n            val = getattr(self, key, None)\n            if val is not None:\n                meta[key] = val\n\n        if use_names_over_ids:\n            names = [field.name for field in self.fields]\n            unique_names = []\n            for i, name in enumerate(names):\n                new_name = name\n                i = 2\n                while new_name in unique_names:\n                    new_name = f'{name}{i}'\n                    i += 1\n                unique_names.append(new_name)\n            names = unique_names\n        else:\n            names = [field.ID for field in self.fields]\n\n        table = Table(self.array, names=names, meta=meta)\n\n        for name, field in zip(names, self.fields):\n            column = table[name]"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/c2356069e9d1/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/cosmology/io/table.py",
+          "relative_path": "astropy/cosmology/io/table.py",
+          "line": 139,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "def to_table(cosmology, *args, cls=QTable, cosmology_in_meta=True):\n    \"\"\"Serialize the cosmology into a `~astropy.table.QTable`.\n\n    Parameters\n    ----------\n    cosmology : `~astropy.cosmology.Cosmology` subclass instance\n    *args\n        Not used. Needed for compatibility with\n        `~astropy.io.registry.UnifiedReadWriteMethod`\n    cls : type (optional, keyword-only)\n        Astropy :class:`~astropy.table.Table` class or subclass type to return.\n        Default is :class:`~astropy.table.QTable`.\n    cosmology_in_meta : bool\n        Whether to put the cosmology class in the Table metadata (if `True`,\n        default) or as the first column (if `False`).\n\n    Returns\n    -------\n    `~astropy.table.QTable`\n        With columns for the cosmology parameters, and metadata and\n        cosmology class name in the Table's ``meta`` attribute\n\n    Raises\n    ------\n    TypeError\n        If kwarg (optional) 'cls' is not a subclass of `astropy.table.Table`\n\n    Examples\n    --------\n    A Cosmology as a `~astropy.table.QTable` will have the cosmology's name and\n    parameters as columns.\n\n        >>> from astropy.cosmology import Planck18\n        >>> ct = Planck18.to_format(\"astropy.table\")\n        >>> ct\n        <QTable length=1>\n          name        H0        Om0    Tcmb0    Neff      m_nu      Ob0\n                 km / (Mpc s)            K                 eV\n          str8     float64    float64 float64 float64  float64[3] float64\n        -------- ------------ ------- ------- ------- ----------- -------\n        Planck18        67.66 0.30966  2.7255   3.046 0.0 .. 0.06 0.04897\n\n    The cosmological class and other metadata, e.g. a paper reference, are in\n    the Table's metadata.\n"
+        },
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/retrieval_gpt/instances/c2356069e9d1/batch_source/astropy-c660b079b6472920662ca4a0c731751a0342448c/astropy/coordinates/sky_coordinate.py",
+          "relative_path": "astropy/coordinates/sky_coordinate.py",
+          "line": 1008,
+          "availability": "base_commit 已有",
+          "excerpt_unchanged_from_base": true,
+          "excerpt": "    def to_table(self):\n        \"\"\"\n        Convert this |SkyCoord| to a |QTable|.\n\n        Any attributes that have the same length as the |SkyCoord| will be\n        converted to columns of the |QTable|. All other attributes will be\n        recorded as metadata.\n\n        Returns\n        -------\n        `~astropy.table.QTable`\n            A |QTable| containing the data of this |SkyCoord|.\n\n        Examples\n        --------\n        >>> sc = SkyCoord(ra=[40, 70]*u.deg, dec=[0, -20]*u.deg,\n        ...               obstime=Time([2000, 2010], format='jyear'))\n        >>> t =  sc.to_table()\n        >>> t\n        <QTable length=2>\n           ra     dec   obstime\n          deg     deg\n        float64 float64   Time\n        ------- ------- -------\n           40.0     0.0  2000.0\n           70.0   -20.0  2010.0\n        >>> t.meta\n        {'representation_type': 'spherical', 'frame': 'icrs'}\n        \"\"\"\n        self_as_dict = self.info._represent_as_dict()\n        tabledata = {}\n        metadata = {}\n        # Record attributes that have the same length as self as columns in the\n        # table, and the other attributes as table metadata.  This matches\n        # table.serialize._represent_mixin_as_column().\n        for key, value in self_as_dict.items():\n            if getattr(value, 'shape', ())[:1] == (len(self),):\n                tabledata[key] = value\n            else:\n                metadata[key] = value\n        return QTable(tabledata, meta=metadata)\n"
+        }
+      ]
+    }
+  ]
+}

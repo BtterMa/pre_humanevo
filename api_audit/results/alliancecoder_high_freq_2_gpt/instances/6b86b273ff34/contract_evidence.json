@@ -1,0 +1,22 @@
+{
+  "base_commit": "2ae987ba1160486e36eb315ee0e9d85cdbea5844",
+  "commit_sha": "ade3214079ea537550cd6a45db75e2c3bc920ff8",
+  "construction": "base_commit + test_patch + patch",
+  "apis": [
+    {
+      "symbol": "_nonflat_cls_",
+      "binding_note": "同名定义候选供复核；具体接收者依据 issue 契约、调用栈和局部实验判断。",
+      "definitions": [
+        {
+          "path": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/6b86b273ff34/batch_source/astropy-2ae987ba1160486e36eb315ee0e9d85cdbea5844/astropy/cosmology/core.py",
+          "relative_path": "astropy/cosmology/core.py",
+          "line": 444,
+          "qualified_name": "_nonflat_cls_",
+          "availability": "任务 patch 提供（base 文件中未找到该符号）",
+          "excerpt_unchanged_from_base": false,
+          "excerpt": "    _nonflat_cls_ = classproperty(_get_nonflat_cls, lazy=True,\n                                  doc=\"Return the corresponding non-flat class.\")\n\n    # ===============================================================\n\n    @property\n    def is_flat(self):\n        \"\"\"Return `True`, the cosmology is flat.\"\"\"\n        return True\n\n    @property\n    @abc.abstractmethod\n    def equivalent_nonflat(self: _FlatCosmoT) -> _CosmoT:\n        \"\"\"Return the equivalent non-flat-class instance of this cosmology.\"\"\"\n\n\n# -----------------------------------------------------------------------------\n\n\ndef __getattr__(attr):\n    from . import flrw\n\n    if hasattr(flrw, attr) and attr not in (\"__path__\", ):\n        import warnings\n\n        from astropy.utils.exceptions import AstropyDeprecationWarning\n\n        warnings.warn(\n            f\"`astropy.cosmology.core.{attr}` has been moved (since v5.0) and \"\n            f\"should be imported as ``from astropy.cosmology import {attr}``.\"\n            \" In future this will raise an exception.\",\n            AstropyDeprecationWarning\n        )\n\n        return getattr(flrw, attr)\n\n    raise AttributeError(f\"module {__name__!r} has no attribute {attr!r}.\")"
+        }
+      ]
+    }
+  ]
+}

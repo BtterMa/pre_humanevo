@@ -1,0 +1,122 @@
+{
+  "instance_id": "ad5736686512",
+  "code": "def set_many(self, data, timeout):\n    \"\"\"\n    Execute a batch set operation with optional timeouts for each key.\n    \"\"\"\n    if not data:\n        return\n\n    if timeout is None:\n        self._client.mset(data)\n    else:\n        pipeline = self._client.pipeline()\n        for key, value in data.items():\n            pipeline.setex(key, int(timeout), value)\n        pipeline.execute()",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "ad5736686512_2690",
+      "score": 0.3076910376548767,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Set a value in the cache. If timeout is given, use that timeout for the\nkey; otherwise use the default cache timeout.",
+      "signature": "BaseCache.set(self, key, value, timeout = DEFAULT_TIMEOUT, version = None)",
+      "package": "django.core.cache.backends.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/core/cache/backends/base.py",
+      "frequency": 2,
+      "source_code": "def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):\n        \"\"\"\n        Set a value in the cache. If timeout is given, use that timeout for the\n        key; otherwise use the default cache timeout.\n        \"\"\"\n        raise NotImplementedError('subclasses of BaseCache must provide a set() method')"
+    },
+    {
+      "api_id": "ad5736686512_4218",
+      "score": 0.29424411058425903,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Generate key/value pairs for the given mapping where the values are\nevaluated if they're callable.",
+      "signature": "def resolve_callables(mapping)",
+      "package": "django.db.models.utils",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/utils.py",
+      "frequency": 4,
+      "source_code": "def resolve_callables(mapping):\n    \"\"\"\n    Generate key/value pairs for the given mapping where the values are\n    evaluated if they're callable.\n    \"\"\"\n    for k, v in mapping.items():\n        yield k, v() if callable(v) else v"
+    },
+    {
+      "api_id": "ad5736686512_8080",
+      "score": 0.29345497488975525,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`QueryDict.__init__` constructs a query-parameter dictionary (multi-value mapping) from a URL query string, defaulting to an empty string and using either the provided encoding or `settings.DEFAULT_CHARSET`; it parses with `parse_qsl` configured to keep blank values and enforce `settings.DATA_UPLOAD_MAX_NUMBER_FIELDS`, decodes byte input first with the selected encoding and falls back to `iso-8859-1` on decode errors, appends each parsed key/value via `appendlist` (preserving repeated keys), and finally sets mutability according to `mutable` (default immutable), while converting `parse_qsl` `ValueError` failures into `TooManyFieldsSent` when field-count limits are exceeded.",
+      "signature": "QueryDict.__init__(self, query_string = None, mutable = False, encoding = None)",
+      "package": "django.http.request",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/http/request.py",
+      "frequency": 2,
+      "source_code": "def __init__(self, query_string=None, mutable=False, encoding=None):\n        super().__init__()\n        self.encoding = encoding or settings.DEFAULT_CHARSET\n        query_string = query_string or ''\n        parse_qsl_kwargs = {\n            'keep_blank_values': True,\n            'encoding': self.encoding,\n            'max_num_fields': settings.DATA_UPLOAD_MAX_NUMBER_FIELDS,\n        }\n        if isinstance(query_string, bytes):\n            # query_string normally contains URL-encoded data, a subset of ASCII.\n            try:\n                query_string = query_string.decode(self.encoding)\n            except UnicodeDecodeError:\n                # ... but some user agents are misbehaving :-(\n                query_string = query_string.decode('iso-8859-1')\n        try:\n            for key, value in parse_qsl(query_string, **parse_qsl_kwargs):\n                self.appendlist(key, value)\n        except ValueError as e:\n            # ValueError can also be raised if the strict_parsing argument to\n            # parse_qsl() is True. As that is not used by Django, assume that\n            # the exception was raised by exceeding the value of max_num_fields\n            # instead of fragile checks of exception message strings.\n            raise TooManyFieldsSent(\n                'The number of GET/POST parameters exceeded '\n                'settings.DATA_UPLOAD_MAX_NUMBER_FIELDS.'\n            ) from e\n        self._mutable = mutable"
+    },
+    {
+      "api_id": "ad5736686512_927",
+      "score": 0.28097668290138245,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Returns the value for `key` if it already exists in the `MultiValueDict`; otherwise, stores `default` under that key and returns the stored value. It takes a key and an optional default (defaulting to `None`), may mutate the dictionary by inserting the missing key, and intentionally returns `self[key]` rather than the raw default because `__setitem__` may transform what gets stored (as in `QueryDict` subclasses).",
+      "signature": "MultiValueDict.setdefault(self, key, default = None)",
+      "package": "django.utils.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/datastructures.py",
+      "frequency": 2,
+      "source_code": "def setdefault(self, key, default=None):\n        if key not in self:\n            self[key] = default\n            # Do not return default here because __setitem__() may store\n            # another value -- QueryDict.__setitem__() does. Look it up.\n        return self[key]"
+    },
+    {
+      "api_id": "ad5736686512_1838",
+      "score": 0.2734880745410919,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`RequestAborted` is a custom exception type used to signal that an in-progress request did not finish because the client closed it early or it timed out. It has no custom fields or methods, takes the standard `Exception` constructor inputs, and produces no side effects beyond normal exception raising/propagation; callers should catch it when they need to handle aborted or timeout-terminated requests distinctly from other failures.",
+      "signature": "RequestAborted pass",
+      "package": "django.core.exceptions",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/core/exceptions.py",
+      "frequency": 2,
+      "source_code": "class RequestAborted(Exception):\n    \"\"\"The request was closed before it was completed, or timed out.\"\"\"\n    pass"
+    },
+    {
+      "api_id": "ad5736686512_2683",
+      "score": 0.2683025598526001,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Initializes a BaseCache from a configuration dictionary, setting cache defaults and key-generation settings. It reads timeout (from `timeout` or `TIMEOUT`, default 300), max entry count (from `max_entries` or `OPTIONS.MAX_ENTRIES`, default 300), cull frequency (from `cull_frequency` or `OPTIONS.CULL_FREQUENCY`, default 3), key prefix (`KEY_PREFIX`, default empty string), version (`VERSION`, default 1), and a key function (`KEY_FUNCTION` via `get_key_func`). Timeout, max entries, and cull frequency are coerced to integers when possible, otherwise they fall back to their defaults; it stores the results on the instance as `default_timeout`, `_max_entries`, `_cull_frequency`, `key_prefix`, `version`, and `key_func`.",
+      "signature": "BaseCache.__init__(self, params)",
+      "package": "django.core.cache.backends.base",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/core/cache/backends/base.py",
+      "frequency": 5,
+      "source_code": "def __init__(self, params):\n        timeout = params.get('timeout', params.get('TIMEOUT', 300))\n        if timeout is not None:\n            try:\n                timeout = int(timeout)\n            except (ValueError, TypeError):\n                timeout = 300\n        self.default_timeout = timeout\n\n        options = params.get('OPTIONS', {})\n        max_entries = params.get('max_entries', options.get('MAX_ENTRIES', 300))\n        try:\n            self._max_entries = int(max_entries)\n        except (ValueError, TypeError):\n            self._max_entries = 300\n\n        cull_frequency = params.get('cull_frequency', options.get('CULL_FREQUENCY', 3))\n        try:\n            self._cull_frequency = int(cull_frequency)\n        except (ValueError, TypeError):\n            self._cull_frequency = 3\n\n        self.key_prefix = params.get('KEY_PREFIX', '')\n        self.version = params.get('VERSION', 1)\n        self.key_func = get_key_func(params.get('KEY_FUNCTION'))"
+    },
+    {
+      "api_id": "ad5736686512_1758",
+      "score": 0.2630165219306946,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MultipleObjectMixin.model` is a class attribute placeholder that identifies which data model a multiple-object view should operate on; by default it is `None`, meaning no model is configured until a subclass or caller sets it. It takes no direct inputs and produces no output by itself, but acts as configuration state used by other mixin/view methods (e.g., queryset/object-list resolution) and therefore must typically be set (or an equivalent queryset provided) for the view to function correctly.",
+      "signature": "MultipleObjectMixin.model",
+      "package": "django.views.generic.list",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/views/generic/list.py",
+      "frequency": 3,
+      "source_code": "model = None"
+    },
+    {
+      "api_id": "ad5736686512_905",
+      "score": 0.25972411036491394,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`OrderedSet.add(self, item)` inserts `item` into the ordered set by assigning it as a key in the instance’s internal dictionary (`self.dict[item] = None`), using `None` as a dummy value; this both adds new elements and leaves existing ones unchanged (idempotent for duplicates), preserves insertion order according to dictionary semantics, and mutates the set in place without returning a value.",
+      "signature": "OrderedSet.add(self, item)",
+      "package": "django.utils.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/datastructures.py",
+      "frequency": 3,
+      "source_code": "def add(self, item):\n        self.dict[item] = None"
+    },
+    {
+      "api_id": "ad5736686512_926",
+      "score": 0.25542932748794556,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`MultiValueDict.setlist(self, key, list_)` sets the exact list of values for a given key by directly assigning `list_` into the dictionary storage (`super().__setitem__`), replacing any existing entry for that key rather than appending or merging. It takes a key and a list-like value container, returns no value (`None`), and mutates the dictionary in place; notably, it stores the provided object as-is (no copying or validation shown), so later external mutations to that list object may be reflected in the dict.",
+      "signature": "MultiValueDict.setlist(self, key, list_)",
+      "package": "django.utils.datastructures",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/utils/datastructures.py",
+      "frequency": 3,
+      "source_code": "def setlist(self, key, list_):\n        super().__setitem__(key, list_)"
+    },
+    {
+      "api_id": "ad5736686512_4020",
+      "score": 0.2516760528087616,
+      "matched_api_need": "def set_many(self, data, timeout)\n\\\"\\\"\\\"Execute a batch set operation with optional timeouts for each key.\\\"\\\"\\\"\n\n\\\"\\\"\\\"Execute a bulk set operation for multiple key-value pairs in Redis.\\n\\n\\nParameters:\\n    data : dict\\n        A dictionary containing the key-value pairs to be set.\\n    timeout : int or None\\n        The timeout value (in seconds) to set for each key-value pair. If None, no timeout is set.\\n\\n\\nRaises:\\n    None\\n\\n\\nReturns:\\n    None\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "Update all elements in the current QuerySet, setting all the given\nfields to the appropriate values.",
+      "signature": "QuerySet.update(self, **kwargs)",
+      "package": "django.db.models.query",
+      "file_path": "HumanEvo/evaluation/testbed/django__django__4.0/django/db/models/query.py",
+      "frequency": 2,
+      "source_code": "def update(self, **kwargs):\n        \"\"\"\n        Update all elements in the current QuerySet, setting all the given\n        fields to the appropriate values.\n        \"\"\"\n        self._not_support_combined_queries('update')\n        if self.query.is_sliced:\n            raise TypeError('Cannot update a query once a slice has been taken.')\n        self._for_write = True\n        query = self.query.chain(sql.UpdateQuery)\n        query.add_update_values(kwargs)\n        # Clear any annotations so that they won't be present in subqueries.\n        query.annotations = {}\n        with transaction.mark_for_rollback_on_error(using=self.db):\n            rows = query.get_compiler(self.db).execute_sql(CURSOR)\n        self._result_cache = None\n        return rows"
+    }
+  ]
+}

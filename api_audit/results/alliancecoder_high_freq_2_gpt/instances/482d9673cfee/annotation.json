@@ -1,0 +1,88 @@
+{
+  "instance_id": "482d9673cfee",
+  "generation_line": 101,
+  "repo": "django/django",
+  "base_commit": "fcd44b889f36c4be87910745614a0a4c88d7a3d8",
+  "function_name": "def _check_callback(self)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 3,
+  "generated_target_calls": 1,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "_path 导入位置错误且后续把函数当作 isinstance 的类型；没有识别必须 as_view 的 View 类。名称与类型判断/功能错误，未把导入错误直接确认作已执行的项目方法误用。"
+  ],
+  "limitations": [],
+  "review_note": "_path 导入位置错误且后续把函数当作 isinstance 的类型；没有识别必须 as_view 的 View 类。名称与类型判断/功能错误，未把导入错误直接确认作已执行的项目方法误用。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 1.112,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820159510551174_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820159510551174_gold/test.log",
+      "selection": [
+        "check_framework.test_urls.CheckUrlConfigTests.test_check_view_not_class",
+        "urlpatterns.tests.SimplifiedURLTests.test_invalid_view",
+        "urlpatterns.tests.SimplifiedURLTests.test_invalid_view_instance"
+      ],
+      "target_calls": 3,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820159510551174_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.005s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 0.731,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820160630317694_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_source/django-fcd44b889f36c4be87910745614a0a4c88d7a3d8",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820160630317694_generated/test.log",
+      "selection": [
+        "check_framework.test_urls.CheckUrlConfigTests.test_check_view_not_class",
+        "urlpatterns.tests.SimplifiedURLTests.test_invalid_view",
+        "urlpatterns.tests.SimplifiedURLTests.test_invalid_view_instance"
+      ],
+      "target_calls": 1,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/runs/1792820160630317694_generated/coverage.json",
+      "observed_failure_mentions": [
+        "ERROR: test_check_view_not_class (check_framework.test_urls.CheckUrlConfigTests)",
+        "FAILED (errors=1)"
+      ],
+      "test_summary_lines": [
+        "Ran 3 tests in 0.005s",
+        "FAILED (errors=1)"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/482d9673cfee/batch_meta.json"
+  }
+}

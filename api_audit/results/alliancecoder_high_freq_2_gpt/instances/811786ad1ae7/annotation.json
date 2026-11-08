@@ -1,0 +1,120 @@
+{
+  "instance_id": "811786ad1ae7",
+  "generation_line": 44,
+  "repo": "django/django",
+  "base_commit": "25706d728536fea88e12f62856de7c4b569ae282",
+  "function_name": "def __new__(metacls, classname, bases, classdict)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 33,
+  "generated_target_calls": 4,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "未从 Enum 元组值中剥离翻译标签，交给标准库 EnumMeta 后无法构造整数成员；还遗漏重复值检查。普通枚举预处理错误。"
+  ],
+  "limitations": [],
+  "review_note": "未从 Enum 元组值中剥离翻译标签，交给标准库 EnumMeta 后无法构造整数成员；还遗漏重复值检查。普通枚举预处理错误。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 2.169,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820018961915584_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_source/django-25706d728536fea88e12f62856de7c4b569ae282",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820018961915584_gold/test.log",
+      "selection": [
+        "migrations.test_writer.WriterTests.test_serialize_choices",
+        "model_enums.tests.ChoicesTests.test_integerchoices",
+        "model_enums.tests.ChoicesTests.test_integerchoices_auto_label",
+        "model_enums.tests.ChoicesTests.test_integerchoices_empty_label",
+        "model_enums.tests.ChoicesTests.test_integerchoices_functional_api",
+        "model_enums.tests.ChoicesTests.test_integerchoices_containment",
+        "model_enums.tests.ChoicesTests.test_textchoices",
+        "model_enums.tests.ChoicesTests.test_textchoices_auto_label",
+        "model_enums.tests.ChoicesTests.test_textchoices_empty_label",
+        "model_enums.tests.ChoicesTests.test_textchoices_functional_api",
+        "model_enums.tests.ChoicesTests.test_textchoices_containment",
+        "model_enums.tests.ChoicesTests.test_textchoices_blank_value",
+        "model_enums.tests.ChoicesTests.test_invalid_definition",
+        "model_enums.tests.CustomChoicesTests.test_labels_valid",
+        "model_enums.tests.CustomChoicesTests.test_bool_unsupported",
+        "model_enums.tests.CustomChoicesTests.test_timezone_unsupported",
+        "model_enums.tests.CustomChoicesTests.test_uuid_unsupported",
+        "model_fields.test_charfield.TestCharField.test_assignment_from_choice_enum",
+        "model_fields.test_charfield.ValidationTests.test_enum_choices_cleans_valid_string",
+        "model_fields.test_charfield.ValidationTests.test_enum_choices_invalid_input",
+        "model_fields.test_integerfield.ValidationTests.test_enum_choices_cleans_valid_string",
+        "model_fields.test_integerfield.ValidationTests.test_enum_choices_invalid_input"
+      ],
+      "target_calls": 33,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820018961915584_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "Ran 22 tests in 0.012s",
+        "OK"
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 1.094,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820021133721692_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_source/django-25706d728536fea88e12f62856de7c4b569ae282",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820021133721692_generated/test.log",
+      "selection": [
+        "migrations.test_writer.WriterTests.test_serialize_choices",
+        "model_enums.tests.ChoicesTests.test_integerchoices",
+        "model_enums.tests.ChoicesTests.test_integerchoices_auto_label",
+        "model_enums.tests.ChoicesTests.test_integerchoices_empty_label",
+        "model_enums.tests.ChoicesTests.test_integerchoices_functional_api",
+        "model_enums.tests.ChoicesTests.test_integerchoices_containment",
+        "model_enums.tests.ChoicesTests.test_textchoices",
+        "model_enums.tests.ChoicesTests.test_textchoices_auto_label",
+        "model_enums.tests.ChoicesTests.test_textchoices_empty_label",
+        "model_enums.tests.ChoicesTests.test_textchoices_functional_api",
+        "model_enums.tests.ChoicesTests.test_textchoices_containment",
+        "model_enums.tests.ChoicesTests.test_textchoices_blank_value",
+        "model_enums.tests.ChoicesTests.test_invalid_definition",
+        "model_enums.tests.CustomChoicesTests.test_labels_valid",
+        "model_enums.tests.CustomChoicesTests.test_bool_unsupported",
+        "model_enums.tests.CustomChoicesTests.test_timezone_unsupported",
+        "model_enums.tests.CustomChoicesTests.test_uuid_unsupported",
+        "model_fields.test_charfield.TestCharField.test_assignment_from_choice_enum",
+        "model_fields.test_charfield.ValidationTests.test_enum_choices_cleans_valid_string",
+        "model_fields.test_charfield.ValidationTests.test_enum_choices_invalid_input",
+        "model_fields.test_integerfield.ValidationTests.test_enum_choices_cleans_valid_string",
+        "model_fields.test_integerfield.ValidationTests.test_enum_choices_invalid_input"
+      ],
+      "target_calls": 4,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/runs/1792820021133721692_generated/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/811786ad1ae7/batch_meta.json"
+  }
+}

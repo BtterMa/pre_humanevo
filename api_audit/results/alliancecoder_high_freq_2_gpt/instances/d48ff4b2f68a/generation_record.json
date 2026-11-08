@@ -1,0 +1,67 @@
+{
+  "instance_id": "d48ff4b2f68a",
+  "code": "def _full_implications_lines(self):\n    \"\"\"Yield lines to construct a dictionary of full implications based on defined facts.\"\"\"\n    yield \"full_implications = {\"\n    for fact in sorted(self.defined_facts):\n        implications = self.full_implications.get(fact, set())\n        impls = \", \".join(repr(i) for i in sorted(implications))\n        yield \"    %r: {%s},\" % (fact, impls)\n    yield \"}\"",
+  "query_source": "humanevo_direct",
+  "implementation_steps": [],
+  "api_descriptions": [
+    "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\""
+  ],
+  "extended_api_descriptions": [],
+  "retrieved_apis": [
+    {
+      "api_id": "d48ff4b2f68a_7915",
+      "score": 0.2203924059867859,
+      "matched_api_need": "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Not.__new__(cls, arg)` constructs or simplifies logical negation based on the argument type: if `arg` is a string, it delegates to `Logic.__new__(cls, arg)` to build a symbolic logic object; if `arg` is a Python boolean, it returns the native negated boolean (`not arg`); if `arg` is already a `Not` instance, it removes double negation by returning the inner operand (`arg.args[0]`); if `arg` is any other `Logic` instance, it immediately applies `_eval_propagate_not()` (a normalization/expansion step) and returns that result; for all other types it raises `ValueError(\"Not: unknown argument ...\")`, so callers must supply `str`, `bool`, `Not`, or `Logic` inputs.",
+      "signature": "Not.__new__(cls, arg)",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/logic.py",
+      "frequency": 6,
+      "source_code": "def __new__(cls, arg):\n        if isinstance(arg, str):\n            return Logic.__new__(cls, arg)\n\n        elif isinstance(arg, bool):\n            return not arg\n        elif isinstance(arg, Not):\n            return arg.args[0]\n\n        elif isinstance(arg, Logic):\n            # XXX this is a hack to expand right from the beginning\n            arg = arg._eval_propagate_not()\n            return arg\n\n        else:\n            raise ValueError('Not: unknown argument %r' % (arg,))"
+    },
+    {
+      "api_id": "d48ff4b2f68a_7896",
+      "score": 0.21483752131462097,
+      "matched_api_need": "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Logic.args` stores a provided argument collection on the object by directly assigning `args` to `obj.args`; its purpose is simple state capture/configuration rather than computation. The key input is `args` (any value/type accepted by the caller), and the effect/output is mutation of the object’s `args` property with no validation, transformation, return value, or other visible side effects, so callers must ensure the passed value is already in the desired form.",
+      "signature": "Logic.args",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/logic.py",
+      "frequency": 4,
+      "source_code": "obj.args = args"
+    },
+    {
+      "api_id": "d48ff4b2f68a_7911",
+      "score": 0.17404860258102417,
+      "matched_api_need": "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`And._eval_propagate_not(self)` implements De Morgan negation pushing for conjunctions: when a logical `And` is negated, it rewrites `!(a & b & c & …)` into a disjunction of negated terms, constructing and returning `Or(Not(a), Not(b), Not(c), …)` from `self.args`. Its only input is the current `And` expression’s argument list, it has no side effects, and it assumes each argument can be wrapped by `Not` and combined by `Or` without additional simplification logic here.",
+      "signature": "And._eval_propagate_not(self)",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/logic.py",
+      "frequency": 3,
+      "source_code": "def _eval_propagate_not(self):\n        # !(a&b&c ...) == !a | !b | !c ...\n        return Or(*[Not(a) for a in self.args])"
+    },
+    {
+      "api_id": "d48ff4b2f68a_7916",
+      "score": 0.11156311631202698,
+      "matched_api_need": "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Not.arg(self)` returns the single wrapped argument of a logical negation node by accessing and returning `self.args[0]`. Its purpose is to expose the operand inside a `Not` expression; it takes no parameters beyond `self`, has no side effects, and simply returns that first stored argument. An implicit constraint is that `self.args` must be indexable and contain at least one element, or an index/access error would occur.",
+      "signature": "Not.arg(self)",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/logic.py",
+      "frequency": 2,
+      "source_code": "def arg(self):\n        return self.args[0]"
+    },
+    {
+      "api_id": "d48ff4b2f68a_7898",
+      "score": 0.07766914367675781,
+      "matched_api_need": "def _full_implications_lines(self)\n\\\"\\\"\\\"Yield lines to construct a dictionary of full implications based on defined facts.\\\"\\\"\\\"\n\\\"\\\"\\\"Generate lines of code defining full implications.\\nThis method generates lines of code that define the full implications\\nof defined facts in a knowledge base.\\n\\nParameters:\\nNone\\n\\nRaises:\\nNone\\n\\nReturns:\\ngenerator\\nA generator that yields lines of code defining the full implications\\nof facts in the knowledge base.\\n\\\"\\\"\\\"",
+      "api_llm_docstring": "`Logic.__new__(cls, *args)` is a custom object-construction hook whose purpose is to create a new `Logic` instance while capturing all constructor positional arguments for later use: it accepts the target class plus any number of positional `*args`, allocates the instance via `object.__new__(cls)`, stores the received arguments tuple on the instance as `obj.args`, and returns that instance; it has no other visible side effects, does not process or validate arguments, and only records positional inputs (not keyword arguments).",
+      "signature": "Logic.__new__(cls, *args)",
+      "package": "sympy.core.logic",
+      "file_path": "HumanEvo/evaluation/testbed/sympy__sympy__1.12/sympy/core/logic.py",
+      "frequency": 2,
+      "source_code": "def __new__(cls, *args):\n        obj = object.__new__(cls)\n        obj.args = args\n        return obj"
+    }
+  ]
+}

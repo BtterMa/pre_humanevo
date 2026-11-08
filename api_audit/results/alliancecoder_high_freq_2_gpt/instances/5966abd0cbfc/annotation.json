@@ -1,0 +1,464 @@
+{
+  "instance_id": "5966abd0cbfc",
+  "generation_line": 196,
+  "repo": "sympy/sympy",
+  "base_commit": "5d1e0562744836f9a9f83dbdf9f3f2c0f3be2365",
+  "function_name": "def ddm_irref_den(a, K)",
+  "review_status": "other_error_attributed",
+  "reference_test_status": 0,
+  "generated_test_status": 1,
+  "reference_target_calls": 83,
+  "generated_target_calls": 83,
+  "api_misuse_count": 0,
+  "api_clone_count": 0,
+  "confirmed_api_misuse_lower_bound": 0,
+  "confirmed_api_clone_lower_bound": 0,
+  "issues": [],
+  "other_errors": [
+    "消元的分母和枢轴缩放不正确，普通 / 还引入浮点。K.exquo 可复用但不能修复当前矩阵/分母不一致，不计未经因果证明的 API 克隆。"
+  ],
+  "limitations": [],
+  "review_note": "消元的分母和枢轴缩放不正确，普通 / 还引入浮点。K.exquo 可复用但不能修复当前矩阵/分母不一致，不计未经因果证明的 API 克隆。",
+  "execution_evidence": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_execution.json",
+  "controls_evidence": null,
+  "generation_input": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/inputs/results_alliancecoder_high_freq_2_no_label_gpt_completion(1).jsonl",
+  "input_sha256": "78e7f432a1a540841104019e69f6fc9e29f72607a468f447059abf3b788ad9e6",
+  "test_evidence": {
+    "gold": {
+      "returncode": 0,
+      "seconds": 3.358,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820421209558992_gold/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_source/sympy-5d1e0562744836f9a9f83dbdf9f3f2c0f3be2365",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820421209558992_gold/test.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eval_poly"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eval_poly_mul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_charpoly_check"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_errors"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_rref_underdetermined"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adj_poly_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adjugate"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adj_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_truediv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_neg"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_Matrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_inv_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_sdm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dense_ddm_iinv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_Matrix_adjugate"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_adj_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_Matrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_dense_irref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dense_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref"
+          ]
+        ]
+      ],
+      "target_calls": 83,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820421209558992_gold/coverage.json",
+      "observed_failure_mentions": [],
+      "test_summary_lines": [
+        "============================= 201 passed in 1.55s =============================="
+      ],
+      "log_exists": true
+    },
+    "generated": {
+      "returncode": 1,
+      "seconds": 3.853,
+      "command": [
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/.venv/bin/python",
+        "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820424573952782_generated/launch.py"
+      ],
+      "cwd": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_source/sympy-5d1e0562744836f9a9f83dbdf9f3f2c0f3be2365",
+      "log": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820424573952782_generated/test.log",
+      "selection": [
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eval_poly"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_eval_poly_mul"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_charpoly"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_charpoly_check"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_errors"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_solve_den_rref_underdetermined"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adj_poly_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_inv_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adjugate"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_adj_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainmatrix.py",
+          [
+            "test_DomainMatrix_truediv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_domainscalar.py",
+          [
+            "test_DomainScalar_neg"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_Matrix_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_inv_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_ddm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_sdm_inv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dense_ddm_iinv"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_Matrix_adjugate"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_inverse.py",
+          [
+            "test_dm_adj_det"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_Matrix_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_dense_irref_den"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_ddm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sdm_rref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_dense_ddm_irref"
+          ]
+        ],
+        [
+          "sympy/polys/matrices/tests/test_rref.py",
+          [
+            "test_sparse_sdm_rref"
+          ]
+        ]
+      ],
+      "target_calls": 83,
+      "coverage_file": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/runs/1792820424573952782_generated/coverage.json",
+      "observed_failure_mentions": [
+        "FAILED sympy/polys/matrices/tests/test_inverse.py::test_dm_inv_den[zz_3-A2-A_inv2-4]",
+        "FAILED sympy/polys/matrices/tests/test_inverse.py::test_dm_inv_den[zz_5-A4-A_inv4-8]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_dm_rref_den[zz_8-A7-A_rref7-4]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_dm_rref_den[zz_9-A8-A_rref8-8]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_dm_rref_den[qq_1-A13-A_rref13-den13]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_rref_den[zz_8-A7-A_rref7-4]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_rref_den[zz_9-A8-A_rref8-8]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_rref_den[qq_1-A13-A_rref13-den13]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_sdm_rref_den[zz_8-A7-A_rref7-4]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_sdm_rref_den[zz_9-A8-A_rref8-8]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_sdm_rref_den[qq_1-A13-A_rref13-den13]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_dense_irref_den[zz_8-A7-A_rref7-4]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_dense_irref_den[zz_9-A8-A_rref8-8]",
+        "FAILED sympy/polys/matrices/tests/test_rref.py::test_ddm_dense_irref_den[qq_1-A13-A_rref13-den13]"
+      ],
+      "test_summary_lines": [
+        "======================== 14 failed, 187 passed in 2.03s ========================"
+      ],
+      "log_exists": true
+    }
+  },
+  "local_experiments": {},
+  "reuse_candidates": [],
+  "source_evidence": {
+    "task": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/task.json",
+    "generation_record": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/generation_record.json",
+    "generated": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/generated.py",
+    "reference": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_gold.py",
+    "reference_module": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_gold_module.py",
+    "diff": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/gold_vs_generated.diff",
+    "version_and_environment": "/home/betterman/projects/evaluation_gxy/evaluation/api_audit/results/alliancecoder_high_freq_2_gpt/instances/5966abd0cbfc/batch_meta.json"
+  }
+}
